@@ -381,6 +381,10 @@ def init_db():
                     id INTEGER PRIMARY KEY AUTOINCREMENT, simulado_id INTEGER, materia TEXT, assunto TEXT,
                     topico_id INTEGER, acertos INTEGER, respondidas INTEGER,
                     certeza_acertos INTEGER, certeza_resp INTEGER, chute_acertos INTEGER, chute_resp INTEGER)''')
+    # NOVO (28/11/2026): assuntos revisados nos blocos de revisão direcionada (para o rodízio)
+    c.execute('''CREATE TABLE IF NOT EXISTS revisao_assuntos (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT, meta_id INTEGER, materia TEXT, assunto TEXT,
+                    data TEXT, topico_id INTEGER, tipo TEXT)''')
     # transfere para as tabelas novas os simulados que tenham sido importados como questões (versão de 16/11)
     c.execute("SELECT valor FROM configuracoes WHERE chave = 'simulados_migrados_v1'")
     if not c.fetchone():
@@ -2402,6 +2406,219 @@ def foco_sugerido(conn, meta_id):
         return None
     return ok.sort_values("ganho", ascending=False).iloc[0].to_dict()
 
+# -----------------------------------------------------------------------------
+# NOVO (28/11/2026): REVISÃO DIRECIONADA PELOS PONTOS FRACOS
+# Cada assunto estudado recebe uma "prioridade" a partir dos simulados (peso maior) e das questões do dia a dia.
+# - erro com certeza pesa mais (conceito aprendido errado); acerto no chute conta quase como erro;
+# - simulados recentes pesam mais (o último vale 1, o anterior 0,6, o outro 0,36...);
+# - assunto com poucas questões é "puxado" para a média, para um erro isolado não distorcer;
+# - assunto que não é revisado há muito tempo ganha prioridade no rodízio (nenhum fica esquecido).
+# -----------------------------------------------------------------------------
+REV_PESO_CERTEZA, REV_PESO_CHUTE, REV_PESO_DIA = 0.5, 0.75, 0.5
+REV_RODIZIO_DIAS = 21
+
+def prioridades_revisao(conn, meta_id, hoje=None):
+    """DataFrame por (matéria, assunto) estudado: questões, % de acerto, erros com certeza, chutes certos,
+    domínio estimado (0 a 1), dias desde a última revisão e prioridade (maior = revisar antes)."""
+    hoje = hoje or hoje_local()
+    estudados = assuntos_estudados(conn, meta_id)
+    linhas = {}
+    def lin(m, a):
+        return linhas.setdefault((m, a), {"materia": m, "assunto": a, "n": 0.0, "erro_ef": 0.0, "resp": 0, "ac": 0,
+                                          "err_cert": 0, "chute_ok": 0, "n_sim": 0, "n_dia": 0})
+    for m, lista in estudados.items():
+        for a in lista:
+            lin(m, a)
+    # simulados (sem consulta)
+    try:
+        sims, itens = dados_simulados(conn, meta_id)
+    except Exception:
+        sims, itens = pd.DataFrame(), pd.DataFrame()
+    if not sims.empty and not itens.empty:
+        ordem = {int(sid): k for k, sid in enumerate(sims["id"])}
+        ult = len(sims) - 1
+        for _, r in itens.iterrows():
+            resp = int(r["respondidas"] or 0)
+            if resp <= 0:
+                continue
+            w = 0.6 ** (ult - ordem.get(int(r["simulado_id"]), 0))
+            ac = int(r["acertos"] or 0)
+            ce = max(0, int(r.get("certeza_resp") or 0) - int(r.get("certeza_acertos") or 0))
+            ha = int(r.get("chute_acertos") or 0)
+            x = lin(r["materia"], r["assunto"])
+            x["n"] += w * resp
+            x["erro_ef"] += w * min(resp, (resp - ac) + REV_PESO_CERTEZA * ce + REV_PESO_CHUTE * ha)
+            x["resp"] += resp; x["ac"] += ac; x["err_cert"] += ce; x["chute_ok"] += ha; x["n_sim"] += resp
+    # questões do dia a dia (com material à mão): peso menor
+    try:
+        ex = pd.read_sql_query("""SELECT m.nome AS materia, t.nome AS topico, e.data, e.acertos, e.erros FROM exercicios e
+                                  JOIN topicos t ON e.topico_id = t.id JOIN materias m ON t.materia_id = m.id
+                                  WHERE m.meta_id = ?""", conn, params=(int(meta_id),))
+    except Exception:
+        ex = pd.DataFrame()
+    for _, r in ex.iterrows():
+        assunto = limpar_nome_topico(r["topico"])
+        if not assunto or any(g in assunto.lower() for g in TOPICOS_GENERICOS):
+            continue
+        partes = [a.strip() for a in assunto.split(" | ") if a.strip()]
+        ac, er = int(r["acertos"] or 0), int(r["erros"] or 0)
+        if ac + er <= 0 or not partes:
+            continue
+        try:
+            dias = (hoje - datetime.date.fromisoformat(str(r["data"])[:10])).days
+        except Exception:
+            dias = 0
+        w = REV_PESO_DIA * (0.5 if dias > 30 else 1.0) / len(partes)
+        for a in partes:
+            x = lin(r["materia"], a)
+            x["n"] += w * (ac + er); x["erro_ef"] += w * er; x["n_dia"] += (ac + er)
+    if not linhas:
+        return pd.DataFrame()
+    df = pd.DataFrame(linhas.values())
+    df = df[df["materia"].isin(QUESTOES_PROVA_CFO.keys()) | df["materia"].isin(estudados.keys())]
+    if df.empty:
+        return df
+    # última revisão direcionada de cada assunto
+    try:
+        rv = pd.read_sql_query("SELECT materia, assunto, MAX(data) AS ultima FROM revisao_assuntos WHERE meta_id = ? "
+                               "GROUP BY materia, assunto", conn, params=(int(meta_id),))
+        ult_rev = {(r["materia"], r["assunto"]): r["ultima"] for _, r in rv.iterrows()}
+    except Exception:
+        ult_rev = {}
+    PRIOR, K = 0.6, 3.0
+    peso_max = max(QUESTOES_PROVA_CFO.values())
+    dom, dias_rev, prio = [], [], []
+    for _, r in df.iterrows():
+        d_ = (r["n"] * (1 - r["erro_ef"] / r["n"]) + K * PRIOR) / (r["n"] + K) if r["n"] > 0 else None
+        u = ult_rev.get((r["materia"], r["assunto"]))
+        try:
+            dd = (hoje - datetime.date.fromisoformat(u[:10])).days if u else None
+        except Exception:
+            dd = None
+        peso = (0.7 + 0.3 * QUESTOES_PROVA_CFO.get(r["materia"], 5) / peso_max)
+        base = (1 - d_) if d_ is not None else (1 - PRIOR) * 0.8   # sem dados: prioridade média-baixa
+        # recém-revisado perde prioridade por uns dias; esquecido há muito tempo ganha
+        fator_tempo = 0.6 if (dd is not None and dd < 5) else (1.25 if (dd is None or dd >= REV_RODIZIO_DIAS) else 1.0)
+        dom.append(d_); dias_rev.append(dd); prio.append(base * peso * fator_tempo)
+    df["dominio"], df["dias_rev"], df["prioridade"] = dom, dias_rev, prio
+    df["pct"] = df.apply(lambda r: (r["ac"] / r["resp"]) if r["resp"] else None, axis=1)
+    return df.sort_values("prioridade", ascending=False).reset_index(drop=True)
+
+def plano_revisao_direcionada(conn, meta_id, minutos, materia=None, hoje=None):
+    """Plano do bloco de revisão: ~60% nos assuntos mais fracos, ~40% no rodízio dos que estão há mais tempo sem revisão."""
+    df = prioridades_revisao(conn, meta_id, hoje)
+    if df.empty:
+        return None
+    if materia and materia in set(df["materia"]):
+        df = df[df["materia"] == materia]
+    com_dado = df[df["n"] > 0]
+    n_foco = 1 if minutos <= 30 else (2 if minutos <= 60 else (3 if minutos <= 120 else 4))
+    n_rod = 1 if minutos <= 60 else 2
+    foco = com_dado[com_dado["dominio"] < 0.8].head(n_foco)
+    resto = df[~df.index.isin(foco.index)].copy()
+    resto["_esq"] = resto["dias_rev"].fillna(9999)
+    rodizio = resto.sort_values(["_esq", "prioridade"], ascending=[False, False]).head(n_rod)
+    if foco.empty and rodizio.empty:
+        return None
+    min_foco = round(minutos * (0.6 if not foco.empty and not rodizio.empty else (1.0 if rodizio.empty else 0)))
+    min_rod = minutos - min_foco
+    return {"foco": foco.to_dict("records"), "rodizio": rodizio.to_dict("records"),
+            "min_foco": min_foco, "min_rod": min_rod}
+
+def _motivo_assunto(r):
+    partes = []
+    if r.get("resp"):
+        partes.append(f"{r['ac']}/{r['resp']} ({r['ac'] / r['resp']:.0%}) nos simulados")
+    if r.get("err_cert"):
+        partes.append(f"{r['err_cert']} erro(s) com certeza")
+    if r.get("chute_ok"):
+        partes.append(f"{r['chute_ok']} acerto(s) no chute")
+    if r.get("n_dia"):
+        partes.append(f"{int(r['n_dia'])} questões do dia a dia")
+    if not partes:
+        partes.append("ainda sem questões registradas")
+    dd = r.get("dias_rev")
+    partes.append("nunca revisado aqui" if dd is None or pd.isna(dd) else f"última revisão há {int(dd)} dia(s)")
+    return " · ".join(partes)
+
+def pedido_bateria_revisao(plano, banca="Instituto AOCP"):
+    linhas = ["BATERIA DE REVISÃO DIRECIONADA – CFO CBMPE 2027",
+              f"Claude, monte uma bateria de revisão no estilo {banca}, em formato de quiz interativo (A a E, "
+              "riscar alternativas, marcar certeza, correção na hora com comentário e fonte). Nível médio e difícil, "
+              "acima da prova. Use primeiro questões reais do banco (não usadas) e complete com inéditas. "
+              "Não repita questões já entregues. No final, mostre acertos por matéria e por assunto para eu lançar no app.",
+              "", "FOCO (pontos fracos – 2 de cada 3 questões):"]
+    for r in plano["foco"]:
+        linhas.append(f"• {r['materia']} – {r['assunto']} ({_motivo_assunto(r)})")
+    linhas += ["", "RODÍZIO (manutenção – 1 de cada 3 questões):"]
+    for r in plano["rodizio"]:
+        linhas.append(f"• {r['materia']} – {r['assunto']}")
+    n = 10 if plano["min_foco"] + plano["min_rod"] <= 30 else 20
+    linhas += ["", f"Quantidade: {n} questões. Nos erros com certeza, explique o conceito certo com um exemplo."]
+    return "\n".join(linhas)
+
+def secao_revisao_direcionada(conn, meta_id, row):
+    """Mostra, dentro do bloco de revisão, o que revisar e por quê."""
+    minutos = int(row["minutos_planejados"] or 30)
+    materia = row["materia"] if row["materia"] in QUESTOES_PROVA_CFO else None
+    plano = plano_revisao_direcionada(conn, meta_id, minutos, materia)
+    if not plano:
+        return
+    tid = int(row["id"])
+    with st.container(border=True):
+        st.markdown("🎯 **Revisão direcionada pelo seu desempenho**")
+        if plano["foco"]:
+            st.markdown(f"**🔴 Pontos fracos – cerca de {plano['min_foco']} min**")
+            for r in plano["foco"]:
+                st.markdown(f"- **{r['materia']}** – {r['assunto']}  \n  <span style='color:gray;font-size:13px'>"
+                            f"{_motivo_assunto(r)}</span>", unsafe_allow_html=True)
+        if plano["rodizio"]:
+            st.markdown(f"**🔁 Rodízio (para não esquecer) – cerca de {plano['min_rod']} min**")
+            for r in plano["rodizio"]:
+                st.markdown(f"- **{r['materia']}** – {r['assunto']}  \n  <span style='color:gray;font-size:13px'>"
+                            f"{_motivo_assunto(r)}</span>", unsafe_allow_html=True)
+        st.caption("Como fazer: releia o resumo/apostila do assunto, refaça as questões que você errou e depois resolva "
+                   "a bateria abaixo. Erro com certeza = conceito aprendido errado: reveja a regra com calma.")
+        if st.toggle("📋 Pedido de bateria para colar no chat do Claude", key=f"revd_ped_{tid}"):
+            st.code(pedido_bateria_revisao(plano), language=None)
+        ja = conn.execute("SELECT COUNT(*) FROM revisao_assuntos WHERE topico_id = ?", (tid,)).fetchone()[0]
+        if ja:
+            st.caption("✅ Você já registrou esta revisão; esses assuntos saem do topo da fila por alguns dias.")
+        elif st.button("✅ Revisei estes assuntos", key=f"revd_ok_{tid}"):
+            hoje_txt = hoje_local().isoformat()
+            for tipo, lista in (("foco", plano["foco"]), ("rodizio", plano["rodizio"])):
+                for r in lista:
+                    conn.execute("INSERT INTO revisao_assuntos (meta_id, materia, assunto, data, topico_id, tipo) "
+                                 "VALUES (?,?,?,?,?,?)", (int(meta_id), r["materia"], r["assunto"], hoje_txt, tid, tipo))
+            conn.commit()
+            avisar("Revisão registrada. O app vai priorizar outros assuntos nos próximos dias.")
+            st.rerun()
+
+def painel_pontos_fracos(conn, meta_id):
+    """Tabela dos assuntos por prioridade de revisão (tela de Simulados)."""
+    df = prioridades_revisao(conn, meta_id)
+    if df.empty or (df["n"] > 0).sum() == 0:
+        return
+    st.subheader("🎯 Pontos fracos: o que revisar primeiro")
+    st.caption("Junta os simulados (peso maior; os mais recentes valem mais) e as questões do dia a dia. Erro com certeza pesa "
+               "mais; acerto no chute conta quase como erro. Os blocos de revisão usam esta fila: cerca de 60% do tempo nos "
+               f"pontos fracos e 40% no rodízio, para nenhum assunto ficar mais de {REV_RODIZIO_DIAS} dias sem revisão.")
+    mats = ["Todas"] + sorted(df["materia"].unique())
+    esc = st.selectbox("Matéria:", mats, key=f"pf_mat_{meta_id}")
+    v = df if esc == "Todas" else df[df["materia"] == esc]
+    v = v[v["n"] > 0]
+    tab = pd.DataFrame({
+        "Matéria": v["materia"], "Assunto": v["assunto"],
+        "Simulados": v.apply(lambda r: f"{r['ac']}/{r['resp']} ({r['ac'] / r['resp']:.0%})" if r["resp"] else "–", axis=1),
+        "Erros c/ certeza": v["err_cert"].astype(int), "Chutes certos": v["chute_ok"].astype(int),
+        "Domínio": v["dominio"].map(lambda x: ("🔴 " if x < 0.5 else "🟡 " if x < 0.75 else "🟢 ") + f"{x:.0%}"),
+        "Última revisão": v["dias_rev"].map(lambda x: "nunca" if x is None or pd.isna(x) else f"há {int(x)} d"),
+    })
+    st.dataframe(tab.head(25), hide_index=True, use_container_width=True)
+    sem = df[df["n"] == 0]
+    if not sem.empty:
+        st.caption(f"{len(sem)} assunto(s) estudado(s) ainda sem nenhuma questão registrada: entram no rodízio.")
+
 def planejar_reta_final(conn, meta_id, df):
     """Redistribui os blocos de REVISÃO pendentes da reta final (semana 17 em diante) pelas matérias
     que mais podem render pontos. Direito com Direito, demais com demais; durações não mudam."""
@@ -3063,12 +3280,15 @@ def cartao_bloco(conn, row, meta_id, mostrar_data=False, expandido=None):
                         if st.button("🔄 Trocar por outra proposta", key=f"prop_troca_{topico_id}"):
                             proposta_do_bloco(conn, topico_id, trocar=True)
                             st.rerun()
-        if row['materia'] == REV and not concluido:
-            _foco = foco_sugerido(conn, meta_id)
-            if _foco:
-                st.success(f"🧠 **Foco sugerido pelo seu desempenho:** {_foco['materia']} "
-                           f"({_foco['pct']:.0%} de acerto em {int(_foco['feitas'])} questões). "
-                           "Use este bloco para o caderno de erros e questões dessa matéria.")
+        if not concluido and _bloco_de_revisao(row['materia'], topico_sem_prefixo(row['nome'])) and row['materia'] != SIM:
+            try:
+                secao_revisao_direcionada(conn, meta_id, row)   # NOVO (28/11/2026)
+            except Exception as _e:
+                st.caption(f"(Revisão direcionada indisponível: {_e})")
+                _foco = foco_sugerido(conn, meta_id)
+                if _foco:
+                    st.success(f"🧠 **Foco sugerido pelo seu desempenho:** {_foco['materia']} "
+                               f"({_foco['pct']:.0%} de acerto em {int(_foco['feitas'])} questões).")
         _reg = conn.execute("SELECT estudado, analise_ia FROM topicos WHERE id = ?", (topico_id,)).fetchone() or (None, None)
         estudado_txt = (_reg[0] or "").strip()
         _anal = (_reg[1] or "").strip()
@@ -4283,6 +4503,11 @@ def _pg_sim_resultados():
             st.dataframe(df_tab.reindex(columns=[c for c in colunas if c in df_tab.columns]).fillna("–"),
                          use_container_width=True, hide_index=True)
             st.caption("🔴 abaixo de 50% · 🟡 de 50% a 74% · 🟢 75% ou mais. Tendência = último simulado comparado ao anterior.")
+
+            try:
+                painel_pontos_fracos(conn, meta_s_id)   # NOVO (28/11/2026)
+            except Exception as _e:
+                st.caption(f"(Pontos fracos indisponíveis: {_e})")
 
             # ---------- estudo × simulado ----------
             st.subheader("🔍 Estudo × simulado")

@@ -2564,29 +2564,94 @@ def pedido_bateria_revisao(plano, banca="Instituto AOCP"):
     linhas += ["", f"Quantidade: {n} questões. Nos erros com certeza, explique o conceito certo com um exemplo."]
     return "\n".join(linhas)
 
+APOSTILAS_REVISAO_PATH = os.path.join(BASE_DIR, "apostilas_revisao.json")
+
+def apostilas_revisao():
+    """{(matéria, assunto): {url, titulo, data}} das apostilas de revisão publicadas (arquivo do repositório)."""
+    try:
+        with open(APOSTILAS_REVISAO_PATH, encoding="utf-8") as f:
+            dados = _json_esc.load(f)
+        return {(x["materia"], x["assunto"]): x for x in dados.get("itens", []) if x.get("url")}
+    except Exception:
+        return {}
+
+def apostila_do_bloco_do_assunto(conn, meta_id, materia, assunto):
+    """(título, link) do PDF da apostila do bloco em que o assunto foi estudado, se a orientação daquele bloco tiver um."""
+    try:
+        tid = mapa_assuntos_topicos(conn, meta_id).get(materia, {}).get(assunto)
+        if not tid:
+            return None
+        nome = conn.execute("SELECT nome FROM topicos WHERE id = ?", (int(tid),)).fetchone()
+        txt = buscar_orientacao(conn, materia, nome[0]) if nome else None
+        m = _re.search(r"\[([^\]]+)\]\((https?://[^)\s]+\.pdf)\)", txt or "")
+        return (m.group(1), m.group(2)) if m else None
+    except Exception:
+        return None
+
+def _links_material(conn, meta_id, r, catalogo):
+    links = []
+    ap = catalogo.get((r["materia"], r["assunto"]))
+    if ap:
+        links.append(f"[📄 Apostila de revisão]({ap['url']})")
+    bl = apostila_do_bloco_do_assunto(conn, meta_id, r["materia"], r["assunto"])
+    if bl:
+        links.append(f"[📘 Apostila do bloco]({bl[1]})")
+    return " · ".join(links)
+
+def pedido_apostila_revisao(plano, catalogo):
+    faltam = [r for r in plano["foco"] + plano["rodizio"] if (r["materia"], r["assunto"]) not in catalogo]
+    if not faltam:
+        return None
+    linhas = ["APOSTILA DE REVISÃO DIRECIONADA – CFO CBMPE 2027",
+              "Claude, crie UMA apostila de revisão em PDF para CADA assunto abaixo (um PDF por assunto, para eu reaproveitar "
+              "sempre que o assunto voltar à revisão). Formato de revisão, não de primeira leitura: 6 a 10 páginas, direto ao ponto, "
+              "com o que o Instituto AOCP mais cobra, quadros-resumo, pegadinhas (A banca escreve × O certo é), mnemônicos, "
+              "exemplos e 8 a 10 questões comentadas no final (do banco, não usadas; senão inéditas). Dê ênfase ao que os números "
+              "mostram que eu erro. Depois, publique cada PDF no app (pasta docs/revisao) e registre no apostilas_revisao.json, "
+              "para o link aparecer sozinho no quadro de revisão direcionada.", ""]
+    for r in faltam:
+        linhas.append(f"• {r['materia']} – {r['assunto']} ({_motivo_assunto(r)})")
+    return "\n".join(linhas)
+
 def secao_revisao_direcionada(conn, meta_id, row):
     """Mostra, dentro do bloco de revisão, o que revisar e por quê."""
     minutos = int(row["minutos_planejados"] or 30)
     materia = row["materia"] if row["materia"] in QUESTOES_PROVA_CFO else None
     plano = plano_revisao_direcionada(conn, meta_id, minutos, materia)
     if not plano:
-        return
+        return False
     tid = int(row["id"])
+    catalogo = apostilas_revisao()
     with st.container(border=True):
-        st.markdown("🎯 **Revisão direcionada pelo seu desempenho**")
+        st.markdown("🎯 **Revisão direcionada pelo seu desempenho** · este quadro é a orientação do bloco")
         if plano["foco"]:
             st.markdown(f"**🔴 Pontos fracos – cerca de {plano['min_foco']} min**")
             for r in plano["foco"]:
+                _lk = _links_material(conn, meta_id, r, catalogo)
                 st.markdown(f"- **{r['materia']}** – {r['assunto']}  \n  <span style='color:gray;font-size:13px'>"
-                            f"{_motivo_assunto(r)}</span>", unsafe_allow_html=True)
+                            f"{_motivo_assunto(r)}</span>" + (f"  \n  {_lk}" if _lk else ""), unsafe_allow_html=True)
         if plano["rodizio"]:
             st.markdown(f"**🔁 Rodízio (para não esquecer) – cerca de {plano['min_rod']} min**")
             for r in plano["rodizio"]:
+                _lk = _links_material(conn, meta_id, r, catalogo)
                 st.markdown(f"- **{r['materia']}** – {r['assunto']}  \n  <span style='color:gray;font-size:13px'>"
-                            f"{_motivo_assunto(r)}</span>", unsafe_allow_html=True)
-        st.caption("Como fazer: releia o resumo/apostila do assunto, refaça as questões que você errou e depois resolva "
-                   "a bateria abaixo. Erro com certeza = conceito aprendido errado: reveja a regra com calma.")
-        if st.toggle("📋 Pedido de bateria para colar no chat do Claude", key=f"revd_ped_{tid}"):
+                            f"{_motivo_assunto(r)}</span>" + (f"  \n  {_lk}" if _lk else ""), unsafe_allow_html=True)
+        st.markdown("**Como fazer:** 1) leia a 📄 apostila de revisão de cada assunto (se ainda não tiver, use a 📘 do bloco "
+                    "e peça a de revisão abaixo); 2) refaça as questões que você errou nesses assuntos; 3) resolva a bateria. "
+                    "Erro com certeza = conceito aprendido errado: reveja a regra com calma.")
+        _ped_ap = pedido_apostila_revisao(plano, catalogo)
+        c_a, c_b = st.columns(2)
+        with c_a:
+            ver_ap = bool(_ped_ap) and st.toggle("📄 Pedido de apostila de revisão", key=f"revd_ap_{tid}")
+            if not _ped_ap:
+                st.caption("📄 Todos estes assuntos já têm apostila de revisão.")
+        with c_b:
+            ver_bt = st.toggle("📋 Pedido de bateria", key=f"revd_ped_{tid}")
+        if ver_ap:
+            st.caption("Copie e cole na conversa com o Claude. Ele cria os PDFs e publica no app: o link aparece aqui sozinho.")
+            st.code(_ped_ap, language=None)
+        if ver_bt:
+            st.caption("Copie e cole na conversa com o Claude para receber o quiz desses assuntos.")
             st.code(pedido_bateria_revisao(plano), language=None)
         ja = conn.execute("SELECT COUNT(*) FROM revisao_assuntos WHERE topico_id = ?", (tid,)).fetchone()[0]
         if ja:
@@ -2600,6 +2665,7 @@ def secao_revisao_direcionada(conn, meta_id, row):
             conn.commit()
             avisar("Revisão registrada. O app vai priorizar outros assuntos nos próximos dias.")
             st.rerun()
+    return True
 
 def painel_pontos_fracos(conn, meta_id):
     """Tabela dos assuntos por prioridade de revisão (tela de Simulados)."""
@@ -3275,7 +3341,9 @@ def cartao_bloco(conn, row, meta_id, mostrar_data=False, expandido=None):
         if anot and not concluido:
             st.warning(f"📍 **Onde você parou:** {anot}")
         orientacao = buscar_orientacao(conn, row['materia'], row['nome'])
-        if orientacao:
+        # NOVO (28/11/2026): nos blocos de revisão, o quadro "Revisão direcionada" substitui a orientação fixa
+        _rev_dir = (_bloco_de_revisao(row['materia'], topico_sem_prefixo(row['nome'])) and row['materia'] != SIM)
+        if orientacao and not (_rev_dir and not concluido):
             st.info("📌 **Orientação**\n\n" + orientacao)
         _prop = None
         if row['materia'] == RED:
@@ -3287,11 +3355,15 @@ def cartao_bloco(conn, row, meta_id, mostrar_data=False, expandido=None):
                         if st.button("🔄 Trocar por outra proposta", key=f"prop_troca_{topico_id}"):
                             proposta_do_bloco(conn, topico_id, trocar=True)
                             st.rerun()
-        if not concluido and _bloco_de_revisao(row['materia'], topico_sem_prefixo(row['nome'])) and row['materia'] != SIM:
+        if not concluido and _rev_dir:
             try:
-                secao_revisao_direcionada(conn, meta_id, row)   # NOVO (28/11/2026)
+                _ok_rd = secao_revisao_direcionada(conn, meta_id, row)   # NOVO (28/11/2026)
             except Exception as _e:
+                _ok_rd = False
                 st.caption(f"(Revisão direcionada indisponível: {_e})")
+            if not _ok_rd and orientacao:
+                st.info("📌 **Orientação**\n\n" + orientacao)
+            if not _ok_rd:
                 _foco = foco_sugerido(conn, meta_id)
                 if _foco:
                     st.success(f"🧠 **Foco sugerido pelo seu desempenho:** {_foco['materia']} "

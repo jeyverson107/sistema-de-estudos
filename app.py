@@ -2417,6 +2417,13 @@ def foco_sugerido(conn, meta_id):
 REV_PESO_CERTEZA, REV_PESO_CHUTE, REV_PESO_DIA = 0.5, 0.75, 0.5
 REV_RODIZIO_DIAS = 21
 
+def _int0(x):
+    """Inteiro seguro: vazio, None ou NaN viram 0 (simulados antigos não têm os campos de certeza)."""
+    try:
+        return 0 if x is None or pd.isna(x) else int(x)
+    except Exception:
+        return 0
+
 def prioridades_revisao(conn, meta_id, hoje=None):
     """DataFrame por (matéria, assunto) estudado: questões, % de acerto, erros com certeza, chutes certos,
     domínio estimado (0 a 1), dias desde a última revisão e prioridade (maior = revisar antes)."""
@@ -2438,13 +2445,13 @@ def prioridades_revisao(conn, meta_id, hoje=None):
         ordem = {int(sid): k for k, sid in enumerate(sims["id"])}
         ult = len(sims) - 1
         for _, r in itens.iterrows():
-            resp = int(r["respondidas"] or 0)
+            resp = _int0(r["respondidas"])
             if resp <= 0:
                 continue
             w = 0.6 ** (ult - ordem.get(int(r["simulado_id"]), 0))
-            ac = int(r["acertos"] or 0)
-            ce = max(0, int(r.get("certeza_resp") or 0) - int(r.get("certeza_acertos") or 0))
-            ha = int(r.get("chute_acertos") or 0)
+            ac = _int0(r["acertos"])
+            ce = max(0, _int0(r.get("certeza_resp")) - _int0(r.get("certeza_acertos")))
+            ha = _int0(r.get("chute_acertos"))
             x = lin(r["materia"], r["assunto"])
             x["n"] += w * resp
             x["erro_ef"] += w * min(resp, (resp - ac) + REV_PESO_CERTEZA * ce + REV_PESO_CHUTE * ha)
@@ -2461,7 +2468,7 @@ def prioridades_revisao(conn, meta_id, hoje=None):
         if not assunto or any(g in assunto.lower() for g in TOPICOS_GENERICOS):
             continue
         partes = [a.strip() for a in assunto.split(" | ") if a.strip()]
-        ac, er = int(r["acertos"] or 0), int(r["erros"] or 0)
+        ac, er = _int0(r["acertos"]), _int0(r["erros"])
         if ac + er <= 0 or not partes:
             continue
         try:

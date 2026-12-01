@@ -3865,17 +3865,8 @@ def cartao_bloco(conn, row, meta_id, mostrar_data=False, expandido=None):
                            "Depois cole a resposta em 📥 abaixo: o app guarda a nota e conclui o bloco.")
                 if st.toggle("📥 Registrar a correção agora", key=f"red_tg_{topico_id}"):
                     form_registrar_redacao(conn, f"bl_{topico_id}", _prop['tema'] if _prop else "", topico_id)
-        elif not concluido:
-            q1, q2 = st.columns(2)
-            with q1:
-                q_total = st.number_input("📝 Questões feitas (opcional)", min_value=0, max_value=500, value=0, step=1,
-                                          key=f"q_tot_{topico_id}_{versao}")
-            with q2:
-                q_erros = st.number_input("Quantas errei", min_value=0, max_value=500, value=0, step=1,
-                                          key=f"q_err_{topico_id}_{versao}")
-            if q_erros > q_total:
-                st.warning("O número de erros não pode ser maior que o de questões feitas.")
         else:
+            # NOVO (01/12/2026): no bloco, as questões entram só pelo 📥 resultado do quiz (lançamento à mão: tela 📝 Questões)
             q_total = q_erros = 0
         onde_parei = anot
         if not concluido and not e_redacao:
@@ -3907,7 +3898,9 @@ def cartao_bloco(conn, row, meta_id, mostrar_data=False, expandido=None):
                                    FROM exercicios WHERE topico_id = ? AND detalhes IS NOT NULL""", (topico_id,)).fetchone()
             if _cad[0]:
                 st.success(f"📥 Caderno lançado neste bloco: {_cad[1]}/{_cad[2]} "
-                           f"({round(100 * _cad[1] / max(1, _cad[2]))}%). Não digite essas questões de novo nos campos acima.")
+                           f"({round(100 * _cad[1] / max(1, _cad[2]))}%). Ele já conta nas suas questões.")
+            if not _cad[0]:
+                st.caption("📝 Questões de outro lugar (papel, livro, site)? Lance em 📝 Questões, no menu.")
             if st.toggle("📥 Colar o resultado do caderno (quiz)", key=f"cadimp_tg_{topico_id}",
                          help="Depois do quiz, toque em 📋 Copiar resultado e cole aqui. Entra nas questões do dia a dia "
                               "(simulado fica à parte)."):
@@ -4084,17 +4077,6 @@ def cartao_bloco(conn, row, meta_id, mostrar_data=False, expandido=None):
                                      help="Se o botão não copiar, toque e segure no texto, escolha 'Selecionar tudo' e depois 'Copiar'.")
                     st.caption("Fez o quiz? Cole o resultado em **📥 Colar o resultado do caderno**, logo acima dos "
                                "botões ✅ Concluí / ⏳ Fiz parte.")
-
-                # 💾 só as questões (sem mudar o status)
-                if not e_redacao and not concluido:
-                    st.divider()
-                    if st.button("💾 Registrar só as questões (sem mudar o status do bloco)", key=f"q_salvar_{topico_id}"):
-                        txt = _gravar_questoes()
-                        if txt:
-                            avisar("Salvo e conferido." + txt)
-                        elif txt == "":
-                            avisar("Nada foi salvo: informe quantas questões fez (nos campos acima).", "warning")
-                        st.rerun()
 
                 # ✏️ orientação
                 st.divider()

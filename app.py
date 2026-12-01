@@ -1237,7 +1237,9 @@ def importar_simulado_ui(conn, meta_id):
             conf = conn.execute("SELECT COUNT(*), SUM(acertos), SUM(respondidas) FROM simulado_itens WHERE simulado_id = ?", (sid,)).fetchone()
             if conf[0] == len(plano):
                 st.session_state["imp_ver"] = ver + 1
-                avisar(f"Simulado salvo e conferido: {conf[1]} acertos em {conf[2]} questões. Veja a análise em 🏁 Simulados.")
+                n_err = guardar_erros(conn, meta_id, d, "simulado")
+                avisar(f"Simulado salvo e conferido: {conf[1]} acertos em {conf[2]} questões. Veja a análise em 🏁 Simulados."
+                       + (f" 📕 {n_err} questão(ões) erradas foram para o caderno de erros." if n_err else ""))
             else:
                 avisar("O app não encontrou todos os itens ao conferir. Tente de novo.", "error")
         except Exception as ex:
@@ -1458,14 +1460,212 @@ def importar_caderno_ui(conn, meta_id, df_top, chave, topico_fixo=None, materia_
             conf = conn.execute("SELECT acertos, erros FROM exercicios WHERE lote = ?", (lote,)).fetchone()
             if conf and conf[0] == ac and conf[1] == er:
                 m_ok = gravar_tempo_questoes(conn, meta_id, tid, min_q, f"lote:{lote}") if meta_id is not None else 0
+                n_err = guardar_erros(conn, meta_id, d, "caderno") if meta_id is not None else 0
                 st.session_state[f"cadimp_ver_{chave}"] = ver + 1
                 avisar(f"Caderno salvo e conferido: {ac} acertos e {er} erros ({round(100 * ac / resp)}%)"
-                       + (f" · ⏱️ {m_ok} min somados ao seu estudo de hoje." if m_ok else "."))
+                       + (f" · ⏱️ {m_ok} min somados ao seu estudo de hoje" if m_ok else "")
+                       + (f" · 📕 {n_err} questão(ões) foram para o caderno de erros." if n_err else "."))
             else:
                 avisar("O app não encontrou o registro ao conferir. Tente de novo.", "error")
         except Exception as ex:
             avisar(f"NÃO foi salvo. Erro: {ex}", "error")
         st.rerun()
+
+# -----------------------------------------------------------------------------
+# NOVO (01/12/2026): 📕 CADERNO DE ERROS
+# O quiz (caderno ou simulado) manda as questões erradas no #DADOS-APP# (lista "erros").
+# Cada erro vira uma questão a refazer; sai do caderno depois de 2 acertos em DIAS diferentes.
+# A cada vez, as 5 alternativas são EMBARALHADAS (o gabarito acompanha o conteúdo).
+# Refazer erros não entra no % geral; serve só à revisão direcionada.
+# -----------------------------------------------------------------------------
+ERROS_ACERTOS_PARA_SAIR = 2
+_REF_ALTERNATIVA = _re.compile(r"(\b(alternativas?|letras?|op[cç][aõ]o?(es)?|itens?)\s+[A-E]\b|\b[A-E]\s*(e|ou)\s*[A-E]\b|"
+                               r"\b[A-E]\)\s|todas\s+as\s+(anteriores|alternativas|acima)|nenhuma\s+das\s+"
+                               r"(anteriores|alternativas|acima)|\bas\s+anteriores\b)", _re.I)
+
+def _criar_tabelas_erros(conn):
+    conn.execute("""CREATE TABLE IF NOT EXISTS caderno_erros (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, meta_id INTEGER, criado_em TEXT, origem TEXT, fonte_nome TEXT,
+        numero INTEGER, chave TEXT UNIQUE, materia TEXT, assunto TEXT, qid TEXT, real INTEGER, origem_q TEXT,
+        texto TEXT, enunciado TEXT, alternativas TEXT, correta INTEGER, marcada INTEGER, certeza TEXT,
+        comentario TEXT, coment_alts TEXT, fonte TEXT, acertos_seguidos INTEGER DEFAULT 0, ultimo_acerto TEXT,
+        tentativas INTEGER DEFAULT 0, status TEXT DEFAULT 'ativa')""")
+    conn.execute("""CREATE TABLE IF NOT EXISTS caderno_erros_tent (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, erro_id INTEGER, data TEXT, acertou INTEGER, certeza TEXT)""")
+    conn.commit()
+
+def guardar_erros(conn, meta_id, d, origem):
+    """Grava os erros que vieram no #DADOS-APP#. Devolve quantos entraram (sem duplicar)."""
+    import json as _js, hashlib as _hl
+    _criar_tabelas_erros(conn)
+    n = 0
+    for e in (d.get("erros") or []):
+        alts = e.get("o") or []
+        try:
+            g = int(e.get("g"))
+        except Exception:
+            continue
+        if not e.get("e") or len(alts) < 2 or not (0 <= g < len(alts)):
+            continue
+        chave = _hl.md5(f"{d.get('nome')}|{e.get('n')}|{e.get('e')}".encode()).hexdigest()
+        try:
+            conn.execute("""INSERT INTO caderno_erros (meta_id, criado_em, origem, fonte_nome, numero, chave, materia,
+                            assunto, qid, real, origem_q, texto, enunciado, alternativas, correta, marcada, certeza,
+                            comentario, coment_alts, fonte) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                         (int(meta_id), d.get("data") or hoje_local().isoformat(), origem, d.get("nome"), e.get("n"),
+                          chave, e.get("m"), e.get("a"), e.get("id"), 1 if e.get("real") else 0, e.get("r"),
+                          e.get("t"), e.get("e"), _js.dumps(alts, ensure_ascii=False), g,
+                          e.get("marcada") if isinstance(e.get("marcada"), int) else None, e.get("cert"),
+                          e.get("c"), _js.dumps(e.get("ca"), ensure_ascii=False) if e.get("ca") else None, e.get("f")))
+            n += 1
+        except Exception:
+            pass   # já guardado (mesma chave)
+    conn.commit()
+    return n
+
+def _pode_embaralhar(alts):
+    """Embaralha só múltipla escolha de 5 alternativas que não citam outras alternativas (ex.: 'A e B', 'todas as anteriores')."""
+    if len(alts) != 5:
+        return False
+    return not any(_REF_ALTERNATIVA.search(str(a)) for a in alts)
+
+def erros_pendentes(conn, meta_id, materia=None, recentes_dias=None):
+    _criar_tabelas_erros(conn)
+    sql = "SELECT * FROM caderno_erros WHERE meta_id = ? AND status = 'ativa'"
+    par = [int(meta_id)]
+    if materia:
+        sql += " AND materia = ?"; par.append(materia)
+    df = pd.read_sql_query(sql, conn, params=par)
+    if df.empty:
+        return df
+    hoje_txt = hoje_local().isoformat()
+    df["_hoje"] = df["ultimo_acerto"].fillna("") == hoje_txt          # acertou hoje: volta outro dia
+    df["_cert"] = df["certeza"].fillna("") == "certeza"
+    if recentes_dias:
+        corte = (hoje_local() - datetime.timedelta(days=int(recentes_dias))).isoformat()
+        df["_rec"] = df["criado_em"].fillna("") >= corte
+    else:
+        df["_rec"] = False
+    df = df[~df["_hoje"]]
+    return df.sort_values(["_rec", "_cert", "tentativas", "criado_em"], ascending=[False, False, True, True])
+
+def quiz_caderno_erros(conn, meta_id, chave, materia=None, recentes_dias=None, limite=10):
+    """Quiz dentro do app só com as questões erradas (alternativas embaralhadas a cada rodada)."""
+    import json as _js, random as _rnd
+    df = erros_pendentes(conn, meta_id, materia, recentes_dias)
+    total_ativas = conn.execute("SELECT COUNT(*) FROM caderno_erros WHERE meta_id = ? AND status = 'ativa'"
+                                + (" AND materia = ?" if materia else ""),
+                                (int(meta_id), materia) if materia else (int(meta_id),)).fetchone()[0]
+    aprendidas = conn.execute("SELECT COUNT(*) FROM caderno_erros WHERE meta_id = ? AND status = 'aprendida'"
+                              + (" AND materia = ?" if materia else ""),
+                              (int(meta_id), materia) if materia else (int(meta_id),)).fetchone()[0]
+    st.markdown(f"**📕 Caderno de erros{(' – ' + materia) if materia else ''}** · {len(df)} para refazer agora"
+                f" · {total_ativas} no caderno · {aprendidas} já aprendida(s)")
+    st.caption(f"Só as questões que você errou nos cadernos e simulados. Cada uma sai do caderno depois de "
+               f"{ERROS_ACERTOS_PARA_SAIR} acertos em dias diferentes; se errar, recomeça. As alternativas são "
+               "embaralhadas a cada vez. Refazer aqui não entra no seu % de acerto geral.")
+    rk = f"cerr_{chave}"
+    sess = st.session_state.get(rk)
+    if df.empty and not sess:
+        if total_ativas:
+            st.caption("As que faltam você já acertou hoje: elas voltam num outro dia.")
+        return
+    if not sess:
+        if st.button(f"▶️ Refazer {min(limite, len(df))} questão(ões) erradas", key=f"{rk}_ini", type="primary"):
+            ids = [int(x) for x in df["id"].head(limite)]
+            st.session_state[rk] = {"ids": ids, "i": 0, "perm": {}, "resp": {}, "ok": 0}
+            st.rerun()
+        return
+    ids, i = sess["ids"], sess["i"]
+    if i >= len(ids):
+        st.success(f"Rodada concluída: {sess['ok']} de {len(ids)} certas.")
+        if st.button("Fechar o caderno de erros", key=f"{rk}_fim"):
+            st.session_state.pop(rk, None)
+            st.rerun()
+        return
+    eid = ids[i]
+    r = conn.execute("SELECT * FROM caderno_erros WHERE id = ?", (eid,)).fetchone()
+    cols = [c[0] for c in conn.execute("SELECT * FROM caderno_erros LIMIT 0").description]
+    q = dict(zip(cols, r)) if r else None
+    if not q:
+        sess["i"] += 1; st.rerun()
+    alts = _js.loads(q["alternativas"])
+    if str(eid) not in sess["perm"]:
+        ordem = list(range(len(alts)))
+        if _pode_embaralhar(alts):
+            _rnd.shuffle(ordem)
+        sess["perm"][str(eid)] = ordem
+    ordem = sess["perm"][str(eid)]
+    L = "ABCDE"
+    with st.container(border=True):
+        st.caption(f"Questão {i + 1} de {len(ids)} · {q['materia']} – {q['assunto']} · veio de: {q['fonte_nome']}"
+                   + (f" · {q['origem_q']}" if q.get("origem_q") else ""))
+        if q.get("texto"):
+            with st.expander("Texto de apoio"):
+                st.markdown(q["texto"], unsafe_allow_html=True)
+        st.markdown(q["enunciado"], unsafe_allow_html=True)
+        rotulos = [f"{L[k]}) {_re.sub('<[^>]+>', '', str(alts[o]))}" for k, o in enumerate(ordem)]
+        ja = sess["resp"].get(str(eid))
+        if ja is None:
+            esc = st.radio("Sua resposta", rotulos, index=None, key=f"{rk}_r_{eid}", label_visibility="collapsed")
+            cert = st.radio("Certeza", ["✅ Certeza", "🤔 Dúvida", "🎲 Chute"], index=None, horizontal=True,
+                            key=f"{rk}_c_{eid}")
+            if st.button("✔ Confirmar resposta", key=f"{rk}_ok_{eid}", disabled=esc is None):
+                k = rotulos.index(esc)
+                acertou = ordem[k] == int(q["correta"])
+                hoje_txt = hoje_local().isoformat()
+                c_txt = {"✅ Certeza": "certeza", "🤔 Dúvida": "duvida", "🎲 Chute": "chute"}.get(cert)
+                conn.execute("INSERT INTO caderno_erros_tent (erro_id, data, acertou, certeza) VALUES (?,?,?,?)",
+                             (eid, hoje_txt, 1 if acertou else 0, c_txt))
+                if acertou:
+                    novo = int(q["acertos_seguidos"] or 0) + (0 if q.get("ultimo_acerto") == hoje_txt else 1)
+                    conn.execute("UPDATE caderno_erros SET acertos_seguidos = ?, ultimo_acerto = ?, tentativas = tentativas + 1,"
+                                 " status = ? WHERE id = ?",
+                                 (novo, hoje_txt, "aprendida" if novo >= ERROS_ACERTOS_PARA_SAIR else "ativa", eid))
+                    sess["ok"] += 1
+                else:
+                    conn.execute("UPDATE caderno_erros SET acertos_seguidos = 0, tentativas = tentativas + 1 WHERE id = ?",
+                                 (eid,))
+                conn.commit()
+                sess["resp"][str(eid)] = k
+                st.rerun()
+        else:
+            k = ja
+            nova_g = ordem.index(int(q["correta"]))
+            acertou = k == nova_g
+            for kk, o in enumerate(ordem):
+                txt = rotulos[kk]
+                if kk == nova_g:
+                    st.markdown(f"✅ **{txt}**")
+                elif kk == k:
+                    st.markdown(f"❌ ~~{txt}~~")
+                else:
+                    st.markdown(f"<span style='color:gray'>{txt}</span>", unsafe_allow_html=True)
+            (st.success if acertou else st.error)(
+                ("✅ Certo!" if acertou else f"❌ Errado. A certa é a {L[nova_g]}.")
+                + (f" Na primeira vez você tinha marcado: “{_re.sub('<[^>]+>', '', str(alts[int(q['marcada'])]))[:160]}”."
+                   if q.get("marcada") is not None and str(q.get("marcada")).isdigit() and int(q["marcada"]) < len(alts) else ""))
+            if q.get("comentario"):
+                st.markdown("**Por que a certa é a certa:** " + q["comentario"], unsafe_allow_html=True)
+            if q.get("coment_alts"):
+                try:
+                    ca = _js.loads(q["coment_alts"])
+                    linhas = [f"- **{L[kk]})** {ca[o]}" for kk, o in enumerate(ordem) if o < len(ca) and ca[o] and o != int(q["correta"])]
+                    if linhas:
+                        st.markdown("**Por que cada alternativa errada está errada:**\n" + "\n".join(linhas), unsafe_allow_html=True)
+                except Exception:
+                    pass
+            if q.get("fonte"):
+                st.caption("Fonte: " + _re.sub('<[^>]+>', '', str(q["fonte"])))
+            ref = conn.execute("SELECT acertos_seguidos, status FROM caderno_erros WHERE id = ?", (eid,)).fetchone()
+            if ref and ref[1] == "aprendida":
+                st.caption("🎉 Essa saiu do caderno de erros: acertou em dois dias diferentes.")
+            elif acertou:
+                st.caption(f"Mais {ERROS_ACERTOS_PARA_SAIR - int(ref[0] or 0)} acerto(s) em outro dia e ela sai do caderno.")
+            if st.button("Próxima ▶" if i + 1 < len(ids) else "Ver resumo", key=f"{rk}_prox_{eid}"):
+                sess["i"] += 1
+                st.rerun()
+
 
 def historico_cadernos(conn, topico_ids, chave):
     """NOVO (01/12/2026): lista dos cadernos lançados (com opção de apagar, levando o tempo junto)."""
@@ -2673,6 +2873,21 @@ def prioridades_revisao(conn, meta_id, hoje=None):
         for a in partes:
             x = lin(r["materia"], a)
             x["n"] += w * (ac + er); x["erro_ef"] += w * er; x["n_dia"] += (ac + er)
+    # NOVO (01/12/2026): refazer o caderno de erros mostra se o assunto melhorou (peso menor; não entra no % geral)
+    try:
+        tent = conn.execute("""SELECT e.materia, e.assunto, t.acertou FROM caderno_erros_tent t
+                               JOIN caderno_erros e ON t.erro_id = e.id WHERE e.meta_id = ?""", (int(meta_id),)).fetchall()
+    except Exception:
+        tent = []
+    conhec_t = conhecidos if "conhecidos" in dir() else {}
+    for m_, a_, ok_ in tent:
+        if not m_ or not a_:
+            continue
+        if conhec_t and a_ not in conhec_t.get(m_, set()) and (m_, a_) not in linhas:
+            continue
+        x = lin(m_, a_)
+        w = REV_PESO_DIA * 0.5
+        x["n"] += w; x["erro_ef"] += w * (0 if ok_ else 1)
     if not linhas:
         return pd.DataFrame()
     df = pd.DataFrame(linhas.values())
@@ -3562,6 +3777,14 @@ def cartao_bloco(conn, row, meta_id, mostrar_data=False, expandido=None):
             except Exception as _e:
                 _ok_rd = False
                 st.caption(f"(Revisão direcionada indisponível: {_e})")
+            try:   # NOVO (01/12/2026): caderno de erros dentro do bloco de revisão
+                with st.container(border=True):
+                    _mat_e = row['materia'] if row['materia'] in QUESTOES_PROVA_CFO else None
+                    quiz_caderno_erros(conn, meta_id, f"bl{topico_id}", materia=_mat_e,
+                                       recentes_dias=None if _mat_e else 7,
+                                       limite=max(5, int(row['minutos_planejados'] or 30) // 3))
+            except Exception as _e2:
+                st.caption(f"(Caderno de erros indisponível: {_e2})")
             if not _ok_rd:
                 st.caption("🎯 A revisão direcionada ainda não tem dados desta matéria (questões, cadernos ou simulados "
                            "registrados em assuntos já estudados). Por isso vale a orientação fixa abaixo.")
@@ -4909,10 +5132,13 @@ def _pg_questoes():
             
             df_top = pd.read_sql_query("SELECT id, nome FROM topicos WHERE materia_id = ? ORDER BY COALESCE(semana, 0), COALESCE(dia, 0), COALESCE(ordem, 0), id", conn, params=(int(mat_id),))
             
-            modo_reg = st.radio("Como quer lançar?",
-                                ["📥 Colar resultado do quiz (caderno)", "Um tópico só", "Vários tópicos (bateria mista)"],
+            modo_reg = st.radio("O que quer fazer?",
+                                ["📥 Colar resultado do quiz (caderno)", "Um tópico só", "Vários tópicos (bateria mista)",
+                                 "📕 Refazer meus erros"],
                                 horizontal=True, key="ex_modo")
-            if df_top.empty:
+            if modo_reg.startswith("📕"):
+                quiz_caderno_erros(conn, int(meta_id), "menu", materia=mat_sel, limite=15)
+            elif df_top.empty:
                 st.warning("Nenhum tópico cadastrado nesta matéria.")
             elif modo_reg.startswith("📥"):
                 importar_caderno_ui(conn, int(meta_id), df_top, "menu", materia_nome=mat_sel)

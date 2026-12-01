@@ -1575,6 +1575,9 @@ def quiz_caderno_erros(conn, meta_id, chave, materia=None, recentes_dias=None, l
     aprendidas = conn.execute("SELECT COUNT(*) FROM caderno_erros WHERE meta_id = ? AND status = 'aprendida'"
                               + (" AND materia = ?" if materia else ""),
                               (int(meta_id), materia) if materia else (int(meta_id),)).fetchone()[0]
+    if not total_ativas and not aprendidas:
+        st.caption("📕 Caderno de erros vazio por enquanto: as questões que você errar nos quizzes aparecem aqui.")
+        return
     st.markdown(f"**📕 Caderno de erros{(' – ' + materia) if materia else ''}** · {len(df)} para refazer agora"
                 f" · {total_ativas} no caderno · {aprendidas} já aprendida(s)")
     st.caption(f"Só as questões que você errou nos cadernos e simulados. Cada uma sai do caderno depois de "
@@ -1692,10 +1695,12 @@ def historico_cadernos(conn, topico_ids, chave):
     df_c = pd.read_sql_query(f"""SELECT e.id, e.lote, e.data, e.bateria, e.acertos, e.erros, e.detalhes FROM exercicios e
                                  WHERE e.detalhes IS NOT NULL AND e.topico_id IN ({marca}) ORDER BY e.id DESC""",
                              conn, params=[int(x) for x in topico_ids])
-    st.markdown("#### 📚 Cadernos lançados" + (" neste bloco" if len(topico_ids) == 1 else " nesta matéria"))
     if df_c.empty:
-        st.caption("Nenhum caderno lançado ainda.")
+        if len(topico_ids) > 1:
+            st.markdown("#### 📚 Cadernos lançados nesta matéria")
+            st.caption("Nenhum caderno lançado ainda.")
         return
+    st.markdown("#### 📚 Cadernos lançados" + (" neste bloco" if len(topico_ids) == 1 else " nesta matéria"))
     for _, r in df_c.iterrows():
         tot = int(r["acertos"]) + int(r["erros"])
         with st.container(border=True):
@@ -2975,19 +2980,19 @@ def _motivo_assunto(r):
     partes.append("nunca revisado aqui" if dd is None or pd.isna(dd) else f"última revisão há {int(dd)} dia(s)")
     return " · ".join(partes)
 
-def pedido_bateria_revisao(plano, banca="Instituto AOCP"):
-    linhas = ["BATERIA DE REVISÃO DIRECIONADA – CFO CBMPE 2027",
-              f"Claude, monte uma bateria de revisão no estilo {banca}, em formato de quiz interativo (A a E, "
-              "riscar alternativas, marcar certeza, correção na hora com comentário e fonte). Nível médio e difícil, "
-              "acima da prova. Use primeiro questões reais do banco (não usadas) e complete com inéditas. "
-              "Não repita questões já entregues. No final, mostre acertos por matéria e por assunto para eu lançar no app.",
+def pedido_bateria_revisao(plano, banca="Instituto AOCP", n=None):
+    linhas = ["CADERNO DE QUESTÕES – REVISÃO DIRECIONADA – CFO CBMPE 2027",
+              f"Claude, monte um caderno de revisão no estilo {banca}, no quiz interativo padrão (nome começando por "
+              "\"Caderno Revisão\"). Nível médio e difícil, acima da prova. Use primeiro questões reais do banco (não usadas) "
+              "e complete com inéditas. Não repita questões já entregues. No final, acertos por matéria e por assunto e o "
+              "botão de copiar o resultado para eu colar no app.",
               "", "FOCO (pontos fracos – 2 de cada 3 questões):"]
     for r in plano["foco"]:
         linhas.append(f"• {r['materia']} – {r['assunto']} ({_motivo_assunto(r)})")
     linhas += ["", "RODÍZIO (manutenção – 1 de cada 3 questões):"]
     for r in plano["rodizio"]:
         linhas.append(f"• {r['materia']} – {r['assunto']}")
-    n = 10 if plano["min_foco"] + plano["min_rod"] <= 30 else 20
+    n = n or (10 if plano["min_foco"] + plano["min_rod"] <= 30 else 20)
     linhas += ["", f"Quantidade: {n} questões. Nos erros com certeza, explique o conceito certo com um exemplo."]
     return "\n".join(linhas)
 
@@ -3075,13 +3080,19 @@ def secao_revisao_direcionada(conn, meta_id, row):
             if not _ped_ap:
                 st.caption("📄 Todos estes assuntos já têm apostila de revisão.")
         with c_b:
-            ver_bt = st.toggle("📋 Pedido de bateria", key=f"revd_ped_{tid}")
+            ver_bt = st.toggle("📋 Pedido de questões (quiz)", key=f"revd_ped_{tid}")
         if ver_ap:
             st.caption("Copie e cole na conversa com o Claude. Ele cria os PDFs e publica no app: o link aparece aqui sozinho.")
             st.code(_ped_ap, language=None)
         if ver_bt:
-            st.caption("Copie e cole na conversa com o Claude para receber o quiz desses assuntos.")
-            st.code(pedido_bateria_revisao(plano), language=None)
+            _n_rev = st.select_slider("Quantidade de questões", options=[10, 20, 30, 40], key=f"revd_n_{tid}",
+                                      value=10 if minutos <= 30 else 20)
+            _ped_rev = pedido_bateria_revisao(plano, n=_n_rev)
+            botao_copiar(_ped_rev, f"revd_{tid}")
+            st.caption("Cole na conversa com o Claude. Depois do quiz, cole o resultado em 📥 Colar o resultado do caderno, "
+                       "aqui no bloco.")
+            if st.toggle("👀 Ver o texto do pedido", key=f"revd_ver_{tid}"):
+                st.code(_ped_rev, language=None)
         ja = conn.execute("SELECT COUNT(*) FROM revisao_assuntos WHERE topico_id = ?", (tid,)).fetchone()[0]
         if ja:
             st.caption("✅ Você já registrou esta revisão; esses assuntos saem do topo da fila por alguns dias.")
@@ -3787,9 +3798,11 @@ def cartao_bloco(conn, row, meta_id, mostrar_data=False, expandido=None):
                         if st.button("🔄 Trocar por outra proposta", key=f"prop_troca_{topico_id}"):
                             proposta_do_bloco(conn, topico_id, trocar=True)
                             st.rerun()
+        _quadro_rev = False
         if not concluido and _rev_dir:
             try:
                 _ok_rd = secao_revisao_direcionada(conn, meta_id, row)   # NOVO (28/11/2026)
+                _quadro_rev = bool(_ok_rd)
             except Exception as _e:
                 _ok_rd = False
                 st.caption(f"(Revisão direcionada indisponível: {_e})")
@@ -4001,7 +4014,8 @@ def cartao_bloco(conn, row, meta_id, mostrar_data=False, expandido=None):
                         st.rerun()
 
         # ---------------- 5. mais opções ----------------
-        if st.toggle("➕ Mais opções (o que estudei e IA · caderno · orientação)", key=f"mais_{topico_id}"):
+        if st.toggle("➕ Mais opções (o que estudei e IA · " + ("" if (_quadro_rev or e_redacao) else "pedido de questões · ")
+                     + "orientação)", key=f"mais_{topico_id}"):
             with st.container(border=True):
                 # 📝 o que estudei + IA
                 _outros = estudado_na_materia(conn, topico_id, 2) if not concluido else []
@@ -4061,10 +4075,10 @@ def cartao_bloco(conn, row, meta_id, mostrar_data=False, expandido=None):
                 st.caption(f"🔑 Chave do Gemini: **encontrada** (modelo {_mod})." if _ch else
                            "🔑 Chave do Gemini: **não encontrada** nos Secrets do app. A análise da IA só funciona com ela.")
 
-                # 📋 pedido do caderno
-                if not e_redacao:
+                # 📋 pedido do caderno (nos blocos de revisão ele fica no quadro de revisão direcionada)
+                if not e_redacao and not _quadro_rev:
                     st.divider()
-                    st.markdown("**📋 Pedido do caderno de questões (quiz)**")
+                    st.markdown("**📋 Pedido de questões (quiz)**")
                     n_q = st.select_slider("Quantidade de questões", options=[10, 20, 30, 40, 50], value=40,
                                            key=f"cad_n_{topico_id}")
                     _ped = texto_pedido_caderno(row, orientacao, anot, n_q, estudado_txt)
@@ -4075,8 +4089,6 @@ def cartao_bloco(conn, row, meta_id, mostrar_data=False, expandido=None):
                         st.text_area("Pedido", value=_ped, height=220, key=f"cad_txt_{topico_id}_{n_q}",
                                      label_visibility="collapsed",
                                      help="Se o botão não copiar, toque e segure no texto, escolha 'Selecionar tudo' e depois 'Copiar'.")
-                    st.caption("Fez o quiz? Cole o resultado em **📥 Colar o resultado do caderno**, logo acima dos "
-                               "botões ✅ Concluí / ⏳ Fiz parte.")
 
                 # ✏️ orientação
                 st.divider()

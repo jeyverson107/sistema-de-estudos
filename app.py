@@ -1670,7 +1670,9 @@ def _somar_dias_uteis(idx, passo):
 
 def _bloco_de_revisao(materia, topico):
     t = topico.lower()
-    return materia == REV or t.startswith("revisão") or "revisão geral" in t or "(semana de carnaval)" in t
+    # NOVO (01/12/2026): a "2ª passada" e os blocos só de questões AOCP também são revisão
+    return (materia == REV or t.startswith("revisão") or "revisão geral" in t or "(semana de carnaval)" in t
+            or t.startswith("2ª passada") or t.startswith("questões aocp") or t.startswith("revisão e questões"))
 
 def planejar_recomeco(conn, meta_id, data_inicio):
     """Calcula o recomeço sem gravar nada. Devolve um dicionário com o plano ou com 'erro'."""
@@ -2708,7 +2710,9 @@ def plano_revisao_direcionada(conn, meta_id, minutos, materia=None, hoje=None):
     df = prioridades_revisao(conn, meta_id, hoje)
     if df.empty:
         return None
-    if materia and materia in set(df["materia"]):
+    if materia:
+        if materia not in set(df["materia"]):
+            return None   # bloco de revisão de uma matéria sem assunto estudado ainda: fica a orientação fixa
         df = df[df["materia"] == materia]
     com_dado = df[df["n"] > 0]
     n_foco = 1 if minutos <= 30 else (2 if minutos <= 60 else (3 if minutos <= 120 else 4))
@@ -2816,6 +2820,8 @@ def secao_revisao_direcionada(conn, meta_id, row):
     catalogo = apostilas_revisao()
     with st.container(border=True):
         st.markdown("🎯 **Revisão direcionada pelo seu desempenho** · este quadro é a orientação do bloco")
+        st.caption("Montado na hora com os seus dados: blocos concluídos/parciais, questões do dia a dia, cadernos em quiz "
+                   "e simulados. Muda quando você registra questões e quando toca em ✅ Revisei estes assuntos.")
         if plano["foco"]:
             st.markdown(f"**🔴 Pontos fracos – cerca de {plano['min_foco']} min**")
             for r in plano["foco"]:
@@ -3537,6 +3543,9 @@ def cartao_bloco(conn, row, meta_id, mostrar_data=False, expandido=None):
         _rev_dir = (_bloco_de_revisao(row['materia'], topico_sem_prefixo(row['nome'])) and row['materia'] != SIM)
         if orientacao and not (_rev_dir and not concluido):
             st.info("📌 **Orientação**\n\n" + orientacao)
+        elif orientacao and _rev_dir and not concluido and st.toggle("📌 Ver também a orientação fixa deste bloco",
+                                                                     key=f"ori_fixa_{topico_id}"):
+            st.info("📌 **Orientação fixa**\n\n" + orientacao)
         _prop = None
         if row['materia'] == RED:
             _prop = proposta_do_bloco(conn, topico_id)
@@ -3553,6 +3562,9 @@ def cartao_bloco(conn, row, meta_id, mostrar_data=False, expandido=None):
             except Exception as _e:
                 _ok_rd = False
                 st.caption(f"(Revisão direcionada indisponível: {_e})")
+            if not _ok_rd:
+                st.caption("🎯 A revisão direcionada ainda não tem dados desta matéria (questões, cadernos ou simulados "
+                           "registrados em assuntos já estudados). Por isso vale a orientação fixa abaixo.")
             if not _ok_rd and orientacao:
                 st.info("📌 **Orientação**\n\n" + orientacao)
             if not _ok_rd:

@@ -347,7 +347,7 @@ def init_db():
     if "ref" not in [col[1] for col in c.execute("PRAGMA table_info(sessoes)").fetchall()]:
         c.execute("ALTER TABLE sessoes ADD COLUMN ref TEXT")
     colunas_ex = [col[1] for col in c.execute("PRAGMA table_info(exercicios)").fetchall()]
-    for nome_col in ("lote", "bateria", "assuntos"):
+    for nome_col in ("lote", "bateria", "assuntos", "detalhes"):   # detalhes (01/12/2026): JSON do quiz do caderno
         if nome_col not in colunas_ex:
             c.execute(f"ALTER TABLE exercicios ADD COLUMN {nome_col} TEXT")
     # Ajuste de títulos ao edital (só troca o nome; o progresso do bloco é mantido)
@@ -1349,6 +1349,109 @@ def registrar_bateria_mista(conn, df_top, materia_nome, meta_id=None, min_cron=0
                 except Exception as ex:
                     avisar(f"NÃO foi apagada. Erro: {ex}", "error")
                 st.rerun()
+
+
+# -----------------------------------------------------------------------------
+# NOVO (01/12/2026): COLAR O RESULTADO DO CADERNO EM QUIZ
+# O caderno agora é um quiz (como o simulado). O texto do botão "Copiar resultado" traz acertos por
+# assunto, questões erradas, certeza/chute e tempo. Aqui ele vira UM registro de questões do tópico
+# (fica junto das questões do dia a dia, separado dos simulados), com os detalhes guardados.
+# -----------------------------------------------------------------------------
+def _palavras(txt):
+    txt = _re.sub(r"[^a-zà-ú0-9 ]", " ", str(txt).lower())
+    return {w for w in txt.split() if len(w) > 3 and w not in ("caderno", "bloco", "direito", "administrativo",
+                                                                "constitucional", "questões", "resultado")}
+
+
+def importar_caderno_ui(conn, meta_id, df_top, chave, topico_fixo=None, materia_nome=None):
+    """Quadro para colar o resultado do quiz do caderno. df_top: tópicos possíveis (id, nome)."""
+    import json as _js
+    ver = st.session_state.get(f"cadimp_ver_{chave}", 0)
+    st.write("Termine o quiz do caderno, toque em **📋 Copiar resultado** e cole o texto aqui. "
+             "Ele entra nas questões do dia a dia deste assunto (os simulados continuam à parte).")
+    texto = st.text_area("1️⃣ Cole aqui o resultado do caderno", height=150, key=f"cadimp_txt_{chave}_{ver}",
+                         placeholder="RESULTADO – Caderno ... (feito em ...)")
+    st.markdown(f"<style>.st-key-cadimp_ler_{chave}_{ver} button{{background:#16a34a;border-color:#16a34a;color:#fff}}</style>",
+                unsafe_allow_html=True)
+    if st.button("2️⃣ ✅ Ler resultado colado", key=f"cadimp_ler_{chave}_{ver}", width="stretch"):
+        if texto.strip():
+            st.session_state[f"cadimp_lido_{chave}_{ver}"] = texto
+        else:
+            st.warning("A caixa está vazia. Cole o resultado primeiro e toque de novo no botão verde.")
+    lido = st.session_state.get(f"cadimp_lido_{chave}_{ver}")
+    if not lido:
+        st.caption("Depois de colar, toque no botão verde para o app ler o resultado.")
+        return
+    if lido != texto:
+        st.warning("Você mudou o texto depois de ler. Toque de novo no botão verde.")
+        return
+    d = ler_resultado_simulado(texto)
+    itens = [i for i in d.get("itens", []) if int(i.get("resp", 0)) > 0]
+    if not itens:
+        st.warning("Não encontrei os acertos por assunto. Confira se colou o texto inteiro do botão "
+                   "“Copiar resultado” e se respondeu pelo menos uma questão.")
+        return
+    nome = d.get("nome") or "Caderno"
+    if _re.search(r"simulado", nome, _re.I):
+        st.warning("Este texto parece ser de um **simulado**. Simulado se lança em 🏁 Simulados → 📥 Resultados.")
+    mats = sorted({i.get("m", "") for i in itens})
+    if materia_nome and mats and materia_nome not in mats:
+        st.warning(f"O resultado é de **{', '.join(mats)}**, mas a matéria escolhida aqui é **{materia_nome}**. "
+                   "Confira a matéria antes de salvar.")
+    ac = sum(int(i["ac"]) for i in itens); resp = sum(int(i["resp"]) for i in itens); er = resp - ac
+    cac = sum(int(i.get("cac", 0)) for i in itens); cresp = sum(int(i.get("cresp", 0)) for i in itens)
+    hac = sum(int(i.get("hac", 0)) for i in itens); hresp = sum(int(i.get("hresp", 0)) for i in itens)
+    m_err = _re.search(r"Questões erradas:\s*(.+)", texto)
+    erradas = m_err.group(1).strip() if m_err else ""
+    minutos = d.get("minutos")
+    if not minutos:
+        m_min = _re.search(r"\((\d+)\s*min\)", texto)
+        minutos = int(m_min.group(1)) if m_min else 0
+    # tópico
+    if topico_fixo is not None:
+        tid = int(topico_fixo)
+        st.markdown(f"**Tópico:** {topico_sem_prefixo(df_top[df_top['id'] == tid]['nome'].iloc[0]) if (df_top['id'] == tid).any() else ''}")
+    else:
+        alvo = _palavras(nome)
+        nomes = df_top["nome"].tolist()
+        notas = [len(alvo & _palavras(n)) for n in nomes]
+        ini = max(range(len(nomes)), key=lambda k: notas[k]) if nomes else 0
+        escolha = st.selectbox("3️⃣ Tópico (o app sugeriu pelo nome do caderno; confira)", nomes, index=ini,
+                               key=f"cadimp_top_{chave}_{ver}")
+        tid = int(df_top[df_top["nome"] == escolha]["id"].values[0])
+    st.markdown("**Confira antes de salvar:**")
+    st.write(f"**{nome}** · {resp} questões · {ac} acertos · {er} erros · **{round(100 * ac / resp)}%**")
+    st.dataframe(pd.DataFrame({"Assunto": [i["a"] for i in itens], "Acertos": [f"{i['ac']}/{i['resp']}" for i in itens],
+                               "%": [f"{round(100 * int(i['ac']) / int(i['resp']))}%" for i in itens]}),
+                 hide_index=True, use_container_width=True)
+    extras = []
+    if cresp: extras.append(f"✅ com certeza: {cac}/{cresp} ({round(100 * cac / cresp)}%)")
+    if hresp: extras.append(f"🎲 chutes certos: {hac} de {hresp}")
+    if erradas: extras.append(f"❌ erradas: {erradas}")
+    if extras: st.caption(" · ".join(extras))
+    min_q = st.number_input("⏱️ Minutos resolvendo (veio do cronômetro do quiz; entra no seu estudo de hoje)",
+                            min_value=0, max_value=600, value=int(minutos or 0), step=5, key=f"cadimp_min_{chave}_{ver}")
+    if st.button("💾 Salvar resultado do caderno", type="primary", key=f"cadimp_salvar_{chave}_{ver}"):
+        try:
+            lote = datetime.datetime.now().strftime("%Y%m%d%H%M%S%f")
+            assuntos = " | ".join(f"{i['a']}: {i['ac']}/{i['resp']}" for i in itens)
+            det = _js.dumps({"nome": nome, "itens": itens, "erradas": erradas, "certeza": [cac, cresp],
+                             "chute": [hac, hresp], "minutos": int(min_q)}, ensure_ascii=False)
+            conn.execute("INSERT INTO exercicios (data, topico_id, acertos, erros, lote, bateria, assuntos, detalhes) "
+                         "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                         (hoje_local().isoformat(), tid, int(ac), int(er), lote, nome, assuntos, det))
+            conn.commit()
+            conf = conn.execute("SELECT acertos, erros FROM exercicios WHERE lote = ?", (lote,)).fetchone()
+            if conf and conf[0] == ac and conf[1] == er:
+                m_ok = gravar_tempo_questoes(conn, meta_id, tid, min_q, f"lote:{lote}") if meta_id is not None else 0
+                st.session_state[f"cadimp_ver_{chave}"] = ver + 1
+                avisar(f"Caderno salvo e conferido: {ac} acertos e {er} erros ({round(100 * ac / resp)}%)"
+                       + (f" · ⏱️ {m_ok} min somados ao seu estudo de hoje." if m_ok else "."))
+            else:
+                avisar("O app não encontrou o registro ao conferir. Tente de novo.", "error")
+        except Exception as ex:
+            avisar(f"NÃO foi salvo. Erro: {ex}", "error")
+        st.rerun()
 
 # -----------------------------------------------------------------------------
 # NOVO: AVISOS DE CONFIRMAÇÃO (não somem quando a tela recarrega)
@@ -3613,17 +3716,21 @@ def cartao_bloco(conn, row, meta_id, mostrar_data=False, expandido=None):
                 # 📋 pedido do caderno
                 if not e_redacao:
                     st.divider()
-                    st.markdown("**📋 Pedido do caderno de questões (PDF)**")
+                    st.markdown("**📋 Pedido do caderno de questões (quiz)**")
                     n_q = st.select_slider("Quantidade de questões", options=[10, 20, 30, 40, 50], value=40,
                                            key=f"cad_n_{topico_id}")
                     _ped = texto_pedido_caderno(row, orientacao, anot, n_q, estudado_txt)
                     botao_copiar(_ped, f"cad_{topico_id}")
                     st.caption("Depois de copiar, abra a conversa com o Claude no projeto CONCURSO CBMPE e cole. "
-                               "Ele devolve o PDF com gabarito e comentários no final.")
+                               "Ele devolve o caderno em quiz, com correção e comentário a cada questão.")
                     if st.toggle("👀 Ver o texto do pedido", key=f"cad_ver_{topico_id}"):
                         st.text_area("Pedido", value=_ped, height=220, key=f"cad_txt_{topico_id}_{n_q}",
                                      label_visibility="collapsed",
                                      help="Se o botão não copiar, toque e segure no texto, escolha 'Selecionar tudo' e depois 'Copiar'.")
+                    # NOVO (01/12/2026): colar o resultado do quiz do caderno direto no bloco
+                    if st.toggle("📥 Colar o resultado do quiz deste caderno", key=f"cadimp_tg_{topico_id}"):
+                        importar_caderno_ui(conn, meta_id, pd.DataFrame({"id": [int(topico_id)], "nome": [row["nome"]]}),
+                                            f"bl{topico_id}", topico_fixo=int(topico_id))
 
                 # 💾 só as questões (sem mudar o status)
                 if not e_redacao and not concluido:
@@ -4688,11 +4795,13 @@ def _pg_questoes():
             
             df_top = pd.read_sql_query("SELECT id, nome FROM topicos WHERE materia_id = ? ORDER BY COALESCE(semana, 0), COALESCE(dia, 0), COALESCE(ordem, 0), id", conn, params=(int(mat_id),))
             
-            modo_reg = st.radio("As questões foram de quantos tópicos?",
-                                ["Um tópico só", "Vários tópicos (bateria mista)"],
+            modo_reg = st.radio("Como quer lançar?",
+                                ["📥 Colar resultado do quiz (caderno)", "Um tópico só", "Vários tópicos (bateria mista)"],
                                 horizontal=True, key="ex_modo")
             if df_top.empty:
                 st.warning("Nenhum tópico cadastrado nesta matéria.")
+            elif modo_reg.startswith("📥"):
+                importar_caderno_ui(conn, int(meta_id), df_top, "menu", materia_nome=mat_sel)
             elif modo_reg.startswith("Vários"):
                 registrar_bateria_mista(conn, df_top, mat_sel, int(meta_id), min_cron)
             else:

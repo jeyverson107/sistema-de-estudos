@@ -4522,7 +4522,7 @@ def _pg_hoje():
             elif dia_hoje > 4 and not escala_ativa(meta_id_rotina):
                 st.info(f"📆 Hoje é fim de semana (semana {semana_hoje}). Use o tempo livre para repor o que ficou pendente:")
                 _idx_seg = _idx_de_data(inicio_rot, hoje_local())
-                rodando = abas_por_dia(conn, meta_id_rotina, inicio_rot, _idx_seg, hoje_local(), None, dias_frente=1)
+                abas_por_dia(conn, meta_id_rotina, inicio_rot, _idx_seg, hoje_local(), None, dias_frente=1)
                 # (o relógio agora conta sozinho no aparelho; não precisa recarregar a página a cada segundo)
             else:
                 idx_hoje = (semana_hoje - 1) * 7 + dia_hoje
@@ -4583,7 +4583,7 @@ def _pg_hoje():
                     for _, row in df_hoje.iterrows():
                         r = cartao_bloco(conn, row, meta_id_rotina) or r
                     return r
-                rodando = abas_por_dia(conn, meta_id_rotina, inicio_rot, idx_hoje, hoje_local(), _conteudo_hoje)
+                abas_por_dia(conn, meta_id_rotina, inicio_rot, idx_hoje, hoje_local(), _conteudo_hoje)
                 # (o relógio agora conta sozinho no aparelho; não precisa recarregar a página a cada segundo)
             sincronizar_se_mudou()
             conn.close()
@@ -4951,7 +4951,7 @@ def _pg_sim_resultados():
             st.info("Nenhum simulado lançado ainda. Faça o simulado com o Claude, toque em “📋 Copiar resultado” "
                     "e cole no quadro acima.")
         else:
-            COR_RUIM, COR_MEDIO, COR_BOM, AZUL = "#d03b3b", "#fab219", "#0ca30c", "#256abf"
+            COR_BOM, AZUL = "#0ca30c", "#256abf"
             def emo(p, n):
                 if p is None or n == 0:
                     return "–"
@@ -5235,9 +5235,9 @@ def _pg_redacoes():
     import altair as alt
     st.header("✍️ Redações")
 
-    ASPECTOS, NOTA_MAX, NOTA_MIN = ASPECTOS_RED, NOTA_MAX_RED, NOTA_MIN_RED
+    ASPECTOS, NOTA_MIN = ASPECTOS_RED, NOTA_MIN_RED
     LINHAS_MIN, LINHAS_MAX = LINHAS_MIN_RED, LINHAS_MAX_RED
-    AZUL, CINZA, VERMELHO = "#256abf", "#9aa0a6", "#d03b3b"
+    AZUL, VERMELHO = "#256abf", "#d03b3b"
 
     with st.expander("📌 Regras do edital (item 12) – toque para ver", expanded=False):
         st.markdown(
@@ -5360,7 +5360,6 @@ def _pg_evolucao():
     st.subheader("📈 Evolução")
 
     # Cores: status (crítico/fraco/forte) só para o que pede atenção; azul para quantidade; cinza para o resto
-    COR_CRITICO, COR_FRACO, COR_FORTE = "#d03b3b", "#fab219", "#0ca30c"
     AZUL, AZUL_ESCURO, CINZA, CINZA_CLARO = "#256abf", "#104281", "#9aa0a6", "#e3e5e8"
 
     def faixa(pct, n):
@@ -5419,7 +5418,6 @@ def _pg_evolucao():
 
         # posição de hoje no cronograma (índice de dia útil)
         dias_desde = (hoje - inicio).days
-        sem_hoje = dias_desde // 7
         idx_hoje = dias_desde  # NOVO (01/11/2026): índice = dias corridos desde o início
         bl['idx'] = (bl['semana'] - 1) * 7 + bl['dia']
         vencidos = bl[bl['idx'] < idx_hoje]

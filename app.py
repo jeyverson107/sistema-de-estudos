@@ -1193,6 +1193,10 @@ def importar_simulado_ui(conn, meta_id):
         st.warning("Não encontrei a parte “POR ASSUNTO” com acertos. Confira se colou o texto inteiro do botão "
                    "“Copiar resultado” e se respondeu pelo menos uma questão.")
         return
+    if _re.match(r"\s*caderno", str(d.get("nome") or ""), _re.I):
+        st.error("Este resultado é de um **caderno** (questões do dia a dia), não de simulado. Para não misturar, "
+                 "lance em 📝 Questões → 📥 Colar resultado do quiz, ou no próprio bloco. Nada foi salvo aqui.")
+        return
     nome = st.text_input("Nome do simulado", value=d.get("nome") or "Simulado", key=f"imp_nome_{ver}")
     mapa = mapa_assuntos_topicos(conn, meta_id)
     st.markdown("**Confira antes de salvar:**")
@@ -1322,7 +1326,8 @@ def registrar_bateria_mista(conn, df_top, materia_nome, meta_id=None, min_cron=0
     marca = ",".join("?" * len(tids))
     df_b = pd.read_sql_query(f"""SELECT e.lote, e.data, e.bateria, e.assuntos, t.nome AS topico, e.acertos, e.erros
                                  FROM exercicios e JOIN topicos t ON e.topico_id = t.id
-                                 WHERE e.lote IS NOT NULL AND e.topico_id IN ({marca}) ORDER BY e.id DESC""",
+                                 WHERE e.lote IS NOT NULL AND e.detalhes IS NULL AND e.topico_id IN ({marca})
+                                 ORDER BY e.id DESC""",
                              conn, params=tids)
     if df_b.empty:
         st.caption("Nenhuma bateria mista lançada ainda nesta matéria.")
@@ -1393,7 +1398,9 @@ def importar_caderno_ui(conn, meta_id, df_top, chave, topico_fixo=None, materia_
         return
     nome = d.get("nome") or "Caderno"
     if _re.search(r"simulado", nome, _re.I):
-        st.warning("Este texto parece ser de um **simulado**. Simulado se lança em 🏁 Simulados → 📥 Resultados.")
+        st.error("Este resultado é de um **simulado**, e simulado não se mistura com as questões do dia a dia. "
+                 "Lance em 🏁 Simulados → 📥 Resultados. Nada foi salvo aqui.")
+        return
     mats = sorted({i.get("m", "") for i in itens})
     if materia_nome and mats and materia_nome not in mats:
         st.warning(f"O resultado é de **{', '.join(mats)}**, mas a matéria escolhida aqui é **{materia_nome}**. "
@@ -1429,6 +1436,13 @@ def importar_caderno_ui(conn, meta_id, df_top, chave, topico_fixo=None, materia_
     if hresp: extras.append(f"🎲 chutes certos: {hac} de {hresp}")
     if erradas: extras.append(f"❌ erradas: {erradas}")
     if extras: st.caption(" · ".join(extras))
+    _dup = conn.execute("""SELECT data FROM exercicios WHERE detalhes IS NOT NULL AND bateria = ? AND acertos = ?
+                           AND erros = ? ORDER BY id DESC LIMIT 1""", (nome, int(ac), int(er))).fetchone()
+    if _dup:
+        st.warning(f"⚠️ Este mesmo resultado já foi lançado em {_dup[0][8:10]}/{_dup[0][5:7]}. Salvar de novo conta as "
+                   "questões em dobro. Só salve se refez o caderno e tirou exatamente a mesma nota.")
+        if not st.checkbox("Refiz o caderno: quero salvar mesmo assim", key=f"cadimp_dup_{chave}_{ver}"):
+            return
     min_q = st.number_input("⏱️ Minutos resolvendo (veio do cronômetro do quiz; entra no seu estudo de hoje)",
                             min_value=0, max_value=600, value=int(minutos or 0), step=5, key=f"cadimp_min_{chave}_{ver}")
     if st.button("💾 Salvar resultado do caderno", type="primary", key=f"cadimp_salvar_{chave}_{ver}"):
@@ -1452,6 +1466,43 @@ def importar_caderno_ui(conn, meta_id, df_top, chave, topico_fixo=None, materia_
         except Exception as ex:
             avisar(f"NÃO foi salvo. Erro: {ex}", "error")
         st.rerun()
+
+def historico_cadernos(conn, topico_ids, chave):
+    """NOVO (01/12/2026): lista dos cadernos lançados (com opção de apagar, levando o tempo junto)."""
+    import json as _js
+    if not topico_ids:
+        return
+    marca = ",".join("?" * len(topico_ids))
+    df_c = pd.read_sql_query(f"""SELECT e.id, e.lote, e.data, e.bateria, e.acertos, e.erros, e.detalhes FROM exercicios e
+                                 WHERE e.detalhes IS NOT NULL AND e.topico_id IN ({marca}) ORDER BY e.id DESC""",
+                             conn, params=[int(x) for x in topico_ids])
+    st.markdown("#### 📚 Cadernos lançados" + (" neste bloco" if len(topico_ids) == 1 else " nesta matéria"))
+    if df_c.empty:
+        st.caption("Nenhum caderno lançado ainda.")
+        return
+    for _, r in df_c.iterrows():
+        tot = int(r["acertos"]) + int(r["erros"])
+        with st.container(border=True):
+            st.markdown(f"**{r['data'][8:10]}/{r['data'][5:7]} · {r['bateria']}** · {r['acertos']}/{tot} "
+                        f"(**{round(100 * int(r['acertos']) / max(1, tot))}%**)")
+            try:
+                d = _js.loads(r["detalhes"])
+                partes = [f"{i['a']}: {i['ac']}/{i['resp']}" for i in d.get("itens", [])]
+                cert = d.get("certeza") or [0, 0]
+                st.caption(" · ".join(partes) + (f" · ✅ certeza {cert[0]}/{cert[1]}" if cert[1] else "")
+                           + (f" · ❌ erradas: {d['erradas']}" if d.get("erradas") else ""))
+            except Exception:
+                pass
+            if st.checkbox("Apagar este lançamento", key=f"cadhist_ck_{chave}_{r['id']}") and \
+               st.button("🗑️ Confirmar", key=f"cadhist_del_{chave}_{r['id']}"):
+                try:
+                    conn.execute("DELETE FROM sessoes WHERE ref = ?", (f"lote:{r['lote']}",))
+                    conn.execute("DELETE FROM exercicios WHERE id = ?", (int(r["id"]),))
+                    conn.commit()
+                    avisar("Lançamento do caderno apagado (o tempo dele saiu junto).")
+                except Exception as ex:
+                    avisar(f"NÃO foi apagado. Erro: {ex}", "error")
+                st.rerun()
 
 # -----------------------------------------------------------------------------
 # NOVO: AVISOS DE CONFIRMAÇÃO (não somem quando a tela recarrega)
@@ -2561,12 +2612,50 @@ def prioridades_revisao(conn, meta_id, hoje=None):
             x["resp"] += resp; x["ac"] += ac; x["err_cert"] += ce; x["chute_ok"] += ha; x["n_sim"] += resp
     # questões do dia a dia (com material à mão): peso menor
     try:
-        ex = pd.read_sql_query("""SELECT m.nome AS materia, t.nome AS topico, e.data, e.acertos, e.erros FROM exercicios e
+        ex = pd.read_sql_query("""SELECT m.nome AS materia, t.nome AS topico, e.data, e.acertos, e.erros, e.detalhes
+                                  FROM exercicios e
                                   JOIN topicos t ON e.topico_id = t.id JOIN materias m ON t.materia_id = m.id
                                   WHERE m.meta_id = ?""", conn, params=(int(meta_id),))
     except Exception:
         ex = pd.DataFrame()
+    import json as _jsr
+    conhecidos = {}   # matéria -> assuntos do cronograma (para casar os assuntos do quiz do caderno)
+    try:
+        for m_, a_map in mapa_assuntos_topicos(conn, meta_id).items():
+            conhecidos[m_] = set(a_map)
+    except Exception:
+        pass
     for _, r in ex.iterrows():
+        # NOVO (01/12/2026): caderno em quiz traz acertos POR ASSUNTO e certeza/chute — usa esse detalhe
+        det = None
+        if isinstance(r.get("detalhes"), str) and r["detalhes"].strip():
+            try:
+                det = _jsr.loads(r["detalhes"])
+            except Exception:
+                det = None
+        if det and det.get("itens"):
+            try:
+                dias = (hoje - datetime.date.fromisoformat(str(r["data"])[:10])).days
+            except Exception:
+                dias = 0
+            w = REV_PESO_DIA * (0.5 if dias > 30 else 1.0)
+            assunto_top = limpar_nome_topico(r["topico"])
+            for it in det["itens"]:
+                resp, ac = _int0(it.get("resp")), _int0(it.get("ac"))
+                if resp <= 0:
+                    continue
+                a = str(it.get("a", "")).strip()
+                if a not in conhecidos.get(r["materia"], set()):
+                    a = assunto_top.split(" | ")[0].strip() if assunto_top else a
+                if not a or any(g in a.lower() for g in TOPICOS_GENERICOS):
+                    continue
+                ce = max(0, _int0(it.get("cresp")) - _int0(it.get("cac")))
+                ha = _int0(it.get("hac"))
+                x = lin(r["materia"], a)
+                x["n"] += w * resp
+                x["erro_ef"] += w * min(resp, (resp - ac) + REV_PESO_CERTEZA * ce + REV_PESO_CHUTE * ha)
+                x["n_dia"] += resp; x["err_cert"] += ce; x["chute_ok"] += ha
+            continue
         assunto = limpar_nome_topico(r["topico"])
         if not assunto or any(g in assunto.lower() for g in TOPICOS_GENERICOS):
             continue
@@ -3561,6 +3650,21 @@ def cartao_bloco(conn, row, meta_id, mostrar_data=False, expandido=None):
             if registrar_estudado(conn, topico_id, st.session_state.get(f"est_txt_{topico_id}_{ver_e}", "")):
                 st.session_state[f"est_ver_{topico_id}"] = ver_e + 1
 
+        # NOVO (01/12/2026): resultado do caderno em quiz, à vista no cartão (não precisa abrir Mais opções)
+        if not e_redacao:
+            _cad = conn.execute("""SELECT COUNT(*), COALESCE(SUM(acertos), 0), COALESCE(SUM(acertos + erros), 0)
+                                   FROM exercicios WHERE topico_id = ? AND detalhes IS NOT NULL""", (topico_id,)).fetchone()
+            if _cad[0]:
+                st.success(f"📥 Caderno lançado neste bloco: {_cad[1]}/{_cad[2]} "
+                           f"({round(100 * _cad[1] / max(1, _cad[2]))}%). Não digite essas questões de novo nos campos acima.")
+            if st.toggle("📥 Colar o resultado do caderno (quiz)", key=f"cadimp_tg_{topico_id}",
+                         help="Depois do quiz, toque em 📋 Copiar resultado e cole aqui. Entra nas questões do dia a dia "
+                              "(simulado fica à parte)."):
+                with st.container(border=True):
+                    importar_caderno_ui(conn, meta_id, pd.DataFrame({"id": [int(topico_id)], "nome": [row["nome"]]}),
+                                        f"bl{topico_id}", topico_fixo=int(topico_id))
+                    historico_cadernos(conn, [int(topico_id)], f"bl{topico_id}")
+
         # ---------------- 4. os 4 desfechos ----------------
         pode_base = (not concluido and not e_redacao
                      and not topico_sem_prefixo(row['nome']).startswith(PREFIXO_BASE))
@@ -3727,10 +3831,8 @@ def cartao_bloco(conn, row, meta_id, mostrar_data=False, expandido=None):
                         st.text_area("Pedido", value=_ped, height=220, key=f"cad_txt_{topico_id}_{n_q}",
                                      label_visibility="collapsed",
                                      help="Se o botão não copiar, toque e segure no texto, escolha 'Selecionar tudo' e depois 'Copiar'.")
-                    # NOVO (01/12/2026): colar o resultado do quiz do caderno direto no bloco
-                    if st.toggle("📥 Colar o resultado do quiz deste caderno", key=f"cadimp_tg_{topico_id}"):
-                        importar_caderno_ui(conn, meta_id, pd.DataFrame({"id": [int(topico_id)], "nome": [row["nome"]]}),
-                                            f"bl{topico_id}", topico_fixo=int(topico_id))
+                    st.caption("Fez o quiz? Cole o resultado em **📥 Colar o resultado do caderno**, logo acima dos "
+                               "botões ✅ Concluí / ⏳ Fiz parte.")
 
                 # 💾 só as questões (sem mudar o status)
                 if not e_redacao and not concluido:
@@ -4802,6 +4904,7 @@ def _pg_questoes():
                 st.warning("Nenhum tópico cadastrado nesta matéria.")
             elif modo_reg.startswith("📥"):
                 importar_caderno_ui(conn, int(meta_id), df_top, "menu", materia_nome=mat_sel)
+                historico_cadernos(conn, [int(x) for x in df_top["id"]], "menu")
             elif modo_reg.startswith("Vários"):
                 registrar_bateria_mista(conn, df_top, mat_sel, int(meta_id), min_cron)
             else:
@@ -4859,8 +4962,10 @@ def _pg_questoes():
                         escolha = st.selectbox("Registro", list(opcoes.keys()), key="ex_apagar_sel")
                         if st.button("Apagar este registro", key="ex_apagar_btn"):
                             try:
+                                conn.execute("DELETE FROM sessoes WHERE ref = ? OR ref = (SELECT 'lote:' || lote FROM "
+                                             "exercicios WHERE id = ? AND lote IS NOT NULL)",
+                                             (f"ex:{opcoes[escolha]}", opcoes[escolha]))
                                 conn.execute("DELETE FROM exercicios WHERE id = ?", (opcoes[escolha],))
-                                conn.execute("DELETE FROM sessoes WHERE ref = ?", (f"ex:{opcoes[escolha]}",))
                                 conn.commit()
                                 ainda = conn.execute("SELECT 1 FROM exercicios WHERE id = ?", (opcoes[escolha],)).fetchone()
                                 avisar("Registro apagado." if not ainda else "O registro NÃO foi apagado. Tente de novo.",

@@ -1523,11 +1523,27 @@ def guardar_erros(conn, meta_id, d, origem):
     conn.commit()
     return n
 
-def _pode_embaralhar(alts):
-    """Embaralha só múltipla escolha de 5 alternativas que não citam outras alternativas (ex.: 'A e B', 'todas as anteriores')."""
+_ROMANOS_ALT = _re.compile(r"^\W*(apenas|somente|só)?\W*(I{1,3}|IV|VI{0,3}|IX|X)\b(\W+(e|,|apenas|somente|só|estão|está|corretas?|incorretas?|verdadeiras?|falsas?|(I{1,3}|IV|VI{0,3}|IX|X))\b)*\W*$", _re.I)
+_VF_ALT = _re.compile(r"^\W*[VFCE](\W+[VFCE])+\W*$", _re.I)
+
+def _pode_embaralhar(alts, enunciado=""):
+    """Embaralha a múltipla escolha comum de 5 alternativas. NÃO embaralha (fica como no original):
+    - julgamento de assertivas/sentenças (I, II, III, IV... e alternativas do tipo "I e III, apenas");
+    - sequências de verdadeiro/falso ("V – F – V – F") e certo/errado;
+    - alternativas que citam outras ("A e B", "todas as anteriores")."""
     if len(alts) != 5:
         return False
-    return not any(_REF_ALTERNATIVA.search(str(a)) for a in alts)
+    txt = [_re.sub("<[^>]+>", " ", str(a)).strip() for a in alts]
+    if any(_REF_ALTERNATIVA.search(a) for a in txt):
+        return False
+    if sum(1 for a in txt if _ROMANOS_ALT.match(a)) >= 3:
+        return False
+    if sum(1 for a in txt if _VF_ALT.match(a)) >= 3:
+        return False
+    enun = _re.sub("<[^>]+>", " ", str(enunciado or ""))
+    if _re.search(r"(^|\s)(I|II|III|IV)\s*[.)–-]\s", enun) and _re.search(r"(^|\s)II\s*[.)–-]\s", enun):
+        return False   # enunciado com assertivas numeradas
+    return True
 
 def erros_pendentes(conn, meta_id, materia=None, recentes_dias=None):
     _criar_tabelas_erros(conn)
@@ -1592,7 +1608,7 @@ def quiz_caderno_erros(conn, meta_id, chave, materia=None, recentes_dias=None, l
     alts = _js.loads(q["alternativas"])
     if str(eid) not in sess["perm"]:
         ordem = list(range(len(alts)))
-        if _pode_embaralhar(alts):
+        if _pode_embaralhar(alts, q.get("enunciado")):
             _rnd.shuffle(ordem)
         sess["perm"][str(eid)] = ordem
     ordem = sess["perm"][str(eid)]

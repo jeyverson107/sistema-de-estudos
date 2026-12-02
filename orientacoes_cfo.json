@@ -826,22 +826,22 @@
   {
    "materia": "Informática",
    "topico": "segurança da informação",
-   "texto": "**Segurança da informação (alta prioridade).**\n- Malwares (vírus, worm, trojan, ransomware, spyware), phishing e engenharia social.\n- Criptografia, assinatura digital, autenticação em dois fatores e firewall.\n- Divisão: 40 min de teoria + 50 min de questões."
+   "texto": "📄 **Apostila (estude por ela):** [Informática 1 – Segurança da informação (PDF)](https://jeyverson107.github.io/sistema-de-estudos/informatica/Informatica_01_Seguranca_da_Informacao.pdf)\n**Segurança da informação (alta prioridade).**\n- Malwares (vírus, worm, trojan, ransomware, spyware), phishing e engenharia social.\n- Criptografia, assinatura digital, autenticação em dois fatores e firewall.\n- Divisão: 40 min de teoria + 50 min de questões."
   },
   {
    "materia": "Informática",
    "topico": "Windows 11, hardware e backup",
-   "texto": "**Windows 11, arquivos, hardware e backup (itens 4 a 6 do edital).**\n- Windows 11: arquivos e pastas, atalhos de teclado, Configurações, Painel de Controle e comandos do Prompt de Comando.\n- Organização do computador: processador, memórias, armazenamento, periféricos de entrada e saída.\n- Backup: tipos (completo, incremental e diferencial), dispositivos e restauração.\n- Também no item 5: instalação e configuração de periféricos.\n- Divisão: 40 min de teoria + 50 min de questões."
+   "texto": "📄 **Apostila (estude por ela):** [Informática 2 – Windows 11, hardware e backup (PDF)](https://jeyverson107.github.io/sistema-de-estudos/informatica/Informatica_02_Windows11_Hardware_Backup.pdf)\n**Windows 11, arquivos, hardware e backup (itens 4 a 6 do edital).**\n- Windows 11: arquivos e pastas, atalhos de teclado, Configurações, Painel de Controle e comandos do Prompt de Comando.\n- Organização do computador: processador, memórias, armazenamento, periféricos de entrada e saída.\n- Backup: tipos (completo, incremental e diferencial), dispositivos e restauração.\n- Também no item 5: instalação e configuração de periféricos.\n- Divisão: 40 min de teoria + 50 min de questões."
   },
   {
    "materia": "Informática",
    "topico": "Excel e Calc",
-   "texto": "**Planilhas (alta prioridade): Excel do Office 2019 e Calc do LibreOffice 7, as versões do edital.**\n- Referências relativas, absolutas ($) e mistas; fórmulas e funções (SOMA, MÉDIA, SE, PROCV, CONT.SE).\n- Diferenças de sintaxe entre Excel e Calc.\n- Divisão: 30 min de teoria + 60 min de questões."
+   "texto": "📄 **Apostila (estude por ela):** [Informática 3 – Excel e Calc (PDF)](https://jeyverson107.github.io/sistema-de-estudos/informatica/Informatica_03_Excel_e_Calc.pdf)\n**Planilhas (alta prioridade): Excel do Office 2019 e Calc do LibreOffice 7, as versões do edital.**\n- Referências relativas, absolutas ($) e mistas; fórmulas e funções (SOMA, MÉDIA, SE, PROCV, CONT.SE).\n- Diferenças de sintaxe entre Excel e Calc.\n- Divisão: 30 min de teoria + 60 min de questões."
   },
   {
    "materia": "Informática",
    "topico": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
-   "texto": "**Internet e editores (itens 1, 2 e 7 do edital).**\n- Internet × intranet, navegadores, serviços de internet e computação em nuvem.\n- Word/Writer e PowerPoint/Impress: formatação, estilos, tabelas, apresentações e exportação de arquivos (por exemplo, para PDF).\n- Divisão: 40 min de teoria + 50 min de questões."
+   "texto": "📄 **Apostila (estude por ela):** [Informática 4 – Internet, nuvem e editores (PDF)](https://jeyverson107.github.io/sistema-de-estudos/informatica/Informatica_04_Internet_Nuvem_Editores.pdf)\n**Internet e editores (itens 1, 2 e 7 do edital).**\n- Internet × intranet, navegadores, serviços de internet e computação em nuvem.\n- Word/Writer e PowerPoint/Impress: formatação, estilos, tabelas, apresentações e exportação de arquivos (por exemplo, para PDF).\n- Divisão: 40 min de teoria + 50 min de questões."
   },
   {
    "materia": "Informática",

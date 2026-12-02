@@ -646,7 +646,7 @@
   {
    "materia": "Estatística",
    "topico": "probabilidade",
-   "texto": "**Probabilidade (item 2 do edital: definições clássica, geométrica e axiomática).**\n- Clássica (casos favoráveis ÷ possíveis), geométrica (razão entre comprimentos ou áreas) e axiomática (os axiomas de Kolmogorov e suas consequências).\n- Eventos complementares, união e interseção, probabilidade condicional e eventos independentes. Combine com contagem (permutação e combinação).\n- Divisão: 30 min de teoria + 60 min de exercícios."
+   "texto": "📄 **Apostila (estude por ela):** [Estatística 4 – Probabilidade (PDF)](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Estatistica_04_Probabilidade.pdf)\n**Probabilidade (item 2 do edital: definições clássica, geométrica e axiomática).**\n- Clássica (casos favoráveis ÷ possíveis), geométrica (razão entre comprimentos ou áreas) e axiomática (os axiomas de Kolmogorov e suas consequências).\n- Eventos complementares, união e interseção, probabilidade condicional e eventos independentes. Combine com contagem (permutação e combinação).\n- Divisão: 30 min de teoria + 60 min de exercícios."
   },
   {
    "materia": "Estatística",

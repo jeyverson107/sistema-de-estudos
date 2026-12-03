@@ -4301,6 +4301,7 @@ menu = st.sidebar.radio("Navegação", [
     "✍️ Redações",
     "📊 Desempenho",
     "📚 Já estudados",
+    "📖 Apostilas",
     "⚙️ Gerenciador"
 ])
 if _usuario():
@@ -6160,6 +6161,105 @@ def _pg_avanco_edital():
 # NOVO (25/11/2026): 📚 JÁ ESTUDADOS — consulta dos blocos concluídos/parciais
 # (orientação, apostila e pedido do caderno), sem mexer no progresso.
 # =============================================================================
+
+# -----------------------------------------------------------------------------
+# NOVO (03/12/2026): 📖 APOSTILAS — biblioteca de todas as apostilas, por matéria
+# Monta sozinha a partir dos links das orientações dos blocos (📘) e do catálogo de revisão (📄).
+# -----------------------------------------------------------------------------
+_LINK_MD = _re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+
+def catalogo_apostilas(conn, meta_id):
+    """Lista de dicts {materia, assunto, titulo, url, tipo, status, data, ordem}."""
+    inicio = datetime.date.fromisoformat(get_config(f"cronograma_inicio_{meta_id}", CRONO_INICIO.isoformat()))
+    grupos = {}
+    for tid, materia, nome, sem, dia, stt in conn.execute(
+            """SELECT t.id, m.nome, t.nome, t.semana, t.dia, t.status FROM topicos t JOIN materias m ON t.materia_id = m.id
+               WHERE m.meta_id = ? AND t.semana IS NOT NULL ORDER BY t.semana, t.dia, t.ordem""", (int(meta_id),)):
+        base = topico_sem_prefixo(nome)
+        for pre in ("Continuação: ", "Lei seca: "):
+            if base.startswith(pre):
+                base = base[len(pre):]
+        g = grupos.setdefault((materia, base), {"nome": nome, "status": [], "data": None, "ordem": len(grupos)})
+        g["status"].append(stt)
+        if g["data"] is None:
+            g["data"] = inicio + datetime.timedelta(days=(sem - 1) * 7 + dia)
+    itens, vistos = [], set()
+    for (materia, base), g in grupos.items():
+        ori = buscar_orientacao(conn, materia, g["nome"]) or ""
+        situ = ("concluído" if all(x == "Concluído" for x in g["status"]) else
+                "em andamento" if any(x in ("Concluído", "Parcial") for x in g["status"]) else "a estudar")
+        for titulo, url in _LINK_MD.findall(ori):
+            if not url.lower().split("?")[0].endswith(".pdf"):
+                continue   # só PDFs (fica de fora o link da pasta "todos os PDFs")
+            if url in vistos:
+                continue
+            vistos.add(url)
+            itens.append({"materia": materia, "assunto": base, "titulo": _re.sub(r"\s*\(PDF\)\s*$", "", titulo).strip(),
+                          "url": url, "tipo": "bloco", "status": situ, "data": g["data"], "ordem": g["ordem"]})
+    for (materia, assunto), x in apostilas_revisao().items():
+        if x["url"] in vistos:
+            continue
+        vistos.add(x["url"])
+        g = grupos.get((materia, assunto))
+        itens.append({"materia": materia, "assunto": assunto, "titulo": x.get("titulo") or f"Revisão – {assunto}",
+                      "url": x["url"], "tipo": "revisao", "status": None, "data": g["data"] if g else None,
+                      "ordem": g["ordem"] + 0.5 if g else 10 ** 6})
+    return itens
+
+def _pg_apostilas():
+    st.header("📖 Apostilas")
+    st.caption("Todas as apostilas, por matéria, na ordem do cronograma. 📘 = apostila do bloco · 📄 = apostila de revisão. "
+               "Toque no nome para abrir o PDF. Cada apostila nova entra aqui sozinha.")
+    df_metas = pd.read_sql_query("SELECT id, nome FROM metas WHERE ativa = 1", conn)
+    metas_crono = [r for _, r in df_metas.iterrows() if meta_tem_cronograma(r['id'], conn)]
+    if not metas_crono:
+        st.info("Nenhum cronograma carregado ainda.")
+        return
+    nomes = [r['nome'] for r in metas_crono]
+    meta_sel = escolher_objetivo(nomes, "Objetivo:", "obj_apostilas")
+    meta_id = int([r['id'] for r in metas_crono if r['nome'] == meta_sel][0])
+    itens = catalogo_apostilas(conn, meta_id)
+    if not itens:
+        st.info("Ainda não há apostilas publicadas para este objetivo.")
+        return
+    cont = {}
+    for x in itens:
+        cont[x["materia"]] = cont.get(x["materia"], 0) + 1
+    ordem_mat = [m for m in QUESTOES_PROVA_CFO if m in cont] + sorted(m for m in cont if m not in QUESTOES_PROVA_CFO)
+    rot = {f"{m} ({cont[m]})": m for m in ordem_mat}
+    c1, c2 = st.columns([1, 1])
+    with c1:
+        esc = st.selectbox("Matéria", ["Todas as matérias (" + str(len(itens)) + ")"] + list(rot), key="apost_mat")
+    with c2:
+        busca = st.text_input("🔎 Buscar", key="apost_busca", placeholder="ex.: hierarquia, juros, fogo")
+    so_estudadas = st.toggle("Só as de assuntos que já estudei", key="apost_so_est")
+    mat = rot.get(esc)
+    sel = [x for x in itens if (mat is None or x["materia"] == mat)]
+    if busca.strip():
+        b = busca.strip().lower()
+        sel = [x for x in sel if b in (x["titulo"] + " " + x["assunto"] + " " + x["materia"]).lower()]
+    if so_estudadas:
+        sel = [x for x in sel if x["tipo"] == "revisao" or x["status"] in ("concluído", "em andamento")]
+    if not sel:
+        st.caption("Nenhuma apostila encontrada com esse filtro.")
+        return
+    st.caption(f"{len(sel)} apostila(s)")
+    sel.sort(key=lambda x: (ordem_mat.index(x["materia"]) if x["materia"] in ordem_mat else 99, x["ordem"]))
+    mat_atual = None
+    for x in sel:
+        if mat is None and x["materia"] != mat_atual:
+            mat_atual = x["materia"]
+            st.markdown(f"#### {mat_atual}")
+        icone = "📄" if x["tipo"] == "revisao" else "📘"
+        if x["tipo"] == "revisao":
+            sit = "revisão"
+        else:
+            sit = {"concluído": "✅ estudado", "em andamento": "⏳ em andamento"}.get(
+                x["status"], f"📅 bloco em {x['data']:%d/%m}" if x["data"] else "a estudar")
+        st.markdown(f"{icone} **[{x['titulo']}]({x['url']})**  \n"
+                    f"<span style='color:gray;font-size:13px'>{x['assunto'][:90]} · {sit}</span>",
+                    unsafe_allow_html=True)
+
 def _pg_estudados():
     st.header("📚 Já estudados")
     st.caption("Blocos que você já marcou como concluídos (ou feitos em parte). Aqui você consulta a orientação, "
@@ -6255,6 +6355,8 @@ elif menu == "📊 Desempenho":
         _pg_analise()
     with _aba_rv:
         _pg_revisao()
+elif menu == "📖 Apostilas":
+    _pg_apostilas()
 elif menu == "📚 Já estudados":
     _pg_estudados()
 elif menu == "⚙️ Gerenciador":

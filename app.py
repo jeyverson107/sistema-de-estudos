@@ -6168,6 +6168,57 @@ def _pg_avanco_edital():
 # -----------------------------------------------------------------------------
 _LINK_MD = _re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
 
+# NOVO (03/12/2026): busca DENTRO das apostilas. O texto de cada PDF fica em docs/indice_apostilas.json,
+# atualizado sozinho pelo robô do GitHub (gerar_indice_apostilas.py) sempre que entra um PDF novo.
+INDICE_APOSTILAS_PATH = os.path.join(BASE_DIR, "docs", "indice_apostilas.json")
+_URL_DOCS = "/sistema-de-estudos/"
+
+def _sem_acento(txt):
+    import unicodedata as _ud
+    txt = _ud.normalize("NFD", str(txt or ""))
+    return _re.sub(r"\s+", " ", "".join(c for c in txt if _ud.category(c) != "Mn").lower()).strip()
+
+@st.cache_data(show_spinner=False)
+def _indice_apostilas(_mtime):
+    try:
+        with open(INDICE_APOSTILAS_PATH, encoding="utf-8") as f:
+            return _json_esc.load(f).get("apostilas", {})
+    except Exception:
+        return {}
+
+def texto_da_apostila(url):
+    """Texto (minúsculo e sem acento) do PDF publicado em docs/, ou '' se não estiver no índice."""
+    try:
+        mtime = os.path.getmtime(INDICE_APOSTILAS_PATH)
+    except OSError:
+        return ""
+    rel = url.split("?")[0].split(_URL_DOCS, 1)[-1]
+    return _indice_apostilas(mtime).get(rel, "")
+
+def _acha(texto, termo):
+    """Posição do termo no começo de uma palavra (\"etica\" acha \"ética\", mas não \"genética\"); -1 se não achar.
+    Com várias palavras, acha o trecho exato ou, se não houver, exige todas as palavras no texto."""
+    m = _re.search(r"(?<![a-z0-9])" + _re.escape(termo), texto)
+    if m:
+        return m.start()
+    palavras = termo.split()
+    if len(palavras) > 1:
+        pos = [_acha(texto, p) for p in palavras]
+        if all(p >= 0 for p in pos):
+            return pos[0]
+    return -1
+
+def _trecho(texto, termo, folga=70):
+    i = _acha(texto, termo)
+    if i < 0:
+        return ""
+    ini, fim = max(0, i - folga), min(len(texto), i + len(termo.split()[0]) + folga)
+    return ("…" if ini else "") + texto[ini:fim] + ("…" if fim < len(texto) else "")
+
+def _titulo_sem_numero(titulo):
+    """'Física 2 – Dinâmica…' -> 'Dinâmica…' (a posição na lista segue a ordem do cronograma)."""
+    return _re.sub(r"^[^\d–—]{2,40}?\s\d{1,2}\s*[–—-]\s*", "", titulo).strip() or titulo
+
 def catalogo_apostilas(conn, meta_id):
     """Lista de dicts {materia, assunto, titulo, url, tipo, status, data, ordem}."""
     inicio = datetime.date.fromisoformat(get_config(f"cronograma_inicio_{meta_id}", CRONO_INICIO.isoformat()))
@@ -6208,8 +6259,9 @@ def catalogo_apostilas(conn, meta_id):
 
 def _pg_apostilas():
     st.header("📖 Apostilas")
-    st.caption("Todas as apostilas, por matéria, na ordem do cronograma. 📘 = apostila do bloco · 📄 = apostila de revisão. "
-               "Toque no nome para abrir o PDF. Cada apostila nova entra aqui sozinha.")
+    st.caption("Todas as apostilas, por matéria, numeradas na ordem dos blocos do cronograma. 📘 = apostila do bloco · "
+               "📄 = apostila de revisão. Toque no nome para abrir o PDF. Cada apostila nova entra aqui sozinha. "
+               "A busca procura também DENTRO das apostilas (ex.: valor, ética, peculato).")
     df_metas = pd.read_sql_query("SELECT id, nome FROM metas WHERE ativa = 1", conn)
     metas_crono = [r for _, r in df_metas.iterrows() if meta_tem_cronograma(r['id'], conn)]
     if not metas_crono:
@@ -6234,17 +6286,33 @@ def _pg_apostilas():
         busca = st.text_input("🔎 Buscar", key="apost_busca", placeholder="ex.: hierarquia, juros, fogo")
     so_estudadas = st.toggle("Só as de assuntos que já estudei", key="apost_so_est")
     mat = rot.get(esc)
+    # posição de cada apostila dentro da matéria, na ordem dos blocos do cronograma
+    itens.sort(key=lambda x: (ordem_mat.index(x["materia"]) if x["materia"] in ordem_mat else 99, x["ordem"]))
+    _pos = {}
+    for x in itens:
+        if x["tipo"] == "bloco":
+            _pos[x["materia"]] = _pos.get(x["materia"], 0) + 1
+            x["pos"] = _pos[x["materia"]]
     sel = [x for x in itens if (mat is None or x["materia"] == mat)]
     if busca.strip():
-        b = busca.strip().lower()
-        sel = [x for x in sel if b in (x["titulo"] + " " + x["assunto"] + " " + x["materia"]).lower()]
+        b = _sem_acento(busca)
+        achados = []
+        for x in sel:
+            if _acha(_sem_acento(x["titulo"] + " " + x["assunto"] + " " + x["materia"]), b) >= 0:
+                x["trecho"] = ""
+                achados.append(x)
+            else:
+                txt = texto_da_apostila(x["url"])
+                if _acha(txt, b) >= 0:
+                    x["trecho"] = _trecho(txt, b)
+                    achados.append(x)
+        sel = achados
     if so_estudadas:
         sel = [x for x in sel if x["tipo"] == "revisao" or x["status"] in ("concluído", "em andamento")]
     if not sel:
         st.caption("Nenhuma apostila encontrada com esse filtro.")
         return
     st.caption(f"{len(sel)} apostila(s)")
-    sel.sort(key=lambda x: (ordem_mat.index(x["materia"]) if x["materia"] in ordem_mat else 99, x["ordem"]))
     mat_atual = None
     for x in sel:
         if mat is None and x["materia"] != mat_atual:
@@ -6256,8 +6324,11 @@ def _pg_apostilas():
         else:
             sit = {"concluído": "✅ estudado", "em andamento": "⏳ em andamento"}.get(
                 x["status"], f"📅 bloco em {x['data']:%d/%m}" if x["data"] else "a estudar")
-        st.markdown(f"{icone} **[{x['titulo']}]({x['url']})**  \n"
-                    f"<span style='color:gray;font-size:13px'>{x['assunto'][:90]} · {sit}</span>",
+        num = f"{x['pos']}. " if x["tipo"] == "bloco" else ""
+        achou = (f"  \n<span style='font-size:13px'>🔎 achado dentro da apostila: <i>{x['trecho']}</i></span>"
+                 if x.get("trecho") else "")
+        st.markdown(f"{icone} {num}**[{_titulo_sem_numero(x['titulo'])}]({x['url']})**  \n"
+                    f"<span style='color:gray;font-size:13px'>{x['assunto'][:90]} · {sit}</span>{achou}",
                     unsafe_allow_html=True)
 
 def _pg_estudados():

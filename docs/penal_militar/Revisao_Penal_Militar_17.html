@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão – Penal Militar 17: insubmissão e demais crimes contra o serviço militar</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>🔁 Revisão – Penal Militar 17: insubmissão e demais crimes contra o serviço militar</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 18 min):</b> leia o <b>⚡ Em 1 minuto</b>, passe o olho no quadro e nas pegadinhas, tente responder os cartões <b>🧠</b> <u>antes</u> de tocar e faça as 12 questões. Errou? Volte ao quadro.<br><small>As respostas ficam salvas neste aparelho. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app. Base: CPM, arts. 183 a 186 e 196 a 204 (redação da Lei 14.688/2023).</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Direito Penal Militar";
+const ASSUNTO = "Demais crimes contra o serviço militar";
+const NOME = "Caderno de revisão – Penal Militar, apostila 17";
+const FONTE = "CPM, arts. 183 a 186 e 196 a 204 (redação da Lei 14.688/2023)";
+const MODULO = {"titulo": "Insubmissão e demais crimes contra o serviço militar", "sub": "CPM, arts. 183 a 186 e 196 a 204", "min": 18, "minuto": ["<b>Insubmissão (183):</b> o <u>convocado</u> não se apresenta à incorporação no prazo, ou se ausenta antes do ato oficial – <b>impedimento de 3 meses a 1 ano</b>. Diminui <u>1/3</u> por erro escusável sobre a convocação ou apresentação voluntária em <b>até 1 ano</b>. Prescrição só corre aos 30 anos de idade.", "<b>Arts. 184 a 186:</b> simular incapacidade (184); substituição de convocado – respondem o convocado e o substituto (185); favorecimento a convocado – isentos ascendente, descendente, cônjuge, irmão (186).", "<b>Descumprimento de missão (196):</b> detenção 6 meses a 2 anos; <u>+1/3 oficial</u>; <u>+1/2 função de comando</u>; admite forma <b>culposa</b>.", "<b>Omissões do comandante (E-D-S-S):</b> Eficiência da força (198) · Danos ao material (199) · Salvar comandados – ser o último a sair (200) · Socorro a navio/aeronave/náufragos (201). Admitem culpa: 199 e 200.", "<b>Comércio (204):</b> só o <u>oficial da ativa</u>; ser acionista ou cotista é permitido – proíbe-se comerciar, administrar ou gerir. Pena: detenção 1 a 2 anos (Lei 14.688/2023)."], "quadro": [["Insubmissão × deserção", "Insubmisso ainda não é militar (impedimento); desertor já era e sumiu (detenção 6 m a 2 a)."], ["Art. 183, § 1º", "Também comete quem, dispensado temporariamente, não se apresenta após o licenciamento."], ["Art. 197", "Retenção indevida: oficial que não restitui documento/objeto na passagem de função – detenção até 6 meses (antes: suspensão)."], ["Art. 198", "Omissão de eficiência da força – detenção 3 meses a 1 ano (antes: suspensão do posto)."], ["Art. 199", "Omissão de providências para evitar danos – reclusão 2 a 8; culposo, detenção 3 m a 1 a."], ["Art. 200", "Omissão de providências para salvar comandados – reclusão 2 a 6; culposo, detenção 6 m a 2 a."], ["Art. 201", "Omissão de socorro pelo comandante – detenção 1 a 2 anos."]], "pegadinhas": [["Insubmissão é punida com detenção.", "Com impedimento (3 meses a 1 ano)."], ["Na insubmissão, apresentação em até 1 ano reduz de metade.", "Reduz de um terço."], ["Quem substitui o convocado na inspeção não comete crime.", "Comete (art. 185, parágrafo único)."], ["O descumprimento de missão não admite culpa.", "Admite (art. 196, § 3º)."], ["Praça que comercia comete o crime do art. 204.", "Só o oficial da ativa."]], "cartoes": [["Pena da insubmissão?", "Impedimento de 3 meses a 1 ano."], ["Aumentos do descumprimento de missão?", "+1/3 se oficial; +1/2 se exercia função de comando."], ["Qual omissão do comandante exige que ele seja o último a sair?", "Art. 200 – omissão de providências para salvar comandados."], ["Oficial cotista de sociedade limitada comete o art. 204?", "Não: a ressalva permite ser acionista ou cotista."]]};
+const QUESTOES = [{"enun": "Um jovem convocado não se apresenta à incorporação dentro do prazo marcado. A conduta configura", "alt": ["deserção, punida com detenção.", "insubmissão, punida com impedimento de 3 meses a 1 ano.", "abandono de posto.", "mera infração administrativa.", "descumprimento de missão."], "c": 1, "com": "Art. 183: deixar de apresentar-se o convocado à incorporação, dentro do prazo, ou, apresentando-se, ausentar-se antes do ato oficial de incorporação – impedimento de 3 meses a 1 ano."}, {"enun": "O insubmisso se apresenta voluntariamente 8 meses depois do último dia marcado para a apresentação. Pelo art. 183, § 2º, b, a pena", "alt": ["é diminuída de metade.", "é diminuída de um terço.", "não se altera.", "é extinta.", "é agravada."], "c": 1, "com": "§ 2º: a pena é diminuída de um terço pela ignorância ou errada compreensão escusável dos atos da convocação, ou pela apresentação voluntária dentro de 1 ano do último dia marcado."}, {"enun": "Sobre a prescrição na insubmissão, é correto afirmar que", "alt": ["começa a correr do dia da falta à apresentação.", "só começa a correr quando o insubmisso completa 30 anos de idade.", "só extingue a punibilidade aos 45 anos.", "é imprescritível.", "corre pela metade, por ser civil."], "c": 1, "com": "Art. 131: a prescrição do crime de insubmissão começa a correr do dia em que o insubmisso atinge a idade de 30 anos. (Os 45/60 anos são da deserção, art. 132.)"}, {"enun": "No dia da apresentação para a incorporação, Caio paga a um conhecido parecido com ele para se apresentar em seu lugar. Pelo art. 185,", "alt": ["só Caio responde.", "só o conhecido responde.", "os dois respondem: Caio por se fazer substituir e o conhecido por substituí-lo.", "nenhum responde, porque Caio é civil.", "o conhecido responde por falsa identidade comum, apenas."], "c": 2, "com": "Art. 185: substituição de convocado; parágrafo único: na mesma pena incorre quem substitui o convocado. Detenção de 6 meses a 2 anos."}, {"enun": "A mãe de um convocado o esconde para que ele não seja incorporado. Pelo art. 186,", "alt": ["a mãe comete favorecimento a convocado, com pena integral.", "a mãe é isenta de pena, por ser ascendente.", "a mãe responde por insubmissão.", "a mãe responde por deserção.", "não há crime algum, porque o convocado ainda é civil."], "c": 1, "com": "Art. 186: favorecimento a convocado – dar asilo, emprego ou transporte para dificultar a incorporação; isento de pena se ascendente, descendente, cônjuge ou irmão."}, {"enun": "Um Capitão, comandante de companhia, deixa de cumprir a missão de evacuação que lhe foi confiada. Pelo art. 196, a pena de detenção de 6 meses a 2 anos", "alt": ["é aumentada de 1/3, por ser oficial, apenas.", "é aumentada da metade, por exercer função de comando.", "não tem aumento.", "é dobrada.", "é reduzida, por ser crime culposo."], "c": 1, "com": "Art. 196, §§ 1º e 2º: a pena é aumentada de 1/3 se o agente é oficial e da metade se exercia função de comando. Como comandante, incide o aumento maior previsto para essa situação."}, {"enun": "Um Sargento, por desatenção, deixa de entregar a tempo uma mensagem que lhe foi confiada como missão. Pelo CPM,", "alt": ["não há crime, porque não houve dolo.", "pode responder por descumprimento de missão na forma culposa.", "responde por abandono de posto.", "responde por deserção especial.", "responde por retenção indevida."], "c": 1, "com": "O descumprimento de missão admite forma culposa (art. 196, § 3º: detenção de 3 meses a 1 ano)."}, {"enun": "A embarcação de salvamento do CBMPE começa a afundar. O Tenente que a comanda pula primeiro no bote, sem organizar o abandono pelos comandados. Ele pode responder por", "alt": ["omissão de eficiência da força (art. 198).", "omissão de providências para salvar comandados (art. 200).", "deserção especial.", "abandono de posto, apenas.", "omissão de socorro comum do CP."], "c": 1, "com": "Art. 200: deixar o comandante, em ocasião de incêndio, naufrágio, encalhe, colisão etc., de tomar as providências para salvar os comandados e de ser o último a sair de bordo – reclusão de 2 a 6 anos (culposo: detenção 6 meses a 2 anos)."}, {"enun": "Pela redação atual do art. 198, a omissão de eficiência da força (deixar o comandante de manter a força sob seu comando em estado de eficiência) é punida com", "alt": ["suspensão do exercício do posto.", "detenção de 3 meses a 1 ano.", "reforma.", "reclusão de 2 a 8 anos.", "impedimento."], "c": 1, "com": "A Lei 14.688/2023, ao revogar as penas de suspensão e reforma, trocou a pena do art. 198 por detenção de 3 meses a 1 ano."}, {"enun": "Um Tenente BM da ativa passa a revender, por conta própria e com habitualidade, equipamentos de mergulho, emitindo notas e mantendo estoque em casa. Pelo CPM,", "alt": ["não há crime, porque a atividade é lícita.", "comete o crime de exercício de comércio por oficial (art. 204).", "só comete crime se usar material da corporação.", "comete peculato.", "comete apenas transgressão disciplinar, como as praças."], "c": 1, "com": "Art. 204: comerciar o oficial da ativa, ou tomar parte na administração ou gerência de sociedade comercial – detenção de 1 a 2 anos. Ressalva: pode ser acionista ou cotista."}, {"enun": "Um Major da ativa é cotista de uma sociedade limitada de engenharia, sem exercer administração ou gerência. Pelo art. 204,", "alt": ["comete o crime, porque é sócio.", "não comete o crime, pois a lei ressalva a participação como acionista ou cotista.", "comete o crime, se a sociedade tiver lucro.", "comete o crime, se a sociedade contratar com o Estado.", "só não comete se estiver na reserva."], "c": 1, "com": "Art. 204: \"exceto como acionista ou cotista em sociedade anônima, ou por cotas de responsabilidade limitada\". Proíbe-se comerciar, administrar ou gerir."}, {"enun": "Analise as afirmativas.<br>I. Na passagem de função, o oficial que não restitui documento confiado comete retenção indevida (art. 197).<br>II. A omissão de providências para evitar danos (art. 199) admite forma culposa.<br>III. A insubmissão é praticada por militar já incorporado.<br>IV. O comandante que, sem justa causa, deixa de socorrer náufragos comete omissão de socorro (art. 201).<br>Está correto o que se afirma em", "alt": ["I, II e IV, apenas.", "I, II, III e IV.", "I e III, apenas.", "II e III, apenas.", "III e IV, apenas."], "c": 0, "fixa": true, "com": "I – certa. II – certa (culposo: detenção 3 meses a 1 ano). III – errada: o insubmisso é o convocado, ainda não incorporado. IV – certa (detenção 1 a 2 anos)."}];
+</script>
+<script>
+(function(){
+const LS = "rev_Revisao_Penal_Militar_17";
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+function montar(){
+  const conteudo = $("#conteudo"); const m = MODULO;
+  const sec = el("section","mod"); sec.id = "m1";
+  sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+  sec.appendChild(el("div","sub", m.sub));
+  sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+  sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+  sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+  const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+  m.cartoes.forEach((c,k)=>{
+    const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+    const chave = "c_"+k; if (st.vistos[chave]) card.classList.add("aberto");
+    card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+    cart.appendChild(card);
+  });
+  sec.appendChild(cart);
+  sec.appendChild(el("h3","qt", `✍️ Questões (${QUESTOES.length})`));
+  QUESTOES.forEach((q,k)=>sec.appendChild(blocoQuestao(q, k+1)));
+  const res = el("div","caixa resultado"); res.id = "resultado"; sec.appendChild(res);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function atualizarPlacar(){
+  let resp = 0, ac = 0, cr = 0, ca = 0, hr = 0, ha = 0;
+  QUESTOES.forEach(q=>{ if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c; resp++; if (ok) ac++;
+    if (st.chute[q.id]) { hr++; if (ok) ha++; } else { cr++; if (ok) ca++; } });
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Releia o quadro e as pegadinhas acima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar({m:MATERIA, a:ASSUNTO, ac, resp, cac:ca, cresp:cr, hac:ha, hresp:hr}, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n• ${it.m} – ${it.a}: ${it.ac}/${it.resp}\n`;
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  t += `CERTEZA: ${it.cac}/${it.cresp} · CHUTES CERTOS: ${it.hac}/${it.hresp}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens: it.resp ? [it] : [], erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

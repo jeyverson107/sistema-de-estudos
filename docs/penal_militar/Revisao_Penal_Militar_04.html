@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão – Penal Militar 4: do crime (causalidade, tentativa, dolo, culpa e erro)</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>🔁 Revisão – Penal Militar 4: do crime (causalidade, tentativa, dolo, culpa e erro)</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 20 min):</b> leia o <b>⚡ Em 1 minuto</b>, passe o olho no quadro e nas pegadinhas, tente responder os cartões <b>🧠</b> <u>antes</u> de tocar e faça as 12 questões. Errou? Volte ao quadro.<br><small>As respostas ficam salvas neste aparelho. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app. Base: CPM, arts. 29 a 37.</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Direito Penal Militar";
+const ASSUNTO = "Tempo e lugar do crime; dolo e culpa";
+const NOME = "Caderno de revisão – Penal Militar, apostila 4";
+const FONTE = "CPM, arts. 29 a 37";
+const MODULO = {"titulo": "Do crime: causalidade, tentativa, dolo, culpa e erro", "sub": "CPM, arts. 29 a 37", "min": 20, "minuto": ["<b>Causa</b> = ação ou omissão sem a qual o resultado não teria ocorrido. Causa superveniente relativamente independente que, <u>por si só</u>, produz o resultado exclui a imputação dele; responde-se pelos atos anteriores (art. 29, § 1º).", "<b>Omissão relevante:</b> devia E podia agir. Dever de agir (§ 2º) = <b>L-A-I</b>: <b>L</b>ei (cuidado, proteção, vigilância), <b>A</b>ssumiu a responsabilidade, <b>I</b>ngerência (criou o risco).", "<b>Tentativa:</b> pena do consumado −1 a 2/3; em <u>excepcional gravidade</u>, o juiz pode aplicar a pena do consumado (art. 30). Desistência e arrependimento eficaz → só os atos já praticados (art. 31). Crime impossível → <u>nenhuma pena</u> (art. 32).", "<b>Culpa</b> no CPM inclui expressamente a culpa consciente ('supõe levianamente que não se realizaria'). Culposo só quando a lei prevê (art. 33). Resultado agravador: pelo menos culpa (art. 34).", "<b>Erro de direito</b> (art. 35): só <u>atenua ou substitui</u> a pena, e nunca nos crimes contra o dever militar. <b>Erro de fato</b> plenamente escusável (art. 36) <u>isenta</u>; se culposo, responde por culpa; se provocado, responde o terceiro."], "quadro": [["Desistência voluntária", "Podia prosseguir e <b>parou</b> de executar."], ["Arrependimento eficaz", "Executou tudo e <b>impediu</b> o resultado."], ["Crime impossível", "Meio <b>absolutamente</b> ineficaz ou objeto <b>absolutamente</b> impróprio."], ["Erro sobre a pessoa (37)", "Responde como se atingisse a pessoa <b>visada</b> (qualidades dela, não da vítima real)."], ["Erro no bem jurídico (37 § 1º)", "Atinge bem diverso: responde por <b>culpa</b>, se houver forma culposa."], ["Duplicidade (37 § 2º)", "Atinge também o visado ou o resultado pretendido: regra do concurso de crimes (art. 79)."], ["CPM × CP", "Reparar o dano antes do julgamento é <b>atenuante</b> no CPM (art. 72, III, b), e não o 'arrependimento posterior' do CP."]], "pegadinhas": [["No CPM, o erro de direito escusável isenta de pena.", "Só atenua ou substitui; e não vale para crime contra o dever militar."], ["No crime impossível, pune-se a tentativa com redução.", "Nenhuma pena é aplicável (art. 32)."], ["A tentativa sempre tem redução obrigatória.", "Excepcional gravidade: o juiz pode aplicar a pena do consumado."], ["Pelo resultado agravador responde-se só pelo nexo causal.", "Exige pelo menos culpa (art. 34)."]], "cartoes": [["Mnemônico das fontes do dever de agir?", "L-A-I: Lei · Assumiu · Ingerência (comportamento anterior que criou o risco)."], ["Atirou para matar, a vítima ferida morre no capotamento da ambulância. Responde por quê?", "Tentativa de homicídio: a causa superveniente, por si só, produziu a morte (art. 29, § 1º)."], ["Quem induz outro em erro de fato responde?", "Sim: o terceiro que provocou o erro responde por dolo ou culpa, conforme o caso (art. 36, § 2º)."], ["Qual o conceito de dolo no CPM?", "Quis o resultado (direto) ou assumiu o risco de produzi-lo (eventual) — art. 33, I."]]};
+const QUESTOES = [{"enun": "Sobre a relação de causalidade no CPM (art. 29, caput), considera-se causa", "alt": ["apenas a condição mais próxima do resultado.", "a ação ou omissão sem a qual o resultado não teria ocorrido.", "somente a ação dolosa que produz o resultado.", "a condição mais adequada, segundo a experiência comum, excluídas as demais.", "apenas a conduta que o agente previu."], "c": 1, "com": "O art. 29 adota a equivalência dos antecedentes (conditio sine qua non): causa é a ação ou omissão sem a qual o resultado não teria ocorrido. A limitação vem pelo § 1º (causa superveniente que, por si só, produz o resultado) e pela exigência de dolo ou culpa."}, {"enun": "O Cabo Davi começa a arrombar o cofre da reserva de armamento para furtar munição. Ninguém o viu e nada o impede, mas ele se arrepende e vai embora, deixando a porta danificada. Pelo art. 31 do CPM, Davi", "alt": ["responde por tentativa de furto, com redução de 1 a 2/3.", "responde pelos atos já praticados (o dano à porta), em razão da desistência voluntária.", "não responde por nada, pois desistiu.", "responde por furto consumado.", "responde por tentativa de furto, com a pena do consumado."], "c": 1, "com": "Desistência voluntária: o agente podia prosseguir e, voluntariamente, desistiu → responde só pelos atos já praticados (art. 31). Não há tentativa, porque a não consumação não decorreu de circunstância alheia à vontade."}, {"enun": "O Soldado Ênio é surpreendido pela ronda quando já forçava a fechadura do almoxarifado para furtar material, e foge sem levar nada. Nesse caso, há", "alt": ["desistência voluntária.", "arrependimento eficaz.", "tentativa, porque a consumação não ocorreu por circunstâncias alheias à sua vontade.", "crime impossível.", "fato atípico."], "c": 2, "com": "Art. 30, II: tentado é o crime que, iniciada a execução, não se consuma por circunstâncias alheias à vontade do agente. A chegada da ronda é circunstância alheia → tentativa (pena com redução de 1 a 2/3, ou a do consumado em excepcional gravidade)."}, {"enun": "Um militar coloca veneno no café de um colega, querendo matá-lo. Em seguida, arrependido, conta tudo, leva a vítima ao hospital e o antídoto evita a morte, mas a vítima sofre lesão no fígado. Pelo CPM, o militar responde", "alt": ["por tentativa de homicídio.", "por lesão corporal, em razão do arrependimento eficaz.", "por nada, pois impediu o resultado.", "por homicídio consumado, com atenuante.", "por crime impossível."], "c": 1, "com": "Arrependimento eficaz (art. 31, 2ª parte): o agente executou tudo e impediu o resultado → responde apenas pelos atos já praticados, ou seja, pela lesão causada."}, {"enun": "Querendo matar o desafeto, um militar mistura no café dele um pó que acredita ser veneno, mas que é açúcar comum. Nesse caso,", "alt": ["responde por tentativa de homicídio, com redução de 1 a 2/3.", "nenhuma pena é aplicável, por crime impossível (ineficácia absoluta do meio).", "responde por homicídio culposo.", "responde por tentativa, com a pena do consumado, pela gravidade.", "responde por lesão corporal."], "c": 1, "com": "Art. 32: quando, por ineficácia absoluta do meio ou absoluta impropriedade do objeto, é impossível consumar-se o crime, nenhuma pena é aplicável. Açúcar é meio absolutamente ineficaz para matar."}, {"enun": "Associe: (1) motorista de viatura que, em alta velocidade, prevê o risco de atropelar, mas confia levianamente na sua habilidade; (2) militar que dispara para cima no meio da multidão, prevendo atingir alguém e não se importando com isso. Os casos configuram, respectivamente,", "alt": ["dolo eventual e culpa consciente.", "culpa consciente e dolo eventual.", "culpa inconsciente e dolo direto.", "dolo direto e dolo eventual.", "culpa consciente nos dois casos."], "c": 1, "com": "Art. 33: culpa inclui quem, prevendo o resultado, \"supõe levianamente que não se realizaria\" (culpa consciente: \"vai dar certo\"). Dolo inclui quem \"assumiu o risco de produzi-lo\" (dolo eventual: \"dane-se\")."}, {"enun": "Um militar pratica, por imprudência, um fato que o CPM só prevê na forma dolosa. Pelo art. 33, parágrafo único, ele", "alt": ["responde pela forma dolosa, com redução de pena.", "não pode ser punido por esse crime, porque, salvo os casos expressos em lei, só se pune a conduta dolosa.", "responde por culpa, com pena reduzida pela metade.", "responde se a imprudência for grave.", "responde por tentativa."], "c": 1, "com": "Art. 33, parágrafo único: salvo os casos expressos em lei, ninguém pode ser punido por fato previsto como crime senão quando o pratica dolosamente. Sem previsão da forma culposa, não há crime."}, {"enun": "Sobre o erro de direito no CPM (art. 35), assinale a correta.", "alt": ["Se escusável, isenta de pena em qualquer crime.", "Permite atenuar ou substituir a pena por outra menos grave, salvo nos crimes que atentem contra o dever militar.", "Exclui o dolo e permite a punição por culpa.", "Aplica-se apenas aos civis.", "Sempre reduz a pena de um a dois terços."], "c": 1, "com": "Art. 35: a pena pode ser atenuada ou substituída quando o agente supõe lícito o fato por ignorância ou erro de interpretação da lei, se escusáveis – <b>salvo</b> crime que atente contra o dever militar. Não isenta."}, {"enun": "À noite, na guarda do quartel, uma sentinela vê um homem pular o muro apontando-lhe o que parecia ser uma pistola. Ela dispara e fere o invasor. Depois descobre que era um simulacro. Se o erro for plenamente escusável, a sentinela", "alt": ["responde por lesão dolosa, com atenuante.", "é isenta de pena, por erro de fato sobre situação que tornaria a ação legítima.", "responde por lesão culposa em qualquer caso.", "responde por tentativa de homicídio.", "só é isenta se o invasor for civil."], "c": 1, "com": "Art. 36, caput: é isento de pena quem supõe, por erro plenamente escusável, a existência de situação de fato que tornaria a ação legítima (legítima defesa putativa). Se o erro derivasse de culpa, responderia por culpa, se houver forma culposa (§ 1º)."}, {"enun": "Um militar arremessa uma pedra para quebrar o vidro da viatura de um desafeto, mas erra e atinge um pedestre, ferindo-o. Não quebra o vidro. Pelo art. 37, § 1º, ele responde", "alt": ["por dano consumado.", "por lesão corporal dolosa.", "por lesão corporal culposa, se prevista a forma culposa.", "por tentativa de lesão corporal.", "por nada, pois o resultado não era o querido."], "c": 2, "com": "Art. 37, § 1º: se, por erro ou acidente na execução, é atingido bem jurídico diverso do visado, o agente responde por culpa, se o fato é previsto como crime culposo. A lesão corporal tem forma culposa."}, {"enun": "Querendo matar o Soldado Rui, o Soldado Leo dispara e, por erro de pontaria, mata Rui e também o Cabo Ivo, que estava ao lado. Pelo art. 37, § 2º, aplica-se", "alt": ["só o crime contra Rui, desprezando-se o resultado em Ivo.", "a regra do concurso de crimes (art. 79).", "só o crime mais grave, sem acréscimo.", "a regra do crime continuado, obrigatoriamente.", "a isenção de pena quanto a Ivo."], "c": 1, "com": "Art. 37, § 2º: se, no caso do artigo, é também atingida a pessoa visada (ou ocorre também o resultado pretendido), aplica-se a regra do art. 79 (concurso de crimes)."}, {"enun": "Um crime tem pena de reclusão de 6 a 18 anos. O agente pratica tentativa de excepcional gravidade. Pelo CPM, o juiz", "alt": ["deve reduzir a pena de 1 a 2/3, sem exceção.", "pode aplicar a pena do crime consumado.", "deve reduzir a pena pela metade.", "deve aplicar a pena em dobro.", "não pode punir a tentativa."], "c": 1, "com": "Art. 30, parágrafo único: a tentativa é punida com a pena do crime diminuída de 1 a 2/3, <b>podendo o juiz, no caso de excepcional gravidade, aplicar a pena do crime consumado</b>. É diferença marcante em relação ao CP."}];
+</script>
+<script>
+(function(){
+const LS = "rev_Revisao_Penal_Militar_04";
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+function montar(){
+  const conteudo = $("#conteudo"); const m = MODULO;
+  const sec = el("section","mod"); sec.id = "m1";
+  sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+  sec.appendChild(el("div","sub", m.sub));
+  sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+  sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+  sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+  const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+  m.cartoes.forEach((c,k)=>{
+    const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+    const chave = "c_"+k; if (st.vistos[chave]) card.classList.add("aberto");
+    card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+    cart.appendChild(card);
+  });
+  sec.appendChild(cart);
+  sec.appendChild(el("h3","qt", `✍️ Questões (${QUESTOES.length})`));
+  QUESTOES.forEach((q,k)=>sec.appendChild(blocoQuestao(q, k+1)));
+  const res = el("div","caixa resultado"); res.id = "resultado"; sec.appendChild(res);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function atualizarPlacar(){
+  let resp = 0, ac = 0, cr = 0, ca = 0, hr = 0, ha = 0;
+  QUESTOES.forEach(q=>{ if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c; resp++; if (ok) ac++;
+    if (st.chute[q.id]) { hr++; if (ok) ha++; } else { cr++; if (ok) ca++; } });
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Releia o quadro e as pegadinhas acima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar({m:MATERIA, a:ASSUNTO, ac, resp, cac:ca, cresp:cr, hac:ha, hresp:hr}, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n• ${it.m} – ${it.a}: ${it.ac}/${it.resp}\n`;
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  t += `CERTEZA: ${it.cac}/${it.cresp} · CHUTES CERTOS: ${it.hac}/${it.hresp}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens: it.resp ? [it] : [], erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

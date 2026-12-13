@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão – Penal Militar 11: medidas de segurança</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>🔁 Revisão – Penal Militar 11: medidas de segurança</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 18 min):</b> leia o <b>⚡ Em 1 minuto</b>, passe o olho no quadro e nas pegadinhas, tente responder os cartões <b>🧠</b> <u>antes</u> de tocar e faça as 12 questões. Errou? Volte ao quadro.<br><small>As respostas ficam salvas neste aparelho. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app. Base: CPM, arts. 110 a 120 (redação da Lei 14.688/2023).</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Direito Penal Militar";
+const ASSUNTO = "Medidas de segurança";
+const NOME = "Caderno de revisão – Penal Militar, apostila 11";
+const FONTE = "CPM, arts. 110 a 120 (redação da Lei 14.688/2023)";
+const MODULO = {"titulo": "Medidas de segurança", "sub": "CPM, arts. 110 a 120", "min": 18, "minuto": ["<b>Art. 110:</b> medidas <b>pessoais</b> (detentivas: internação em estabelecimento de custódia e tratamento ou seção especial; não detentivas: <b>T-I-E-P</b> – tratamento ambulatorial, interdição da licença para dirigir, exílio local, proibição de frequentar lugares) e <b>patrimoniais</b> (interdição de estabelecimento/sociedade/associação e confisco).", "<b>Art. 111 – a quem:</b> civis, sempre; militares só se condenados a PPL <u>superior a 2 anos</u> (ou que perderam função, posto ou patente, ou foram excluídos), no caso do <b>art. 48</b> (inimputável) ou do <b>art. 115</b> (licença para dirigir).", "<b>Internação/ambulatorial (art. 112):</b> tempo <u>indeterminado</u>, com mínimo de <b>1 a 3 anos</b>; perícia ao fim do mínimo e depois <b>de ano em ano</b>; desinternação <u>sempre condicional</u> (volta se, antes de 1 ano, houver fato indicativo de periculosidade).", "<b>Semi-imputável (art. 113):</b> pena pode ser substituída por internação ou tratamento ambulatorial (mínimo 1 a 3 anos); vale também para ébrios habituais e toxicômanos.", "<b>Prazos:</b> licença para dirigir, exílio local e proibição de lugares → mínimo de 1 ano; interdição de estabelecimento → 15 dias a 6 meses. Confisco cabe mesmo sem autoria apurada ou com agente inimputável."], "quadro": [["Art. 115", "Interdição da licença para dirigir: crime na direção ou relacionado à direção de veículos, revelando inaptidão e perigo; também na absolvição por inimputabilidade."], ["Art. 116", "Exílio local: proibição de residir ou permanecer na localidade, município ou comarca do crime."], ["Art. 117", "Proibição de frequentar lugares que favoreçam o retorno ao crime."], ["Art. 118", "Interdição de estabelecimento/sociedade/associação usada como meio ou pretexto de infração; não pode atuar em outro local."], ["Art. 119", "Confisco de instrumentos e produtos ilícitos, de uso exclusivo militar em poder de quem não pode tê-los, ou abandonados/ocultos."], ["Art. 120", "Imposta em sentença; não impede a expulsão do estrangeiro."], ["Lei 14.688/2023", "Trocou \"manicômio judiciário\" por \"estabelecimento de custódia e tratamento\" e incluiu o tratamento ambulatorial."]], "pegadinhas": [["Medidas pessoais: detentivas e reclusivas.", "Detentivas e <b>não detentivas</b>."], ["O confisco é medida pessoal.", "É <b>patrimonial</b>."], ["Qualquer militar da ativa pode receber medida de segurança.", "Só nos casos do art. 111."], ["A internação tem prazo máximo de 3 anos.", "Tempo indeterminado; 1 a 3 anos é o <b>mínimo</b>."], ["Sem autoria apurada, não cabe confisco.", "Cabe (art. 119)."]], "cartoes": [["Mnemônico das não detentivas?", "T-I-E-P: Tratamento ambulatorial, Interdição da licença, Exílio local, Proibição de frequentar lugares."], ["Militar: em que casos recebe medida de segurança?", "\"2-48-115\": condenado a mais de 2 anos (ou perdeu posto/excluído), inimputável (art. 48) e licença para dirigir (art. 115)."], ["Periodicidade da perícia?", "Ao fim do prazo mínimo e depois de ano em ano (ou quando o juiz mandar)."], ["Prazo da interdição de estabelecimento?", "15 dias a 6 meses (art. 118)."]]};
+const QUESTOES = [{"enun": "Pela redação atual do art. 110 do CPM, são medidas de segurança pessoais NÃO detentivas:", "alt": ["internação em estabelecimento de custódia e tratamento e confisco.", "tratamento ambulatorial, interdição de licença para direção de veículos, exílio local e proibição de frequentar determinados lugares.", "interdição de estabelecimento e confisco.", "prisão domiciliar e monitoramento eletrônico.", "exílio local e internação em seção especial de estabelecimento penal."], "c": 1, "com": "Art. 110, § 1º, II: não detentivas = tratamento ambulatorial, interdição de licença para dirigir, exílio local e proibição de frequentar lugares (T-I-E-P). Interdição de estabelecimento e confisco são patrimoniais (§ 2º); internação é detentiva."}, {"enun": "O confisco e a interdição de estabelecimento, sede de sociedade ou associação são, no CPM, medidas de segurança", "alt": ["pessoais detentivas.", "pessoais não detentivas.", "patrimoniais.", "penas acessórias.", "efeitos da condenação apenas."], "c": 2, "com": "Art. 110, § 2º: as medidas patrimoniais compreendem a interdição de estabelecimento ou sede de sociedade ou associação e o confisco."}, {"enun": "Um Cabo da ativa do CBMPE, imputável, é condenado a 1 ano de detenção por crime militar sem qualquer relação com a direção de veículos. Pelo art. 111, ele", "alt": ["pode receber qualquer medida de segurança, como o civil.", "não pode receber medida de segurança, por não se enquadrar nas hipóteses do art. 111.", "deve receber exílio local obrigatoriamente.", "pode receber internação, por ser militar.", "pode receber confisco pessoal."], "c": 1, "com": "Art. 111: aos militares, só quando condenados a PPL superior a 2 anos (ou que perderam função, posto ou patente, ou excluídos), no caso do art. 48 (inimputável) ou do art. 115 (licença para dirigir). Nenhuma hipótese está presente."}, {"enun": "Um Soldado é absolvido por inimputabilidade (art. 48) e o juiz determina sua internação em estabelecimento de custódia e tratamento. Sobre o prazo, é correto afirmar que", "alt": ["a internação tem prazo máximo de 3 anos.", "a internação é por tempo indeterminado, com prazo mínimo de 1 a 3 anos, enquanto não averiguada a cessação da periculosidade.", "a internação dura exatamente o máximo da pena cominada.", "a internação dura no máximo 1 ano.", "o prazo é livre, sem mínimo."], "c": 1, "com": "Art. 112, § 1º: tempo indeterminado, perdurando enquanto não averiguada, por perícia, a cessação da periculosidade; prazo mínimo de 1 a 3 anos."}, {"enun": "Sobre a perícia médica na internação do art. 112, assinale a correta.", "alt": ["É feita uma única vez, no fim do prazo mínimo.", "Realiza-se ao término do prazo mínimo e deve ser repetida de ano em ano, ou a qualquer tempo, se o juiz da execução determinar.", "Só é feita a pedido da defesa.", "É feita a cada 6 meses obrigatoriamente.", "É dispensada se o internado tiver bom comportamento."], "c": 1, "com": "Art. 112, § 2º: a perícia realiza-se ao término do prazo mínimo e deve ser repetida de ano em ano, ou a qualquer tempo, se o determinar o juiz da execução."}, {"enun": "Liberado de uma internação após perícia favorável, um ex-militar pratica, oito meses depois, fato que indica a persistência da sua periculosidade. Pelo art. 112, § 3º,", "alt": ["nada pode ser feito, porque a desinternação foi definitiva.", "deve ser restabelecida a situação anterior, porque a desinternação é sempre condicional.", "ele deve ser condenado a pena de reclusão.", "a nova internação só pode ocorrer após 2 anos.", "o juiz aplica exílio local, obrigatoriamente."], "c": 1, "com": "Art. 112, § 3º: a desinternação ou liberação é sempre condicional, devendo ser restabelecida a situação anterior se o agente, antes do decurso de 1 ano, praticar fato indicativo de persistência da periculosidade."}, {"enun": "Um militar semi-imputável, condenado, necessita de especial tratamento curativo. Pelo art. 113 do CPM, a pena", "alt": ["deve ser cumprida integralmente antes de qualquer tratamento.", "pode ser substituída por internação ou tratamento ambulatorial, com prazo mínimo de 1 a 3 anos.", "é extinta automaticamente.", "é reduzida pela metade e cumprida em casa.", "é substituída por multa."], "c": 1, "com": "Art. 113: se o semi-imputável necessita de especial tratamento curativo, a pena pode ser substituída por internação ou tratamento ambulatorial (mínimo 1 a 3 anos). Sobrevindo a cura, pode ir ao estabelecimento penal, sem perder o direito ao livramento."}, {"enun": "Um civil, condenado pela Justiça Militar por crime cometido na direção de veículo, revela inaptidão e perigo para dirigir. Pode ser aplicada a interdição da licença para direção de veículos pelo prazo mínimo de", "alt": ["15 dias.", "6 meses.", "1 ano.", "3 anos.", "5 anos."], "c": 2, "com": "Art. 115: a interdição da licença para dirigir tem prazo mínimo de 1 ano e se prorroga enquanto durar o perigo. Exílio local e proibição de frequentar lugares também têm mínimo de 1 ano."}, {"enun": "Uma associação foi usada como pretexto para a prática de crimes militares. Pelo art. 118, pode ser imposta a interdição do estabelecimento ou sede pelo prazo de", "alt": ["1 a 3 anos.", "15 dias a 6 meses, não podendo a associação exercer atividade em outro local.", "no mínimo 1 ano.", "30 dias, improrrogáveis.", "prazo indeterminado."], "c": 1, "com": "Art. 118: interdição de estabelecimento, sociedade ou associação que sirva de meio ou pretexto para infração penal, de 15 dias a 6 meses; a sociedade interditada não pode atuar em outro local."}, {"enun": "Ao combater um incêndio num galpão, os bombeiros encontram explosivos de fabricação clandestina usados num crime. O responsável é absolvido por inimputabilidade. Sobre os explosivos,", "alt": ["devem ser devolvidos ao responsável, absolvido.", "o confisco não cabe, porque não houve condenação.", "o juiz deve ordenar o confisco, ainda que o agente seja inimputável.", "só cabe confisco se a autoria for apurada e houver condenação.", "devem ser leiloados em favor da vítima."], "c": 2, "com": "Art. 119: o confisco de instrumentos e produtos cujo fabrico ou detenção seja ilícito cabe ainda que o agente seja inimputável, não punível ou desconhecido."}, {"enun": "Analise as afirmativas sobre as medidas de segurança no CPM.<br>I. A medida de segurança é imposta em sentença, que lhe estabelece as condições.<br>II. A imposição de medida de segurança impede a expulsão do estrangeiro.<br>III. Em qualquer fase do tratamento ambulatorial, o juiz pode determinar a internação, se necessária para fins curativos.<br>IV. A internação inclui tratamento curativo e pode incluir regime educativo ou de trabalho.<br>Está correto o que se afirma em", "alt": ["I e II, apenas.", "II e IV, apenas.", "I, III e IV, apenas.", "II e III, apenas.", "I, II, III e IV."], "c": 2, "fixa": true, "com": "I – certa (art. 120). II – errada: a medida de segurança <b>não impede</b> a expulsão do estrangeiro (art. 120, par. único). III – certa (art. 112, § 5º). IV – certa (art. 114)."}, {"enun": "Um militar da ativa foi absolvido por inimputabilidade (art. 48) em processo por crime militar. Quanto à medida de segurança, pelo art. 111, III,", "alt": ["não pode recebê-la, por ser militar da ativa.", "pode recebê-la, porque o art. 111 admite a medida aos militares no caso do art. 48.", "só pode recebê-la se for excluído antes.", "só pode receber medida patrimonial.", "a decisão cabe ao Comandante-Geral."], "c": 1, "com": "Art. 111, III: as medidas de segurança podem ser impostas aos militares no caso do art. 48 (inimputabilidade). É uma das três portas para o militar (2 anos, art. 48, art. 115)."}];
+</script>
+<script>
+(function(){
+const LS = "rev_Revisao_Penal_Militar_11";
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+function montar(){
+  const conteudo = $("#conteudo"); const m = MODULO;
+  const sec = el("section","mod"); sec.id = "m1";
+  sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+  sec.appendChild(el("div","sub", m.sub));
+  sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+  sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+  sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+  const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+  m.cartoes.forEach((c,k)=>{
+    const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+    const chave = "c_"+k; if (st.vistos[chave]) card.classList.add("aberto");
+    card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+    cart.appendChild(card);
+  });
+  sec.appendChild(cart);
+  sec.appendChild(el("h3","qt", `✍️ Questões (${QUESTOES.length})`));
+  QUESTOES.forEach((q,k)=>sec.appendChild(blocoQuestao(q, k+1)));
+  const res = el("div","caixa resultado"); res.id = "resultado"; sec.appendChild(res);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function atualizarPlacar(){
+  let resp = 0, ac = 0, cr = 0, ca = 0, hr = 0, ha = 0;
+  QUESTOES.forEach(q=>{ if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c; resp++; if (ok) ac++;
+    if (st.chute[q.id]) { hr++; if (ok) ha++; } else { cr++; if (ok) ca++; } });
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Releia o quadro e as pegadinhas acima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar({m:MATERIA, a:ASSUNTO, ac, resp, cac:ca, cresp:cr, hac:ha, hresp:hr}, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n• ${it.m} – ${it.a}: ${it.ac}/${it.resp}\n`;
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  t += `CERTEZA: ${it.cac}/${it.cresp} · CHUTES CERTOS: ${it.hac}/${it.hresp}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens: it.resp ? [it] : [], erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

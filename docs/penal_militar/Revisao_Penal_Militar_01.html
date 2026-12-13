@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão – Penal Militar 1: aplicação da lei penal militar</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>🔁 Revisão – Penal Militar 1: aplicação da lei penal militar</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 20 min):</b> leia o <b>⚡ Em 1 minuto</b>, passe o olho no quadro e nas pegadinhas, tente responder os cartões <b>🧠</b> <u>antes</u> de tocar e faça as 12 questões. Errou? Volte ao quadro.<br><small>As respostas ficam salvas neste aparelho. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app. Base: CPM, arts. 1º a 28, com a redação da Lei 14.688/2023.</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Direito Penal Militar";
+const ASSUNTO = "Aplicação da lei penal militar";
+const NOME = "Caderno de revisão – Penal Militar, apostila 1";
+const FONTE = "CPM, arts. 1º a 28, com a redação da Lei 14.688/2023";
+const MODULO = {"titulo": "Aplicação da lei penal militar", "sub": "CPM, arts. 1º a 28", "min": 20, "minuto": ["<b>Lei no tempo:</b> lei que deixa de considerar o fato crime (abolitio) apaga execução e efeitos penais; lei mais benéfica retroage <u>mesmo após o trânsito em julgado</u> (art. 2º).", "<b>Sem combinar leis:</b> a anterior e a posterior são comparadas <u>separadamente, cada uma no conjunto</u> (art. 2º, § 2º). É a grande diferença em relação ao debate do CP.", "<b>Medida de segurança:</b> lei do tempo da <u>sentença</u>, mas prevalece a do tempo da <u>execução</u>, se diversa (art. 3º).", "<b>Tempo do crime:</b> teoria da atividade (art. 5º). <b>Lugar:</b> ubiquidade nos comissivos, incluindo o lugar da participação; nos <u>omissivos</u>, o lugar onde <u>deveria realizar-se a ação omitida</u> (art. 6º).", "<b>Território:</b> aplica-se o CPM ainda que o agente já tenha sido processado ou julgado no estrangeiro (art. 7º). Navio ou aeronave sob comando militar ou militarmente utilizado por ordem legal é território brasileiro, <u>mesmo de propriedade privada</u>."], "quadro": [["Art. 8º", "Pena cumprida no estrangeiro: <b>atenua</b> se diversa; <b>é computada</b> se idêntica."], ["Art. 12", "Reserva ou reformado <b>empregado na administração militar</b> = militar em situação de atividade."], ["Art. 13", "Reserva ou reformado <b>conserva</b> responsabilidades e prerrogativas do posto quando pratica ou sofre crime <b>militar</b>."], ["Art. 14", "Defeito de incorporação ou matrícula <b>não exclui</b> o CPM, salvo se alegado ou conhecido <b>antes</b> do crime."], ["Art. 16 · 17", "Conta-se o dia do começo (calendário comum). Salário mínimo = <b>maior mensal do país ao tempo da sentença</b>."], ["Art. 19", "O CPM <b>não</b> compreende as infrações disciplinares."], ["Art. 20", "Tempo de guerra: penas do tempo de paz <b>+ 1/3</b>, salvo disposição especial."], ["Art. 21", "Assemelhado: <b>revogado</b> pela Lei 14.688/2023."], ["Art. 23 · 24", "Comandante = toda autoridade com função de direção. Superior: (I) posto/graduação/antiguidade; (II) quem, <b>pela função</b>, manda em outro de <b>igual</b> posto ou graduação."], ["Art. 27 · 28", "Servidores da JM: juízes, servidores públicos e auxiliares (MP <b>não</b>). Crimes contra a segurança externa ou as instituições militares do CPM <b>excluem</b> os da mesma natureza de outras leis."]], "pegadinhas": [["O juiz pode somar a parte boa da lei nova com a parte boa da antiga.", "Vedado: cada lei é vista no conjunto (art. 2º, § 2º)."], ["Nos omissivos, o lugar do crime é onde o omitente estava.", "É onde a ação omitida <b>deveria</b> ter sido realizada (art. 6º)."], ["Se já foi julgado no estrangeiro, não se aplica o CPM.", "Aplica-se mesmo assim; a pena de lá atenua ou é computada (arts. 7º e 8º)."], ["Medida de segurança segue a lei do tempo do fato.", "Sentença, prevalecendo a da execução se diversa (art. 3º)."]], "cartoes": [["Lei temporária ou excepcional: aplica-se depois que ela expira?", "Sim. Ultra-atividade: aplica-se ao fato praticado durante sua vigência, ainda que já tenha cessado (art. 4º)."], ["Qual a teoria do tempo do crime no CPM?", "Atividade: momento da ação ou omissão, ainda que outro seja o do resultado (art. 5º)."], ["O que é 'navio' para o CPM?", "Toda embarcação sob comando militar (art. 7º, § 3º)."], ["Quem é considerado estrangeiro para o CPM?", "Os apátridas e os brasileiros que perderam a nacionalidade (art. 26, parágrafo único)."], ["Art. 18: crime em prejuízo de país aliado — só se o agente for brasileiro?", "Não. Brasileiro, OU qualquer agente se praticado no território nacional ou em território estrangeiro militarmente ocupado por força brasileira."]]};
+const QUESTOES = [{"enun": "Um Sargento dispara contra um colega em 10/03, com intenção de matá-lo. A vítima morre em 20/04. Em 01/04 entrou em vigor lei que aumentou a pena desse crime. Pelo CPM, é correto afirmar que", "alt": ["aplica-se a lei nova, porque o resultado ocorreu na sua vigência.", "considera-se praticado o crime em 10/03, e a lei nova, mais grave, não se aplica.", "o juiz escolhe a lei aplicável, combinando os dispositivos mais favoráveis.", "considera-se praticado o crime em 20/04, data da consumação.", "aplica-se a lei nova, porque o crime material só existe com o resultado."], "c": 1, "com": "Art. 5º: teoria da atividade – o crime se considera praticado no momento da ação ou omissão, ainda que outro seja o do resultado. Lei mais grave não retroage (art. 2º); e a combinação de leis é vedada (art. 2º, § 2º)."}, {"enun": "Durante calamidade pública, foi editada lei penal militar temporária, com vigência até 31/12. Um militar praticou o fato em novembro e só foi julgado em março do ano seguinte. Nesse caso,", "alt": ["a lei não se aplica, porque já perdeu a vigência.", "a lei se aplica apenas se for mais benéfica que a lei comum.", "aplica-se a lei temporária ao fato praticado durante a sua vigência.", "o fato torna-se atípico, por abolitio criminis automática.", "aplica-se a lei temporária apenas se o processo tiver começado antes de 31/12."], "c": 2, "com": "Art. 4º: a lei excepcional ou temporária, embora decorrido o período de duração ou cessadas as circunstâncias que a determinaram, aplica-se ao fato praticado durante sua vigência (ultra-atividade). O fim do prazo não é abolitio."}, {"enun": "Um prazo penal de 15 dias começa a correr no dia 10. Pelo art. 16 do CPM, o último dia do prazo é o dia", "alt": ["24.", "25.", "26.", "23.", "o primeiro dia útil após o dia 25."], "c": 0, "com": "Art. 16: no cômputo dos prazos inclui-se o dia do começo (calendário comum). Dia 10 é o 1º dia → o 15º dia é o dia 24. Contar a partir do dia 11 leva ao erro (dia 25); não há prorrogação para dia útil no prazo penal."}, {"enun": "Um oficial de exército estrangeiro, em estágio na Academia do CBMPE, comete fato previsto como crime no CPM. Pelo art. 11, ele", "alt": ["não se sujeita ao CPM, por ser estrangeiro.", "sujeita-se ao CPM, ressalvado o disposto em tratados ou convenções internacionais.", "sujeita-se apenas ao código militar do seu país.", "só responde se houver reciprocidade expressa do país de origem.", "responde pelo Código Penal comum, nunca pelo CPM."], "c": 1, "com": "Art. 11: os militares estrangeiros, quando em comissão ou em estágio nas instituições militares, ficam sujeitos à lei penal militar brasileira, ressalvado o disposto em tratados ou convenções internacionais."}, {"enun": "Sobre o tempo de guerra no CPM, assinale a alternativa correta.", "alt": ["Começa com a assinatura de tratado de aliança militar.", "Termina com a assinatura do tratado de paz, ainda que as hostilidades tenham cessado antes.", "Começa com a declaração ou o reconhecimento do estado de guerra e termina quando ordenada a cessação das hostilidades.", "Começa com qualquer decreto de mobilização, ainda que não reconheça o estado de guerra.", "Só existe se o território nacional for invadido."], "c": 2, "com": "Art. 15: o tempo de guerra começa com a declaração ou o reconhecimento do estado de guerra, ou com o decreto de mobilização <b>se nele estiver compreendido aquele reconhecimento</b>; termina quando ordenada a cessação das hostilidades."}, {"enun": "Um crime militar do tempo de paz, punido com reclusão de 3 a 9 anos, é praticado em tempo de guerra. Não havendo disposição especial, a pena cominada passa a ser de", "alt": ["6 a 18 anos.", "3 a 9 anos, sem alteração.", "4 a 12 anos.", "4 anos e 6 meses a 13 anos e 6 meses.", "2 a 6 anos."], "c": 2, "com": "Art. 20: aos crimes praticados em tempo de guerra aplicam-se, salvo disposição especial, as penas do tempo de paz <b>aumentadas de 1/3</b>: 3 + 1 = 4 e 9 + 3 = 12 anos. Dobrar é erro comum; +1/2 dá 4a6m a 13a6m."}, {"enun": "Pela redação atual do art. 22 do CPM, é considerado militar, para efeito de aplicação do Código,", "alt": ["apenas o integrante das Forças Armadas.", "qualquer pessoa incorporada a instituições militares ou nelas matriculada, para servir em posto, graduação ou regime de sujeição à disciplina militar.", "o servidor civil que trabalha em quartel.", "o assemelhado, assim entendido o servidor sujeito a preceito de disciplina militar.", "somente o militar de carreira, excluídos os alunos de cursos de formação."], "c": 1, "com": "Art. 22 (Lei 14.688/2023): é militar quem é incorporado a instituições militares ou nelas matriculado. Por isso o aluno do CFO, matriculado, é militar. A expressão 'forças armadas' é do texto antigo e o assemelhado foi revogado (art. 21)."}, {"enun": "O Aluno-Oficial Pedro foi matriculado no CFO com documento falso. Antes de qualquer pessoa descobrir a fraude, ele comete crime previsto no CPM durante exercício de campo. Nesse caso,", "alt": ["o CPM não se aplica, porque a matrícula é nula.", "o CPM se aplica, porque o defeito do ato de matrícula não exclui a lei penal militar, salvo se alegado ou conhecido antes do crime.", "o CPM só se aplica se a fraude for descoberta antes da sentença.", "aplica-se o Código Penal comum, por ser aluno.", "o fato é atípico, por ausência de sujeito ativo militar."], "c": 1, "com": "Art. 14: o defeito do ato de incorporação ou de matrícula não exclui a aplicação da lei penal militar, salvo se alegado ou conhecido <b>antes</b> da prática do crime. Aqui ninguém sabia → CPM se aplica."}, {"enun": "Assinale a alternativa que traz corretamente o conceito do art. 25 do CPM (crime praticado em presença do inimigo).", "alt": ["Fato ocorrido em qualquer lugar, desde que em tempo de guerra.", "Fato ocorrido em zona de efetivas operações militares, ou na iminência ou em situação de hostilidade.", "Fato praticado contra militar de país inimigo, em território nacional.", "Fato praticado por militar que se encontre em país estrangeiro.", "Fato ocorrido em lugar sujeito à administração militar, em tempo de paz."], "c": 1, "com": "Art. 25: diz-se crime praticado em presença do inimigo quando o fato ocorre em zona de efetivas operações militares, ou na iminência ou em situação de hostilidade. Não basta ser tempo de guerra."}, {"enun": "Dois Capitães do CBMPE, de mesma antiguidade relativa, servem na mesma unidade; um deles é o comandante da companhia em que o outro está lotado. Pelo art. 24 do CPM, o comandante da companhia", "alt": ["não é superior, porque ambos têm o mesmo posto.", "é superior do outro, em virtude da função, e o outro é seu inferior.", "só seria superior se fosse mais antigo.", "é apenas equiparado a comandante, sem ser superior.", "é superior somente em tempo de guerra."], "c": 1, "com": "Art. 24, II: é superior quem, em virtude da função, exerce autoridade sobre outro de igual posto ou graduação; o subordinado a essa autoridade é o inferior (parágrafo único). O inciso I traz o critério da hierarquia (posto, graduação, antiguidade)."}, {"enun": "Analise as afirmativas sobre os arts. 1º, 17 e 19 do CPM.<br>I. Não há crime sem lei anterior que o defina, nem pena sem prévia cominação legal.<br>II. As regras gerais do CPM aplicam-se aos fatos incriminados por lei penal militar especial, se esta não dispuser de modo diverso.<br>III. O CPM compreende as infrações dos regulamentos disciplinares, quando praticadas em serviço.<br>IV. Para efeitos penais, salário mínimo é o vigente na data do fato.<br>Está correto o que se afirma em", "alt": ["II e IV, apenas.", "I e II, apenas.", "I, II, III e IV.", "I, II e III, apenas.", "I e IV, apenas."], "c": 1, "fixa": true, "com": "I – certa (art. 1º, legalidade). II – certa (art. 17, 1ª parte). III – errada: o CPM <b>não</b> compreende as infrações disciplinares (art. 19). IV – errada: é o maior mensal vigente no país <b>ao tempo da sentença</b> (art. 17)."}, {"enun": "Uma lancha particular, requisitada por ordem legal e utilizada militarmente pelo CBMPE em operação de resgate, está fora das águas brasileiras quando um bombeiro, a bordo, pratica crime militar. Sobre o lugar do crime, é correto afirmar que", "alt": ["não se aplica o CPM, porque a lancha é de propriedade privada.", "o CPM só se aplica se o agente não for processado no país estrangeiro.", "a lancha é extensão do território nacional, por estar militarmente utilizada por ordem legal, ainda que de propriedade privada.", "só se aplica o CPM se a lancha estiver em águas brasileiras.", "aplica-se a lei do país onde a lancha se encontra, exclusivamente."], "c": 2, "com": "Art. 7º, § 1º: consideram-se extensão do território nacional as aeronaves e os navios brasileiros, onde quer que se encontrem, sob comando militar ou militarmente utilizados ou ocupados por ordem legal de autoridade competente, ainda que de propriedade privada. E o CPM se aplica mesmo que haja processo no estrangeiro (art. 7º, caput)."}];
+</script>
+<script>
+(function(){
+const LS = "rev_Revisao_Penal_Militar_01";
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+function montar(){
+  const conteudo = $("#conteudo"); const m = MODULO;
+  const sec = el("section","mod"); sec.id = "m1";
+  sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+  sec.appendChild(el("div","sub", m.sub));
+  sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+  sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+  sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+  const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+  m.cartoes.forEach((c,k)=>{
+    const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+    const chave = "c_"+k; if (st.vistos[chave]) card.classList.add("aberto");
+    card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+    cart.appendChild(card);
+  });
+  sec.appendChild(cart);
+  sec.appendChild(el("h3","qt", `✍️ Questões (${QUESTOES.length})`));
+  QUESTOES.forEach((q,k)=>sec.appendChild(blocoQuestao(q, k+1)));
+  const res = el("div","caixa resultado"); res.id = "resultado"; sec.appendChild(res);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function atualizarPlacar(){
+  let resp = 0, ac = 0, cr = 0, ca = 0, hr = 0, ha = 0;
+  QUESTOES.forEach(q=>{ if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c; resp++; if (ok) ac++;
+    if (st.chute[q.id]) { hr++; if (ok) ha++; } else { cr++; if (ok) ca++; } });
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Releia o quadro e as pegadinhas acima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar({m:MATERIA, a:ASSUNTO, ac, resp, cac:ca, cresp:cr, hac:ha, hresp:hr}, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n• ${it.m} – ${it.a}: ${it.ac}/${it.resp}\n`;
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  t += `CERTEZA: ${it.cac}/${it.cresp} · CHUTES CERTOS: ${it.hac}/${it.hresp}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens: it.resp ? [it] : [], erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

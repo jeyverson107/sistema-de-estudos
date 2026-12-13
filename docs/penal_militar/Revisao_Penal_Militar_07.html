@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão – Penal Militar 7: concurso de agentes</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>🔁 Revisão – Penal Militar 7: concurso de agentes</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 18 min):</b> leia o <b>⚡ Em 1 minuto</b>, passe o olho no quadro e nas pegadinhas, tente responder os cartões <b>🧠</b> <u>antes</u> de tocar e faça as 12 questões. Errou? Volte ao quadro.<br><small>As respostas ficam salvas neste aparelho. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app. Base: CPM, arts. 53 e 54 (redação da Lei 14.688/2023).</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Direito Penal Militar";
+const ASSUNTO = "Concurso de agentes";
+const NOME = "Caderno de revisão – Penal Militar, apostila 7";
+const FONTE = "CPM, arts. 53 e 54 (redação da Lei 14.688/2023)";
+const MODULO = {"titulo": "Concurso de agentes", "sub": "CPM, arts. 53 e 54", "min": 18, "minuto": ["<b>Art. 53, caput:</b> quem, <u>de qualquer modo</u>, concorre para o crime incide nas penas a este cominadas (teoria <b>monista</b>). Alcança autor, coautor e partícipe (instigação ou auxílio).", "<b>§ 1º:</b> punibilidade de cada um é <u>independente</u>; circunstâncias pessoais <u>não se comunicam</u>, salvo quando <b>elementares</b> do crime (e conhecidas).", "<b>§ 2º agrava (O-C-I-P):</b> <b>O</b>rganiza/dirige · <b>C</b>oage outrem à execução · <b>I</b>nstiga ou determina subordinado ou não punível · age por <b>P</b>aga ou promessa. <b>§ 3º atenua:</b> participação de <u>somenos importância</u>.", "<b>Cabeças (§ 4º):</b> nos crimes de autoria coletiva necessária, os que <b>D</b>irigem, <b>P</b>rovocam, <b>I</b>nstigam ou <b>E</b>xcitam a ação. <b>§ 5º:</b> oficial junto com inferiores = cabeça, assim como o inferior em função de oficial.", "<b>Art. 54:</b> ajuste, determinação/instigação e auxílio <u>não são puníveis</u> se o crime não chega, pelo menos, a ser tentado – salvo disposição em contrário (ex.: conspiração, art. 152)."], "quadro": [["Coautor", "Pratica a conduta do tipo junto com outro (ou tem o domínio do fato)."], ["Partícipe – instigação", "Faz nascer ou reforça a ideia do crime."], ["Partícipe – auxílio", "Ajuda materialmente sem praticar a conduta do tipo (ex.: deixa o portão aberto)."], ["Requisitos (doutrina)", "Pluralidade de agentes e condutas, relevância causal, liame subjetivo, identidade de infração."], ["Elementar que se comunica", "Peculato: a posse \"em razão do cargo\" comunica-se ao civil que ajuda sabendo dela."], ["Autoria coletiva necessária", "Motim e revolta (art. 149), conspiração (art. 152): só existem com várias pessoas."], ["CPM × CP", "No CP, participação de menor importância reduz 1/6 a 1/3; no CPM, a de somenos importância <b>atenua</b>."]], "pegadinhas": [["As circunstâncias pessoais sempre se comunicam.", "Não se comunicam, salvo elementares."], ["A extinção da punibilidade de um aproveita os demais.", "A punibilidade é independente (§ 1º)."], ["Quem age por paga tem a pena atenuada.", "Tem a pena agravada (§ 2º, IV)."], ["Oficial junto com praças só é cabeça se dirigir a ação.", "É considerado cabeça (§ 5º)."], ["O auxílio é punível mesmo sem tentativa.", "Não, salvo disposição em contrário (art. 54)."]], "cartoes": [["Mnemônico dos cabeças?", "D-P-I-E: dirigem, provocam, instigam, excitam a ação."], ["Qual a 'disposição em contrário' clássica do art. 54?", "Conspiração (art. 152): o ajuste para motim ou revolta já é crime."], ["Quem instiga subordinado a cometer crime tem a pena…?", "Agravada (art. 53, § 2º, III)."], ["Teoria adotada pelo art. 53?", "Monista (unitária): todos respondem pelo mesmo crime, cada um na medida da sua culpabilidade."]]};
+const QUESTOES = [{"enun": "Sobre o art. 53, caput, do CPM, assinale a alternativa correta.", "alt": ["Só responde pelo crime quem pratica a conduta descrita no tipo.", "Quem, de qualquer modo, concorre para o crime incide nas penas a este cominadas.", "O partícipe responde por crime autônomo, com pena própria.", "O CPM adota a teoria pluralista, com um crime para cada concorrente.", "O concurso de agentes só se aplica aos crimes propriamente militares."], "c": 1, "com": "Art. 53, caput: \"Quem, de qualquer modo, concorre para o crime incide nas penas a êste cominadas\" – teoria monista; alcança autor, coautor e partícipe."}, {"enun": "O Sargento BM almoxarife desvia extintores do quartel com a ajuda do irmão, civil, que sabia que o Sargento tinha a guarda dos extintores em razão do cargo. Pelo art. 53, § 1º, o civil", "alt": ["responde por furto, porque a condição de militar não se comunica.", "responde também por peculato, porque a condição ligada ao cargo é elementar do crime e era conhecida por ele.", "não responde, porque civil não pratica crime militar.", "responde por receptação, apenas.", "responde por peculato com pena reduzida obrigatoriamente."], "c": 1, "com": "As circunstâncias pessoais não se comunicam, <b>salvo quando elementares do crime</b>. A posse do bem em razão do cargo é elementar do peculato (art. 303) e se comunica ao coautor que dela sabia."}, {"enun": "Três militares praticam juntos um furto na unidade. Antes da sentença, um deles morre e outro é declarado inimputável por doença mental preexistente ao fato. Quanto ao terceiro, é correto afirmar que", "alt": ["fica isento, porque a extinção da punibilidade de um aproveita os demais.", "responde normalmente, porque a punibilidade de cada concorrente é independente da dos outros.", "tem a pena reduzida pela metade.", "só responde se tiver sido o líder.", "responde apenas por tentativa."], "c": 1, "com": "Art. 53, § 1º: a punibilidade de qualquer dos concorrentes é independente da dos outros, determinando-se segundo a sua própria culpabilidade."}, {"enun": "O Subtenente organiza um esquema de venda de combustível da corporação e convence um Soldado, seu subordinado, a abastecer os carros dos compradores. Pelo art. 53, § 2º, a pena do Subtenente", "alt": ["é atenuada, porque ele não executou o abastecimento.", "é agravada, por promover ou organizar a cooperação e por determinar subordinado a cometer o crime.", "é a mesma do Soldado, sem agravação.", "é agravada apenas se ele receber pagamento.", "não pode ser aplicada, pois ele é mero partícipe."], "c": 1, "com": "§ 2º, I: agrava-se a pena de quem promove ou organiza a cooperação ou dirige a atividade dos demais; § 2º, III: de quem instiga ou determina a cometer o crime alguém sujeito à sua autoridade."}, {"enun": "Um Cabo aceita dinheiro de um empresário para, em conluio com outros militares, adulterar um laudo de vistoria. Pelo CPM, a circunstância de ter agido mediante paga", "alt": ["atenua a pena, por ser motivo econômico.", "agrava a pena de quem executa o crime ou dele participa mediante paga ou promessa de recompensa.", "é irrelevante.", "só agrava a pena do empresário.", "exclui a culpabilidade do Cabo."], "c": 1, "com": "Art. 53, § 2º, IV: a pena é agravada em relação ao agente que executa o crime, ou nele participa, mediante paga ou promessa de recompensa."}, {"enun": "No esquema de desvio de combustível, um motorista carregou uma única vez alguns galões, sem conhecer os detalhes da operação. Pelo CPM, a sua pena", "alt": ["é reduzida de 1/6 a 1/3, como no Código Penal.", "é atenuada, por participação de somenos importância.", "é igual à dos organizadores, sem qualquer abrandamento.", "é excluída, por ser partícipe.", "é agravada, por ter executado materialmente o crime."], "c": 1, "com": "Art. 53, § 3º: a pena é atenuada com relação ao agente cuja participação no crime é de somenos importância. A redução de 1/6 a 1/3 é regra do CP (art. 29, § 1º), não do CPM."}, {"enun": "Nos crimes de autoria coletiva necessária, como o motim, reputam-se cabeças, pelo art. 53, § 4º, os que", "alt": ["apenas dirigem a ação.", "dirigem, provocam, instigam ou excitam a ação.", "têm o posto mais alto, exclusivamente.", "praticam a violência física.", "confessam primeiro."], "c": 1, "com": "Art. 53, § 4º: \"reputam-se cabeças os que dirigem, provocam, instigam ou excitam a ação\" (D-P-I-E)."}, {"enun": "Num motim, um Tenente e oito praças se recusam a cumprir ordem do comandante. O Sargento que comandava o pelotão, por falta de oficial, também participa. Pelo art. 53, § 5º, são considerados cabeças", "alt": ["apenas o Tenente.", "o Tenente e o Sargento em função de oficial.", "todos os participantes.", "apenas quem dirigiu a ação, provado no processo.", "nenhum, porque a regra só vale em tempo de guerra."], "c": 1, "com": "§ 5º: quando o crime é cometido por inferiores e um ou mais oficiais, estes são considerados cabeças, assim como os inferiores hierárquicos que exercem função de oficial."}, {"enun": "Um Sargento incentiva um Cabo a falsificar a assinatura de um colega no livro de presença. O Cabo diz que vai pensar e nunca chega a pegar o livro. Pelo art. 54 do CPM, o Sargento", "alt": ["responde por tentativa de falsidade.", "responde pela instigação, com pena reduzida.", "não é punido criminalmente, porque o crime não chegou a ser tentado.", "responde como autor mediato.", "responde por conspiração."], "c": 2, "com": "Art. 54: o ajuste, a determinação ou instigação e o auxílio, salvo disposição em contrário, não são puníveis se o crime não chega, pelo menos, a ser tentado. Pode haver transgressão disciplinar."}, {"enun": "Militares combinam, em reunião, praticar um motim, mas são descobertos antes de qualquer ato de execução. Considerando o art. 54 do CPM, é correto afirmar que", "alt": ["não há crime, porque o motim não foi tentado.", "pode haver crime de conspiração (art. 152), que é disposição em contrário à regra do art. 54.", "há tentativa de motim.", "só há transgressão disciplinar.", "há motim consumado."], "c": 1, "com": "A regra da impunibilidade do ajuste tem a ressalva \"salvo disposição em contrário\". O art. 152 pune a conspiração: concertarem-se militares para a prática do motim ou da revolta."}, {"enun": "Sobre as circunstâncias no concurso de agentes, analise:<br>I. A reincidência de um concorrente não se comunica aos demais.<br>II. As elementares do crime comunicam-se ao concorrente que delas tem conhecimento.<br>III. O parentesco do autor com a vítima, quando não elementar, comunica-se a todos.<br>IV. A punibilidade de cada concorrente é determinada pela sua própria culpabilidade.<br>Está correto o que se afirma em", "alt": ["III e IV, apenas.", "I, II, III e IV.", "II e III, apenas.", "I, II e IV, apenas.", "I e III, apenas."], "c": 3, "fixa": true, "com": "Art. 53, § 1º: circunstâncias pessoais (reincidência, parentesco não elementar) não se comunicam; elementares se comunicam; punibilidade independente, segundo a própria culpabilidade. III – errada."}, {"enun": "Um oficial, conhecendo a doença mental de um Soldado inimputável, determina que ele destrua documentos da unidade. Pelo art. 53, § 2º, III, a pena do oficial", "alt": ["é atenuada, porque ele não executou o crime.", "é agravada, por determinar a cometer o crime alguém não punível em virtude de condição pessoal (e sujeito à sua autoridade).", "é a mesma, sem agravação.", "não existe, porque o executor é inimputável.", "é reduzida pela metade."], "c": 1, "com": "§ 2º, III: agrava-se a pena de quem instiga ou determina a cometer o crime alguém sujeito à sua autoridade, ou não punível em virtude de condição ou qualidade pessoal. As duas hipóteses estão presentes."}];
+</script>
+<script>
+(function(){
+const LS = "rev_Revisao_Penal_Militar_07";
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+function montar(){
+  const conteudo = $("#conteudo"); const m = MODULO;
+  const sec = el("section","mod"); sec.id = "m1";
+  sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+  sec.appendChild(el("div","sub", m.sub));
+  sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+  sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+  sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+  const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+  m.cartoes.forEach((c,k)=>{
+    const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+    const chave = "c_"+k; if (st.vistos[chave]) card.classList.add("aberto");
+    card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+    cart.appendChild(card);
+  });
+  sec.appendChild(cart);
+  sec.appendChild(el("h3","qt", `✍️ Questões (${QUESTOES.length})`));
+  QUESTOES.forEach((q,k)=>sec.appendChild(blocoQuestao(q, k+1)));
+  const res = el("div","caixa resultado"); res.id = "resultado"; sec.appendChild(res);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function atualizarPlacar(){
+  let resp = 0, ac = 0, cr = 0, ca = 0, hr = 0, ha = 0;
+  QUESTOES.forEach(q=>{ if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c; resp++; if (ok) ac++;
+    if (st.chute[q.id]) { hr++; if (ok) ha++; } else { cr++; if (ok) ca++; } });
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Releia o quadro e as pegadinhas acima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar({m:MATERIA, a:ASSUNTO, ac, resp, cac:ca, cresp:cr, hac:ha, hresp:hr}, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n• ${it.m} – ${it.a}: ${it.ac}/${it.resp}\n`;
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  t += `CERTEZA: ${it.cac}/${it.cresp} · CHUTES CERTOS: ${it.hac}/${it.hresp}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens: it.resp ? [it] : [], erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

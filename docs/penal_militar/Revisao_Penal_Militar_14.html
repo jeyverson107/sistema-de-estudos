@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão – Penal Militar 14: prescrição e reabilitação</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>🔁 Revisão – Penal Militar 14: prescrição e reabilitação</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 22 min):</b> leia o <b>⚡ Em 1 minuto</b>, passe o olho no quadro e nas pegadinhas, tente responder os cartões <b>🧠</b> <u>antes</u> de tocar e faça as 12 questões. Errou? Volte ao quadro.<br><small>As respostas ficam salvas neste aparelho. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app. Base: CPM, arts. 125 a 135 (redação da Lei 14.688/2023).</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Direito Penal Militar";
+const ASSUNTO = "Prescrição";
+const NOME = "Caderno de revisão – Penal Militar, apostila 14";
+const FONTE = "CPM, arts. 125 a 135 (redação da Lei 14.688/2023)";
+const MODULO = {"titulo": "Prescrição e reabilitação", "sub": "CPM, arts. 125 a 135", "min": 22, "minuto": ["<b>Tabela (art. 125)</b> pelo máximo da pena: morte <b>30</b> · mais de 12 → <b>20</b> · mais de 8 até 12 → <b>16</b> · mais de 4 até 8 → <b>12</b> · mais de 2 até 4 → <b>8</b> · 1 até 2 → <b>4</b> · menos de 1 ano → <b>3</b> (era 2 antes da Lei 14.688/2023).", "<b>Termo inicial (§ 2º):</b> consumação; tentativa → dia em que cessou a atividade; permanente → quando cessou a permanência; <u>falsidade → quando o fato se tornou conhecido</u>. Concurso/continuado: pena de <u>cada crime isoladamente</u>.", "<b>Suspensão (§ 4º)</b> = o prazo para e depois continua (questão prejudicial; pena no estrangeiro; embargos/recursos ao STF inadmissíveis). <b>Interrupção (§ 5º)</b> = o prazo zera: instauração do processo, sentença/acórdão condenatórios recorríveis, início/continuação da execução, reincidência.", "<b>Metade (art. 129):</b> menor de 21 ou maior de 70 <u>ao tempo do crime</u>. <b>Acessórias:</b> execução imprescritível (art. 130). <b>Insubmissão:</b> prescrição só começa aos 30 anos de idade; <b>deserção:</b> só extingue aos 45 (oficial: 60). Declara-se de ofício (art. 133).", "<b>Reabilitação (arts. 134 e 135):</b> 5 anos após extinta/cumprida a pena; domicílio no País, bom comportamento, ressarcimento; negada, renova após 2 anos; efeito: cancelamento e sigilo dos antecedentes."], "quadro": [["§ 1º (pena aplicada)", "Se só o réu recorreu, a prescrição regula-se pela pena imposta."], ["Art. 126 (executória)", "Pena fixada na sentença; corre do trânsito em julgado (ou da revogação do sursis/livramento) ou da interrupção da execução; na fuga, pelo restante da pena."], ["§ 6º", "A interrupção vale para todos os autores e, nos conexos do mesmo processo, estende-se aos demais."], ["Art. 128", "Interrompida, todo o prazo recomeça do dia da interrupção."], ["Reabilitação – vedações", "Reconhecido perigoso (salvo prova cabal) e, quanto ao art. 98, VII, crime sexual contra filho, tutelado ou curatelado."], ["Reabilitação – revogação", "Se o reabilitado for condenado definitivamente a PPL."]], "pegadinhas": [["Pena máxima inferior a 1 ano prescreve em 2 anos.", "3 anos (Lei 14.688/2023)."], ["No concurso de crimes, a prescrição considera a pena unificada.", "A de cada crime isoladamente."], ["Nos crimes de falsidade, a prescrição corre da consumação.", "Da data em que o fato se tornou conhecido."], ["A redução de metade vale para o maior de 60 anos.", "Menor de 21 ou maior de 70, ao tempo do crime."], ["Na deserção, decorrido o prazo, extingue-se a punibilidade.", "Só quando o desertor completa 45 anos (oficial, 60)."]], "cartoes": [["Sequência da tabela do art. 125?", "30 – 20 – 16 – 12 – 8 – 4 – 3."], ["Suspensão × interrupção?", "Suspensão: para e continua de onde parou. Interrupção: zera e recomeça."], ["Quando começa a prescrição da insubmissão?", "Quando o insubmisso completa 30 anos de idade (art. 131)."], ["Prazo para pedir reabilitação?", "5 anos após extinta ou cumprida a pena (ou fim do sursis/livramento)."]]};
+const QUESTOES = [{"enun": "Um crime militar tem pena máxima de 6 anos de reclusão. Antes do trânsito em julgado, a prescrição da pretensão punitiva ocorre em", "alt": ["8 anos.", "12 anos.", "16 anos.", "4 anos.", "20 anos."], "c": 1, "com": "Art. 125, IV: máximo superior a 4 e não excedente a 8 anos → 12 anos."}, {"enun": "Pela redação atual do art. 125, VII, do CPM, prescreve em 3 anos o crime cuja pena máxima é", "alt": ["igual a 1 ano.", "inferior a 1 ano.", "de até 2 anos.", "superior a 2 anos e não excedente a 4.", "de multa."], "c": 1, "com": "Inciso VII (Lei 14.688/2023): em 3 anos, se o máximo da pena é inferior a 1 ano (antes eram 2 anos). Pena máxima igual a 1 ano ou até 2 anos → 4 anos (VI)."}, {"enun": "Um Cabo de 19 anos pratica, em 2019, crime com pena máxima de 3 anos. Considerando o art. 129 do CPM, o prazo da prescrição da pretensão punitiva é de", "alt": ["8 anos.", "4 anos.", "6 anos.", "3 anos.", "2 anos."], "c": 1, "com": "Pena máxima de 3 anos → 8 anos (art. 125, V). Menor de 21 ao tempo do crime → reduz-se de metade (art. 129): 4 anos."}, {"enun": "Um Sargento falsifica, em 2015, documento da unidade. O fato só se torna conhecido em 2022. Nos crimes de falsidade, a prescrição começa a correr", "alt": ["em 2015, data da consumação.", "em 2022, data em que o fato se tornou conhecido.", "da instauração do inquérito.", "do trânsito em julgado.", "da data em que o Sargento for para a reserva."], "c": 1, "com": "Art. 125, § 2º: nos crimes de falsidade, a prescrição corre da data em que o fato se tornou conhecido."}, {"enun": "Um militar responde, no mesmo processo, por dois crimes em concurso material. Para a prescrição, considera-se", "alt": ["a pena unificada (soma).", "a pena de cada crime, isoladamente.", "só a pena do crime mais grave.", "a média das penas.", "o dobro da pena maior."], "c": 1, "com": "Art. 125, § 3º: no caso de concurso de crimes ou de crime continuado, a prescrição é referida, não à pena unificada, mas à de cada crime considerado isoladamente."}, {"enun": "Sobre as causas que interrompem a prescrição (art. 125, § 5º, redação atual), assinale a correta.", "alt": ["Só o recebimento da denúncia interrompe a prescrição.", "Interrompem a prescrição a instauração do processo, a sentença ou acórdão condenatórios recorríveis, o início ou continuação da execução e a reincidência.", "A interrupção faz o prazo parar e depois continuar de onde parou.", "A questão prejudicial em outro processo interrompe a prescrição.", "A interrupção vale apenas para o autor a que se refere."], "c": 1, "com": "§ 5º: instauração do processo, sentença ou acórdão condenatórios recorríveis, início ou continuação da execução, reincidência (estas duas desde 2023). Interrupção zera o prazo (art. 128); a prejudicial suspende (§ 4º). A interrupção vale para todos os autores (§ 6º)."}, {"enun": "O Soldado BM, de 24 anos, pratica em 01/02/2017 crime com pena máxima de 2 anos. O processo é instaurado em 05/03/2021. Considerando apenas esses marcos, é correto afirmar que", "alt": ["não houve prescrição, porque o prazo é de 8 anos.", "houve prescrição, porque o prazo é de 4 anos e passaram mais de 4 anos entre o fato e a instauração.", "houve prescrição, porque o prazo é de 3 anos.", "não houve prescrição, porque o prazo é de 12 anos.", "a prescrição só pode ser analisada depois da sentença."], "c": 1, "com": "Pena máxima de 2 anos → 4 anos (art. 125, VI: igual a 1 ano ou, sendo superior, não excede a 2). Entre 01/02/2017 e 05/03/2021 passaram 4 anos e 1 mês → prescreveu antes da instauração. Sem redução: ele tinha 24 anos."}, {"enun": "Sobre as regras especiais de prescrição de crimes militares, assinale a correta.", "alt": ["Na insubmissão, a prescrição começa a correr do dia da falta à apresentação.", "Na deserção, embora decorrido o prazo, a punibilidade só se extingue quando o desertor completa 45 anos; se oficial, 60.", "A execução das penas acessórias prescreve em 4 anos.", "A prescrição só pode ser reconhecida se alegada pela defesa.", "Na deserção, a punibilidade se extingue aos 30 anos de idade."], "c": 1, "com": "Art. 132: deserção – só extingue aos 45 anos (oficial, 60). Art. 131: insubmissão – prescrição só começa quando o insubmisso completa 30 anos. Art. 130: acessórias imprescritíveis. Art. 133: declara-se de ofício."}, {"enun": "Condenado a 1 ano e 6 meses, sem recurso da acusação, um militar foge depois de cumprir 6 meses. A prescrição da pretensão executória passa a regular-se", "alt": ["pelo máximo da pena cominada.", "pelo tempo que resta da pena.", "pela pena total imposta, sem desconto.", "pelo dobro da pena.", "não corre, porque o fugitivo não tem direito à prescrição."], "c": 1, "com": "Art. 126: no caso de evadir-se o condenado, a prescrição regula-se pelo tempo que resta da pena."}, {"enun": "Sobre suspensão e interrupção da prescrição no CPM, é correto afirmar que", "alt": ["na suspensão, o prazo zera e recomeça; na interrupção, para e continua.", "na suspensão, o prazo para e depois continua de onde parou; na interrupção, zera e recomeça do dia da interrupção.", "as duas zeram o prazo.", "as duas apenas param o prazo.", "a interrupção só ocorre em tempo de guerra."], "c": 1, "com": "Suspensão (§ 4º): o prazo não corre enquanto dura a causa e depois continua. Interrupção (§ 5º e art. 128): todo o prazo recomeça do dia da interrupção."}, {"enun": "Um ex-militar quer requerer reabilitação. Pelo CPM, ele pode fazê-lo", "alt": ["logo após o trânsito em julgado da condenação.", "5 anos depois de extinta ou cumprida a pena, se teve domicílio no País, bom comportamento e ressarciu o dano (ou provou a impossibilidade).", "2 anos depois de cumprida a pena, sem outros requisitos.", "apenas se a pena tiver sido de detenção.", "10 anos depois da condenação."], "c": 1, "com": "Arts. 134 e 135: reabilitação após 5 anos da extinção ou cumprimento da pena (ou do fim do sursis/livramento), com domicílio no País, bom comportamento e ressarcimento. Negada, renova-se após 2 anos."}, {"enun": "Analise as afirmativas sobre a prescrição no CPM.<br>I. A pena de morte prescreve em 30 anos.<br>II. Se só o réu recorreu, a prescrição passa a regular-se pela pena imposta.<br>III. A redução de metade vale para quem era maior de 60 anos ao tempo do crime.<br>IV. A interrupção da prescrição relativa a qualquer dos autores do crime produz efeito quanto a todos.<br>Está correto o que se afirma em", "alt": ["I, II e IV, apenas.", "III e IV, apenas.", "I, II, III e IV.", "I e III, apenas.", "II e III, apenas."], "c": 0, "fixa": true, "com": "I – certa (art. 125, I). II – certa (§ 1º). III – errada: maior de 70 (ou menor de 21) – art. 129. IV – certa (§ 6º)."}];
+</script>
+<script>
+(function(){
+const LS = "rev_Revisao_Penal_Militar_14";
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+function montar(){
+  const conteudo = $("#conteudo"); const m = MODULO;
+  const sec = el("section","mod"); sec.id = "m1";
+  sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+  sec.appendChild(el("div","sub", m.sub));
+  sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+  sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+  sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+  const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+  m.cartoes.forEach((c,k)=>{
+    const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+    const chave = "c_"+k; if (st.vistos[chave]) card.classList.add("aberto");
+    card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+    cart.appendChild(card);
+  });
+  sec.appendChild(cart);
+  sec.appendChild(el("h3","qt", `✍️ Questões (${QUESTOES.length})`));
+  QUESTOES.forEach((q,k)=>sec.appendChild(blocoQuestao(q, k+1)));
+  const res = el("div","caixa resultado"); res.id = "resultado"; sec.appendChild(res);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function atualizarPlacar(){
+  let resp = 0, ac = 0, cr = 0, ca = 0, hr = 0, ha = 0;
+  QUESTOES.forEach(q=>{ if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c; resp++; if (ok) ac++;
+    if (st.chute[q.id]) { hr++; if (ok) ha++; } else { cr++; if (ok) ca++; } });
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Releia o quadro e as pegadinhas acima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar({m:MATERIA, a:ASSUNTO, ac, resp, cac:ca, cresp:cr, hac:ha, hresp:hr}, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n• ${it.m} – ${it.a}: ${it.ac}/${it.resp}\n`;
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  t += `CERTEZA: ${it.cac}/${it.cresp} · CHUTES CERTOS: ${it.hac}/${it.hresp}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens: it.resp ? [it] : [], erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

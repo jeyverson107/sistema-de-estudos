@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão – Penal Militar 6: imputabilidade penal</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>🔁 Revisão – Penal Militar 6: imputabilidade penal</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 18 min):</b> leia o <b>⚡ Em 1 minuto</b>, passe o olho no quadro e nas pegadinhas, tente responder os cartões <b>🧠</b> <u>antes</u> de tocar e faça as 12 questões. Errou? Volte ao quadro.<br><small>As respostas ficam salvas neste aparelho. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app. Base: CPM, arts. 48 a 52 e 70 (redação da Lei 14.688/2023); CF, art. 228.</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Direito Penal Militar";
+const ASSUNTO = "Imputabilidade penal";
+const NOME = "Caderno de revisão – Penal Militar, apostila 6";
+const FONTE = "CPM, arts. 48 a 52 e 70 (redação da Lei 14.688/2023); CF, art. 228";
+const MODULO = {"titulo": "Imputabilidade penal", "sub": "CPM, arts. 48 a 52 (+ embriaguez no art. 70)", "min": 18, "minuto": ["<b>Inimputável (art. 48):</b> no momento da ação ou omissão, por doença mental ou desenvolvimento mental incompleto ou retardado, <u>não entende OU não se determina</u> → isento de pena (pode ter medida de segurança). Critério <b>biopsicológico</b>.", "<b>Semi-imputável (par. único):</b> capacidade <u>consideravelmente diminuída</u> → continua imputável; pena <b>reduzida de 1/3 a 2/3</b> (texto da Lei 14.688/2023; o antigo dizia \"atenuada\"), ou substituída (art. 113).", "<b>Embriaguez (art. 49):</b> só a <u>fortuita ou de força maior</u> exclui (se completa) ou reduz 1/3 a 2/3 (se incompleta). Voluntária ou culposa não exclui (<i>actio libera in causa</i>). Preordenada agrava.", "<b>Agravante (art. 70, II, c):</b> para o <u>militar</u>, qualquer embriaguez não fortuita agrava; para o <u>civil</u>, só a <b>preordenada</b>.", "<b>Menor de 18 (art. 50):</b> inimputável, <u>sem exceção</u>, sujeito à legislação especial (ECA). Arts. 51 e 52 <b>revogados</b>. Critério puramente etário, na data da conduta."], "quadro": [["Imputável", "Entende e se determina plenamente → pena normal."], ["Semi-imputável", "Capacidade consideravelmente diminuída → pena reduzida 1/3 a 2/3 ou medida de segurança substitutiva (art. 113)."], ["Inimputável", "Sem capacidade de entender OU de se determinar → isento (medida de segurança)."], ["Embriaguez fortuita completa", "Exclui a imputabilidade (art. 49, caput)."], ["Embriaguez fortuita incompleta", "Pena reduzida de 1/3 a 2/3 (art. 49, par. único)."], ["Embriaguez patológica", "Tratada como doença mental (art. 48)."], ["Art. 202", "Embriagar-se em serviço ou apresentar-se embriagado para prestá-lo: é o próprio <b>crime</b>."], ["Violenta emoção", "Não exclui a imputabilidade; provocada por ato injusto da vítima, é atenuante (art. 72, III, c)."]], "pegadinhas": [["Inimputável é quem não entende E não se determina.", "Basta faltar uma das capacidades."], ["O semi-imputável é inimputável com pena reduzida.", "A imputabilidade \"não fica excluída\"."], ["A embriaguez voluntária completa exclui a imputabilidade.", "Só a fortuita ou de força maior completa exclui."], ["O menor de 16 anos com discernimento responde com pena reduzida.", "Regra revogada: menor de 18 é inimputável, sem exceção."], ["A idade é aferida na data do resultado.", "Na data da conduta (art. 5º)."]], "cartoes": [["Qual o critério do art. 48?", "Biopsicológico: causa mental + efeito (não entender ou não se determinar) no momento da conduta."], ["Para quem a embriaguez não preordenada agrava a pena?", "Só para o militar (art. 70, parágrafo único)."], ["O que diz hoje o art. 51?", "Nada: foi revogado pela Lei 14.688/2023 (equiparava militar menor a maior)."], ["Teoria que impede a defesa de quem bebeu porque quis?", "Actio libera in causa: a imputabilidade é verificada quando ele decidiu beber."]]};
+const QUESTOES = [{"enun": "Pelo art. 48 do CPM, é inimputável quem, no momento da ação ou omissão, em virtude de doença mental ou de desenvolvimento mental incompleto ou retardado,", "alt": ["não possui a capacidade de entender o caráter ilícito do fato E a de determinar-se de acordo com esse entendimento, cumulativamente.", "não possui a capacidade de entender o caráter ilícito do fato OU de determinar-se de acordo com esse entendimento.", "tem a capacidade de entendimento apenas diminuída.", "já tenha sido interditado civilmente.", "venha a desenvolver a doença após o fato."], "c": 1, "com": "Art. 48: basta faltar uma das capacidades (entender <b>ou</b> determinar-se). Capacidade só diminuída é semi-imputabilidade. O momento é o da conduta, não importa interdição civil ou doença posterior."}, {"enun": "Um Soldado, cuja capacidade de autodeterminação estava consideravelmente diminuída por deficiência mental no momento do fato, pratica crime militar. Pela redação atual do CPM,", "alt": ["é inimputável e isento de pena.", "não fica excluída a imputabilidade, e a pena pode ser reduzida de 1/3 a 2/3.", "a pena pode apenas ser atenuada, sem fração definida.", "a pena deve ser reduzida pela metade.", "deve ser absolvido e internado obrigatoriamente."], "c": 1, "com": "Art. 48, parágrafo único (Lei 14.688/2023): não fica excluída a imputabilidade, mas a pena pode ser reduzida de 1/3 a 2/3, sem prejuízo do art. 113 (substituição por internação ou tratamento). \"Atenuada\" era o texto antigo."}, {"enun": "Sem saber, um Cabo ingere bebida em que colocaram uma droga potente. Inteiramente incapaz de entender o que fazia, agride um colega. Pelo CPM, o Cabo", "alt": ["responde normalmente, pois a embriaguez não exclui a imputabilidade.", "não é imputável, por embriaguez completa proveniente de caso fortuito.", "tem a pena reduzida de 1/3 a 2/3.", "tem a pena agravada, por ser militar.", "responde por crime culposo."], "c": 1, "com": "Art. 49, caput: não é imputável quem, por embriaguez completa proveniente de caso fortuito ou força maior, era inteiramente incapaz de entender ou de se determinar. Se a incapacidade fosse só parcial, a pena poderia ser reduzida de 1/3 a 2/3 (par. único)."}, {"enun": "Um militar toma um remédio novo, prescrito pelo médico, que potencializa o efeito de um único copo de cerveja e o deixa parcialmente incapaz de se controlar. Nesse estado, comete crime. Pelo art. 49, parágrafo único,", "alt": ["é isento de pena.", "a pena pode ser reduzida de um a dois terços.", "responde normalmente, porque bebeu voluntariamente.", "a pena é agravada.", "aplica-se medida de segurança obrigatória."], "c": 1, "com": "Embriaguez acidental (fortuita) incompleta: não exclui, mas a pena pode ser reduzida de 1/3 a 2/3 (art. 49, parágrafo único). Só a fortuita completa isenta."}, {"enun": "Um Sargento bebe numa festa por vontade própria, fica completamente embriagado e agride um civil. Sobre a imputabilidade, é correto afirmar que", "alt": ["é inimputável, porque a embriaguez era completa.", "é semi-imputável, com redução de pena.", "continua imputável, pela teoria da actio libera in causa, pois se colocou voluntariamente nesse estado.", "é isento de pena se não pretendia agredir ninguém.", "só responde se a embriaguez for preordenada."], "c": 2, "com": "A embriaguez voluntária ou culposa, completa ou não, não exclui a imputabilidade: a imputabilidade é verificada no momento em que o agente, livre, decidiu beber (actio libera in causa)."}, {"enun": "Sobre a embriaguez como circunstância agravante no CPM (art. 70, II, c, e parágrafo único), assinale a correta.", "alt": ["Qualquer embriaguez agrava a pena, de militar ou de civil.", "Para o militar, a embriaguez não fortuita agrava; para o civil, só a preordenada agrava.", "A embriaguez nunca agrava a pena no CPM.", "Só a embriaguez fortuita agrava a pena.", "Para o civil, qualquer embriaguez não fortuita agrava; para o militar, só a preordenada."], "c": 1, "com": "Art. 70, II, c: agrava ter cometido o crime depois de embriagar-se, salvo embriaguez por caso fortuito, engano ou força maior. Parágrafo único: a letra c, <b>salvo a preordenada</b>, só agrava quando o crime é praticado por militar."}, {"enun": "Um militar bebe deliberadamente para \"criar coragem\" e agredir o desafeto, o que faz em seguida. A embriaguez, nesse caso,", "alt": ["exclui a imputabilidade, se completa.", "reduz a pena de 1/3 a 2/3.", "não exclui a imputabilidade e ainda agrava a pena (embriaguez preordenada).", "é irrelevante para a pena.", "transforma o crime em culposo."], "c": 2, "com": "Embriaguez preordenada: o agente bebe para cometer o crime. Não exclui a imputabilidade e agrava a pena (art. 70, II, c) – para militar ou civil."}, {"enun": "Um jovem de 17 anos, já convocado para o serviço militar, pula o muro de um quartel do Exército para buscar um documento. Pela redação atual do CPM e pela CF, ele", "alt": ["responde pelo CPM, porque o art. 51 o equipara a maior de 18.", "responde pelo CPM com pena reduzida de 1/3 até a metade.", "é penalmente inimputável e fica sujeito à legislação especial (ECA).", "responde pelo CPM se tiver discernimento.", "responde pelo Código Penal comum."], "c": 2, "com": "Art. 50 (Lei 14.688/2023) e CF, art. 228: o menor de 18 anos é penalmente inimputável, sujeito à legislação especial, sem exceção. O art. 51, que equiparava o convocado a maior, foi revogado."}, {"enun": "Um militar com transtorno mental controlado por remédios comete furto num dia em que estava plenamente estável. Meses depois, tem um surto grave. Quanto à imputabilidade pelo furto, ele", "alt": ["é inimputável, porque a doença existia.", "é imputável, porque vale o estado no momento da conduta.", "é semi-imputável, necessariamente.", "é inimputável a partir do surto, com efeito retroativo.", "não pode ser julgado nunca mais."], "c": 1, "com": "Art. 48: a capacidade é aferida \"no momento da ação ou da omissão\". Estando estável no furto, ele é imputável. O surto posterior pode afetar o processo ou a execução, mas não torna o fato inimputável."}, {"enun": "Um Soldado se apresenta embriagado para assumir o serviço de sentinela. Sobre a conduta, no CPM,", "alt": ["é mera transgressão disciplinar, sem relevância penal.", "pode configurar o próprio crime do art. 202 (embriaguez em serviço).", "é sempre causa de inimputabilidade.", "só é crime se ele causar dano.", "é crime culposo."], "c": 1, "com": "Para o militar, a embriaguez pode ser o próprio crime: embriagar-se em serviço ou apresentar-se embriagado para prestá-lo (art. 202)."}, {"enun": "Um Cabo, tomado de violenta emoção, logo após ser humilhado injustamente pelo colega diante da tropa, agride-o. A violenta emoção, no CPM,", "alt": ["exclui a imputabilidade.", "torna o agente semi-imputável.", "não exclui a imputabilidade; provocada por ato injusto da vítima, pode atenuar a pena.", "exclui a ilicitude, como legítima defesa da honra.", "agrava a pena, por ser militar."], "c": 2, "com": "Emoção e paixão não excluem a imputabilidade. O CPM prevê como atenuante ter o agente cometido o crime sob influência de violenta emoção provocada por ato injusto da vítima (art. 72, III, c)."}, {"enun": "Analise as afirmativas sobre os arts. 50 a 52 do CPM, após a Lei 14.688/2023.<br>I. O menor de 18 anos é penalmente inimputável, sujeito à legislação especial.<br>II. O menor de 18 anos com 16 anos completos e suficiente desenvolvimento psíquico responde com pena diminuída.<br>III. Os arts. 51 e 52 foram revogados.<br>IV. A idade do agente é verificada na data da conduta.<br>Está correto o que se afirma em", "alt": ["I e II, apenas.", "I, III e IV, apenas.", "II e III, apenas.", "I e IV, apenas.", "I, II, III e IV."], "c": 1, "fixa": true, "com": "I – certa (art. 50). II – errada: era o texto antigo, superado pela Lei 14.688/2023 (e já incompatível com a CF, art. 228). III – certa. IV – certa: teoria da atividade (art. 5º)."}];
+</script>
+<script>
+(function(){
+const LS = "rev_Revisao_Penal_Militar_06";
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+function montar(){
+  const conteudo = $("#conteudo"); const m = MODULO;
+  const sec = el("section","mod"); sec.id = "m1";
+  sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+  sec.appendChild(el("div","sub", m.sub));
+  sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+  sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+  sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+  const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+  m.cartoes.forEach((c,k)=>{
+    const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+    const chave = "c_"+k; if (st.vistos[chave]) card.classList.add("aberto");
+    card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+    cart.appendChild(card);
+  });
+  sec.appendChild(cart);
+  sec.appendChild(el("h3","qt", `✍️ Questões (${QUESTOES.length})`));
+  QUESTOES.forEach((q,k)=>sec.appendChild(blocoQuestao(q, k+1)));
+  const res = el("div","caixa resultado"); res.id = "resultado"; sec.appendChild(res);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function atualizarPlacar(){
+  let resp = 0, ac = 0, cr = 0, ca = 0, hr = 0, ha = 0;
+  QUESTOES.forEach(q=>{ if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c; resp++; if (ok) ac++;
+    if (st.chute[q.id]) { hr++; if (ok) ha++; } else { cr++; if (ok) ca++; } });
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Releia o quadro e as pegadinhas acima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar({m:MATERIA, a:ASSUNTO, ac, resp, cac:ca, cresp:cr, hac:ha, hresp:hr}, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n• ${it.m} – ${it.a}: ${it.ac}/${it.resp}\n`;
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  t += `CERTEZA: ${it.cac}/${it.cresp} · CHUTES CERTOS: ${it.hac}/${it.hresp}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens: it.resp ? [it] : [], erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão – Administrativo 1: Estado, governo, administração, fontes e princípios</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>🔁 Revisão – Administrativo 1: Estado, governo, administração, fontes e princípios</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 20 min):</b> leia o <b>⚡ Em 1 minuto</b>, passe o olho no quadro e nas pegadinhas, tente responder os cartões <b>🧠</b> <u>antes</u> de tocar e faça as 12 questões. Errou? Volte ao quadro.<br><small>As respostas ficam salvas neste aparelho. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app. Base: CF, arts. 2º, 18, 37 e 103-A; Lei 9.784/1999, arts. 2º, 53 e 54; Súmulas 473 e SV 13 do STF; doutrina (Hely Lopes Meirelles e Di Pietro).</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Direito Administrativo";
+const ASSUNTO = "Princípios da administração";
+const NOME = "Caderno de revisão – Administrativo, apostila 1";
+const FONTE = "CF, arts. 2º, 18, 37 e 103-A; Lei 9.784/1999, arts. 2º, 53 e 54; Súmulas 473 e SV 13 do STF; doutrina (Hely Lopes Meirelles e Di Pietro)";
+const MODULO = {"titulo": "Estado, governo, administração, fontes e princípios", "sub": "Edital, itens 1 e 2 de Direito Administrativo", "min": 20, "minuto": ["<b>Estado:</b> povo, território e governo soberano; Poderes independentes e harmônicos (CF, art. 2º), com funções típicas e atípicas. <b>Governo</b> = atividade política (fixa diretrizes); <b>Administração</b> = atividade neutra, executa.", "<b>Administração em sentido subjetivo/formal/orgânico</b> = quem (órgãos e entidades); <b>objetivo/material/funcional</b> = o quê (fomento, polícia administrativa, serviço público, intervenção).", "<b>Fontes:</b> lei (primária); doutrina, jurisprudência e costumes (secundárias). A <b>súmula vinculante</b> obriga a administração direta e indireta (CF, 103-A). O Direito Administrativo <u>não é codificado</u>.", "<b>LIMPE (art. 37):</b> legalidade (só o que a lei permite), impessoalidade (fim público, sem promoção pessoal – § 1º), moralidade (autônoma), publicidade (há sigilo), eficiência (EC 19/1998). Pedras de toque: <u>supremacia</u> e <u>indisponibilidade</u> do interesse público.", "<b>Autotutela:</b> anular atos ilegais e revogar inconvenientes (Súm. 473 \"pode\"; Lei 9.784, art. 53 \"deve\"); Judiciário só anula. <b>Art. 54:</b> decadência de 5 anos da prática do ato (ou do 1º pagamento), salvo má-fé."], "quadro": [["Legalidade", "Psicotécnico só se previsto em lei (SV 44)."], ["Impessoalidade", "Placa de obra sem nome, símbolo ou imagem da autoridade (art. 37, § 1º); teoria do órgão."], ["Moralidade", "Nepotismo vedado (SV 13: até o 3º grau, inclusive, em todos os Poderes)."], ["Publicidade", "Remuneração nominal no portal (Tema 483); sigilo do art. 5º, XXXIII e LX."], ["Eficiência", "EC 19/1998; não autoriza afastar a legalidade."], ["Razoabilidade/proporcionalidade", "Implícitas na CF, expressas na Lei 9.784 (art. 2º); adequação, necessidade, proporcionalidade em sentido estrito."], ["Segurança jurídica", "Expressa no caput do art. 2º da Lei 9.784; vedada aplicação retroativa de nova interpretação (XIII)."], ["Lei 9.784, art. 2º (caput)", "Legalidade, finalidade, motivação, razoabilidade, proporcionalidade, moralidade, ampla defesa, contraditório, segurança jurídica, interesse público e eficiência (não traz impessoalidade nem publicidade)."]], "pegadinhas": [["A Administração pode tudo o que a lei não proíbe.", "Isso vale para o particular; a Administração só faz o que a lei permite."], ["A vedação de promoção pessoal decorre da publicidade.", "Decorre da impessoalidade (art. 37, § 1º)."], ["O Judiciário pode revogar atos do Executivo.", "Só anula; revogar é da própria Administração."], ["O prazo do art. 54 conta da descoberta do vício.", "Da prática do ato ou do 1º pagamento."], ["A súmula vinculante não obriga a administração indireta.", "Obriga a direta e a indireta (art. 103-A)."]], "cartoes": [["Sentido subjetivo × objetivo?", "Subjetivo: quem exerce (órgãos e entidades). Objetivo: a atividade exercida."], ["Princípios que NÃO estão no caput do art. 2º da Lei 9.784?", "Impessoalidade e publicidade."], ["SV 13 vai até que grau?", "Até o 3º grau, inclusive (cunhado sim; primo, 4º grau, não)."], ["Prerrogativas × sujeições vêm de quais princípios?", "Supremacia (prerrogativas) e indisponibilidade (sujeições) do interesse público."]]};
+const QUESTOES = [{"a": "Estado, governo e administração; fontes", "enun": "São elementos constitutivos do Estado, segundo a doutrina clássica,", "alt": ["Poder Executivo, Poder Legislativo e Poder Judiciário.", "povo, território e governo soberano.", "União, Estados e Municípios.", "Constituição, leis e regulamentos.", "Administração direta e indireta."], "c": 1, "com": "Povo (elemento humano), território (físico) e governo soberano (político). Os Poderes são a organização das funções do Estado; União, Estados e Municípios são entes federativos."}, {"a": "Estado, governo e administração; fontes", "enun": "Quando a Assembleia Legislativa de PE realiza licitação para comprar computadores, exerce função", "alt": ["típica legislativa.", "atípica administrativa.", "típica fiscalizatória.", "atípica jurisdicional.", "política de governo."], "c": 1, "com": "O Legislativo tem como típicas legislar e fiscalizar; administrar (licitar, contratar, gerir pessoal) é função atípica."}, {"a": "Estado, governo e administração; fontes", "enun": "Sobre a distinção entre governo e administração, assinale a correta.", "alt": ["Governo e administração são sinônimos.", "Governo é atividade política e discricionária, que fixa diretrizes; administração é atividade neutra, normalmente vinculada à lei, que executa.", "A administração fixa as políticas públicas, e o governo as executa.", "Governo é exercido só pelo Judiciário.", "A administração tem responsabilidade política; o governo, só técnica."], "c": 1, "com": "Doutrina (Hely Lopes Meirelles): governo comanda com responsabilidade constitucional e política; administração executa, de forma neutra e hierarquizada, com responsabilidade técnica e legal."}, {"a": "Estado, governo e administração; fontes", "enun": "Uma vistoria do CBMPE que interdita um estabelecimento sem condições de segurança, vista como <b>atividade</b> exercida, corresponde à Administração Pública em sentido", "alt": ["subjetivo, como serviço público.", "objetivo (material), como polícia administrativa.", "formal, como órgão.", "orgânico, como fomento.", "político, como governo."], "c": 1, "com": "Sentido objetivo/material/funcional = a atividade. Limitar a liberdade e a propriedade em favor do interesse público (interdição) é polícia administrativa. Sentido subjetivo seria o próprio CBMPE como órgão."}, {"a": "Estado, governo e administração; fontes", "enun": "Sobre as fontes do Direito Administrativo, assinale a correta.", "alt": ["A doutrina é fonte primária.", "A lei é a fonte primária; doutrina, jurisprudência e costumes são fontes secundárias, e a súmula vinculante obriga a administração direta e indireta.", "O Direito Administrativo brasileiro é codificado em um único código.", "O costume contra a lei pode criar obrigação para a Administração.", "A súmula vinculante só obriga o Poder Judiciário."], "c": 1, "com": "Lei = fonte primária. Súmula vinculante: efeito vinculante para os demais órgãos do Judiciário e a administração pública direta e indireta (CF, art. 103-A). Não há código único; costume contra legem não vale."}, {"enun": "Um decreto do Governador cria, sem lei, uma taxa para emissão de certidão do CBMPE. À luz do princípio da legalidade,", "alt": ["o decreto é válido, porque a Administração pode tudo o que a lei não proíbe.", "o decreto é inválido, porque a Administração só pode agir quando a lei autoriza, e tributo exige lei.", "o decreto é válido por força da eficiência.", "o decreto é válido se publicado no Diário Oficial.", "o decreto só é inválido se causar prejuízo."], "c": 1, "com": "Legalidade administrativa: a Administração só faz o que a lei permite (legalidade estrita). Criar tributo exige lei (CF, art. 150, I). \"Tudo o que a lei não proíbe\" é a liberdade do particular."}, {"enun": "Um secretário municipal manda pintar em todas as viaturas da Defesa Civil a frase \"Gestão Fulano – trabalho de verdade\". A conduta ofende, diretamente, o princípio da", "alt": ["publicidade.", "impessoalidade, que veda nomes, símbolos ou imagens que caracterizem promoção pessoal (art. 37, § 1º).", "eficiência.", "supremacia do interesse público.", "continuidade do serviço público."], "c": 1, "com": "CF, art. 37, § 1º: a publicidade deve ter caráter educativo, informativo ou de orientação social, sem nomes, símbolos ou imagens de promoção pessoal. A vedação decorre da impessoalidade."}, {"enun": "O prefeito nomeia o primo (parente colateral de 4º grau) para cargo em comissão de chefe de gabinete. À luz da Súmula Vinculante 13,", "alt": ["há nepotismo, porque a súmula alcança até o 4º grau.", "a súmula não alcança o primo, porque vai até o 3º grau, inclusive.", "há nepotismo, porque a súmula alcança qualquer parente.", "há nepotismo, porque a súmula só se aplica a cargos políticos.", "a súmula não se aplica a municípios."], "c": 1, "com": "SV 13: parente em linha reta, colateral ou por afinidade até o 3º grau, inclusive, em qualquer dos Poderes da União, Estados, DF e Municípios. Primo é 4º grau. (Cargos de natureza política são analisados caso a caso pelo STF.)"}, {"enun": "Sobre o princípio da eficiência, é correto afirmar que", "alt": ["integra o texto original da CF de 1988.", "foi incluído no art. 37 pela EC 19/1998 e não autoriza a Administração a afastar a legalidade.", "tem como única vertente a atuação do agente.", "prevalece sobre os demais princípios.", "só se aplica às empresas privadas."], "c": 1, "com": "Eficiência entrou pela EC 19/1998; tem duas vertentes (atuação do agente e organização da Administração); não se sobrepõe aos demais princípios."}, {"enun": "Um militar recebe, de boa-fé, desde março de 2019, gratificação concedida por erro da Administração. Em 2025 a Administração descobre o erro e quer anular o ato. Pela Lei 9.784/1999,", "alt": ["pode anular, porque o prazo conta da descoberta do erro.", "decaiu o direito de anular, porque se passaram mais de 5 anos do primeiro pagamento, sem má-fé.", "deve anular e cobrar todo o valor recebido.", "só o Judiciário pode anular.", "pode revogar o ato, com efeitos retroativos."], "c": 1, "com": "Art. 54: o direito de anular atos com efeitos favoráveis decai em 5 anos da prática do ato; com efeitos patrimoniais contínuos, conta-se do 1º pagamento (§ 1º); má-fé comprovada afasta a decadência."}, {"enun": "Sobre anulação e revogação de atos administrativos, assinale a correta.", "alt": ["O Judiciário pode revogar atos do Executivo por conveniência.", "A Administração anula atos ilegais e revoga atos legais por conveniência ou oportunidade; o Judiciário só anula.", "A revogação produz efeitos retroativos.", "Atos vinculados podem ser revogados livremente.", "A anulação só pode ser feita pelo Judiciário."], "c": 1, "com": "Súmula 473 e Lei 9.784, art. 53 (autotutela): anula por ilegalidade (efeito ex tunc), revoga por conveniência (ex nunc), respeitados direitos adquiridos. O Judiciário, no controle, só anula."}, {"enun": "Analise as afirmativas sobre os princípios.<br>I. A supremacia do interesse público fundamenta prerrogativas, como a requisição administrativa em iminente perigo público.<br>II. A indisponibilidade do interesse público fundamenta sujeições, como o dever de licitar e de fazer concurso.<br>III. A razoabilidade e a proporcionalidade estão expressas no caput do art. 2º da Lei 9.784.<br>IV. A publicidade dos atos administrativos é absoluta, sem exceções.<br>Está correto o que se afirma em", "alt": ["I, II, III e IV.", "I, II e III, apenas.", "I e IV, apenas.", "III e IV, apenas.", "II e IV, apenas."], "c": 1, "fixa": true, "com": "I – certa (CF, art. 5º, XXV). II – certa. III – certa (implícitas na CF, expressas na Lei 9.784). IV – errada: há sigilo (art. 5º, XXXIII e LX)."}];
+</script>
+<script>
+(function(){
+const LS = "rev_Revisao_Administrativo_01";
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+function montar(){
+  const conteudo = $("#conteudo"); const m = MODULO;
+  const sec = el("section","mod"); sec.id = "m1";
+  sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+  sec.appendChild(el("div","sub", m.sub));
+  sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+  sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+  sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+  const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+  m.cartoes.forEach((c,k)=>{
+    const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+    const chave = "c_"+k; if (st.vistos[chave]) card.classList.add("aberto");
+    card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+    cart.appendChild(card);
+  });
+  sec.appendChild(cart);
+  sec.appendChild(el("h3","qt", `✍️ Questões (${QUESTOES.length})`));
+  QUESTOES.forEach((q,k)=>sec.appendChild(blocoQuestao(q, k+1)));
+  const res = el("div","caixa resultado"); res.id = "resultado"; sec.appendChild(res);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function contagem(){
+  const por = {}, ordem = [];
+  QUESTOES.forEach(q=>{ const k = q.a || ASSUNTO; if (!por[k]) { por[k] = {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0}; ordem.push(k); }
+    if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c, p = por[k]; p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; } });
+  return ordem.map(k=>por[k]);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Releia o quadro e as pegadinhas acima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it.filter(i=>i.resp>0), min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(itens, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  itens.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  const cr = itens.reduce((s,i)=>s+i.cresp,0), ca = itens.reduce((s,i)=>s+i.cac,0), hr = itens.reduce((s,i)=>s+i.hresp,0), ha = itens.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:q.a||ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens, erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

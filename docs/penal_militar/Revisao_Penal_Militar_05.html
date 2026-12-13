@@ -119,10 +119,16 @@ function montar(){
   conteudo.appendChild(sec);
   atualizarPlacar();
 }
+function contagem(){
+  const por = {}, ordem = [];
+  QUESTOES.forEach(q=>{ const k = q.a || ASSUNTO; if (!por[k]) { por[k] = {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0}; ordem.push(k); }
+    if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c, p = por[k]; p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; } });
+  return ordem.map(k=>por[k]);
+}
 function atualizarPlacar(){
-  let resp = 0, ac = 0, cr = 0, ca = 0, hr = 0, ha = 0;
-  QUESTOES.forEach(q=>{ if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c; resp++; if (ok) ac++;
-    if (st.chute[q.id]) { hr++; if (ok) ha++; } else { cr++; if (ok) ca++; } });
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
   $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
   const r = $("#resultado"); if (!r) return;
   const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
@@ -131,18 +137,20 @@ function atualizarPlacar(){
   if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Releia o quadro e as pegadinhas acima.</p>`;
   h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
   r.innerHTML = h;
-  $("#copiar").onclick = ()=>copiar({m:MATERIA, a:ASSUNTO, ac, resp, cac:ca, cresp:cr, hac:ha, hresp:hr}, min, errs);
+  $("#copiar").onclick = ()=>copiar(it.filter(i=>i.resp>0), min, errs);
   $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
 }
 let pedido = 0;
 function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
-function copiar(it, min, errs){
+function copiar(itens, min, errs){
   const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
-  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n• ${it.m} – ${it.a}: ${it.ac}/${it.resp}\n`;
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  itens.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
   t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
-  t += `CERTEZA: ${it.cac}/${it.cresp} · CHUTES CERTOS: ${it.hac}/${it.hresp}\n`;
-  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
-  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens: it.resp ? [it] : [], erros};
+  const cr = itens.reduce((s,i)=>s+i.cresp,0), ca = itens.reduce((s,i)=>s+i.cac,0), hr = itens.reduce((s,i)=>s+i.hresp,0), ha = itens.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:q.a||ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens, erros};
   t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
   const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);

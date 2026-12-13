@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão – Administrativo 4: administração indireta</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>🔁 Revisão – Administrativo 4: administração indireta</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 18 min):</b> leia o <b>⚡ Em 1 minuto</b>, passe o olho no quadro e nas pegadinhas, tente responder os cartões <b>🧠</b> <u>antes</u> de tocar e faça as 12 questões. Errou? Volte ao quadro.<br><small>As respostas ficam salvas neste aparelho. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app. Base: CF, arts. 37, XIX e XX, 150, § 2º, 173; DL 200/1967, art. 5º; Leis 13.303/2016, 13.848/2019, 9.986/2000, 11.107/2005; jurisprudência do STF.</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Direito Administrativo";
+const ASSUNTO = "Administração indireta";
+const NOME = "Caderno de revisão – Administrativo, apostila 4";
+const FONTE = "CF, arts. 37, XIX e XX, 150, § 2º, 173; DL 200/1967, art. 5º; Leis 13.303/2016, 13.848/2019, 9.986/2000, 11.107/2005; jurisprudência do STF";
+const MODULO = {"titulo": "Administração indireta", "sub": "Autarquias, fundações, empresas públicas e sociedades de economia mista", "min": 18, "minuto": ["<b>CF, art. 37, XIX:</b> lei específica <u>cria</u> a autarquia; lei específica <u>autoriza</u> fundação, empresa pública e SEM (que nascem com o registro). <b>XX:</b> subsidiária depende de autorização legislativa (basta a genérica na lei da matriz – STF).", "<b>Autarquia:</b> direito público, atividade típica de Estado, bens públicos, estatutários, imunidade recíproca, precatório, poder de polícia, responsabilidade objetiva; <u>tutela</u>, não hierarquia.", "<b>EP × SEM:</b> EP – capital 100% público, qualquer forma societária, foro federal (se federal); SEM – capital misto com maioria votante do ente, <u>só S.A.</u>, SEM federal na <u>Justiça Estadual</u> (Súm. 556). Ambas: CLT com concurso, sem falência.", "<b>Regimes especiais:</b> agência reguladora – sem tutela, dirigentes com mandato de <u>5 anos</u>, não coincidentes, vedada recondução; agência executiva – <u>qualificação por decreto</u> + contrato de gestão; conselhos profissionais são autarquias (OAB não integra a indireta).", "<b>STF:</b> estatal prestadora de serviço público não concorrencial (Correios) – imunidade, impenhorabilidade, precatório; vender a matriz exige lei e licitação; vender subsidiária dispensa ambas (ADI 5624); Assembleia aprovar dirigentes só vale para autarquias e fundações."], "quadro": [["DL 200, art. 5º, I", "Autarquia: serviço autônomo, criado por lei, com personalidade, patrimônio e receita próprios, para atividades típicas."], ["Fundação pública", "Patrimônio personalizado; de direito público (autárquica, criada por lei) ou privado (lei autoriza + registro); LC define áreas."], ["Art. 173", "Estatais exploradoras de atividade econômica: regime das empresas privadas, sem privilégios fiscais exclusivos."], ["Teto remuneratório", "Só para estatais que recebem recursos do ente para pessoal ou custeio (art. 37, § 9º)."], ["Dispensa de empregado", "Exige motivação, mas não justa causa nem processo (STF, RE 688.267)."], ["Associação pública", "Consórcio de direito público: integra a indireta de todos os consorciados."], ["Lei 13.303/2016", "Lei das Estatais: governança, licitações próprias, requisitos e vedações para dirigentes (ADI 7.331)."]], "pegadinhas": [["A lei cria a empresa pública.", "A lei autoriza; só a autarquia é criada por lei."], ["A SEM pode ser Ltda.", "Sempre S.A."], ["Agência reguladora está sujeita à tutela ministerial.", "Caracteriza-se pela ausência de tutela."], ["Agência executiva é criada por lei específica.", "É qualificação por decreto + contrato de gestão."], ["SEM federal é julgada na Justiça Federal.", "Justiça Estadual (Súm. 556), salvo intervenção da União."]], "cartoes": [["Qual entidade a lei cria?", "Só a autarquia (e a fundação de direito público, espécie de autarquia)."], ["Mandato do dirigente de agência reguladora?", "5 anos, não coincidentes, vedada a recondução."], ["Estatal pode falir?", "Não (Lei 11.101/2005, art. 2º, I)."], ["A OAB integra a administração indireta?", "Não (ADI 3026)."]]};
+const QUESTOES = [{"enun": "Pela CF, art. 37, XIX, somente por lei específica poderá ser", "alt": ["criada empresa pública.", "criada autarquia e autorizada a instituição de empresa pública, sociedade de economia mista e fundação.", "criada sociedade de economia mista.", "criada subsidiária, sem outra exigência.", "autorizada a criação de órgão público."], "c": 1, "com": "Autarquia: lei cria. EP, SEM e fundação: lei autoriza (nascem com o registro dos atos constitutivos). Lei complementar define as áreas de atuação das fundações."}, {"enun": "Um instituto estadual, criado por lei, concede licenças ambientais, fiscaliza e aplica multas, com personalidade de direito público. Trata-se de", "alt": ["empresa pública.", "autarquia.", "sociedade de economia mista.", "órgão da administração direta.", "organização social."], "c": 1, "com": "Atividade típica de Estado, com poder de polícia, criada por lei, com personalidade de direito público: autarquia (DL 200, art. 5º, I)."}, {"enun": "Uma companhia estadual de saneamento, organizada como sociedade anônima, com ações negociadas em bolsa e controle acionário do Estado, é", "alt": ["empresa pública.", "sociedade de economia mista.", "autarquia.", "fundação pública.", "agência reguladora."], "c": 1, "com": "SEM: capital misto (maioria votante com o ente) e forma obrigatória de S.A. A EP tem capital 100% público e admite qualquer forma."}, {"enun": "Uma empresa estadual de processamento de dados, com capital integralmente do Estado, foi constituída como sociedade limitada. Ela é", "alt": ["sociedade de economia mista, irregular por não ser S.A.", "empresa pública, que admite qualquer forma societária.", "autarquia.", "fundação de direito privado.", "órgão público."], "c": 1, "com": "Empresa pública: capital 100% público, qualquer forma admitida em direito. A SEM é que só pode ser S.A."}, {"enun": "Uma sociedade de economia mista federal é ré em ação de indenização, sem intervenção da União. A competência é da", "alt": ["Justiça Federal.", "Justiça Estadual (Súmula 556/STF).", "Justiça do Trabalho.", "Justiça Militar da União.", "Justiça Eleitoral."], "c": 1, "com": "Súmula 556/STF: SEM → Justiça comum estadual; Súmula 517: só vai à Federal se a União intervier. EP federal → Justiça Federal (CF, art. 109, I)."}, {"enun": "Sobre as autarquias, assinale a correta.", "alt": ["Têm personalidade de direito privado.", "Gozam de imunidade tributária recíproca quanto ao patrimônio, renda e serviços ligados às suas finalidades, e seus bens são públicos.", "Estão hierarquicamente subordinadas ao ente que as criou.", "Seus servidores são celetistas obrigatoriamente.", "Não podem exercer poder de polícia."], "c": 1, "com": "Autarquias: direito público; prerrogativas da Fazenda (CF, art. 150, § 2º; bens impenhoráveis; precatório); tutela, não hierarquia; podem exercer poder de polícia."}, {"enun": "Sobre as agências reguladoras (Lei 13.848/2019 e Lei 9.986/2000), é correto afirmar que", "alt": ["estão sujeitas à tutela e à subordinação hierárquica do ministério.", "caracterizam-se pela ausência de tutela ou de subordinação hierárquica, e seus dirigentes têm mandato de 5 anos, não coincidentes, vedada a recondução.", "seus dirigentes têm mandato de 4 anos, com uma recondução.", "são empresas públicas de regime especial.", "só podem existir na esfera federal."], "c": 1, "com": "Natureza especial: ausência de tutela ou subordinação, autonomia funcional, decisória, administrativa e financeira; mandato de 5 anos; podem existir agências estaduais e municipais."}, {"enun": "Uma autarquia federal celebra contrato de gestão com o ministério supervisor e, por ter plano estratégico, recebe por decreto uma qualificação especial. Trata-se de", "alt": ["agência reguladora, nova entidade criada por lei.", "agência executiva, que é qualificação dada por decreto, e não nova entidade.", "empresa pública.", "organização social.", "consórcio público."], "c": 1, "com": "Agência executiva (Lei 9.649/1998, art. 51): qualificação por decreto de autarquia ou fundação com plano estratégico e contrato de gestão."}, {"enun": "Os Correios, empresa pública prestadora de serviço postal em regime não concorrencial, segundo a jurisprudência do STF,", "alt": ["sujeitam-se à falência e não gozam de imunidade.", "gozam de imunidade tributária recíproca, têm bens impenhoráveis e pagam débitos judiciais por precatório.", "são autarquia de regime especial.", "não precisam fazer concurso.", "respondem só subjetivamente pelos danos."], "c": 1, "com": "Estatais prestadoras de serviço público não concorrencial: o STF estende prerrogativas da Fazenda (imunidade, impenhorabilidade, precatório) e a responsabilidade é objetiva (art. 37, § 6º)."}, {"enun": "Pelo entendimento do STF na ADI 5624, a alienação do controle acionário de subsidiárias e controladas de uma estatal", "alt": ["exige lei específica e licitação.", "dispensa autorização legislativa e licitação, desde que observado procedimento competitivo que respeite os princípios do art. 37.", "é proibida.", "exige aprovação do TCU.", "exige plebiscito."], "c": 1, "com": "ADI 5624: vender a matriz exige autorização legislativa e licitação; vender subsidiárias e controladas dispensa ambas, com procedimento competitivo e princípios do art. 37."}, {"enun": "Uma lei estadual exige aprovação prévia da Assembleia Legislativa para a nomeação dos dirigentes de todas as entidades da administração indireta. Segundo o STF, a exigência é", "alt": ["constitucional para todas as entidades.", "constitucional para autarquias e fundações, mas inconstitucional para empresas públicas e sociedades de economia mista.", "inconstitucional para todas.", "constitucional só para as empresas estatais.", "constitucional só se houver lei complementar."], "c": 1, "com": "Jurisprudência do STF: a aprovação legislativa de dirigentes é válida para autarquias e fundações, mas não para EP e SEM (regime das empresas privadas, art. 173)."}, {"enun": "Analise as afirmativas.<br>I. A criação de subsidiária pode ser autorizada de forma genérica na lei que criou a matriz.<br>II. As empresas estatais não se submetem à falência.<br>III. A OAB integra a administração indireta como autarquia.<br>IV. A dispensa do empregado concursado de estatal exige motivação, mas não justa causa.<br>Está correto o que se afirma em", "alt": ["I e III, apenas.", "I, II e IV, apenas.", "I, II, III e IV.", "II e III, apenas.", "III e IV, apenas."], "c": 1, "fixa": true, "com": "I – certa (ADI 1649). II – certa (Lei 11.101, art. 2º, I). III – errada: a OAB não integra a indireta (ADI 3026). IV – certa (RE 688.267)."}];
+</script>
+<script>
+(function(){
+const LS = "rev_Revisao_Administrativo_04";
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+function montar(){
+  const conteudo = $("#conteudo"); const m = MODULO;
+  const sec = el("section","mod"); sec.id = "m1";
+  sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+  sec.appendChild(el("div","sub", m.sub));
+  sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+  sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+  sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+  const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+  m.cartoes.forEach((c,k)=>{
+    const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+    const chave = "c_"+k; if (st.vistos[chave]) card.classList.add("aberto");
+    card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+    cart.appendChild(card);
+  });
+  sec.appendChild(cart);
+  sec.appendChild(el("h3","qt", `✍️ Questões (${QUESTOES.length})`));
+  QUESTOES.forEach((q,k)=>sec.appendChild(blocoQuestao(q, k+1)));
+  const res = el("div","caixa resultado"); res.id = "resultado"; sec.appendChild(res);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function contagem(){
+  const por = {}, ordem = [];
+  QUESTOES.forEach(q=>{ const k = q.a || ASSUNTO; if (!por[k]) { por[k] = {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0}; ordem.push(k); }
+    if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c, p = por[k]; p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; } });
+  return ordem.map(k=>por[k]);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Releia o quadro e as pegadinhas acima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it.filter(i=>i.resp>0), min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(itens, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  itens.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  const cr = itens.reduce((s,i)=>s+i.cresp,0), ca = itens.reduce((s,i)=>s+i.cac,0), hr = itens.reduce((s,i)=>s+i.hresp,0), ha = itens.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:q.a||ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens, erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

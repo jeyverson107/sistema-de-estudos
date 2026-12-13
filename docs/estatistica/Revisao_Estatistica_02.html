@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão – Estatística 2: média, mediana e moda</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>🔁 Revisão – Estatística 2: média, mediana e moda</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 22 min):</b> leia o <b>⚡ Em 1 minuto</b>, passe o olho no quadro e nas pegadinhas, tente responder os cartões <b>🧠</b> <u>antes</u> de tocar e faça as 12 questões. Errou? Volte ao quadro.<br><small>As respostas ficam salvas neste aparelho. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app. Base: Edital CBMPE 2026, Estatística, item 4 (medidas de centralidade e de posição).</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Estatística";
+const ASSUNTO = "média, moda, mediana";
+const NOME = "Caderno de revisão – Estatística, apostila 2";
+const FONTE = "Edital CBMPE 2026, Estatística, item 4 (medidas de centralidade e de posição)";
+const MODULO = {"titulo": "Média, mediana e moda", "sub": "Dados soltos, em tabela e em classes; assimetria; transformações", "min": 22, "minuto": ["<b>Média</b> = soma ÷ quantidade. <u>Truque do total</u>: soma = n × x̄ (entrou ou saiu alguém, recalcule a soma). Ponderada: Σ(x·p) ÷ <u>Σp</u>. Grupos: (n₁x̄₁ + n₂x̄₂) ÷ (n₁ + n₂), fica mais perto do grupo maior. Σ(xᵢ − x̄) = 0.", "<b>Mediana:</b> primeiro o <u>rol</u>. n ímpar: posição (n + 1)/2; n par: média das posições n/2 e n/2 + 1. Divide 50%/50%; é Q2. Resistente a extremos (a média não é).", "<b>Moda:</b> o <u>valor</u> mais frequente (não a frequência). Pode ser amodal, bimodal, multimodal. Única que serve para qualitativa nominal. Em classes: classe modal; moda bruta = ponto médio.", "<b>Em classes:</b> use o ponto médio PM = (li + ls)/2 e x̄ = Σ(PM·f)/Σf (aproximada). <b>Pearson:</b> Mo ≈ 3·Md − 2·x̄.", "<b>Assimetria</b> (nome pelo lado da <u>cauda</u>): simétrica x̄ = Md = Mo; à direita (positiva) Mo &lt; Md &lt; x̄; à esquerda (negativa) x̄ &lt; Md &lt; Mo. <b>Transformação</b> k·x + c: média, mediana e moda viram k·(medida) + c."], "quadro": [["Nominal", "Só moda."], ["Ordinal", "Mediana e moda."], ["Quantitativa", "Média, mediana e moda."], ["Mediana em tabela", "Use a frequência acumulada para achar a posição central."], ["Salários, tempos de espera", "Retrato clássico de assimetria à direita."], ["Separatrizes", "Mediana = Q2 = 5º decil = 50º percentil."]], "pegadinhas": [["Mediana é o termo do meio da lista como foi dada.", "Só depois do rol."], ["A moda é a maior frequência da tabela.", "É o valor com a maior frequência."], ["Média ponderada divide pela quantidade de valores.", "Divide pela soma dos pesos."], ["Assimetria à direita: média &lt; mediana &lt; moda.", "Moda &lt; mediana &lt; média."], ["Todo conjunto tem moda.", "Pode ser amodal."]], "cartoes": [["9 viaturas com média 12 min; a 10ª leva 22 min. Nova média?", "(108 + 22)/10 = 13 min."], ["Média de grupos 20 × 30 anos e 30 × 25 anos?", "1.350/50 = 27 anos."], ["Mnemônico das três?", "Média = vaquinha; mediana = canteiro do meio; moda = passarela."], ["Somar 5 a todos os dados muda a média?", "Sim, soma 5 (e a mediana e a moda também)."]]};
+const QUESTOES = [{"enun": "Num curso, um aluno tem média 6,8 em 9 provas. Que nota ele precisa tirar na 10ª prova para que a média das 10 seja 7,0?", "alt": ["8,8.", "7,2.", "7,0.", "9,0.", "8,0."], "c": 0, "com": "Truque do total: soma atual = 9 × 6,8 = 61,2. Soma necessária = 10 × 7,0 = 70. Nota = 70 − 61,2 = 8,8. \"7,2\" vem de (6,8 + x)/2 = 7 (dá ao 10º valor o mesmo peso das 9 provas)."}, {"enun": "No TAF de um curso, a nota final é a média ponderada de corrida (peso 3), barra (peso 2) e natação (peso 5). Um candidato tirou 8 na corrida, 6 na barra e 7 na natação. Sua nota final é", "alt": ["7,1.", "7,0.", "23,7.", "7,3.", "6,9."], "c": 0, "com": "Σ(nota × peso) = 8·3 + 6·2 + 7·5 = 24 + 12 + 35 = 71; Σpesos = 10 → 7,1. \"7,0\" é a média simples (8 + 6 + 7)/3; \"23,7\" divide 71 por 3 (número de provas) em vez da soma dos pesos."}, {"enun": "A turma A, com 40 alunos, teve média 6,5; a turma B, com 10 alunos, teve média 8,0. A média dos 50 alunos juntos é", "alt": ["6,8.", "7,25.", "7,0.", "7,5.", "6,5."], "c": 0, "com": "Somas: 40 × 6,5 = 260; 10 × 8,0 = 80. Total 340 ÷ 50 = 6,8 (mais perto da turma maior). \"7,25\" é a média simples das médias, que só vale com grupos do mesmo tamanho."}, {"enun": "A média de massa de 20 militares de uma guarnição é 75 kg. Saem da guarnição dois militares, com 90 kg e 96 kg. A nova média dos 18 restantes é", "alt": ["73 kg.", "75 kg.", "70 kg.", "82,5 kg.", "74 kg."], "c": 0, "com": "Soma inicial = 20 × 75 = 1.500 kg. Saem 90 + 96 = 186 → 1.314 kg para 18 militares → 73 kg. Saindo valores acima da média, a média cai."}, {"enun": "Os tempos (min) de 6 atendimentos foram 10, 4, 15, 8, 12 e 6. A mediana desses tempos é", "alt": ["9 min.", "11,5 min.", "8 min.", "10 min.", "9,2 min."], "c": 0, "com": "Rol: 4, 6, 8, 10, 12, 15. n = 6 (par) → média da 3ª e 4ª posições: (8 + 10)/2 = 9. \"11,5\" pega o meio da lista fora de ordem (15 e 8); \"9,2\" é a média (55/6 ≈ 9,17)."}, {"enun": "Em 30 dias, o número de vítimas atendidas por dia foi: 0 vítimas em 5 dias; 1 em 9 dias; 2 em 10 dias; 3 em 4 dias; 4 em 2 dias. A mediana e a moda são, respectivamente,", "alt": ["2 e 2.", "1,5 e 10.", "2 e 10.", "1,63 e 2.", "1 e 2."], "c": 0, "com": "n = 30 → posições 15ª e 16ª. Acumuladas: 5; 14; 24… As posições 15 a 24 têm valor 2 → Md = 2. Moda: maior frequência (10) é do valor 2 → Mo = 2. \"10\" é a frequência, não a moda; 1,63 é a média (49/30)."}, {"enun": "O tempo de resposta (min) de 20 atendimentos foi agrupado: 0 ⊢ 10: 4; 10 ⊢ 20: 10; 20 ⊢ 30: 4; 30 ⊢ 40: 2. A média aproximada, pelos pontos médios, é", "alt": ["17 min.", "15 min.", "20 min.", "18,5 min.", "5 min."], "c": 0, "com": "Pontos médios: 5, 15, 25, 35. Σ(PM·f) = 5·4 + 15·10 + 25·4 + 35·2 = 20 + 150 + 100 + 70 = 340 → 340/20 = 17 min. \"15\" é a moda bruta (ponto médio da classe modal); \"5\" divide 20 por 4 classes."}, {"enun": "Numa distribuição de tempos de espera, a moda é 3 min, a mediana 4 min e a média 6 min. Essa distribuição é", "alt": ["assimétrica à direita (positiva), com cauda de valores altos.", "assimétrica à esquerda (negativa).", "simétrica.", "bimodal.", "assimétrica à direita, com a maioria dos valores altos."], "c": 0, "com": "Mo &lt; Md &lt; x̄ → assimetria à direita (positiva): poucos valores muito altos (cauda à direita) puxam a média para cima, enquanto a maioria dos dados está nos valores baixos."}, {"enun": "Numa distribuição moderadamente assimétrica, a média é 22 e a mediana é 20. Pela relação empírica de Pearson, a moda é aproximadamente", "alt": ["16.", "18.", "21.", "24.", "26."], "c": 0, "com": "Mo ≈ 3·Md − 2·x̄ = 3·20 − 2·22 = 60 − 44 = 16. Confere com a assimetria à direita (Mo &lt; Md &lt; x̄)."}, {"enun": "Num conjunto de dados, a média é 30 e a mediana é 28. Se cada valor for multiplicado por 2 e, em seguida, diminuído de 5, a nova média e a nova mediana serão, respectivamente,", "alt": ["55 e 51.", "60 e 56.", "25 e 23.", "30 e 28.", "55 e 56."], "c": 0, "com": "Medidas de tendência central acompanham a transformação: 2·30 − 5 = 55 e 2·28 − 5 = 51. \"60 e 56\" esquece o −5; \"55 e 56\" aplica a conta só à média."}, {"enun": "Num levantamento do tipo sanguíneo dos militares de um quartel (A, B, AB ou O), a única medida de tendência central que pode ser usada é a", "alt": ["moda.", "média.", "mediana.", "média ponderada.", "média e a mediana, mas não a moda."], "c": 0, "com": "Tipo sanguíneo é qualitativa nominal (sem ordem): não se soma (média) nem se ordena (mediana). Só faz sentido dizer qual tipo é o mais frequente: a moda."}, {"enun": "Analise as afirmativas.<br>I. A mediana é pouco afetada por valores extremos.<br>II. A soma dos desvios dos valores em relação à média é zero.<br>III. Na média ponderada, divide-se a soma dos produtos pela quantidade de valores.<br>IV. Um conjunto de dados pode não ter moda.<br>Está correto o que se afirma em", "alt": ["III e IV, apenas.", "II e III, apenas.", "I e III, apenas.", "I, II e IV, apenas.", "I, II, III e IV."], "c": 3, "fixa": true, "com": "I – certa: é resistente. II – certa: por isso a variância eleva os desvios ao quadrado. III – errada: divide-se pela soma dos pesos. IV – certa: conjunto amodal."}];
+</script>
+<script>
+(function(){
+const LS = "rev_Revisao_Estatistica_02";
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+function montar(){
+  const conteudo = $("#conteudo"); const m = MODULO;
+  const sec = el("section","mod"); sec.id = "m1";
+  sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+  sec.appendChild(el("div","sub", m.sub));
+  sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+  sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+  sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+  const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+  m.cartoes.forEach((c,k)=>{
+    const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+    const chave = "c_"+k; if (st.vistos[chave]) card.classList.add("aberto");
+    card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+    cart.appendChild(card);
+  });
+  sec.appendChild(cart);
+  sec.appendChild(el("h3","qt", `✍️ Questões (${QUESTOES.length})`));
+  QUESTOES.forEach((q,k)=>sec.appendChild(blocoQuestao(q, k+1)));
+  const res = el("div","caixa resultado"); res.id = "resultado"; sec.appendChild(res);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function contagem(){
+  const por = {}, ordem = [];
+  QUESTOES.forEach(q=>{ const k = q.a || ASSUNTO; if (!por[k]) { por[k] = {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0}; ordem.push(k); }
+    if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c, p = por[k]; p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; } });
+  return ordem.map(k=>por[k]);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Releia o quadro e as pegadinhas acima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it.filter(i=>i.resp>0), min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(itens, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  itens.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  const cr = itens.reduce((s,i)=>s+i.cresp,0), ca = itens.reduce((s,i)=>s+i.cac,0), hr = itens.reduce((s,i)=>s+i.hresp,0), ha = itens.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:q.a||ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens, erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

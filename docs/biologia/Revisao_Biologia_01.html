@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão – Biologia 1: informação genética e biotecnologia</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>🔁 Revisão – Biologia 1: informação genética e biotecnologia</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 20 min):</b> leia o <b>⚡ Em 1 minuto</b>, passe o olho no quadro e nas pegadinhas, tente responder os cartões <b>🧠</b> <u>antes</u> de tocar e faça as 12 questões. Errou? Volte ao quadro.<br><small>As respostas ficam salvas neste aparelho. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app. Base: Edital CBMPE 2026, Biologia, item 1; Lei 11.105/2005 (Biossegurança); Moderna Plus, cap. 5.</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Biologia";
+const ASSUNTO = "genética e biotecnologia";
+const NOME = "Caderno de revisão – Biologia, apostila 1";
+const FONTE = "Edital CBMPE 2026, Biologia, item 1; Lei 11.105/2005 (Biossegurança); Moderna Plus, cap. 5";
+const MODULO = {"titulo": "Informação genética e biotecnologia", "sub": "DNA → RNA → proteína, células-tronco, clonagem, DNA recombinante e forense", "min": 20, "minuto": ["<b>Dogma central:</b> DNA → (transcrição, no núcleo) → RNAm → (tradução, nos <u>ribossomos do citoplasma</u>) → proteína. RNA tem ribose e <u>uracila</u> no lugar da timina. RNAt leva o aminoácido e tem o <u>anticódon</u>.", "<b>Código genético:</b> 64 códons (61 aminoácidos + 3 de parada: UAA, UAG, UGA); AUG inicia (metionina). <u>Degenerado</u> (vários códons → 1 aminoácido), não ambíguo, quase universal. Aminoácidos = nº de nucleotídeos ÷ 3, menos o códon de parada.", "<b>Células-tronco:</b> totipotente (zigoto, forma até placenta) &gt; pluripotente (massa interna do blastocisto; iPS = adultas reprogramadas) &gt; multipotente (medula, cordão). Células do corpo têm o <u>mesmo DNA</u>; muda a expressão gênica.", "<b>Clonagem</b> (Dolly): DNA nuclear de quem doou o núcleo; <u>mitocondrial</u> de quem doou o óvulo. Não insere genes. <b>DNA recombinante:</b> enzima de restrição corta → DNA <u>ligase</u> une → plasmídeo leva à bactéria → bactéria produz (insulina). CRISPR edita em ponto exato.", "<b>Forense:</b> PCR (Taq polimerase; n ciclos → ×2ⁿ); eletroforese (DNA negativo vai ao polo <u>positivo</u>; menores andam mais); paternidade: bandas não maternas têm de estar no pai; DNA mitocondrial = linhagem materna; cromossomo Y = linhagem paterna."], "quadro": [["Mutação silenciosa", "Códon sinônimo; proteína igual."], ["Sentido trocado", "Outro aminoácido (anemia falciforme: Glu → Val)."], ["Sem sentido", "Vira códon de parada; proteína encurtada."], ["Deslocamento do quadro", "Inserção/deleção de 1 ou 2 bases; muda tudo depois."], ["Replicação", "Semiconservativa: cada filha tem 1 fita antiga e 1 nova."], ["Terapia gênica", "Somática não passa aos filhos; germinativa passaria."], ["Lei 11.105/2005, art. 5º", "Embriões de FIV inviáveis ou congelados há 3 anos ou mais; consentimento dos genitores; comitê de ética; sem comercialização."], ["Clonagem humana", "Proibida no Brasil (Lei 11.105/2005)."]], "pegadinhas": [["Células diferentes do corpo têm DNA diferente.", "Mesmo DNA; muda a expressão."], ["O código genético é ambíguo.", "É degenerado, não ambíguo."], ["O clone recebe todo o DNA de quem doou o núcleo.", "O mitocondrial vem da doadora do óvulo."], ["O RNAt carrega o códon.", "Carrega o anticódon."], ["O DNA migra para o polo negativo.", "Para o positivo (ele é negativo)."]], "cartoes": [["RNAm codificante de 300 nucleotídeos (com o de parada): quantos aminoácidos?", "100 códons − 1 de parada = 99."], ["Mnemônico das mutações?", "S-T-P-D: Silenciosa, Trocado, Parada, Deslocamento."], ["Só a avó materna disponível para identificar a vítima: qual DNA?", "Mitocondrial."], ["Quem descobriu as iPS?", "Yamanaka (2006; Nobel de 2012)."]]};
+const QUESTOES = [{"enun": "A fita molde de um trecho de DNA é 3'-TAC CGA TTT-5'. O RNA mensageiro transcrito a partir dela é", "alt": ["5'-AUG GCU AAA-3'.", "5'-ATG GCT AAA-3'.", "5'-UAC CGA UUU-3'.", "5'-TAC CGA TTT-3'.", "5'-AUG GCT AAA-3'."], "c": 0, "com": "O RNAm é complementar à fita molde (A↔U, T↔A, C↔G) e usa U no lugar de T: TAC → AUG; CGA → GCU; TTT → AAA. \"ATG GCT AAA\" é a fita codificante do DNA (tem T); \"UAC CGA UUU\" só trocou T por U, sem complementar."}, {"enun": "A região codificante de um RNAm maduro, do códon de início ao de parada (inclusive), tem 450 nucleotídeos. A proteína formada terá", "alt": ["149 aminoácidos.", "150 aminoácidos.", "450 aminoácidos.", "225 aminoácidos.", "148 aminoácidos."], "c": 0, "com": "450 ÷ 3 = 150 códons. O códon de parada não codifica aminoácido: 150 − 1 = 149. O AUG inicial codifica metionina e conta. \"148\" descontaria também o AUG, que é um aminoácido."}, {"enun": "Sobre o código genético, assinale a correta.", "alt": ["É degenerado, pois um mesmo aminoácido pode ser indicado por mais de um códon, mas cada códon indica um só aminoácido.", "Possui 20 códons, um para cada aminoácido.", "É ambíguo, pois um códon pode indicar dois aminoácidos.", "Varia entre as espécies, o que impede a produção de insulina humana por bactérias.", "Todos os 64 códons codificam aminoácidos."], "c": 0, "com": "64 códons: 61 para 20 aminoácidos (degenerado) e 3 de parada; cada códon tem um só significado (não ambíguo). É quase universal, o que permite que a bactéria leia o gene humano da insulina."}, {"enun": "As células iPS (células-tronco pluripotentes induzidas) são", "alt": ["células adultas reprogramadas em laboratório para se comportar como embrionárias, sem destruir embriões.", "células do zigoto capazes de formar inclusive a placenta.", "células da medula óssea que formam apenas células do sangue.", "clones obtidos por transferência nuclear.", "células do cordão umbilical que formam qualquer tecido, inclusive os anexos embrionários."], "c": 0, "com": "iPS: células adultas reprogramadas (Yamanaka, 2006). São pluripotentes, como as da massa interna do blastocisto. Totipotentes (zigoto e mórula inicial) formam até os anexos; medula e cordão têm células multipotentes."}, {"enun": "Para clonar uma vaca, retirou-se o núcleo de uma célula da pele da vaca X e colocou-se num óvulo anucleado da vaca Y; o embrião foi gestado pela vaca Z. A bezerra terá", "alt": ["DNA nuclear de X e DNA mitocondrial de Y.", "todo o DNA de X, inclusive o mitocondrial.", "DNA nuclear de X e DNA mitocondrial de Z.", "metade do DNA de X e metade de Y.", "DNA nuclear de Z, que fez a gestação."], "c": 0, "com": "O núcleo (e o DNA nuclear) veio de X; as mitocôndrias estão no citoplasma do óvulo, que veio de Y. A barriga de aluguel (Z) não passa DNA. Por isso o clone não é 100% idêntico à doadora do núcleo."}, {"enun": "Na produção de insulina humana por bactérias, a enzima que une o gene humano ao plasmídeo cortado é a", "alt": ["DNA ligase.", "enzima de restrição.", "RNA polimerase.", "Taq polimerase.", "helicase."], "c": 0, "com": "Enzimas de restrição <u>cortam</u> o gene e o plasmídeo em sequências específicas; a DNA <u>ligase</u> cola as pontas. A Taq polimerase é a da PCR; a helicase abre a dupla-hélice na replicação."}, {"enun": "Uma amostra com 3 moléculas de um trecho de DNA passa por 8 ciclos completos de PCR (eficiência de 100%). Ao final, haverá", "alt": ["768 moléculas.", "24 moléculas.", "384 moléculas.", "6.561 moléculas.", "256 moléculas."], "c": 0, "com": "Cada ciclo dobra: 3 × 2⁸ = 3 × 256 = 768. \"24\" multiplica por 8 em vez de elevar; \"384\" usa 7 ciclos; \"6.561\" é 3⁸; \"256\" esquece as 3 moléculas iniciais."}, {"enun": "No exame de DNA, o filho tem as bandas 1, 4, 6 e 9; a mãe tem 1, 6 e 7. Os supostos pais têm: A (2, 4, 9); B (4, 5); C (3, 9); D (4, 8). Pode ser o pai biológico", "alt": ["apenas A.", "apenas B.", "apenas C.", "apenas D.", "A e D."], "c": 0, "com": "Bandas que o filho herdou da mãe: 1 e 6. Sobram 4 e 9, que têm de estar no pai. Só A tem as duas. B e D têm só a 4; C tem só a 9."}, {"enun": "Num desabamento, um homem precisa ser identificado e o único parente disponível é um irmão do pai dele (tio paterno). A análise mais indicada é a do", "alt": ["cromossomo Y, transmitido de pai para filho homem.", "DNA mitocondrial, herdado do pai.", "DNA mitocondrial, igual em toda a linhagem paterna.", "cromossomo X, herdado do pai pelos filhos homens.", "RNAm das células do tio."], "c": 0, "com": "Vítima, pai e tio paterno têm o mesmo cromossomo Y (herdado do avô paterno). O DNA mitocondrial vem só da mãe, então serviria para parentes da linhagem materna. O filho homem recebe o X da mãe."}, {"enun": "A deleção de uma única base logo no início da região codificante de um gene costuma ser grave porque", "alt": ["desloca o quadro de leitura e altera todos os códons seguintes.", "troca apenas um aminoácido, como na anemia falciforme.", "gera um códon sinônimo, sem efeito na proteína.", "impede a replicação semiconservativa.", "transforma o DNA em RNA."], "c": 0, "com": "Inserção ou deleção que não seja múltiplo de 3 desloca o quadro de leitura (frameshift): todos os códons depois dela mudam. A troca de um aminoácido é a mutação de sentido trocado; o códon sinônimo é a silenciosa."}, {"enun": "Pela Lei de Biossegurança (Lei 11.105/2005), é permitida a pesquisa com células-tronco obtidas de embriões humanos", "alt": ["produzidos por fertilização in vitro, inviáveis ou congelados há 3 anos ou mais, com consentimento dos genitores e aprovação de comitê de ética.", "obtidos por clonagem humana terapêutica.", "de qualquer origem, desde que haja remuneração aos doadores.", "congelados há pelo menos 1 ano, sem necessidade de consentimento.", "apenas se a pesquisa for feita fora do país."], "c": 0, "com": "Art. 5º: embriões de FIV inviáveis ou congelados há 3 anos ou mais, com consentimento dos genitores e aprovação de comitê de ética; é vedada a comercialização. A clonagem humana é proibida. O STF confirmou a constitucionalidade (ADI 3.510)."}, {"enun": "Analise as afirmativas.<br>I. A terapia gênica somática não é transmitida aos descendentes.<br>II. Na síntese proteica, o RNA transportador carrega o códon.<br>III. A tradução ocorre nos ribossomos, no citoplasma.<br>IV. A clonagem por transferência nuclear insere genes de outra espécie no clone.<br>Está correto o que se afirma em", "alt": ["I, II, III e IV.", "I e III, apenas.", "I, III e IV, apenas.", "I e II, apenas.", "II e IV, apenas."], "c": 1, "fixa": true, "com": "I – certa: altera células do corpo, não gametas. II – errada: o RNAt tem o anticódon; o códon está no RNAm. III – certa. IV – errada: a clonagem copia um genótipo; quem insere gene de outra espécie é a transgenia."}];
+</script>
+<script>
+(function(){
+const LS = "rev_Revisao_Biologia_01";
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+function montar(){
+  const conteudo = $("#conteudo"); const m = MODULO;
+  const sec = el("section","mod"); sec.id = "m1";
+  sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+  sec.appendChild(el("div","sub", m.sub));
+  sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+  sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+  sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+  const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+  m.cartoes.forEach((c,k)=>{
+    const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+    const chave = "c_"+k; if (st.vistos[chave]) card.classList.add("aberto");
+    card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+    cart.appendChild(card);
+  });
+  sec.appendChild(cart);
+  sec.appendChild(el("h3","qt", `✍️ Questões (${QUESTOES.length})`));
+  QUESTOES.forEach((q,k)=>sec.appendChild(blocoQuestao(q, k+1)));
+  const res = el("div","caixa resultado"); res.id = "resultado"; sec.appendChild(res);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function contagem(){
+  const por = {}, ordem = [];
+  QUESTOES.forEach(q=>{ const k = q.a || ASSUNTO; if (!por[k]) { por[k] = {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0}; ordem.push(k); }
+    if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c, p = por[k]; p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; } });
+  return ordem.map(k=>por[k]);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Releia o quadro e as pegadinhas acima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it.filter(i=>i.resp>0), min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(itens, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  itens.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  const cr = itens.reduce((s,i)=>s+i.cresp,0), ca = itens.reduce((s,i)=>s+i.cac,0), hr = itens.reduce((s,i)=>s+i.hresp,0), ha = itens.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:q.a||ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens, erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

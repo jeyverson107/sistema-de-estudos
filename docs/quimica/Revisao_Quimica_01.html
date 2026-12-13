@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão – Química 1: fogo, combustão, petróleo e combustíveis</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>🔁 Revisão – Química 1: fogo, combustão, petróleo e combustíveis</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 22 min):</b> leia o <b>⚡ Em 1 minuto</b>, passe o olho no quadro e nas pegadinhas, tente responder os cartões <b>🧠</b> <u>antes</u> de tocar e faça as 12 questões. Errou? Volte ao quadro.<br><small>As respostas ficam salvas neste aparelho. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app. Base: Edital CBMPE 2026, Química, itens 5, 4.1 e 2.2; NR-20; ABNT NBR 12693; Moderna Plus (Canto).</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Química";
+const ASSUNTO = "fogo, combustão, petróleo e combustíveis";
+const NOME = "Caderno de revisão – Química, apostila 1";
+const FONTE = "Edital CBMPE 2026, Química, itens 5, 4.1 e 2.2; NR-20; ABNT NBR 12693; Moderna Plus (Canto)";
+const MODULO = {"titulo": "Fogo, combustão, petróleo e combustíveis", "sub": "Massas: H = 1, C = 12, O = 16; CNTP: 22,4 L/mol", "min": 22, "minuto": ["<b>Combustão</b> = oxirredução exotérmica e autossustentável. Combustível = agente <u>redutor</u> (o C oxida); O₂ = agente <u>oxidante</u> (0 → −2). Completa: CO₂, chama azul. Incompleta: CO e fuligem, chama amarela. Sólidos e líquidos queimam pelos <u>vapores</u> que liberam.", "<b>Tetraedro:</b> combustível, comburente, calor e reação em cadeia (radicais livres). Tirar um elemento extingue: isolamento (combustível), abafamento (O₂), resfriamento (calor), extinção química (cadeia: pó químico, halogenados).", "<b>Pontos:</b> Fulgor (lampejo que não se mantém) &lt; Combustão (chama se mantém) &lt; Ignição (inflama sem fonte externa). Menor fulgor = <u>maior risco</u>. NR-20: inflamável ≤ 60 °C; combustível &gt; 60 e ≤ 93 °C.", "<b>Faixa de inflamabilidade:</b> só queima entre LII e LSI; abaixo = mistura pobre; acima = rica (se entrar ar, pode queimar: backdraft). Densidade relativa = M ÷ 29: GLP (44 e 58) <u>desce</u>; metano (16) sobe.", "<b>Contas:</b> balanceie C → H → O; massa → mol → proporção → resposta. Energia = n × |ΔcH°| (ΔcH° é <u>por mol</u>). Água: Q = m·c·ΔT + m·L (540 cal/g). <b>Classes:</b> A sólidos, B líquidos/gases, C elétrica energizada, D metais (nem água nem CO₂), K cozinha."], "quadro": [["Densidade relativa", "M do gás ÷ 29; maior que 1 → acumula embaixo."], ["Faixas (% no ar)", "Metano 5–15; propano 2,1–9,5; butano 1,8–8,4; H₂ 4–75; etanol 3,3–19; gasolina 1,3–7,1."], ["Por grama", "H₂ 143 &gt; metano 55,7 &gt; propano 50,5 &gt; butano 49,6 &gt; etanol 29,7 kJ/g."], ["Tóxicos", "CO (carboxi-hemoglobina); HCN (poliuretano, lã, náilon); HCl (PVC); SO₂ (enxofre)."], ["Agentes", "Água resfria; espuma e CO₂ abafam; pó químico quebra a cadeia; pó ABC (fosfato monoamônico) forma camada sobre brasas."], ["Classe D", "2 Na + 2 H₂O → 2 NaOH + H₂; 2 Mg + CO₂ → 2 MgO + C."], ["Fenômenos", "Flashover (radiação aquece tudo); backdraft (entrada de ar em mistura rica); BLEVE (ruptura de tanque de gás liquefeito)."], ["Refino", "Destilação fracionada (leves no topo), craqueamento (quebra), reforma catalítica (sobe octanagem)."]], "pegadinhas": [["Quanto menor o fulgor, menor o risco.", "Menor fulgor = maior risco."], ["O GLP sobe: ventile pelo alto.", "O GLP é mais pesado que o ar: acumula embaixo."], ["CO₂ serve para incêndio em magnésio.", "Não: o Mg reage com o CO₂."], ["O combustível é o agente oxidante.", "É o redutor; o O₂ é o oxidante."], ["Octanagem alta = mais energia.", "Octanagem = resistência à detonação."]], "cartoes": [["Combustão completa do butano, menores inteiros?", "2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O."], ["Mnemônico das classes?", "A arde, B balde, C corrente, D duro (metal), K kitchen."], ["Mistura rica (acima do LSI) é segura?", "Não: se entrar ar, cai para a faixa e queima (backdraft)."], ["Pela NR-20, a gasolina é…", "Líquido inflamável (fulgor ≤ 60 °C)."]]};
+const QUESTOES = [{"enun": "Na combustão completa do etanol, C₂H₅OH + 3 O₂ → 2 CO₂ + 3 H₂O, é correto afirmar que", "alt": ["o etanol é o agente redutor e o oxigênio sofre redução, passando de Nox 0 para −2.", "o etanol é o agente oxidante, pois contém oxigênio na molécula.", "o carbono sofre redução, pois forma CO₂.", "o O₂ é o agente redutor, pois perde elétrons.", "não há oxirredução, pois o hidrogênio mantém Nox +1."], "c": 0, "com": "O carbono oxida (no etanol, Nox médio −2; no CO₂, +4) → quem o contém, o etanol, é o agente redutor. O oxigênio vai de 0 (O₂) a −2 (CO₂ e H₂O): reduz, e o O₂ é o agente oxidante. Ter oxigênio na molécula não torna o etanol oxidante."}, {"enun": "Sobre os pontos de temperatura de um líquido inflamável, assinale a correta.", "alt": ["No ponto de ignição, os vapores se inflamam só pelo contato com o ar, sem chama ou faísca.", "No ponto de fulgor, a chama se mantém mesmo após retirar a fonte externa.", "O ponto de combustão é menor que o de fulgor.", "Quanto maior o ponto de fulgor, maior o risco do líquido.", "O ponto de ignição é o menor dos três."], "c": 0, "com": "Ordem: fulgor &lt; combustão &lt; ignição (\"F-C-I\"). No fulgor, há só um lampejo que não se mantém; no de combustão, a chama se mantém com fonte externa; na ignição, inflama sem fonte. Menor fulgor = maior risco."}, {"enun": "Pela NR-20, um líquido com ponto de fulgor de 75 °C é classificado como", "alt": ["líquido combustível.", "líquido inflamável.", "gás inflamável.", "líquido não combustível.", "líquido explosivo."], "c": 0, "com": "NR-20: inflamável → fulgor ≤ 60 °C; combustível → fulgor &gt; 60 °C e ≤ 93 °C. 75 °C está na faixa de líquido combustível. (Se for armazenado a temperatura igual ou acima do seu fulgor, é equiparado a inflamável.)"}, {"enun": "Numa sala fechada de 40 m³, vazaram 0,6 m³ de butano (limites de inflamabilidade no ar: 1,8% a 8,4%). Nesse momento, a mistura", "alt": ["está abaixo do LII (mistura pobre) e não se inflama, mas pode entrar na faixa se o vazamento continuar.", "está na faixa de inflamabilidade e basta uma faísca.", "está acima do LSI (mistura rica) e não se inflama.", "se inflama em qualquer concentração, por ser GLP.", "não oferece risco algum, porque o butano é mais leve que o ar."], "c": 0, "com": "% = 0,6/40 × 100 = 1,5%. Como 1,5% &lt; 1,8% (LII), a mistura é pobre: não queima. Mas o butano é mais pesado que o ar (58 ÷ 29 = 2) e se acumula junto ao piso, onde a concentração local pode ser maior; se o vazamento continuar, entra na faixa."}, {"enun": "Considere as massas molares (g/mol): CO₂ = 44; CH₄ = 16; H₂ = 2; NH₃ = 17; He = 4. Num ambiente fechado, sem ventilação, o gás que tende a se acumular junto ao piso é o", "alt": ["CO₂.", "CH₄.", "H₂.", "NH₃.", "He."], "c": 0, "com": "Densidade relativa = M ÷ 29 (ar). Só o CO₂ tem M &gt; 29 (44 ÷ 29 ≈ 1,5): é mais pesado que o ar e se acumula embaixo (poços, porões, silos), com risco de asfixia. Os outros têm M &lt; 29 e sobem."}, {"enun": "O volume de O₂, nas CNTP, consumido na combustão completa de 32 g de metano (CH₄ + 2 O₂ → CO₂ + 2 H₂O; C = 12, H = 1) é", "alt": ["89,6 L.", "44,8 L.", "22,4 L.", "179,2 L.", "64 L."], "c": 0, "com": "M(CH₄) = 16 g/mol → n = 32/16 = 2 mol. Proporção 1 : 2 → 4 mol de O₂. V = 4 × 22,4 = 89,6 L. \"44,8 L\" esquece o coeficiente 2 do O₂; \"64 L\" confunde massa com volume."}, {"enun": "Um cilindro contém 4 kg de metano (M = 16 g/mol; ΔcH° = −891 kJ/mol). A energia liberada na combustão completa de todo o gás é de, aproximadamente,", "alt": ["2,2·10⁵ kJ.", "3,6·10³ kJ.", "8,9·10² kJ.", "3,6·10⁶ kJ.", "2,2·10² kJ."], "c": 0, "com": "4 kg = 4.000 g → n = 4.000/16 = 250 mol. Energia = 250 × 891 = 222.750 kJ ≈ 2,2·10⁵ kJ. \"3,6·10³\" multiplica os 4 kg direto pelo ΔcH° (erro clássico: ΔcH° é por mol); \"3,6·10⁶\" multiplica os gramas pelo ΔcH° sem dividir pela massa molar."}, {"enun": "Numa oficina, aparas de magnésio pegaram fogo. Sobre a extinção, é correto afirmar que", "alt": ["devem ser usados pós especiais para metais, pois água e CO₂ reagem com o metal em chamas.", "o CO₂ é o mais indicado, pois abafa sem deixar resíduo.", "jato d'água é o mais eficiente, por resfriamento.", "espuma resolve, por abafamento e resfriamento.", "o pó BC de bicarbonato é o agente específico para essa classe."], "c": 0, "com": "Metal combustível = classe D. O magnésio continua queimando no CO₂ (2 Mg + CO₂ → 2 MgO + C) e reage com a água (que tem oxigênio e libera H₂, inflamável). Usa-se pó especial para metais."}, {"enun": "Lançam-se 2 kg de água a 30 °C sobre um incêndio e toda ela vira vapor a 100 °C (c = 1 cal/g·°C; L de vaporização = 540 cal/g). O calor total retirado do incêndio é", "alt": ["1.220 kcal.", "1.080 kcal.", "140 kcal.", "1.280 kcal.", "1.360 kcal."], "c": 0, "com": "Aquecer: Q₁ = 2.000 × 1 × (100 − 30) = 140.000 cal. Vaporizar: Q₂ = 2.000 × 540 = 1.080.000 cal. Total = 1.220.000 cal = 1.220 kcal. \"1.080\" é só a vaporização; \"1.280\" usa ΔT = 100 °C. A vaporização tira quase 8 vezes mais calor que o aquecimento."}, {"enun": "Uma guarnição chega a um cômodo fechado onde houve fogo; há fumaça densa e amarelada, janelas com fuligem e quase nenhuma chama visível. Abrir a porta de uma vez pode provocar", "alt": ["backdraft, pois a entrada de ar dilui a mistura rica de gases quentes para dentro da faixa de inflamabilidade.", "BLEVE, pela ruptura do cômodo como recipiente pressurizado.", "flashover, pela redução do oxigênio no ambiente.", "combustão espontânea dos móveis por falta de oxigênio.", "apenas resfriamento do ambiente, sem risco."], "c": 0, "com": "Sem O₂, a combustão incompleta acumula CO e vapores acima do LSI (mistura rica, que não queima). O ar que entra dilui a mistura para dentro da faixa e ela se inflama de forma explosiva: backdraft. BLEVE é ruptura de tanque de gás liquefeito aquecido; flashover é a inflamação generalizada pela radiação da camada de fumaça."}, {"enun": "Sobre o petróleo e os combustíveis, assinale a correta.", "alt": ["A octanagem mede a resistência da gasolina à detonação, e cadeias ramificadas e o etanol a aumentam.", "Uma gasolina de maior octanagem libera mais energia por litro.", "Na destilação fracionada, as frações mais leves saem na base da coluna.", "O craqueamento junta moléculas pequenas para formar lubrificantes.", "O GLP é formado principalmente por metano."], "c": 0, "com": "Octanagem = resistência à compressão sem detonar (iso-octano = 100; n-heptano = 0); não mede energia. Leves (menor ebulição) saem no topo. Craqueamento quebra moléculas grandes. GLP = propano e butano; metano é o gás natural."}, {"enun": "Analise as afirmativas.<br>I. O monóxido de carbono é incolor e inodoro e forma carboxi-hemoglobina, impedindo o transporte de oxigênio.<br>II. A queima de PVC libera principalmente cianeto de hidrogênio (HCN).<br>III. Chama amarelada com fuligem indica combustão incompleta.<br>IV. O GLP é mais leve que o ar e se dispersa para o alto num vazamento.<br>Está correto o que se afirma em", "alt": ["I e III, apenas.", "I, III e IV, apenas.", "II e IV, apenas.", "I e II, apenas.", "I, II, III e IV."], "c": 0, "fixa": true, "com": "I – certa. II – errada: o PVC (clorado) libera HCl; o HCN vem de materiais nitrogenados (poliuretano, lã, náilon). III – certa: as partículas de carbono incandescentes dão a cor amarela. IV – errada: propano (44) e butano (58) são mais pesados que o ar (29) e acumulam embaixo."}];
+</script>
+<script>
+(function(){
+const LS = "rev_Revisao_Quimica_01";
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+function montar(){
+  const conteudo = $("#conteudo"); const m = MODULO;
+  const sec = el("section","mod"); sec.id = "m1";
+  sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+  sec.appendChild(el("div","sub", m.sub));
+  sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+  sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+  sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+  const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+  m.cartoes.forEach((c,k)=>{
+    const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+    const chave = "c_"+k; if (st.vistos[chave]) card.classList.add("aberto");
+    card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+    cart.appendChild(card);
+  });
+  sec.appendChild(cart);
+  sec.appendChild(el("h3","qt", `✍️ Questões (${QUESTOES.length})`));
+  QUESTOES.forEach((q,k)=>sec.appendChild(blocoQuestao(q, k+1)));
+  const res = el("div","caixa resultado"); res.id = "resultado"; sec.appendChild(res);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function contagem(){
+  const por = {}, ordem = [];
+  QUESTOES.forEach(q=>{ const k = q.a || ASSUNTO; if (!por[k]) { por[k] = {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0}; ordem.push(k); }
+    if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c, p = por[k]; p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; } });
+  return ordem.map(k=>por[k]);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Releia o quadro e as pegadinhas acima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it.filter(i=>i.resp>0), min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(itens, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  itens.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  const cr = itens.reduce((s,i)=>s+i.cresp,0), ca = itens.reduce((s,i)=>s+i.cac,0), hr = itens.reduce((s,i)=>s+i.hresp,0), ha = itens.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:q.a||ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens, erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

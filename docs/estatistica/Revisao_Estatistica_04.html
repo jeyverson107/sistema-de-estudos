@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão – Estatística 4: probabilidade</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>🔁 Revisão – Estatística 4: probabilidade</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 22 min):</b> leia o <b>⚡ Em 1 minuto</b>, passe o olho no quadro e nas pegadinhas, tente responder os cartões <b>🧠</b> <u>antes</u> de tocar e faça as 12 questões. Errou? Volte ao quadro.<br><small>As respostas ficam salvas neste aparelho. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app. Base: Edital CBMPE 2026, Estatística, item 2 (probabilidade: definições, eventos, condicional e independência).</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Estatística";
+const ASSUNTO = "probabilidade";
+const NOME = "Caderno de revisão – Estatística, apostila 4";
+const FONTE = "Edital CBMPE 2026, Estatística, item 2 (probabilidade: definições, eventos, condicional e independência)";
+const MODULO = {"titulo": "Probabilidade", "sub": "Clássica, geométrica, axiomática, união, complementar, condicional e Bayes", "min": 22, "minuto": ["<b>Clássica</b> (Laplace): favoráveis ÷ possíveis, só com resultados <u>equiprováveis</u>. <b>Geométrica:</b> medida favorável ÷ medida total (comprimento, área, tempo); em círculos, razão das <u>áreas</u> (r/R)². <b>Axiomática</b> (Kolmogorov): P(A) ≥ 0; P(Ω) = 1; disjuntos somam.", "<b>\"OU soma, E multiplica, PELO MENOS UM é 1 menos NENHUM.\"</b> União: P(A) + P(B) − P(A ∩ B). Complementar: 1 − P(A). Sem reposição, o denominador diminui (ou use combinações).", "<b>Exclusivos ≠ independentes.</b> Exclusivos: P(A ∩ B) = 0. Independentes: P(A ∩ B) = P(A)·P(B). Com probabilidades positivas, exclusivos <u>nunca</u> são independentes. Moeda não tem memória.", "<b>Condicional:</b> P(A | B) = P(A ∩ B) ÷ P(B) — a condição vai para o <u>denominador</u> (o espaço amostral encolhe).", "<b>Probabilidade total e Bayes:</b> monte a árvore; P(B) = soma dos galhos que levam a B; P(Aᵢ | B) = galho que interessa ÷ soma dos galhos."], "quadro": [["Consequências dos axiomas", "P(∅) = 0; 0 ≤ P ≤ 1; se A ⊂ B, P(A) ≤ P(B)."], ["Só A", "P(A) − P(A ∩ B)."], ["Nenhum (Venn)", "Total − união."], ["Combinação", "C(n, k) = n!/[k!(n − k)!] — retirada simultânea."], ["Com reposição", "As retiradas são independentes; o denominador não muda."], ["Resultado maior que 1", "Conta errada."]], "pegadinhas": [["P(A ou B) = P(A) + P(B) sempre.", "Só se forem exclusivos; senão, subtrai a interseção."], ["Exclusivos são independentes.", "Com probabilidades positivas, nunca."], ["Depois de 5 coroas, a cara é quase certa.", "Continua 50%."], ["Pelo menos um = soma das chances.", "1 − P(nenhum)."], ["Geométrica no círculo: razão dos raios.", "Razão das áreas: (r/R)²."]], "cartoes": [["3 viaturas, cada uma 10% indisponível: pelo menos uma?", "1 − 0,9³ = 27,1%."], ["Mangueira de 20 m, furo a menos de 3 m de uma ponta?", "6/20 = 30%."], ["40 bombeiros: 25 mergulhadores, 18 socorristas, 8 ambos. P(um ou outro)?", "35/40 = 87,5%."], ["Bayes em uma frase?", "Galho que interessa ÷ soma dos galhos que levam ao resultado."]]};
+const QUESTOES = [{"enun": "Lançam-se dois dados comuns, não viciados. A probabilidade de a soma das faces ser 7 é", "alt": ["1/6.", "7/36.", "1/12.", "1/11.", "7/12."], "c": 0, "com": "Espaço amostral: 6 × 6 = 36 pares equiprováveis. Soma 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) = 6 → 6/36 = 1/6. \"1/11\" usa as 11 somas possíveis (2 a 12) como se fossem equiprováveis, e não são."}, {"enun": "Um alvo circular de raio 30 cm tem, no centro, um círculo de raio 10 cm. Um disparo atinge um ponto ao acaso do alvo. A probabilidade de atingir o círculo central é", "alt": ["1/9.", "1/3.", "1/6.", "2/3.", "1/27."], "c": 0, "com": "Probabilidade geométrica com áreas: π·10² ÷ π·30² = 100/900 = 1/9. \"1/3\" é a razão dos raios (erro clássico)."}, {"enun": "Num quartel há 4 extintores e cada um, independentemente, tem 20% de chance de estar com defeito. A probabilidade de pelo menos um estar com defeito é de, aproximadamente,", "alt": ["59%.", "80%.", "20%.", "41%.", "0,16%."], "c": 0, "com": "P(nenhum com defeito) = 0,8⁴ = 0,4096. P(pelo menos um) = 1 − 0,4096 ≈ 0,59. \"80%\" soma as quatro chances; \"41%\" é a chance de nenhum; \"0,16%\" é 0,2⁴ (todos com defeito)."}, {"enun": "Dos 10 rádios de uma reserva, 3 estão com defeito. Retiram-se 2 rádios ao acaso, de uma só vez. A probabilidade de os dois funcionarem é", "alt": ["7/15.", "49/100.", "7/10.", "1/15.", "14/45."], "c": 0, "com": "Possíveis: C(10, 2) = 45. Favoráveis: C(7, 2) = 21. P = 21/45 = 7/15. Em sequência: 7/10 × 6/9 = 42/90 = 7/15. \"49/100\" seria com reposição (0,7 × 0,7)."}, {"enun": "De 60 bombeiros de um grupamento, 35 são motoristas, 20 são socorristas e 10 são as duas coisas. Sorteado um bombeiro, a probabilidade de ele não ser nem motorista nem socorrista é", "alt": ["25%.", "8,3%.", "75%.", "41,7%.", "16,7%."], "c": 0, "com": "União: 35 + 20 − 10 = 45. Nenhum dos dois: 60 − 45 = 15 → 15/60 = 25%. \"8,3%\" esquece de subtrair a interseção (60 − 55 = 5); \"75%\" é a união."}, {"enun": "Sejam A e B eventos independentes com P(A) = 0,3 e P(B) = 0,4. Então P(A ∪ B) vale", "alt": ["0,58.", "0,70.", "0,12.", "0,42.", "0,88."], "c": 0, "com": "Independentes: P(A ∩ B) = 0,3 × 0,4 = 0,12. União: 0,3 + 0,4 − 0,12 = 0,58. \"0,70\" trata como exclusivos (não são); \"0,12\" é a interseção."}, {"enun": "Num quartel, 40% dos militares são mulheres, e 12% do total são mulheres com curso de mergulho. Escolhida ao acaso uma militar mulher, a probabilidade de ela ter o curso é", "alt": ["30%.", "12%.", "4,8%.", "52%.", "3,3%."], "c": 0, "com": "P(curso | mulher) = P(curso ∩ mulher) ÷ P(mulher) = 0,12 ÷ 0,40 = 0,30. A condição (\"escolhida uma mulher\") vai para o denominador. \"4,8%\" multiplica 0,12 × 0,4."}, {"enun": "Num batalhão, 60% das ocorrências são de resgate veicular e 40% de incêndio. O desencarcerador é usado em 20% dos resgates e em 5% dos incêndios. Sabendo que numa ocorrência o desencarcerador foi usado, a probabilidade de ter sido resgate é de, aproximadamente,", "alt": ["85,7%.", "14%.", "60%.", "20%.", "12%."], "c": 0, "com": "Galhos: resgate e usou = 0,6 × 0,2 = 0,12; incêndio e usou = 0,4 × 0,05 = 0,02. P(usou) = 0,14 (probabilidade total). Bayes: 0,12 ÷ 0,14 = 6/7 ≈ 85,7%. \"14%\" é P(usou); \"12%\" é só o galho do resgate."}, {"enun": "Lançam-se dois dados comuns e sabe-se que a soma foi 10. A probabilidade de os dois dados mostrarem o mesmo número é", "alt": ["1/3.", "1/6.", "1/36.", "1/12.", "2/3."], "c": 0, "com": "Condicional: o espaço amostral encolhe para os casos de soma 10: (4,6), (5,5), (6,4) → 3 casos. Iguais: só (5,5) → 1/3. \"1/6\" é a chance de dados iguais sem a condição."}, {"enun": "Sobre os eventos A e B de um mesmo experimento, com P(A) &gt; 0 e P(B) &gt; 0, é correto afirmar que", "alt": ["se forem mutuamente exclusivos, não podem ser independentes.", "se forem mutuamente exclusivos, P(A ∩ B) = P(A)·P(B).", "se forem independentes, P(A ∪ B) = P(A) + P(B).", "se forem independentes, então são mutuamente exclusivos.", "a soma P(A) + P(B) nunca passa de 1."], "c": 0, "com": "Exclusivos: P(A ∩ B) = 0, mas P(A)·P(B) &gt; 0 → a independência falha (saber que A ocorreu zera a chance de B). P(A) + P(B) pode passar de 1 se houver interseção (ex.: 0,7 + 0,6)."}, {"enun": "Uma moeda honesta deu cara em 4 lançamentos seguidos. A probabilidade de dar cara no 5º lançamento é", "alt": ["1/2.", "1/32.", "1/16.", "31/32.", "quase zero, pois já saíram muitas caras."], "c": 0, "com": "Lançamentos são independentes: a moeda não tem memória. A chance de cara no 5º continua 1/2. \"1/32\" é a chance de 5 caras seguidas <u>antes</u> de lançar a primeira (falácia do jogador)."}, {"enun": "Analise as afirmativas sobre probabilidade.<br>I. Pelos axiomas de Kolmogorov, P(∅) = 0.<br>II. Eventos mutuamente exclusivos com probabilidades positivas são independentes.<br>III. A definição clássica de probabilidade exige resultados igualmente prováveis.<br>IV. Se A ⊂ B, então P(A) ≤ P(B).<br>Está correto o que se afirma em", "alt": ["I e II, apenas.", "I, III e IV, apenas.", "II e III, apenas.", "II e IV, apenas.", "I, II, III e IV."], "c": 1, "fixa": true, "com": "I – certa (consequência dos axiomas). II – errada: são dependentes. III – certa: Laplace só vale com equiprobabilidade e espaço finito. IV – certa (consequência dos axiomas)."}];
+</script>
+<script>
+(function(){
+const LS = "rev_Revisao_Estatistica_04";
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+function montar(){
+  const conteudo = $("#conteudo"); const m = MODULO;
+  const sec = el("section","mod"); sec.id = "m1";
+  sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+  sec.appendChild(el("div","sub", m.sub));
+  sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+  sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+  sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+  const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+  m.cartoes.forEach((c,k)=>{
+    const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+    const chave = "c_"+k; if (st.vistos[chave]) card.classList.add("aberto");
+    card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+    cart.appendChild(card);
+  });
+  sec.appendChild(cart);
+  sec.appendChild(el("h3","qt", `✍️ Questões (${QUESTOES.length})`));
+  QUESTOES.forEach((q,k)=>sec.appendChild(blocoQuestao(q, k+1)));
+  const res = el("div","caixa resultado"); res.id = "resultado"; sec.appendChild(res);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function contagem(){
+  const por = {}, ordem = [];
+  QUESTOES.forEach(q=>{ const k = q.a || ASSUNTO; if (!por[k]) { por[k] = {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0}; ordem.push(k); }
+    if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c, p = por[k]; p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; } });
+  return ordem.map(k=>por[k]);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Releia o quadro e as pegadinhas acima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it.filter(i=>i.resp>0), min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(itens, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  itens.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  const cr = itens.reduce((s,i)=>s+i.cresp,0), ca = itens.reduce((s,i)=>s+i.cac,0), hr = itens.reduce((s,i)=>s+i.hresp,0), ha = itens.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:q.a||ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens, erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

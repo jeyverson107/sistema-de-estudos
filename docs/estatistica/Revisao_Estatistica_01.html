@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão – Estatística 1: conceitos e apresentação de dados</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>🔁 Revisão – Estatística 1: conceitos e apresentação de dados</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 20 min):</b> leia o <b>⚡ Em 1 minuto</b>, passe o olho no quadro e nas pegadinhas, tente responder os cartões <b>🧠</b> <u>antes</u> de tocar e faça as 12 questões. Errou? Volte ao quadro.<br><small>As respostas ficam salvas neste aparelho. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app. Base: Edital CBMPE 2026, Estatística, itens 1 e 4; Normas de Apresentação Tabular do IBGE.</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Estatística";
+const ASSUNTO = "conceitos e apresentação de dados";
+const NOME = "Caderno de revisão – Estatística, apostila 1";
+const FONTE = "Edital CBMPE 2026, Estatística, itens 1 e 4; Normas de Apresentação Tabular do IBGE";
+const MODULO = {"titulo": "Conceitos e apresentação de dados", "sub": "População, amostra, amostragem, variáveis, tabelas, frequências e gráficos", "min": 20, "minuto": ["<b>Descritiva</b> organiza e resume (não generaliza); <b>inferencial</b> usa a amostra para concluir sobre a população (estimar, testar, com margem de erro). <b>Censo</b> examina todos; <b>amostra</b> é um subconjunto. Parâmetro (μ, σ, p) é da população; estimador/estimativa (x̄, s, p̂) é da amostra.", "<b>Amostragem:</b> aleatória simples (sorteio); sistemática (de k em k, k = N ÷ n); estratificada (estratos <u>homogêneos por dentro</u>, diferentes entre si; proporcional = mesmo peso da população); conglomerados (sorteia grupos inteiros, \"miniaturas\" da população). Conveniência não é aleatória.", "<b>Variáveis:</b> qualitativa nominal (sem ordem; CPF e matrícula também!) e ordinal (com ordem: posto); quantitativa discreta (<u>contou</u>) e contínua (<u>mediu</u>: tempo, altura, peso).", "<b>Tabela (IBGE):</b> título (o quê, onde, quando) em cima; fonte no rodapé; laterais abertas. Sinais: \"−\" zero absoluto; \"..\" não se aplica; \"...\" dado não disponível; \"x\" sigilo; \"0\" arredondamento. Séries: temporal, geográfica, específica, distribuição de frequências.", "<b>Frequências:</b> relativa = f ÷ n; acumulada = soma <u>até</u> a classe (a última é n). Classe 10 ⊢ 20 inclui o 10 e exclui o 20; ponto médio = (li + ls) ÷ 2. <b>Gráficos:</b> setores (ângulo = fração × 360°), histograma (barras justapostas, área ∝ frequência), ogiva (acumulada), Pareto (decrescente + acumulada)."], "quadro": [["PAPA", "População → Parâmetro; Amostra → Algo calculado (estimador)."], ["Estimador × estimativa", "A receita × o bolo pronto (o número)."], ["Contar de a até b", "b − a + 1 elementos."], ["Setores", "Cada 1% = 3,6°."], ["Polígono de frequências", "Liga os pontos médios do topo das barras do histograma."], ["Sturges", "k ≈ 1 + 3,3·log n classes."], ["Ramo e folhas", "Mostra a distribuição sem perder os valores originais."]], "pegadinhas": [["A Estatística Descritiva generaliza para a população.", "Isso é inferência."], ["CPF é quantitativa.", "É qualitativa nominal."], ["Na estratificada, os estratos são homogêneos entre si.", "Homogêneos por dentro, heterogêneos entre si."], ["No histograma as barras são separadas.", "São justapostas."], ["\"...\" na tabela quer dizer zero.", "Dado não disponível; zero absoluto é traço."]], "cartoes": [["1.200 prontuários, amostra de 60: intervalo sistemático?", "k = 20."], ["Escolaridade codificada 1 a 5 é…", "Qualitativa ordinal."], ["Ogiva representa…", "A frequência acumulada (sempre crescente)."], ["Diagrama de Pareto?", "Colunas em ordem decrescente + linha acumulada (80/20)."]]};
+const QUESTOES = [{"enun": "O CBMPE sorteou 400 extintores entre os instalados no Estado, encontrou 6% vencidos e concluiu que, no Estado todo, entre 4% e 8% estão vencidos. Essa conclusão pertence à", "alt": ["Estatística inferencial.", "Estatística descritiva.", "teoria dos censos.", "amostragem por conveniência.", "apresentação tabular."], "c": 0, "com": "Generalizar da amostra para a população, com margem de erro, é inferência. A descritiva apenas organizaria e resumiria os 400 extintores observados (\"6% da amostra estavam vencidos\")."}, {"enun": "Numa amostra de 150 viaturas, 12% estavam com pneus gastos. A proporção real de viaturas com pneus gastos em toda a frota é desconhecida. Nesse contexto, \"12%\" e \"a proporção real da frota\" são, respectivamente,", "alt": ["uma estimativa e um parâmetro.", "um parâmetro e uma estimativa.", "um censo e uma amostra.", "duas estatísticas descritivas da população.", "um parâmetro e um estimador."], "c": 0, "com": "O número calculado na amostra é a estimativa (o \"bolo pronto\" do estimador p̂); a medida da população é o parâmetro (p), em geral desconhecido. PAPA: População → Parâmetro."}, {"enun": "Classifique as variáveis: I. posto ou graduação do militar; II. número de ocorrências atendidas no plantão; III. tempo de resposta da viatura; IV. número de matrícula do militar. A sequência correta é", "alt": ["qualitativa ordinal; quantitativa discreta; quantitativa contínua; qualitativa nominal.", "qualitativa nominal; quantitativa contínua; quantitativa discreta; quantitativa discreta.", "qualitativa ordinal; quantitativa contínua; quantitativa contínua; quantitativa discreta.", "quantitativa discreta; quantitativa discreta; qualitativa ordinal; qualitativa nominal.", "qualitativa nominal; quantitativa discreta; quantitativa contínua; qualitativa ordinal."], "c": 0, "com": "Posto tem ordem (soldado &lt; cabo &lt; sargento) → ordinal. Ocorrências se contam → discreta. Tempo se mede → contínua. Matrícula é identificação, não faz sentido somar → nominal."}, {"enun": "Para uma amostragem sistemática de 80 fichas entre 2.400 numeradas de 1 a 2.400, sorteou-se a ficha 12 como primeira. A 5ª ficha da amostra é a de número", "alt": ["132.", "150.", "72.", "162.", "42."], "c": 0, "com": "k = N ÷ n = 2.400 ÷ 80 = 30. Sequência: 12, 42, 72, 102, 132 → 5ª = 12 + 4 × 30 = 132. \"162\" soma 5 intervalos em vez de 4."}, {"enun": "Um batalhão tem 1.500 militares: 450 oficiais e 1.050 praças. Numa amostra estratificada proporcional de 90 militares, o número de praças é", "alt": ["63.", "45.", "27.", "70.", "60."], "c": 0, "com": "Praças = 1.050 ÷ 1.500 = 70% da população → 70% de 90 = 63 (oficiais: 30% de 90 = 27). \"45\" divide a amostra igualmente entre os estratos, o que não é proporcional."}, {"enun": "Para avaliar o clima organizacional, sortearam-se 5 quartéis entre os 40 do Estado e entrevistaram-se todos os militares desses 5 quartéis. Essa técnica é a amostragem", "alt": ["por conglomerados.", "estratificada.", "sistemática.", "aleatória simples de militares.", "por conveniência."], "c": 0, "com": "Sorteiam-se grupos inteiros (quartéis), e todos os elementos dos grupos sorteados entram: conglomerados. Na estratificada, sortearia-se <u>dentro</u> de cada estrato (todos os estratos entram)."}, {"enun": "Numa tabela do IBGE, a letra \"x\" numa casa do corpo indica", "alt": ["dado omitido para evitar a individualização da informação.", "dado numérico igual a zero, não resultante de arredondamento.", "dado numérico não disponível.", "que não se aplica dado numérico.", "zero resultante de arredondamento."], "c": 0, "com": "Sinais do IBGE: \"−\" zero absoluto (não ocorreu); \"..\" não se aplica; \"...\" não disponível; \"x\" sigilo (evitar identificar o informante); \"0\" arredondamento de valor positivo pequeno."}, {"enun": "A idade de 50 militares foi agrupada assim: 18 ⊢ 26: 12; 26 ⊢ 34: 20; 34 ⊢ 42: 13; 42 ⊢ 50: 5. A porcentagem de militares com 34 anos ou mais é", "alt": ["36%.", "64%.", "26%.", "10%.", "46%."], "c": 0, "com": "34 anos ou mais = 3ª e 4ª classes (34 ⊢ 42 inclui o 34): 13 + 5 = 18 → 18 ÷ 50 = 36%. \"64%\" é a parte com menos de 34 (acumulada até a 2ª classe: 32 ÷ 50); \"26%\" usa só a 3ª classe."}, {"enun": "Num mês, um quartel atendeu 600 ocorrências, das quais 210 foram resgates. No gráfico de setores, o ângulo do setor \"resgates\" é", "alt": ["126°.", "210°.", "35°.", "105°.", "63°."], "c": 0, "com": "Fração: 210 ÷ 600 = 0,35 (35%). Ângulo = 0,35 × 360° = 126° (ou 35 × 3,6°). \"35°\" confunde porcentagem com grau."}, {"enun": "Sobre o histograma, assinale a correta.", "alt": ["Suas barras são justapostas e, com classes de mesma amplitude, a altura é proporcional à frequência.", "É o gráfico indicado para variáveis qualitativas nominais.", "Suas barras ficam separadas, para indicar classes distintas.", "Representa a frequência acumulada, sendo sempre crescente.", "Liga os pontos médios das classes por segmentos de reta."], "c": 0, "com": "Histograma: variável quantitativa (contínua) em classes, retângulos justapostos, área ∝ frequência. Acumulada sempre crescente é a ogiva; ligar os pontos médios é o polígono de frequências; categorias usam colunas ou barras separadas."}, {"enun": "Uma tabela mostra o número de ocorrências atendidas em 2025 em cada município da Região Metropolitana do Recife. Trata-se de uma série", "alt": ["geográfica (espacial).", "temporal (histórica).", "específica (categórica).", "distribuição de frequências.", "mista temporal-específica."], "c": 0, "com": "O que varia é o local (municípios); a época (2025) e o fato (ocorrências) estão fixos → série geográfica. Se variasse o ano, seria temporal; se variasse o tipo de ocorrência, específica."}, {"enun": "Analise as afirmativas.<br>I. A amostra contém a população.<br>II. No censo, todos os elementos da população são examinados.<br>III. Na amostragem estratificada, os estratos devem ser homogêneos internamente e heterogêneos entre si.<br>IV. A frequência acumulada da última classe é sempre menor que o total de observações.<br>Está correto o que se afirma em", "alt": ["I e II, apenas.", "II e III, apenas.", "I, II, III e IV.", "II, III e IV, apenas.", "I e IV, apenas."], "c": 1, "fixa": true, "com": "I – errada: a amostra é um subconjunto da população. II – certa. III – certa. IV – errada: a acumulada da última classe é igual a n (100%)."}];
+</script>
+<script>
+(function(){
+const LS = "rev_Revisao_Estatistica_01";
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+function montar(){
+  const conteudo = $("#conteudo"); const m = MODULO;
+  const sec = el("section","mod"); sec.id = "m1";
+  sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+  sec.appendChild(el("div","sub", m.sub));
+  sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+  sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+  sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+  const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+  m.cartoes.forEach((c,k)=>{
+    const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+    const chave = "c_"+k; if (st.vistos[chave]) card.classList.add("aberto");
+    card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+    cart.appendChild(card);
+  });
+  sec.appendChild(cart);
+  sec.appendChild(el("h3","qt", `✍️ Questões (${QUESTOES.length})`));
+  QUESTOES.forEach((q,k)=>sec.appendChild(blocoQuestao(q, k+1)));
+  const res = el("div","caixa resultado"); res.id = "resultado"; sec.appendChild(res);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function contagem(){
+  const por = {}, ordem = [];
+  QUESTOES.forEach(q=>{ const k = q.a || ASSUNTO; if (!por[k]) { por[k] = {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0}; ordem.push(k); }
+    if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c, p = por[k]; p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; } });
+  return ordem.map(k=>por[k]);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Releia o quadro e as pegadinhas acima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it.filter(i=>i.resp>0), min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(itens, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  itens.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  const cr = itens.reduce((s,i)=>s+i.cresp,0), ca = itens.reduce((s,i)=>s+i.cac,0), hr = itens.reduce((s,i)=>s+i.hresp,0), ha = itens.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:q.a||ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens, erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

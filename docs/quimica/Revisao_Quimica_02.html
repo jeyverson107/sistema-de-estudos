@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão – Química 2: misturas, átomo e tabela periódica</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>🔁 Revisão – Química 2: misturas, átomo e tabela periódica</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 20 min):</b> leia o <b>⚡ Em 1 minuto</b>, passe o olho no quadro e nas pegadinhas, tente responder os cartões <b>🧠</b> <u>antes</u> de tocar e faça as 12 questões. Errou? Volte ao quadro.<br><small>As respostas ficam salvas neste aparelho. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app. Base: Edital CBMPE 2026, Química, itens 1.1 a 1.3; Moderna Plus (Canto), caps. 1 a 3.</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Química";
+const ASSUNTO = "misturas, átomo e tabela periódica";
+const NOME = "Caderno de revisão – Química, apostila 2";
+const FONTE = "Edital CBMPE 2026, Química, itens 1.1 a 1.3; Moderna Plus (Canto), caps. 1 a 3";
+const MODULO = {"titulo": "Misturas, átomo e tabela periódica", "sub": "Substâncias, separação, modelos atômicos, mol, tabela e propriedades periódicas", "min": 20, "minuto": ["<b>Substância simples</b> (um elemento: O₂, O₃, Fe) × <b>composta</b> (H₂O, NaCl). <b>Alotropia:</b> mesmo elemento, substâncias simples diferentes (grafite/diamante; O₂/O₃). Mistura homogênea = 1 fase; heterogênea = 2 ou mais. Só gases → sempre 1 fase.", "<b>Pureza:</b> substância pura tem PF e PE constantes (2 patamares). <u>Eutética</u>: patamar só na fusão (solda). <u>Azeotrópica</u>: patamar só na ebulição (álcool 96 °GL). <b>Separação:</b> funil de separação para líquidos <u>imiscíveis</u>; miscíveis → destilação fracionada (sai primeiro o de menor PE).", "<b>Modelos:</b> Dalton (esfera maciça) → Thomson (elétron, \"pudim\") → Rutherford (núcleo, lâmina de ouro) → Bohr (níveis de energia, explica o <u>teste de chama</u>) → quântico (orbitais).", "<b>Semelhanças (P-A-N):</b> isóto<u>P</u>os = mesmo Z; isób<u>A</u>ros = mesmo A; isóto<u>N</u>os = mesmo N. A = Z + N. Cátion Xⁿ⁺: e = Z − n; ânion: e = Z + n. <b>Mol:</b> n = m/M; 1 mol = 6,02·10²³.", "<b>Tabela:</b> ordem de <u>Z</u>; períodos = linhas = nº de camadas; grupos = colunas. Raio cresce para baixo e para a esquerda; ionização, eletronegatividade e afinidade crescem para cima e para a direita (\"para o flúor\"). No íon, tire elétrons da <u>camada mais externa</u> (4s antes de 3d)."], "quadro": [["Linus Pauling", "1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s 5f 6d 7p."], ["Capacidade", "s = 2; p = 6; d = 10; f = 14."], ["Famílias", "1 alcalinos; 2 alcalinoterrosos; 16 calcogênios; 17 halogênios; 18 gases nobres."], ["Blocos", "Representativos: grupos 1, 2, 13 a 18; transição: 3 a 12 (d); transição interna: f."], ["Eletronegatividade", "F O N Cl Br I S C P H (\"Fui Ontem No Clube…\")."], ["Isoeletrônicos", "Mais prótons, menor raio: Al³⁺ &lt; Mg²⁺ &lt; Na⁺ &lt; F⁻ &lt; O²⁻."], ["Massa atômica média", "Σ(massa × %)/100; fica mais perto do isótopo mais abundante."], ["Separação de gases", "Liquefação fracionada (O₂ e N₂ do ar)."]], "pegadinhas": [["O₂ e O₃ são isótopos.", "São alótropos."], ["Mistura eutética tem ebulição constante.", "Eutética: fusão constante; azeotrópica: ebulição."], ["Rutherford descobriu o elétron.", "Thomson; Rutherford descobriu o núcleo."], ["A tabela é ordenada por massa atômica.", "Por número atômico."], ["No Fe²⁺ retiram-se elétrons do 3d.", "Do 4s (camada mais externa)."]], "cartoes": [["40 g de cálcio (M = 40): quantos átomos?", "1 mol = 6,02·10²³ átomos."], ["Água + álcool: como separar?", "Destilação fracionada (são miscíveis)."], ["Ferro, Z = 26: período e bloco?", "4º período; transição (termina em d), grupo 8."], ["Maior energia de ionização da tabela?", "Hélio."]]};
+const QUESTOES = [{"enun": "Uma amostra contém 92 g de sódio metálico (M = 23 g/mol). O número de átomos de sódio na amostra é (constante de Avogadro = 6,02·10²³ mol⁻¹)", "alt": ["2,408·10²⁴.", "5,54·10²⁵.", "1,505·10²³.", "6,02·10²³.", "2,408·10²³."], "c": 0, "com": "n = m/M = 92/23 = 4 mol. Átomos = 4 × 6,02·10²³ = 24,08·10²³ = 2,408·10²⁴. \"5,54·10²⁵\" multiplica a massa direto por Avogadro (sem passar por mol); \"2,408·10²³\" erra a potência ao ajustar a vírgula."}, {"enun": "O cloro natural é formado por ³⁵Cl (75%) e ³⁷Cl (25%). A massa atômica média do cloro é", "alt": ["35,5 u.", "36,0 u.", "35,0 u.", "36,5 u.", "37,0 u."], "c": 0, "com": "(35 × 75 + 37 × 25)/100 = (2.625 + 925)/100 = 35,5 u. \"36,0\" é a média simples, sem as porcentagens; o valor certo fica mais perto do isótopo mais abundante (35)."}, {"enun": "Os pares ¹⁴C e ¹⁴N; ³⁵Cl e ³⁷Cl; ³⁹K (Z = 19) e ⁴⁰Ca (Z = 20) são, respectivamente,", "alt": ["isóbaros, isótopos e isótonos.", "isótopos, isóbaros e isótonos.", "isótonos, isótopos e isóbaros.", "isóbaros, isótonos e isótopos.", "isótopos, isótonos e isóbaros."], "c": 0, "com": "¹⁴C e ¹⁴N: mesmo A (14) → isóbaros. ³⁵Cl e ³⁷Cl: mesmo elemento (mesmo Z) → isótopos. ³⁹K: N = 39 − 19 = 20; ⁴⁰Ca: N = 40 − 20 = 20 → mesmo N → isótonos (P-A-N)."}, {"enun": "O ânion X³⁻ é isoeletrônico do neônio (Z = 10). O número atômico de X é", "alt": ["7.", "13.", "10.", "3.", "17."], "c": 0, "com": "Isoeletrônicos: mesmo número de elétrons → X³⁻ tem 10 elétrons. Ânion ganhou 3: Z = 10 − 3 = 7 (nitrogênio). \"13\" somaria os 3 elétrons (seria o caso de um cátion X³⁺, como o Al³⁺)."}, {"enun": "Em uma ocorrência, sobrou uma mistura de limalha de ferro, areia e sal de cozinha. Uma sequência adequada para separar os três componentes é", "alt": ["separação magnética; adição de água (dissolução fracionada); filtração; evaporação da solução.", "filtração; destilação fracionada; separação magnética.", "decantação com funil de separação; centrifugação; evaporação.", "adição de água; separação magnética do sal; destilação da areia.", "ventilação; liquefação fracionada; filtração."], "c": 0, "com": "O ímã retira o ferro; a água dissolve o sal e não a areia; a filtração retém a areia; a evaporação (ou destilação) da solução devolve o sal. Funil de separação é para líquidos imiscíveis; liquefação fracionada é para gases."}, {"enun": "O gráfico de aquecimento de um material mostra temperatura variando durante a fusão e temperatura constante durante toda a ebulição. Esse material é", "alt": ["uma mistura azeotrópica, como o álcool 96 °GL.", "uma mistura eutética, como a solda estanho-chumbo.", "uma substância pura.", "uma mistura comum, sem nenhum patamar.", "uma substância composta, necessariamente."], "c": 0, "com": "Patamar só na ebulição = azeotrópica (\"azeo ferve igual\"). Eutética tem patamar só na fusão; substância pura tem os dois patamares; mistura comum não tem nenhum."}, {"enun": "Um recipiente contém água líquida, cubos de gelo, uma camada de óleo e sal totalmente dissolvido na água. O sistema tem", "alt": ["3 componentes e 3 fases.", "4 componentes e 4 fases.", "3 componentes e 4 fases.", "4 componentes e 3 fases.", "2 componentes e 3 fases."], "c": 0, "com": "Componentes (substâncias): água (líquida e sólida contam como uma só), óleo e sal → 3. Fases: solução de água e sal (o sal dissolvido não forma fase), gelo e óleo → 3. Erro comum: contar o gelo como outro componente ou o sal dissolvido como fase."}, {"enun": "No teste de chama, cada elemento dá à chama uma cor característica (o sódio, amarela; o cobre, verde-azulada). O modelo atômico que explica esse fenômeno é o de", "alt": ["Bohr, pois o elétron excitado salta para um nível mais energético e emite luz ao voltar.", "Rutherford, pois as partículas alfa são desviadas pelo núcleo.", "Thomson, pois os elétrons estão incrustados numa esfera positiva.", "Dalton, pois os átomos de cada elemento são esferas maciças diferentes.", "Rutherford, pois os elétrons giram em órbitas de energia qualquer."], "c": 0, "com": "Bohr: elétrons em níveis de energia definidos; ao absorver energia saltam, e ao voltar emitem luz de energia (cor) característica. Rutherford propôs o núcleo e a eletrosfera, mas não níveis de energia definidos."}, {"enun": "A configuração eletrônica do íon Fe³⁺ (Z do ferro = 26), no estado fundamental, é", "alt": ["1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵.", "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d³.", "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶.", "1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d⁴.", "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶ 4p³."], "c": 0, "com": "Fe: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶. Para o íon, retiram-se primeiro os elétrons da camada mais externa (4s: 2 elétrons) e depois 1 do 3d → 3d⁵ (23 elétrons). \"4s² 3d³\" tira os 3 do último subnível escrito, o erro clássico."}, {"enun": "O elemento de número atômico 35 localiza-se na tabela periódica no", "alt": ["4º período, grupo 17 (halogênios).", "5º período, grupo 15 (família do nitrogênio).", "4º período, grupo 7 (transição).", "3º período, grupo 17 (halogênios).", "4º período, grupo 18 (gases nobres)."], "c": 0, "com": "Z = 35: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁵. Camadas: K 2, L 8, M 18, N 7 → 4 camadas = 4º período; termina em p⁵, com 7 elétrons na valência → grupo 17 (é o bromo). \"Grupo 7\" confunde os 7 elétrons de valência com o grupo de transição."}, {"enun": "Os íons O²⁻, F⁻, Na⁺, Mg²⁺ e Al³⁺ têm, todos, 10 elétrons. O de maior raio é", "alt": ["O²⁻ (Z = 8), pois tem menos prótons atraindo os mesmos 10 elétrons.", "Al³⁺ (Z = 13), pois tem mais prótons.", "Na⁺, pois o sódio é o de maior raio atômico entre eles.", "todos têm o mesmo raio, pois são isoeletrônicos.", "F⁻, pois o flúor é o mais eletronegativo."], "c": 0, "com": "Entre isoeletrônicos, quanto mais prótons, mais forte a atração sobre a mesma nuvem de elétrons e menor o raio: Al³⁺ &lt; Mg²⁺ &lt; Na⁺ &lt; F⁻ &lt; O²⁻. O O²⁻ (8 prótons) é o maior."}, {"enun": "Analise as afirmativas.<br>I. O₂ e O₃ são formas alotrópicas do oxigênio.<br>II. Na tabela periódica atual, os elementos estão em ordem crescente de massa atômica.<br>III. Grafite e diamante são substâncias compostas.<br>IV. Uma mistura formada apenas por gases é sempre monofásica.<br>Está correto o que se afirma em", "alt": ["II e III, apenas.", "I e II, apenas.", "I, II, III e IV.", "I, III e IV, apenas.", "I e IV, apenas."], "c": 4, "fixa": true, "com": "I – certa: mesmo elemento, substâncias simples diferentes. II – errada: a ordem é por número atômico (Z). III – errada: são substâncias simples (só carbono), alótropos. IV – certa: gases sempre se misturam numa só fase."}];
+</script>
+<script>
+(function(){
+const LS = "rev_Revisao_Quimica_02";
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+function montar(){
+  const conteudo = $("#conteudo"); const m = MODULO;
+  const sec = el("section","mod"); sec.id = "m1";
+  sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+  sec.appendChild(el("div","sub", m.sub));
+  sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+  sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+  sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+  const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+  m.cartoes.forEach((c,k)=>{
+    const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+    const chave = "c_"+k; if (st.vistos[chave]) card.classList.add("aberto");
+    card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+    cart.appendChild(card);
+  });
+  sec.appendChild(cart);
+  sec.appendChild(el("h3","qt", `✍️ Questões (${QUESTOES.length})`));
+  QUESTOES.forEach((q,k)=>sec.appendChild(blocoQuestao(q, k+1)));
+  const res = el("div","caixa resultado"); res.id = "resultado"; sec.appendChild(res);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function contagem(){
+  const por = {}, ordem = [];
+  QUESTOES.forEach(q=>{ const k = q.a || ASSUNTO; if (!por[k]) { por[k] = {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0}; ordem.push(k); }
+    if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c, p = por[k]; p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; } });
+  return ordem.map(k=>por[k]);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Releia o quadro e as pegadinhas acima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it.filter(i=>i.resp>0), min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(itens, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  itens.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  const cr = itens.reduce((s,i)=>s+i.cresp,0), ca = itens.reduce((s,i)=>s+i.cac,0), hr = itens.reduce((s,i)=>s+i.hresp,0), ha = itens.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:q.a||ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens, erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

@@ -636,42 +636,42 @@
   {
    "materia": "Estatística",
    "topico": "média, moda, mediana",
-   "texto": "📄 **Apostila (estude por ela):** [Estatística 2 – Média, mediana e moda (PDF)](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Estatistica_02_Media_Mediana_Moda.pdf)\n**Medidas de tendência central.**\n- Média aritmética simples e ponderada; mediana em lista par e ímpar; moda.\n- Cálculo a partir de tabela de frequência.\n- Divisão: 30 min de teoria + 60 min de exercícios."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 1, a mais recente, e as outras quando sobrar tempo):** [1](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_01.html)\n📄 **Apostila (estude por ela):** [Estatística 2 – Média, mediana e moda (PDF)](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Estatistica_02_Media_Mediana_Moda.pdf)\n**Medidas de tendência central.**\n- Média aritmética simples e ponderada; mediana em lista par e ímpar; moda.\n- Cálculo a partir de tabela de frequência.\n- Divisão: 30 min de teoria + 60 min de exercícios."
   },
   {
    "materia": "Estatística",
    "topico": "variância, desvio, CV, boxplot",
-   "texto": "📄 **Apostila (estude por ela):** [Estatística 3 – Variância, desvio-padrão, CV e box plot (PDF)](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Estatistica_03_Dispersao_Boxplot.pdf)\n**Medidas de posição e de dispersão (item 4 do edital).**\n- Amplitude, variância, desvio-padrão e coeficiente de variação (CV = desvio ÷ média).\n- Medidas de posição: quartis, decis e percentis. **Gráfico de caixa e bigodes (boxplot): como ler** (mediana, quartis, amplitude interquartil, valores atípicos).\n- Divisão: 30 min de teoria + 60 min de exercícios."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 2, a mais recente, e as outras quando sobrar tempo):** [1](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_01.html) · [2](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_02.html)\n📄 **Apostila (estude por ela):** [Estatística 3 – Variância, desvio-padrão, CV e box plot (PDF)](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Estatistica_03_Dispersao_Boxplot.pdf)\n**Medidas de posição e de dispersão (item 4 do edital).**\n- Amplitude, variância, desvio-padrão e coeficiente de variação (CV = desvio ÷ média).\n- Medidas de posição: quartis, decis e percentis. **Gráfico de caixa e bigodes (boxplot): como ler** (mediana, quartis, amplitude interquartil, valores atípicos).\n- Divisão: 30 min de teoria + 60 min de exercícios."
   },
   {
    "materia": "Estatística",
    "topico": "probabilidade",
-   "texto": "📄 **Apostila (estude por ela):** [Estatística 4 – Probabilidade (PDF)](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Estatistica_04_Probabilidade.pdf)\n**Probabilidade (item 2 do edital: definições clássica, geométrica e axiomática).**\n- Clássica (casos favoráveis ÷ possíveis), geométrica (razão entre comprimentos ou áreas) e axiomática (os axiomas de Kolmogorov e suas consequências).\n- Eventos complementares, união e interseção, probabilidade condicional e eventos independentes. Combine com contagem (permutação e combinação).\n- Divisão: 30 min de teoria + 60 min de exercícios."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 3, a mais recente, e as outras quando sobrar tempo):** [1](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_01.html) · [2](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_02.html) · [3](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_03.html)\n📄 **Apostila (estude por ela):** [Estatística 4 – Probabilidade (PDF)](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Estatistica_04_Probabilidade.pdf)\n**Probabilidade (item 2 do edital: definições clássica, geométrica e axiomática).**\n- Clássica (casos favoráveis ÷ possíveis), geométrica (razão entre comprimentos ou áreas) e axiomática (os axiomas de Kolmogorov e suas consequências).\n- Eventos complementares, união e interseção, probabilidade condicional e eventos independentes. Combine com contagem (permutação e combinação).\n- Divisão: 30 min de teoria + 60 min de exercícios."
   },
   {
    "materia": "Estatística",
    "topico": "variáveis aleatórias e distribuições",
-   "texto": "**Variáveis aleatórias.**\n- Discretas × contínuas; função de probabilidade e de densidade; esperança e variância.\n- Distribuições binomial e normal (como ler a tabela da normal padrão).\n- Divisão: 40 min de teoria + 50 min de exercícios."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 4, a mais recente, e as outras quando sobrar tempo):** [1](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_01.html) · [2](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_02.html) · [3](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_03.html) · [4](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_04.html)\n**Variáveis aleatórias.**\n- Discretas × contínuas; função de probabilidade e de densidade; esperança e variância.\n- Distribuições binomial e normal (como ler a tabela da normal padrão).\n- Divisão: 40 min de teoria + 50 min de exercícios."
   },
   {
    "materia": "Estatística",
    "topico": "testes t, F e ANOVA (interpretação)",
-   "texto": "**Testes de hipóteses, só a interpretação.**\n- Hipótese nula × alternativa, nível de significância, p-valor, erros tipo I e II.\n- Para que servem os testes t, F e a ANOVA (comparar médias e variâncias). Não aprofunde em cálculos.\n- Divisão: 40 min de teoria + 50 min de questões conceituais."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 4, a mais recente, e as outras quando sobrar tempo):** [1](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_01.html) · [2](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_02.html) · [3](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_03.html) · [4](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_04.html)\n**Testes de hipóteses, só a interpretação.**\n- Hipótese nula × alternativa, nível de significância, p-valor, erros tipo I e II.\n- Para que servem os testes t, F e a ANOVA (comparar médias e variâncias). Não aprofunde em cálculos.\n- Divisão: 40 min de teoria + 50 min de questões conceituais."
   },
   {
    "materia": "Estatística",
    "topico": "regressão linear",
-   "texto": "**Regressão linear simples.**\n- Reta de regressão (y = a + bx), interpretação da inclinação e coeficiente de correlação e de determinação.\n- Divisão: 40 min de teoria + 50 min de exercícios."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 4, a mais recente, e as outras quando sobrar tempo):** [1](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_01.html) · [2](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_02.html) · [3](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_03.html) · [4](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_04.html)\n**Regressão linear simples.**\n- Reta de regressão (y = a + bx), interpretação da inclinação e coeficiente de correlação e de determinação.\n- Divisão: 40 min de teoria + 50 min de exercícios."
   },
   {
    "materia": "Estatística",
    "topico": "questões AOCP",
-   "texto": "**Revisão de Estatística por questões.**\n- 1h10 de questões misturando descritiva e probabilidade.\n- 20 min no caderno de erros."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 4, a mais recente, e as outras quando sobrar tempo):** [1](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_01.html) · [2](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_02.html) · [3](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_03.html) · [4](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_04.html)\n**Revisão de Estatística por questões.**\n- 1h10 de questões misturando descritiva e probabilidade.\n- 20 min no caderno de erros."
   },
   {
    "materia": "Estatística",
    "topico": "revisão e questões",
-   "texto": "**Revisão final de Estatística.**\n- Revise fórmulas (média, mediana, variância, desvio, CV, probabilidade) num resumo de uma página.\n- Depois: questões até o fim do bloco."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 4, a mais recente, e as outras quando sobrar tempo):** [1](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_01.html) · [2](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_02.html) · [3](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_03.html) · [4](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_04.html)\n**Revisão final de Estatística.**\n- Revise fórmulas (média, mediana, variância, desvio, CV, probabilidade) num resumo de uma página.\n- Depois: questões até o fim do bloco."
   },
   {
    "materia": "Matemática",
@@ -686,27 +686,27 @@
   {
    "materia": "Matemática",
    "topico": "geometria plana e espacial",
-   "texto": "**Conhecimentos geométricos (item 2 do edital).**\n- Figuras planas e espaciais; ângulos; posições de retas; simetria; congruência e semelhança de triângulos; Teorema de Tales; relações métricas no triângulo (Pitágoras); circunferência.\n- Comprimentos, áreas e volumes (prisma, cilindro, cone, esfera); unidades de medida e escalas (m³ e litros).\n- Você tem facilidade em exatas: faça 15 a 20 min de revisão e passe às questões; volte à teoria só no que errar."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 2, a mais recente, e as outras quando sobrar tempo):** [2](https://jeyverson107.github.io/sistema-de-estudos/matematica/Revisao_Matematica_02.html)\n**Conhecimentos geométricos (item 2 do edital).**\n- Figuras planas e espaciais; ângulos; posições de retas; simetria; congruência e semelhança de triângulos; Teorema de Tales; relações métricas no triângulo (Pitágoras); circunferência.\n- Comprimentos, áreas e volumes (prisma, cilindro, cone, esfera); unidades de medida e escalas (m³ e litros).\n- Você tem facilidade em exatas: faça 15 a 20 min de revisão e passe às questões; volte à teoria só no que errar."
   },
   {
    "materia": "Matemática",
    "topico": "funções (inclusive exponencial e logarítmica), equações e inequações",
-   "texto": "📄 **Apostila (estude por ela):** [Matemática 1 – Funções, equações e inequações (PDF)](https://jeyverson107.github.io/sistema-de-estudos/matematica/Matematica_01_Funcoes_Equacoes_Inequacoes_v2.pdf)\n- Divisão (90 min): 20 min no kit de cálculo e nos exemplos resolvidos + 70 min nas 16 questões do final (volte ao exemplo indicado no gabarito quando errar).\n**Conhecimentos algébricos (item 4 do edital).**\n- Gráficos e funções; 1º grau (gráfico, raiz) e 2º grau (vértice, raízes, sinal); noções de funções polinomiais e racionais.\n- Exponencial e logarítmica: propriedades e equações.\n- Equações e inequações."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 2, a mais recente, e as outras quando sobrar tempo):** [2](https://jeyverson107.github.io/sistema-de-estudos/matematica/Revisao_Matematica_02.html)\n📄 **Apostila (estude por ela):** [Matemática 1 – Funções, equações e inequações (PDF)](https://jeyverson107.github.io/sistema-de-estudos/matematica/Matematica_01_Funcoes_Equacoes_Inequacoes_v2.pdf)\n- Divisão (90 min): 20 min no kit de cálculo e nos exemplos resolvidos + 70 min nas 16 questões do final (volte ao exemplo indicado no gabarito quando errar).\n**Conhecimentos algébricos (item 4 do edital).**\n- Gráficos e funções; 1º grau (gráfico, raiz) e 2º grau (vértice, raízes, sinal); noções de funções polinomiais e racionais.\n- Exponencial e logarítmica: propriedades e equações.\n- Equações e inequações."
   },
   {
    "materia": "Matemática",
    "topico": "contagem e probabilidade",
-   "texto": "**Análise combinatória.**\n- Princípio fundamental da contagem, arranjo, permutação (com repetição) e combinação.\n- Probabilidade com contagem.\n- O item 3 da Matemática (representação e análise de dados; média, moda e mediana; desvios e variância) é estudado nos blocos de Estatística.\n- Você tem facilidade em exatas: faça 15 a 20 min de revisão e passe às questões; volte à teoria só no que errar."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 1, a mais recente, e as outras quando sobrar tempo):** [2](https://jeyverson107.github.io/sistema-de-estudos/matematica/Revisao_Matematica_02.html) · [1](https://jeyverson107.github.io/sistema-de-estudos/matematica/Revisao_Matematica_01.html)\n**Análise combinatória.**\n- Princípio fundamental da contagem, arranjo, permutação (com repetição) e combinação.\n- Probabilidade com contagem.\n- O item 3 da Matemática (representação e análise de dados; média, moda e mediana; desvios e variância) é estudado nos blocos de Estatística.\n- Você tem facilidade em exatas: faça 15 a 20 min de revisão e passe às questões; volte à teoria só no que errar."
   },
   {
    "materia": "Matemática",
    "topico": "trigonometria, geometria analítica e sistemas",
-   "texto": "**Trigonometria e geometria analítica (itens 2, 4 e 5 do edital).**\n- Seno, cosseno e tangente no triângulo retângulo; ciclo trigonométrico e funções trigonométricas.\n- Plano cartesiano, distância entre pontos, equação da reta (paralelismo e perpendicularidade) e da circunferência; sistemas de equações.\n- Você tem facilidade em exatas: faça 15 a 20 min de revisão e passe às questões; volte à teoria só no que errar."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 1, a mais recente, e as outras quando sobrar tempo):** [2](https://jeyverson107.github.io/sistema-de-estudos/matematica/Revisao_Matematica_02.html) · [1](https://jeyverson107.github.io/sistema-de-estudos/matematica/Revisao_Matematica_01.html)\n**Trigonometria e geometria analítica (itens 2, 4 e 5 do edital).**\n- Seno, cosseno e tangente no triângulo retângulo; ciclo trigonométrico e funções trigonométricas.\n- Plano cartesiano, distância entre pontos, equação da reta (paralelismo e perpendicularidade) e da circunferência; sistemas de equações.\n- Você tem facilidade em exatas: faça 15 a 20 min de revisão e passe às questões; volte à teoria só no que errar."
   },
   {
    "materia": "Matemática",
    "topico": "questões mistas de Matemática e Física",
-   "texto": "**Revisão por questões de Matemática e Física.**\n- 45 min de cada matéria, priorizando os assuntos que você mais errou."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 1, a mais recente, e as outras quando sobrar tempo):** [2](https://jeyverson107.github.io/sistema-de-estudos/matematica/Revisao_Matematica_02.html) · [1](https://jeyverson107.github.io/sistema-de-estudos/matematica/Revisao_Matematica_01.html)\n**Revisão por questões de Matemática e Física.**\n- 45 min de cada matéria, priorizando os assuntos que você mais errou."
   },
   {
    "materia": "Física",
@@ -721,27 +721,27 @@
   {
    "materia": "Física",
    "topico": "hidrostática e empuxo",
-   "texto": "**Hidrostática (item 2 do edital).**\n- Pressão e pressão hidrostática; Stevin (diferença de nível × pressão), Pascal (prensa hidráulica) e Arquimedes (empuxo e condições de flutuação).\n- O edital não cita hidrodinâmica (vazão, Bernoulli): não gaste tempo com ela.\n- Você tem facilidade em exatas: faça 15 a 20 min de revisão e passe às questões; volte à teoria só no que errar."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 2, a mais recente, e as outras quando sobrar tempo):** [2](https://jeyverson107.github.io/sistema-de-estudos/fisica/Revisao_Fisica_02.html)\n**Hidrostática (item 2 do edital).**\n- Pressão e pressão hidrostática; Stevin (diferença de nível × pressão), Pascal (prensa hidráulica) e Arquimedes (empuxo e condições de flutuação).\n- O edital não cita hidrodinâmica (vazão, Bernoulli): não gaste tempo com ela.\n- Você tem facilidade em exatas: faça 15 a 20 min de revisão e passe às questões; volte à teoria só no que errar."
   },
   {
    "materia": "Física",
    "topico": "trabalho, energia, potência e gravitação",
-   "texto": "📄 **Apostila (estude por ela):** [Física 1 – Trabalho, energia, potência e gravitação (PDF)](https://jeyverson107.github.io/sistema-de-estudos/fisica/Fisica_01_Trabalho_Energia_Potencia_Gravitacao.pdf)\n- Divisão (90 min): 20 min no kit de cálculo e nos exemplos resolvidos + 70 min nas 16 questões do final.\n**Energia (item 3) + gravitação (item 4 do edital).**\n- Trabalho, energia cinética e potencial, forças conservativas × dissipativas, conservação da energia mecânica e potência.\n- Gravitação Universal, aceleração da gravidade, Leis de Kepler e marés (visão geral).\n- Item 4 completo: movimento de corpos celestes, marés e variações climáticas, e as concepções históricas sobre a origem do universo (visão geral, sem cálculo)."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 2, a mais recente, e as outras quando sobrar tempo):** [2](https://jeyverson107.github.io/sistema-de-estudos/fisica/Revisao_Fisica_02.html)\n📄 **Apostila (estude por ela):** [Física 1 – Trabalho, energia, potência e gravitação (PDF)](https://jeyverson107.github.io/sistema-de-estudos/fisica/Fisica_01_Trabalho_Energia_Potencia_Gravitacao.pdf)\n- Divisão (90 min): 20 min no kit de cálculo e nos exemplos resolvidos + 70 min nas 16 questões do final.\n**Energia (item 3) + gravitação (item 4 do edital).**\n- Trabalho, energia cinética e potencial, forças conservativas × dissipativas, conservação da energia mecânica e potência.\n- Gravitação Universal, aceleração da gravidade, Leis de Kepler e marés (visão geral).\n- Item 4 completo: movimento de corpos celestes, marés e variações climáticas, e as concepções históricas sobre a origem do universo (visão geral, sem cálculo)."
   },
   {
    "materia": "Física",
    "topico": "termologia e gases",
-   "texto": "**Calor e fenômenos térmicos (item 7 do edital).**\n- Calor × temperatura, escalas termométricas, transferência de calor, calor específico e capacidade térmica, dilatação, mudanças de estado e calor latente.\n- Gases ideais (PV = nRT); máquinas térmicas, ciclo de Carnot e Leis da Termodinâmica.\n- Também no item 7: fenômenos climáticos ligados ao ciclo da água (evaporação, condensação e o papel do calor latente).\n- Você tem facilidade em exatas: faça 15 a 20 min de revisão e passe às questões; volte à teoria só no que errar."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 1, a mais recente, e as outras quando sobrar tempo):** [2](https://jeyverson107.github.io/sistema-de-estudos/fisica/Revisao_Fisica_02.html) · [1](https://jeyverson107.github.io/sistema-de-estudos/fisica/Revisao_Fisica_01.html)\n**Calor e fenômenos térmicos (item 7 do edital).**\n- Calor × temperatura, escalas termométricas, transferência de calor, calor específico e capacidade térmica, dilatação, mudanças de estado e calor latente.\n- Gases ideais (PV = nRT); máquinas térmicas, ciclo de Carnot e Leis da Termodinâmica.\n- Também no item 7: fenômenos climáticos ligados ao ciclo da água (evaporação, condensação e o papel do calor latente).\n- Você tem facilidade em exatas: faça 15 a 20 min de revisão e passe às questões; volte à teoria só no que errar."
   },
   {
    "materia": "Física",
    "topico": "eletrostática, eletrodinâmica e magnetismo",
-   "texto": "**Fenômenos elétricos e magnéticos (item 5 do edital).**\n- Eletrostática: carga, Lei de Coulomb, campo e potencial elétrico, linhas de campo, poder das pontas, blindagem, capacitores.\n- Eletrodinâmica: corrente, resistência e resistividade, Lei de Ohm, efeito Joule, circuitos simples, potência e consumo (kWh), corrente contínua × alternada.\n- Magnetismo: ímãs, campo magnético e campo magnético terrestre.\n- Também no item 5: superfícies equipotenciais; medidores elétricos (amperímetro em série, voltímetro em paralelo); representação e símbolos de circuitos.\n- Você tem facilidade em exatas: faça 15 a 20 min de revisão e passe às questões; volte à teoria só no que errar."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 1, a mais recente, e as outras quando sobrar tempo):** [2](https://jeyverson107.github.io/sistema-de-estudos/fisica/Revisao_Fisica_02.html) · [1](https://jeyverson107.github.io/sistema-de-estudos/fisica/Revisao_Fisica_01.html)\n**Fenômenos elétricos e magnéticos (item 5 do edital).**\n- Eletrostática: carga, Lei de Coulomb, campo e potencial elétrico, linhas de campo, poder das pontas, blindagem, capacitores.\n- Eletrodinâmica: corrente, resistência e resistividade, Lei de Ohm, efeito Joule, circuitos simples, potência e consumo (kWh), corrente contínua × alternada.\n- Magnetismo: ímãs, campo magnético e campo magnético terrestre.\n- Também no item 5: superfícies equipotenciais; medidores elétricos (amperímetro em série, voltímetro em paralelo); representação e símbolos de circuitos.\n- Você tem facilidade em exatas: faça 15 a 20 min de revisão e passe às questões; volte à teoria só no que errar."
   },
   {
    "materia": "Física",
    "topico": "óptica e ondas",
-   "texto": "**Oscilações, ondas e óptica (item 6 do edital).**\n- Reflexão e refração (índice de refração e Leis da Refração); espelhos e lentes; formação de imagens; instrumentos ópticos simples.\n- Ondas: pulso, período, frequência, v = λ·f e propagação em diferentes meios.\n- Também no item 6: frentes e feixes de ondas; período, frequência e comprimento de onda.\n- Você tem facilidade em exatas: faça 15 a 20 min de revisão e passe às questões; volte à teoria só no que errar."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 1, a mais recente, e as outras quando sobrar tempo):** [2](https://jeyverson107.github.io/sistema-de-estudos/fisica/Revisao_Fisica_02.html) · [1](https://jeyverson107.github.io/sistema-de-estudos/fisica/Revisao_Fisica_01.html)\n**Oscilações, ondas e óptica (item 6 do edital).**\n- Reflexão e refração (índice de refração e Leis da Refração); espelhos e lentes; formação de imagens; instrumentos ópticos simples.\n- Ondas: pulso, período, frequência, v = λ·f e propagação em diferentes meios.\n- Também no item 6: frentes e feixes de ondas; período, frequência e comprimento de onda.\n- Você tem facilidade em exatas: faça 15 a 20 min de revisão e passe às questões; volte à teoria só no que errar."
   },
   {
    "materia": "Química",
@@ -751,42 +751,42 @@
   {
    "materia": "Química",
    "topico": "misturas, átomo e tabela periódica",
-   "texto": "📄 **Apostila (estude por ela):** [Química 2 – Misturas, átomo e tabela periódica (PDF)](https://jeyverson107.github.io/sistema-de-estudos/quimica/Quimica_02_Misturas_Atomo_Tabela_Periodica.pdf)\n**Estrutura da matéria (itens 1.1 a 1.3 do edital).**\n- Substâncias simples e compostas, misturas, critérios de pureza e métodos de separação.\n- Estrutura atômica, isótopos, isóbaros e isótonos, número de Avogadro, distribuição eletrônica.\n- Tabela periódica: metais, não metais, semimetais e gases nobres; propriedades periódicas.\n- Configuração eletrônica: o edital exclui lantanídeos e actinídeos. Inclua elemento químico, número atômico e de massa e massa atômica.\n- Divisão: 40 min de teoria + 50 min de exercícios."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 1, a mais recente, e as outras quando sobrar tempo):** [1](https://jeyverson107.github.io/sistema-de-estudos/quimica/Revisao_Quimica_01.html)\n📄 **Apostila (estude por ela):** [Química 2 – Misturas, átomo e tabela periódica (PDF)](https://jeyverson107.github.io/sistema-de-estudos/quimica/Quimica_02_Misturas_Atomo_Tabela_Periodica.pdf)\n**Estrutura da matéria (itens 1.1 a 1.3 do edital).**\n- Substâncias simples e compostas, misturas, critérios de pureza e métodos de separação.\n- Estrutura atômica, isótopos, isóbaros e isótonos, número de Avogadro, distribuição eletrônica.\n- Tabela periódica: metais, não metais, semimetais e gases nobres; propriedades periódicas.\n- Configuração eletrônica: o edital exclui lantanídeos e actinídeos. Inclua elemento químico, número atômico e de massa e massa atômica.\n- Divisão: 40 min de teoria + 50 min de exercícios."
   },
   {
    "materia": "Química",
    "topico": "ligações e funções inorgânicas",
-   "texto": "**Ligações e funções (itens 1.4 a 1.6 do edital).**\n- Ligações iônica, covalente e metálica; forças intermoleculares; estruturas de Lewis; número de oxidação.\n- Óxidos, ácidos, bases e sais: conceitos, nomenclatura e as teorias de Arrhenius, Brönsted-Lowry e Lewis.\n- Divisão: 40 min de teoria + 50 min de exercícios."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 2, a mais recente, e as outras quando sobrar tempo):** [1](https://jeyverson107.github.io/sistema-de-estudos/quimica/Revisao_Quimica_01.html) · [2](https://jeyverson107.github.io/sistema-de-estudos/quimica/Revisao_Quimica_02.html)\n**Ligações e funções (itens 1.4 a 1.6 do edital).**\n- Ligações iônica, covalente e metálica; forças intermoleculares; estruturas de Lewis; número de oxidação.\n- Óxidos, ácidos, bases e sais: conceitos, nomenclatura e as teorias de Arrhenius, Brönsted-Lowry e Lewis.\n- Divisão: 40 min de teoria + 50 min de exercícios."
   },
   {
    "materia": "Química",
    "topico": "gases, soluções, estequiometria e água",
-   "texto": "**Soluções e estequiometria (itens 1.7, 1.8 e 2.1 do edital).**\n- Estados da matéria e mudanças de estado (fusão, vaporização, condensação, solidificação, sublimação); volume molar e gás ideal; princípio de Avogadro (volumes iguais de gases, na mesma temperatura e pressão, têm o mesmo número de moléculas).\n- Concentração (g/L e mol/L), fração molar, diluição e mistura de soluções.\n- Classificação das reações, balanceamento, cálculos estequiométricos e rendimento.\n- Água: propriedades e tratamento para consumo (item 6).\n- Também no item 1.8: coeficiente de solubilidade; solventes polares × apolares; soluções iônicas × moleculares; unidades de concentração e preparo de soluções.\n- Divisão: 30 min de teoria + 60 min de exercícios."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 2, a mais recente, e as outras quando sobrar tempo):** [1](https://jeyverson107.github.io/sistema-de-estudos/quimica/Revisao_Quimica_01.html) · [2](https://jeyverson107.github.io/sistema-de-estudos/quimica/Revisao_Quimica_02.html)\n**Soluções e estequiometria (itens 1.7, 1.8 e 2.1 do edital).**\n- Estados da matéria e mudanças de estado (fusão, vaporização, condensação, solidificação, sublimação); volume molar e gás ideal; princípio de Avogadro (volumes iguais de gases, na mesma temperatura e pressão, têm o mesmo número de moléculas).\n- Concentração (g/L e mol/L), fração molar, diluição e mistura de soluções.\n- Classificação das reações, balanceamento, cálculos estequiométricos e rendimento.\n- Água: propriedades e tratamento para consumo (item 6).\n- Também no item 1.8: coeficiente de solubilidade; solventes polares × apolares; soluções iônicas × moleculares; unidades de concentração e preparo de soluções.\n- Divisão: 30 min de teoria + 60 min de exercícios."
   },
   {
    "materia": "Química",
    "topico": "produtos perigosos, oxirredução e siderurgia",
-   "texto": "**Produtos químicos (item 5) + oxirredução (item 2.6 do edital).**\n- Substâncias inflamáveis, combustíveis, oxidantes, corrosivas, tóxicas e reativas; incompatibilidade entre substâncias; Fichas com Dados de Segurança (FDS).\n- Oxirredução: agente oxidante e redutor, balanceamento, pilha (célula galvânica), eletrólise, corrosão.\n- Siderurgia (item 4.6): ferro-gusa × aço e as reações de obtenção.\n- Também no item 2.6: potencial de célula; eletrólise em fusão (ígnea) × em solução aquosa; leis de Faraday.\n- Divisão: 40 min de teoria + 50 min de exercícios."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 2, a mais recente, e as outras quando sobrar tempo):** [1](https://jeyverson107.github.io/sistema-de-estudos/quimica/Revisao_Quimica_01.html) · [2](https://jeyverson107.github.io/sistema-de-estudos/quimica/Revisao_Quimica_02.html)\n**Produtos químicos (item 5) + oxirredução (item 2.6 do edital).**\n- Substâncias inflamáveis, combustíveis, oxidantes, corrosivas, tóxicas e reativas; incompatibilidade entre substâncias; Fichas com Dados de Segurança (FDS).\n- Oxirredução: agente oxidante e redutor, balanceamento, pilha (célula galvânica), eletrólise, corrosão.\n- Siderurgia (item 4.6): ferro-gusa × aço e as reações de obtenção.\n- Também no item 2.6: potencial de célula; eletrólise em fusão (ígnea) × em solução aquosa; leis de Faraday.\n- Divisão: 40 min de teoria + 50 min de exercícios."
   },
   {
    "materia": "Química",
    "topico": "termoquímica, cinética, equilíbrio e pH",
-   "texto": "**Transformações da matéria (itens 2.2 a 2.5 do edital).**\n- Termoquímica: entalpia, reações endotérmicas e exotérmicas, energia de ligação.\n- Cinética: energia de ativação, fatores que alteram a velocidade, catalisadores.\n- Equilíbrio químico e Le Chatelier; produto de solubilidade (Kps), efeito do íon comum, hidrólise, pH, pOH e solução-tampão.\n- Também no item 2.4: constante de equilíbrio em concentrações (Kc) e em pressões parciais (Kp), em sistemas homogêneos e heterogêneos.\n- Divisão: 40 min de teoria + 50 min de exercícios."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 2, a mais recente, e as outras quando sobrar tempo):** [1](https://jeyverson107.github.io/sistema-de-estudos/quimica/Revisao_Quimica_01.html) · [2](https://jeyverson107.github.io/sistema-de-estudos/quimica/Revisao_Quimica_02.html)\n**Transformações da matéria (itens 2.2 a 2.5 do edital).**\n- Termoquímica: entalpia, reações endotérmicas e exotérmicas, energia de ligação.\n- Cinética: energia de ativação, fatores que alteram a velocidade, catalisadores.\n- Equilíbrio químico e Le Chatelier; produto de solubilidade (Kps), efeito do íon comum, hidrólise, pH, pOH e solução-tampão.\n- Também no item 2.4: constante de equilíbrio em concentrações (Kc) e em pressões parciais (Kp), em sistemas homogêneos e heterogêneos.\n- Divisão: 40 min de teoria + 50 min de exercícios."
   },
   {
    "materia": "Química",
    "topico": "orgânica I: carbono, cadeias, funções e nomenclatura",
-   "texto": "**Química orgânica I (itens 3.1, 3.2 e 3.3 do edital).**\n- Características do carbono (tetravalência, hibridização sp³/sp²/sp), classificação das cadeias e ligação química em compostos orgânicos (3.3).\n- Funções orgânicas e fórmulas gerais: hidrocarbonetos, álcoois, fenóis, aldeídos, cetonas, ácidos carboxílicos e derivados, éteres, ésteres, nitrogenadas, halogenadas, sulfuradas e organometálicos.\n- Nomenclatura IUPAC e usual.\n- Livro: Cap. 5 (p. 95–111) e Cap. 20 (p. 346–366); tabela IUPAC na p. 448.\n- Divisão: 40 min de teoria + 50 min de exercícios."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 2, a mais recente, e as outras quando sobrar tempo):** [1](https://jeyverson107.github.io/sistema-de-estudos/quimica/Revisao_Quimica_01.html) · [2](https://jeyverson107.github.io/sistema-de-estudos/quimica/Revisao_Quimica_02.html)\n**Química orgânica I (itens 3.1, 3.2 e 3.3 do edital).**\n- Características do carbono (tetravalência, hibridização sp³/sp²/sp), classificação das cadeias e ligação química em compostos orgânicos (3.3).\n- Funções orgânicas e fórmulas gerais: hidrocarbonetos, álcoois, fenóis, aldeídos, cetonas, ácidos carboxílicos e derivados, éteres, ésteres, nitrogenadas, halogenadas, sulfuradas e organometálicos.\n- Nomenclatura IUPAC e usual.\n- Livro: Cap. 5 (p. 95–111) e Cap. 20 (p. 346–366); tabela IUPAC na p. 448.\n- Divisão: 40 min de teoria + 50 min de exercícios."
   },
   {
    "materia": "Química",
    "topico": "orgânica II: isomeria, acidez, reações, polímeros e radioatividade",
-   "texto": "**Química orgânica II + radioatividade (itens 3.2, 3.4, 3.5, 4.3 e 1.9 do edital).**\n- Isomeria plana e espacial (geométrica e óptica).\n- Acidez e basicidade orgânicas: ordem do caráter ácido (ácido carboxílico > fenol > água > álcool) e das aminas (3.4).\n- Tipos de reações orgânicas (substituição, adição, eliminação, oxidação, combustão) e solventes orgânicos (3.5). Não estão no livro: use a apostila.\n- Polímeros vinílicos (PVC, polietileno), acrílicos e diênicos (borracha sintética); propriedades (4.3).\n- Radioatividade: emissões alfa, beta e gama, leis da radioatividade, meia-vida, fissão e fusão, riscos e proteção radiológica (1.9).\n- Livro: Cap. 21 (isomeria, p. 367–382), Cap. 5 item 6 (polímeros, p. 108) e Cap. 23 (radioatividade, p. 402–423).\n- ⚠️ Bloco denso. Se não couber, toque em ⏳ Fiz parte e anote em 📍 onde parou: o app reagenda o resto.\n- Divisão: 40 min de teoria + 50 min de exercícios."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 2, a mais recente, e as outras quando sobrar tempo):** [1](https://jeyverson107.github.io/sistema-de-estudos/quimica/Revisao_Quimica_01.html) · [2](https://jeyverson107.github.io/sistema-de-estudos/quimica/Revisao_Quimica_02.html)\n**Química orgânica II + radioatividade (itens 3.2, 3.4, 3.5, 4.3 e 1.9 do edital).**\n- Isomeria plana e espacial (geométrica e óptica).\n- Acidez e basicidade orgânicas: ordem do caráter ácido (ácido carboxílico > fenol > água > álcool) e das aminas (3.4).\n- Tipos de reações orgânicas (substituição, adição, eliminação, oxidação, combustão) e solventes orgânicos (3.5). Não estão no livro: use a apostila.\n- Polímeros vinílicos (PVC, polietileno), acrílicos e diênicos (borracha sintética); propriedades (4.3).\n- Radioatividade: emissões alfa, beta e gama, leis da radioatividade, meia-vida, fissão e fusão, riscos e proteção radiológica (1.9).\n- Livro: Cap. 21 (isomeria, p. 367–382), Cap. 5 item 6 (polímeros, p. 108) e Cap. 23 (radioatividade, p. 402–423).\n- ⚠️ Bloco denso. Se não couber, toque em ⏳ Fiz parte e anote em 📍 onde parou: o app reagenda o resto.\n- Divisão: 40 min de teoria + 50 min de exercícios."
   },
   {
    "materia": "Química",
    "topico": "questões mistas de Química e Biologia",
-   "texto": "**Revisão por questões de Química e Biologia.**\n- 45 min de cada matéria, priorizando os assuntos mais errados."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 2, a mais recente, e as outras quando sobrar tempo):** [1](https://jeyverson107.github.io/sistema-de-estudos/quimica/Revisao_Quimica_01.html) · [2](https://jeyverson107.github.io/sistema-de-estudos/quimica/Revisao_Quimica_02.html)\n**Revisão por questões de Química e Biologia.**\n- 45 min de cada matéria, priorizando os assuntos mais errados."
   },
   {
    "materia": "Biologia",
@@ -801,27 +801,27 @@
   {
    "materia": "Biologia",
    "topico": "saúde, doenças e primeiros socorros",
-   "texto": "**Qualidade de vida das populações humanas (item 4 do edital).**\n- Principais doenças da população brasileira (agente, transmissão, prevenção); ISTs; Saúde Única.\n- Noções de primeiros socorros.\n- IDH e indicadores sociais; uso indevido de drogas, obesidade, saúde mental.\n- Também no item 4: aspectos biológicos da pobreza e do desenvolvimento humano; indicadores sociais, ambientais e econômicos; biologia do desenvolvimento sustentável.\n- Divisão: 40 min de teoria + 50 min de exercícios."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 2, a mais recente, e as outras quando sobrar tempo):** [2](https://jeyverson107.github.io/sistema-de-estudos/biologia/Revisao_Biologia_02.html)\n**Qualidade de vida das populações humanas (item 4 do edital).**\n- Principais doenças da população brasileira (agente, transmissão, prevenção); ISTs; Saúde Única.\n- Noções de primeiros socorros.\n- IDH e indicadores sociais; uso indevido de drogas, obesidade, saúde mental.\n- Também no item 4: aspectos biológicos da pobreza e do desenvolvimento humano; indicadores sociais, ambientais e econômicos; biologia do desenvolvimento sustentável.\n- Divisão: 40 min de teoria + 50 min de exercícios."
   },
   {
    "materia": "Biologia",
    "topico": "genética e biotecnologia",
-   "texto": "📄 **Apostila (estude por ela):** [Biologia 1 – Informação genética e biotecnologia (PDF)](https://jeyverson107.github.io/sistema-de-estudos/biologia/Biologia_01_Informacao_Genetica_Biotecnologia_v2.pdf)\n- Divisão (90 min): 40 min na apostila + 50 min nas 16 questões do final.\n**Informação genética e biotecnologia (item 1 do edital).**\n- DNA, RNA, código genético e síntese de proteínas; diferenciação celular.\n- Células-tronco, clonagem, DNA recombinante, terapia gênica; usos do DNA (paternidade, investigação criminal); ética e sustentabilidade.\n- Também no item 1: biotecnologia na produção de alimentos, fármacos e componentes biológicos."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 2, a mais recente, e as outras quando sobrar tempo):** [2](https://jeyverson107.github.io/sistema-de-estudos/biologia/Revisao_Biologia_02.html)\n📄 **Apostila (estude por ela):** [Biologia 1 – Informação genética e biotecnologia (PDF)](https://jeyverson107.github.io/sistema-de-estudos/biologia/Biologia_01_Informacao_Genetica_Biotecnologia_v2.pdf)\n- Divisão (90 min): 40 min na apostila + 50 min nas 16 questões do final.\n**Informação genética e biotecnologia (item 1 do edital).**\n- DNA, RNA, código genético e síntese de proteínas; diferenciação celular.\n- Células-tronco, clonagem, DNA recombinante, terapia gênica; usos do DNA (paternidade, investigação criminal); ética e sustentabilidade.\n- Também no item 1: biotecnologia na produção de alimentos, fármacos e componentes biológicos."
   },
   {
    "materia": "Biologia",
    "topico": "evolução, classificação, embriologia e fisiologia humana",
-   "texto": "**Identidade dos seres vivos (item 2 do edital).**\n- Embriologia, anatomia e fisiologia humana (circulatório, respiratório, nervoso, digestório).\n- Evolução, diversidade e classificação dos seres vivos; adaptação aos ambientes.\n- Divisão: 40 min de teoria + 50 min de exercícios."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 1, a mais recente, e as outras quando sobrar tempo):** [2](https://jeyverson107.github.io/sistema-de-estudos/biologia/Revisao_Biologia_02.html) · [1](https://jeyverson107.github.io/sistema-de-estudos/biologia/Revisao_Biologia_01.html)\n**Identidade dos seres vivos (item 2 do edital).**\n- Embriologia, anatomia e fisiologia humana (circulatório, respiratório, nervoso, digestório).\n- Evolução, diversidade e classificação dos seres vivos; adaptação aos ambientes.\n- Divisão: 40 min de teoria + 50 min de exercícios."
   },
   {
    "materia": "Biologia",
    "topico": "biomas e problemas ambientais",
-   "texto": "**Ecologia e ciências ambientais (item 3 do edital).**\n- Biomas brasileiros; mudanças climáticas, efeito estufa, desmatamento, erosão e poluição (inclusive por microplásticos).\n- Conservação da biodiversidade, serviços ecossistêmicos, saneamento básico e noções de legislação ambiental (água, florestas, unidades de conservação).\n- Também no item 3: uso de recursos naturais; tecnologias ambientais; recuperação de ecossistemas; legislação de biodiversidade.\n- Divisão: 40 min de teoria + 50 min de exercícios."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 1, a mais recente, e as outras quando sobrar tempo):** [2](https://jeyverson107.github.io/sistema-de-estudos/biologia/Revisao_Biologia_02.html) · [1](https://jeyverson107.github.io/sistema-de-estudos/biologia/Revisao_Biologia_01.html)\n**Ecologia e ciências ambientais (item 3 do edital).**\n- Biomas brasileiros; mudanças climáticas, efeito estufa, desmatamento, erosão e poluição (inclusive por microplásticos).\n- Conservação da biodiversidade, serviços ecossistêmicos, saneamento básico e noções de legislação ambiental (água, florestas, unidades de conservação).\n- Também no item 3: uso de recursos naturais; tecnologias ambientais; recuperação de ecossistemas; legislação de biodiversidade.\n- Divisão: 40 min de teoria + 50 min de exercícios."
   },
   {
    "materia": "Biologia",
    "topico": "questões AOCP",
-   "texto": "**Revisão de Biologia por questões.**\n- 1h10 de questões priorizando saúde, fisiologia e ecologia.\n- 20 min no caderno de erros."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 1, a mais recente, e as outras quando sobrar tempo):** [2](https://jeyverson107.github.io/sistema-de-estudos/biologia/Revisao_Biologia_02.html) · [1](https://jeyverson107.github.io/sistema-de-estudos/biologia/Revisao_Biologia_01.html)\n**Revisão de Biologia por questões.**\n- 1h10 de questões priorizando saúde, fisiologia e ecologia.\n- 20 min no caderno de erros."
   },
   {
    "materia": "Informática",
@@ -971,22 +971,22 @@
   {
    "materia": "Estatística",
    "topico": "Revisão e questões",
-   "texto": "**Revisão de Estatística.** Resumo de fórmulas em uma página + questões até o fim do bloco."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 4, a mais recente, e as outras quando sobrar tempo):** [1](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_01.html) · [2](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_02.html) · [3](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_03.html) · [4](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_04.html)\n**Revisão de Estatística.** Resumo de fórmulas em uma página + questões até o fim do bloco."
   },
   {
    "materia": "Estatística",
    "topico": "Revisão leve",
-   "texto": "**Revisão leve.** Releia o resumo de fórmulas e faça 10 questões."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 4, a mais recente, e as outras quando sobrar tempo):** [1](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_01.html) · [2](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_02.html) · [3](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_03.html) · [4](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_04.html)\n**Revisão leve.** Releia o resumo de fórmulas e faça 10 questões."
   },
   {
    "materia": "Química",
    "topico": "Revisão de Química e Biologia",
-   "texto": "**Revisão de exatas (Química e Biologia).** 45 min em cada: Química (soluções, estequiometria, combustão) e Biologia (saúde e fisiologia), com questões."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 2, a mais recente, e as outras quando sobrar tempo):** [1](https://jeyverson107.github.io/sistema-de-estudos/quimica/Revisao_Quimica_01.html) · [2](https://jeyverson107.github.io/sistema-de-estudos/quimica/Revisao_Quimica_02.html)\n**Revisão de exatas (Química e Biologia).** 45 min em cada: Química (soluções, estequiometria, combustão) e Biologia (saúde e fisiologia), com questões."
   },
   {
    "materia": "Matemática",
    "topico": "Revisão de Matemática e Física",
-   "texto": "**Revisão de exatas (Matemática e Física).** 45 min em cada: Matemática (porcentagem, proporção, geometria) e Física (hidrostática, dinâmica, eletricidade), com questões."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 1, a mais recente, e as outras quando sobrar tempo):** [2](https://jeyverson107.github.io/sistema-de-estudos/matematica/Revisao_Matematica_02.html) · [1](https://jeyverson107.github.io/sistema-de-estudos/matematica/Revisao_Matematica_01.html)\n**Revisão de exatas (Matemática e Física).** 45 min em cada: Matemática (porcentagem, proporção, geometria) e Física (hidrostática, dinâmica, eletricidade), com questões."
   },
   {
    "materia": "Informática",
@@ -996,7 +996,7 @@
   {
    "materia": "Física",
    "topico": "Revisão de Física, Química e Biologia",
-   "texto": "**Revisão de exatas.** 30 min para cada matéria, só com questões dos assuntos em que você mais errou."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 1, a mais recente, e as outras quando sobrar tempo):** [2](https://jeyverson107.github.io/sistema-de-estudos/fisica/Revisao_Fisica_02.html) · [1](https://jeyverson107.github.io/sistema-de-estudos/fisica/Revisao_Fisica_01.html)\n**Revisão de exatas.** 30 min para cada matéria, só com questões dos assuntos em que você mais errou."
   },
   {
    "materia": "Informática",
@@ -1006,7 +1006,7 @@
   {
    "materia": "Matemática",
    "topico": "Exatas mistas: revisão leve",
-   "texto": "**Revisão leve de exatas.** Releia os resumos e faça algumas questões de cada matéria. Sem conteúdo novo."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 1, a mais recente, e as outras quando sobrar tempo):** [2](https://jeyverson107.github.io/sistema-de-estudos/matematica/Revisao_Matematica_02.html) · [1](https://jeyverson107.github.io/sistema-de-estudos/matematica/Revisao_Matematica_01.html)\n**Revisão leve de exatas.** Releia os resumos e faça algumas questões de cada matéria. Sem conteúdo novo."
   },
   {
    "materia": "Língua Portuguesa",
@@ -1026,27 +1026,27 @@
   {
    "materia": "Estatística",
    "topico": "Revisão dirigida pelo desempenho + questões AOCP",
-   "texto": "**Revisão dirigida pelo seu desempenho.** O app escolheu esta matéria porque é onde você ainda pode ganhar mais pontos.\n- 30 min: caderno de erros desta matéria (releia a regra ou o artigo de cada erro).\n- Resto do bloco: questões da banca Instituto AOCP nos assuntos em que você mais errou.\n- Registre as questões em 📝 Registrar Questões: é isso que mantém a análise certa."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 4, a mais recente, e as outras quando sobrar tempo):** [1](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_01.html) · [2](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_02.html) · [3](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_03.html) · [4](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Estatistica_04.html)\n**Revisão dirigida pelo seu desempenho.** O app escolheu esta matéria porque é onde você ainda pode ganhar mais pontos.\n- 30 min: caderno de erros desta matéria (releia a regra ou o artigo de cada erro).\n- Resto do bloco: questões da banca Instituto AOCP nos assuntos em que você mais errou.\n- Registre as questões em 📝 Registrar Questões: é isso que mantém a análise certa."
   },
   {
    "materia": "Matemática",
    "topico": "Revisão dirigida pelo desempenho + questões AOCP",
-   "texto": "**Revisão dirigida pelo seu desempenho.** O app escolheu esta matéria porque é onde você ainda pode ganhar mais pontos.\n- 30 min: caderno de erros desta matéria (releia a regra ou o artigo de cada erro).\n- Resto do bloco: questões da banca Instituto AOCP nos assuntos em que você mais errou.\n- Registre as questões em 📝 Registrar Questões: é isso que mantém a análise certa."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 1, a mais recente, e as outras quando sobrar tempo):** [2](https://jeyverson107.github.io/sistema-de-estudos/matematica/Revisao_Matematica_02.html) · [1](https://jeyverson107.github.io/sistema-de-estudos/matematica/Revisao_Matematica_01.html)\n**Revisão dirigida pelo seu desempenho.** O app escolheu esta matéria porque é onde você ainda pode ganhar mais pontos.\n- 30 min: caderno de erros desta matéria (releia a regra ou o artigo de cada erro).\n- Resto do bloco: questões da banca Instituto AOCP nos assuntos em que você mais errou.\n- Registre as questões em 📝 Registrar Questões: é isso que mantém a análise certa."
   },
   {
    "materia": "Física",
    "topico": "Revisão dirigida pelo desempenho + questões AOCP",
-   "texto": "**Revisão dirigida pelo seu desempenho.** O app escolheu esta matéria porque é onde você ainda pode ganhar mais pontos.\n- 30 min: caderno de erros desta matéria (releia a regra ou o artigo de cada erro).\n- Resto do bloco: questões da banca Instituto AOCP nos assuntos em que você mais errou.\n- Registre as questões em 📝 Registrar Questões: é isso que mantém a análise certa."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 1, a mais recente, e as outras quando sobrar tempo):** [2](https://jeyverson107.github.io/sistema-de-estudos/fisica/Revisao_Fisica_02.html) · [1](https://jeyverson107.github.io/sistema-de-estudos/fisica/Revisao_Fisica_01.html)\n**Revisão dirigida pelo seu desempenho.** O app escolheu esta matéria porque é onde você ainda pode ganhar mais pontos.\n- 30 min: caderno de erros desta matéria (releia a regra ou o artigo de cada erro).\n- Resto do bloco: questões da banca Instituto AOCP nos assuntos em que você mais errou.\n- Registre as questões em 📝 Registrar Questões: é isso que mantém a análise certa."
   },
   {
    "materia": "Química",
    "topico": "Revisão dirigida pelo desempenho + questões AOCP",
-   "texto": "**Revisão dirigida pelo seu desempenho.** O app escolheu esta matéria porque é onde você ainda pode ganhar mais pontos.\n- 30 min: caderno de erros desta matéria (releia a regra ou o artigo de cada erro).\n- Resto do bloco: questões da banca Instituto AOCP nos assuntos em que você mais errou.\n- Registre as questões em 📝 Registrar Questões: é isso que mantém a análise certa."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 2, a mais recente, e as outras quando sobrar tempo):** [1](https://jeyverson107.github.io/sistema-de-estudos/quimica/Revisao_Quimica_01.html) · [2](https://jeyverson107.github.io/sistema-de-estudos/quimica/Revisao_Quimica_02.html)\n**Revisão dirigida pelo seu desempenho.** O app escolheu esta matéria porque é onde você ainda pode ganhar mais pontos.\n- 30 min: caderno de erros desta matéria (releia a regra ou o artigo de cada erro).\n- Resto do bloco: questões da banca Instituto AOCP nos assuntos em que você mais errou.\n- Registre as questões em 📝 Registrar Questões: é isso que mantém a análise certa."
   },
   {
    "materia": "Biologia",
    "topico": "Revisão dirigida pelo desempenho + questões AOCP",
-   "texto": "**Revisão dirigida pelo seu desempenho.** O app escolheu esta matéria porque é onde você ainda pode ganhar mais pontos.\n- 30 min: caderno de erros desta matéria (releia a regra ou o artigo de cada erro).\n- Resto do bloco: questões da banca Instituto AOCP nos assuntos em que você mais errou.\n- Registre as questões em 📝 Registrar Questões: é isso que mantém a análise certa."
+   "texto": "🔁 **Revisões interativas dos blocos anteriores (≈ 20 min cada; faça primeiro a da apostila 1, a mais recente, e as outras quando sobrar tempo):** [2](https://jeyverson107.github.io/sistema-de-estudos/biologia/Revisao_Biologia_02.html) · [1](https://jeyverson107.github.io/sistema-de-estudos/biologia/Revisao_Biologia_01.html)\n**Revisão dirigida pelo seu desempenho.** O app escolheu esta matéria porque é onde você ainda pode ganhar mais pontos.\n- 30 min: caderno de erros desta matéria (releia a regra ou o artigo de cada erro).\n- Resto do bloco: questões da banca Instituto AOCP nos assuntos em que você mais errou.\n- Registre as questões em 📝 Registrar Questões: é isso que mantém a análise certa."
   },
   {
    "materia": "Direito Constitucional",

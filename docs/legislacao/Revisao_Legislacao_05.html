@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão – Legislação 5: Estatuto, desligamento, exclusão e tempo de serviço</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>🔁 Revisão – Legislação 5: Estatuto, desligamento, exclusão e tempo de serviço</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 18 min):</b> leia o <b>⚡ Em 1 minuto</b>, passe o olho no quadro e nas pegadinhas, tente responder os cartões <b>🧠</b> <u>antes</u> de tocar e faça as 12 questões. Errou? Volte ao quadro.<br><small>As respostas ficam salvas neste aparelho. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app. Base: Lei 6.783/1974 (Estatuto), arts. 85 a 127, com LC 460/2021 e LC 486/2022 (regra nova, sem transição).</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Legislação dos Militares de PE";
+const ASSUNTO = "Estatuto: desligamento, exclusão, tempo de serviço";
+const NOME = "Caderno de revisão – Legislação, apostila 5";
+const FONTE = "Lei 6.783/1974 (Estatuto), arts. 85 a 127, com LC 460/2021 e LC 486/2022 (regra nova, sem transição)";
+const MODULO = {"titulo": "Estatuto: desligamento, exclusão e tempo de serviço", "sub": "Lei 6.783/1974, arts. 85 a 127", "min": 18, "minuto": ["<b>Desligamento (85) – RR-DP-LE-DFE:</b> Reserva, Reforma · Demissão (só oficial), Perda do posto · Licenciamento (só praça), Exclusão a bem da disciplina · Deserção, Falecimento, Extravio. Desligamento da OM em até 45 dias da publicação.", "<b>Reserva:</b> a pedido (regra nova) com <u>35 anos</u> de serviço, 30 de atividade militar em PE; ex officio por idade-limite <u>67 (oficiais) e 63 (praças)</u>; cargo permanente de <b>magistério</b> → reserva (pode acumular). Não se concede a pedido a quem responde a inquérito/processo.", "<b>Reforma:</b> <u>sempre de ofício</u>; 70 anos; incapacidade definitiva sem readaptação; mais de 2 anos agregado por incapacidade temporária. Readaptado continua na ativa em atividade administrativa. Reformado julgado apto retorna se a reforma tiver até 5 anos.", "<b>Deserção (115):</b> oficial → demissão; praça → exclusão. Oficial ou praça estável: após 1 ano de agregação; praça <u>sem estabilidade</u>: excluída <u>automaticamente</u> ao ser declarada desertora. <b>Extraviado:</b> desligado 6 meses após a agregação.", "<b>Tempo (122, § 3º) – não conta para nada:</b> licença para interesse particular; mais de 1 ano de licença para saúde de pessoa da família; tempo como desertor; pena de suspensão; pena restritiva de liberdade sem sursis. Licença especial e férias não gozadas: em dobro."], "quadro": [["Art. 86", "A inatividade não isenta de indenizar prejuízos ao Estado ou a terceiros."], ["Art. 90 – permanência", "Coronel, Major QOA/QOMus, Subtenente: mais de 3 anos no grau; Ten-Cel, Capitão QOA/QOMus: mais de 5 – com 35 anos de serviço."], ["Art. 91", "Transferência para a reserva suspensa em guerra, sítio ou mobilização."], ["Art. 98, § 2º", "Grau imediato na reforma: Aspirante → 1º Ten; Subten/Sargentos → 2º Ten; Cabo/Soldado → 3º Sgt."], ["Demissão a pedido (104)", "Sem indenização com mais de 5 anos de oficialato; com menos, indeniza a formação."], ["Perda do posto (107/108)", "Decisão do TJPE: indigno ou incompatível."], ["Licenciamento (109 a 111)", "A pedido: engajado com metade do tempo; ex officio: fim do tempo, conveniência, a bem da disciplina."], ["Exclusão (112 a 114)", "Sem estabilidade: pena superior a 2 anos; Aspirante e estáveis: Conselho de Justiça ou de Disciplina; ato do Comandante-Geral."]], "pegadinhas": [["Reserva a pedido com 30 anos de serviço (regra nova).", "35 anos, sendo 30 de atividade militar em PE."], ["Reforma a pedido.", "Reforma é sempre de ofício."], ["Licenciamento de oficial.", "Licenciamento é de praça; demissão é de oficial."], ["Extraviado é desligado após 1 ano.", "6 meses após a agregação."], ["Licença para interesse particular conta para a inatividade.", "Não conta para efeito algum."]], "cartoes": [["Idades-limite?", "67 oficial e 63 praça (reserva); 70 (reforma)."], ["Cargo público permanente que não é de magistério?", "Oficial: demissão ex officio; praça: licenciamento ex officio."], ["Cabo reformado por incapacidade (art. 96, I): soldo de qual grau?", "3º Sargento (grau imediato)."], ["Desertor praça sem estabilidade: quando é excluído?", "Automaticamente, ao ser declarado desertor."]]};
+const QUESTOES = [{"enun": "Pelo art. 85 do Estatuto, a demissão e o licenciamento são formas de desligamento aplicáveis, respectivamente, a", "alt": ["praças e oficiais.", "oficiais e praças.", "oficiais, nos dois casos.", "praças, nos dois casos.", "qualquer militar, nos dois casos."], "c": 1, "com": "Demissão é só do oficial (arts. 103 a 106); licenciamento é só da praça (arts. 109 a 111)."}, {"enun": "Pela regra em vigor para quem ingressar a partir de 2022, a transferência para a reserva remunerada a pedido, com proventos integrais, exige", "alt": ["30 anos de serviço.", "35 anos de serviço, sendo no mínimo 30 de atividade militar em Pernambuco.", "25 anos de serviço e 55 de idade.", "35 anos de efetivo serviço apenas como oficial.", "20 anos de atividade militar e 15 de serviço público."], "c": 1, "com": "Art. 89 (LC 460/2021): 35 anos de serviço, sendo no mínimo 30 de atividade militar em PE; proventos em quotas por ano de serviço até 35. 30 anos era a regra antiga."}, {"enun": "Pelo art. 90, I, as idades-limite para a transferência ex officio para a reserva são", "alt": ["59 anos para coronéis e 56 para praças.", "67 anos para oficiais e 63 anos para praças.", "70 anos para todos.", "65 anos para oficiais e 60 para praças.", "63 anos para oficiais e 67 para praças."], "c": 1, "com": "Redação atual: 67 (oficiais) e 63 (praças). 70 anos é a idade-limite da reforma (art. 94, I)."}, {"enun": "Um Capitão toma posse em cargo público permanente de professor de universidade estadual. Pelo art. 90, VI, ele", "alt": ["é demitido ex officio.", "é transferido para a reserva remunerada, podendo acumular os proventos com a remuneração do magistério.", "é licenciado ex officio.", "fica agregado indefinidamente.", "é reformado."], "c": 1, "com": "Art. 90, VI e § 2º: posse em cargo público permanente de magistério → reserva, podendo acumular. Cargo permanente que não seja de magistério → oficial demitido ex officio (art. 105), praça licenciada ex officio (art. 110)."}, {"enun": "Um Sargento quer ser transferido para a reserva a pedido, mas responde a processo criminal. Pelo art. 89, § 2º,", "alt": ["o pedido deve ser deferido imediatamente.", "não será concedida a transferência a pedido enquanto ele responder a inquérito ou processo, ou cumprir pena.", "o pedido só é negado se o processo for por crime militar.", "a transferência é concedida com proventos reduzidos.", "ele é reformado de ofício."], "c": 1, "com": "Art. 89, § 2º: não será concedida transferência para a reserva a pedido ao militar que estiver respondendo a inquérito ou processo em qualquer jurisdição, ou cumprindo pena."}, {"enun": "Sobre a reforma, pelo Estatuto, assinale a correta.", "alt": ["Pode ser concedida a pedido, após 30 anos de serviço.", "É sempre de ofício, e o reformado fica definitivamente dispensado do serviço ativo.", "O reformado pode ser convocado pelo Governador.", "A idade-limite da reforma é 63 anos para praças.", "O reformado por incapacidade nunca pode retornar à ativa."], "c": 1, "com": "Art. 93: reforma sempre de ofício; dispensa definitiva. Idade-limite 70 (art. 94, I). O reformado por incapacidade julgado apto retorna se a reforma tiver até 5 anos (art. 100, LC 486/2022)."}, {"enun": "Um Soldado sofre acidente em serviço e é julgado incapaz para a atividade-fim, mas a Junta o considera apto para atividade administrativa. Pelo art. 93, §§ 1º a 5º, ele", "alt": ["é reformado obrigatoriamente.", "é readaptado: permanece na ativa, em atividade administrativa, no mesmo grau, com direito a cursos e promoções.", "é licenciado ex officio.", "vai para a reserva com proventos proporcionais.", "fica agregado por 2 anos e depois é reformado."], "c": 1, "com": "Readaptação: o militar incapaz para a atividade-fim por deficiência, mas apto pela Junta, permanece na ativa em atividade administrativa, no mesmo posto ou graduação, com direito a cursos, promoções e progressões; acompanhamento anual."}, {"enun": "Um Cabo é reformado por ferimento recebido na manutenção da ordem pública (art. 96, I). Pelo art. 98, § 2º, a sua remuneração será calculada com base no soldo de", "alt": ["Cabo.", "3º Sargento.", "2º Sargento.", "2º Tenente.", "Subtenente."], "c": 1, "com": "Reforma pelo inciso I: soldo do grau hierárquico imediato. § 2º: Cabo e Soldado → 3º Sargento; Subtenente e Sargentos → 2º Tenente; Aspirante → 1º Tenente."}, {"enun": "Um Soldado com 3 anos de serviço, sem estabilidade, é declarado desertor. Pelo art. 115 do Estatuto,", "alt": ["fica agregado por 1 ano antes de ser excluído.", "é excluído do serviço ativo automaticamente ao ser declarado desertor.", "é demitido ex officio.", "é reformado.", "fica ausente até ser capturado."], "c": 1, "com": "Art. 115: praça sem estabilidade é excluída automaticamente ao ser declarada desertora; oficial ou praça estável, após 1 ano de agregação sem captura ou apresentação. Oficial: demissão; praça: exclusão."}, {"enun": "Um Tenente com 3 anos de oficialato pede demissão. Pelo art. 104,", "alt": ["a demissão é concedida sem indenização.", "deverá indenizar as despesas da sua formação, porque tem menos de 5 anos de oficialato.", "a demissão é vedada antes de 10 anos.", "será transferido para a reserva.", "será licenciado a pedido."], "c": 1, "com": "Demissão a pedido: sem indenização com mais de 5 anos de oficialato; com menos, indeniza a formação (e também quem fez certos cursos há pouco tempo)."}, {"enun": "Em 20 anos de carreira, o Sargento Lauro passou 2 anos em licença para tratar de interesse particular e 1 ano e meio em licença para tratamento de saúde da mãe. Pelo art. 122, § 3º, não contam para efeito algum", "alt": ["os 3 anos e meio inteiros.", "os 2 anos da licença para interesse particular e os 6 meses que excederam 1 ano na licença para tratamento da mãe.", "apenas os 2 anos da licença para interesse particular.", "apenas os 6 meses da licença da mãe.", "nenhum período, porque o militar estava licenciado legalmente."], "c": 1, "com": "Art. 122, § 3º: não é computável para efeito algum o tempo que passar de 1 ano de licença para tratamento de saúde de pessoa da família, o de licença para interesse particular, o de desertor, o de pena de suspensão e o de pena restritiva sem sursis."}, {"enun": "Analise as afirmativas sobre o Estatuto.<br>I. A inatividade não isenta o militar de indenizar prejuízos causados ao Estado ou a terceiros.<br>II. A transferência para a reserva é suspensa em estado de guerra, de sítio ou de mobilização.<br>III. O extraviado é desligado do serviço ativo 6 meses após a agregação.<br>IV. A exclusão a bem da disciplina aplica-se aos oficiais.<br>Está correto o que se afirma em", "alt": ["III e IV, apenas.", "I, II, III e IV.", "II e IV, apenas.", "I, II e III, apenas.", "I e IV, apenas."], "c": 3, "fixa": true, "com": "I – certa (art. 86). II – certa (art. 91). III – certa (arts. 117/118). IV – errada: exclusão a bem da disciplina é para praças; o oficial perde o posto e a patente (TJPE) ou é demitido."}];
+</script>
+<script>
+(function(){
+const LS = "rev_Revisao_Legislacao_05";
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+function montar(){
+  const conteudo = $("#conteudo"); const m = MODULO;
+  const sec = el("section","mod"); sec.id = "m1";
+  sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+  sec.appendChild(el("div","sub", m.sub));
+  sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+  sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+  sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+  const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+  m.cartoes.forEach((c,k)=>{
+    const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+    const chave = "c_"+k; if (st.vistos[chave]) card.classList.add("aberto");
+    card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+    cart.appendChild(card);
+  });
+  sec.appendChild(cart);
+  sec.appendChild(el("h3","qt", `✍️ Questões (${QUESTOES.length})`));
+  QUESTOES.forEach((q,k)=>sec.appendChild(blocoQuestao(q, k+1)));
+  const res = el("div","caixa resultado"); res.id = "resultado"; sec.appendChild(res);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function atualizarPlacar(){
+  let resp = 0, ac = 0, cr = 0, ca = 0, hr = 0, ha = 0;
+  QUESTOES.forEach(q=>{ if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c; resp++; if (ok) ac++;
+    if (st.chute[q.id]) { hr++; if (ok) ha++; } else { cr++; if (ok) ca++; } });
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Releia o quadro e as pegadinhas acima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar({m:MATERIA, a:ASSUNTO, ac, resp, cac:ca, cresp:cr, hac:ha, hresp:hr}, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n• ${it.m} – ${it.a}: ${it.ac}/${it.resp}\n`;
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  t += `CERTEZA: ${it.cac}/${it.cresp} · CHUTES CERTOS: ${it.hac}/${it.hresp}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens: it.resp ? [it] : [], erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

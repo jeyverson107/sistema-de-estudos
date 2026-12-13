@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão interativa – Penal Militar, apostilas 1 a 4</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>🔁 Revisão – Direito Penal Militar (apostilas 1 a 4)</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main>
+<div class="intro"><b>Como usar (≈ 55 min):</b> em cada módulo, leia o <b>⚡ Em 1 minuto</b>, passe o olho no quadro e nas pegadinhas, tente responder os cartões <b>🧠</b> <u>antes</u> de tocar e faça as questões. No fim, o <b>🏁 Desafio final</b> mistura tudo. Errou? Volte ao quadro do módulo. <br><small>As respostas ficam salvas neste aparelho. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no app. Base: CPM com a redação da Lei 14.688/2023 e súmulas do STJ.</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · confira sempre o texto atualizado do CPM no Planalto.</footer>
+<script>// Conteúdo da revisão – Penal Militar, apostilas 1 a 4 (CPM, arts. 1º a 37 + art. 9º + súmulas)
+const MATERIA = "Direito Penal Militar";
+const A1 = "Aplicação da lei penal militar";
+const A2 = "Crime militar: art. 9º do CPM e Lei 13.491/2017";
+const A3 = "Crime militar próprio e impróprio + questões";
+const A4 = "Tempo e lugar do crime; dolo e culpa";
+
+const MODULOS = [
+{
+ id: "m1", titulo: "1 · Aplicação da lei penal militar", sub: "CPM, arts. 1º a 28", min: 12, assunto: A1,
+ minuto: [
+  "<b>Lei no tempo:</b> lei que deixa de considerar o fato crime (abolitio) apaga execução e efeitos penais; lei mais benéfica retroage <u>mesmo após o trânsito em julgado</u> (art. 2º).",
+  "<b>Sem combinar leis:</b> a anterior e a posterior são comparadas <u>separadamente, cada uma no conjunto</u> (art. 2º, § 2º). É a grande diferença em relação ao debate do CP.",
+  "<b>Medida de segurança:</b> lei do tempo da <u>sentença</u>, mas prevalece a do tempo da <u>execução</u>, se diversa (art. 3º).",
+  "<b>Tempo do crime:</b> teoria da atividade (art. 5º). <b>Lugar:</b> ubiquidade nos comissivos, incluindo o lugar da participação; nos <u>omissivos</u>, o lugar onde <u>deveria realizar-se a ação omitida</u> (art. 6º).",
+  "<b>Território:</b> aplica-se o CPM ainda que o agente já tenha sido processado ou julgado no estrangeiro (art. 7º). Navio ou aeronave sob comando militar ou militarmente utilizado por ordem legal é território brasileiro, <u>mesmo de propriedade privada</u>."
+ ],
+ quadro: [
+  ["Art. 8º", "Pena cumprida no estrangeiro: <b>atenua</b> se diversa; <b>é computada</b> se idêntica."],
+  ["Art. 12", "Reserva ou reformado <b>empregado na administração militar</b> = militar em situação de atividade."],
+  ["Art. 13", "Reserva ou reformado <b>conserva</b> responsabilidades e prerrogativas do posto quando pratica ou sofre crime <b>militar</b>."],
+  ["Art. 14", "Defeito de incorporação ou matrícula <b>não exclui</b> o CPM, salvo se alegado ou conhecido <b>antes</b> do crime."],
+  ["Art. 16 · 17", "Conta-se o dia do começo (calendário comum). Salário mínimo = <b>maior mensal do país ao tempo da sentença</b>."],
+  ["Art. 19", "O CPM <b>não</b> compreende as infrações disciplinares."],
+  ["Art. 20", "Tempo de guerra: penas do tempo de paz <b>+ 1/3</b>, salvo disposição especial."],
+  ["Art. 21", "Assemelhado: <b>revogado</b> pela Lei 14.688/2023."],
+  ["Art. 23 · 24", "Comandante = toda autoridade com função de direção. Superior: (I) posto/graduação/antiguidade; (II) quem, <b>pela função</b>, manda em outro de <b>igual</b> posto ou graduação."],
+  ["Art. 27 · 28", "Servidores da JM: juízes, servidores públicos e auxiliares (MP <b>não</b>). Crimes contra a segurança externa ou as instituições militares do CPM <b>excluem</b> os da mesma natureza de outras leis."]
+ ],
+ pegadinhas: [
+  ["O juiz pode somar a parte boa da lei nova com a parte boa da antiga.", "Vedado: cada lei é vista no conjunto (art. 2º, § 2º)."],
+  ["Nos omissivos, o lugar do crime é onde o omitente estava.", "É onde a ação omitida <b>deveria</b> ter sido realizada (art. 6º)."],
+  ["Se já foi julgado no estrangeiro, não se aplica o CPM.", "Aplica-se mesmo assim; a pena de lá atenua ou é computada (arts. 7º e 8º)."],
+  ["Medida de segurança segue a lei do tempo do fato.", "Sentença, prevalecendo a da execução se diversa (art. 3º)."]
+ ],
+ cartoes: [
+  ["Lei temporária ou excepcional: aplica-se depois que ela expira?", "Sim. Ultra-atividade: aplica-se ao fato praticado durante sua vigência, ainda que já tenha cessado (art. 4º)."],
+  ["Qual a teoria do tempo do crime no CPM?", "Atividade: momento da ação ou omissão, ainda que outro seja o do resultado (art. 5º)."],
+  ["O que é 'navio' para o CPM?", "Toda embarcação sob comando militar (art. 7º, § 3º)."],
+  ["Quem é considerado estrangeiro para o CPM?", "Os apátridas e os brasileiros que perderam a nacionalidade (art. 26, parágrafo único)."],
+  ["Art. 18: crime em prejuízo de país aliado — só se o agente for brasileiro?", "Não. Brasileiro, OU qualquer agente se praticado no território nacional ou em território estrangeiro militarmente ocupado por força brasileira."]
+ ]
+},
+{
+ id: "m2", titulo: "2 · Crime militar: art. 9º e Lei 13.491/2017", sub: "Quando o crime é militar e quem julga", min: 13, assunto: A2,
+ minuto: [
+  "<b>Inciso I:</b> crimes do CPM definidos de modo diverso na lei comum ou nela não previstos, <u>qualquer que seja o agente</u>, salvo disposição especial.",
+  "<b>Inciso II</b> (pós-13.491): crimes do CPM <u>e da legislação penal</u> quando praticados por militar nas alíneas <b>a a e</b>. É daí que nasce o <b>crime militar por extensão</b> (tortura, abuso de autoridade, racismo etc.).",
+  "<b>Inciso III:</b> militar da reserva, reformado ou civil contra as instituições militares (alíneas a a d).",
+  "<b>Situação de atividade ≠ em serviço.</b> 'Na ativa' é status; 'em serviço' é estar trabalhando.",
+  "<b>Justiça Militar estadual julga só militares do Estado</b> (CF, art. 125, § 4º). Civil que ataca o CBMPE → Justiça comum (Súm. 53/STJ)."
+ ],
+ quadro: [
+  ["II a", "Militar da ativa × militar da ativa."],
+  ["II b", "Militar da ativa, <b>em lugar sujeito à administração militar</b>, × reserva, reformado ou civil."],
+  ["II c", "Militar <b>em serviço</b> ou atuando em razão da função, em comissão de natureza militar ou em formatura, ainda que fora do quartel, × reserva, reformado ou civil."],
+  ["II d", "Militar durante <b>manobras ou exercício</b> × reserva, reformado ou civil."],
+  ["II e", "Militar da ativa × <b>patrimônio</b> sob administração militar ou <b>ordem administrativa</b> militar."],
+  ["II f", "<b>Revogada</b> (Lei 9.299/1996): arma da corporação fora de serviço."],
+  ["§ 1º", "Doloso contra a vida de civil por militar (estadual) → <b>Tribunal do Júri</b>."],
+  ["§ 2º", "Forças Armadas × civil, doloso contra a vida, nos contextos do § 2º (missão, GLO, segurança de instituição militar…) → <b>JMU</b>."],
+  ["CF 125 § 5º", "Juiz de direito do juízo militar, <b>sozinho</b>: crimes militares contra <b>civis</b> e ações contra atos disciplinares. <b>Conselho de Justiça</b> (presidido pelo juiz de direito): os demais."]
+ ],
+ pegadinhas: [
+  ["Depois da 13.491, todo crime da lei comum praticado por militar da ativa é militar.", "Só nas hipóteses do inciso II (a a e)."],
+  ["Militar da ativa de folga × reformado, num shopping: crime militar (art. 13).", "Crime comum: não há alínea que se encaixe. O art. 13 pressupõe que o crime já seja militar."],
+  ["Civil que furta material do quartel do CBMPE é julgado pela JME.", "Crime militar (III a), mas julgado pela Justiça comum estadual (Súm. 53)."],
+  ["Lesão culposa de civil por bombeiro em serviço vai ao Conselho de Justiça.", "Vítima civil → juiz de direito singularmente (CF 125, § 5º)."]
+ ],
+ cartoes: [
+  ["Bombeiro em serviço tortura civil (Lei 9.455). É crime militar?", "Sim, por extensão (art. 9º, II, c). JME, juiz singular, porque a vítima é civil."],
+  ["PM mata civil dolosamente, em serviço. Quem julga?", "Tribunal do Júri (art. 9º, § 1º, e CF 125, § 4º). Continua sendo crime militar."],
+  ["Militar da ativa furta gasolina da viatura. Alínea?", "II e: contra o patrimônio sob a administração militar."],
+  ["Reservista designado para trabalhar na administração militar desvia material. Como fica?", "Equipara-se ao militar da ativa (art. 12): art. 9º, II, e. Julgado pela JME."]
+ ]
+},
+{
+ id: "m3", titulo: "3 · Próprio × impróprio + súmulas do STJ", sub: "Classificação e competência", min: 10, assunto: A3,
+ minuto: [
+  "<b>Propriamente militar:</b> só o militar pode praticar e só existe no CPM (deserção, abandono de posto, dormir em serviço, recusa de obediência, motim).",
+  "<b>Impropriamente militar:</b> crime comum na essência, previsto também na lei comum ou praticável por qualquer pessoa (homicídio, furto, peculato, ingresso clandestino).",
+  "<b>Por que importa:</b> CF, art. 5º, LXI (prisão sem flagrante e sem ordem judicial na transgressão e no crime <u>propriamente</u> militar) e CP, art. 64, II (crime militar próprio <u>não</u> gera reincidência no CP).",
+  "<b>Por extensão:</b> crime só da legislação penal comum que vira militar pelo inciso II do art. 9º."
+ ],
+ quadro: [
+  ["Súm. 6", "Acidente de trânsito com viatura de PM → Justiça comum, <b>salvo</b> autor e vítima policiais militares em atividade."],
+  ["Súm. 47", "Arma da corporação fora de serviço → JM. <b>Superada</b> (alínea f revogada em 1996)."],
+  ["Súm. 53", "Civil × instituições militares <b>estaduais</b> → Justiça comum estadual."],
+  ["Súm. 75", "PM que promove ou facilita fuga de preso de <b>estabelecimento penal</b> → Justiça comum."],
+  ["Súm. 78", "Militar estadual que comete crime em <b>outra UF</b> → JM da sua corporação."],
+  ["Súm. 90", "Crime militar + crime comum simultâneos → JME julga o militar; comum julga o comum."],
+  ["Súm. 172", "Abuso de autoridade → Justiça comum. <b>Esvaziada</b> pela 13.491 (pode ser militar por extensão)."]
+ ],
+ pegadinhas: [
+  ["Todo crime previsto só no CPM é propriamente militar.", "Não: pode ser impróprio se qualquer pessoa puder praticá-lo (ex.: ingresso clandestino)."],
+  ["Homicídio de militar contra militar no quartel é próprio, por estar no CPM.", "Impróprio: homicídio existe na lei comum."],
+  ["Condenação anterior por deserção torna reincidente no CP.", "Não: CP, art. 64, II exclui os crimes militares próprios."]
+ ],
+ cartoes: [
+  ["Fuga de preso do presídio estadual facilitada por PM. Justiça?", "Comum (Súm. 75). Fuga do xadrez do quartel é outra história (CPM, art. 178)."],
+  ["Bombeiro do CBMPE comete crime militar em serviço na Paraíba. Quem julga?", "JME de Pernambuco (Súm. 78)."],
+  ["Civil danifica viatura do CBMPE no pátio do quartel. Quem julga?", "Justiça comum estadual (Súm. 53)."],
+  ["Prisão sem flagrante e sem ordem judicial: em que casos a CF admite?", "Transgressão militar ou crime propriamente militar, definidos em lei (art. 5º, LXI)."]
+ ]
+},
+{
+ id: "m4", titulo: "4 · Do crime: causalidade, tentativa, dolo, culpa e erro", sub: "CPM, arts. 29 a 37", min: 12, assunto: A4,
+ minuto: [
+  "<b>Causa</b> = ação ou omissão sem a qual o resultado não teria ocorrido. Causa superveniente relativamente independente que, <u>por si só</u>, produz o resultado exclui a imputação dele; responde-se pelos atos anteriores (art. 29, § 1º).",
+  "<b>Omissão relevante:</b> devia E podia agir. Dever de agir (§ 2º) = <b>L-A-I</b>: <b>L</b>ei (cuidado, proteção, vigilância), <b>A</b>ssumiu a responsabilidade, <b>I</b>ngerência (criou o risco).",
+  "<b>Tentativa:</b> pena do consumado −1 a 2/3; em <u>excepcional gravidade</u>, o juiz pode aplicar a pena do consumado (art. 30). Desistência e arrependimento eficaz → só os atos já praticados (art. 31). Crime impossível → <u>nenhuma pena</u> (art. 32).",
+  "<b>Culpa</b> no CPM inclui expressamente a culpa consciente ('supõe levianamente que não se realizaria'). Culposo só quando a lei prevê (art. 33). Resultado agravador: pelo menos culpa (art. 34).",
+  "<b>Erro de direito</b> (art. 35): só <u>atenua ou substitui</u> a pena, e nunca nos crimes contra o dever militar. <b>Erro de fato</b> plenamente escusável (art. 36) <u>isenta</u>; se culposo, responde por culpa; se provocado, responde o terceiro."
+ ],
+ quadro: [
+  ["Desistência voluntária", "Podia prosseguir e <b>parou</b> de executar."],
+  ["Arrependimento eficaz", "Executou tudo e <b>impediu</b> o resultado."],
+  ["Crime impossível", "Meio <b>absolutamente</b> ineficaz ou objeto <b>absolutamente</b> impróprio."],
+  ["Erro sobre a pessoa (37)", "Responde como se atingisse a pessoa <b>visada</b> (qualidades dela, não da vítima real)."],
+  ["Erro no bem jurídico (37 § 1º)", "Atinge bem diverso: responde por <b>culpa</b>, se houver forma culposa."],
+  ["Duplicidade (37 § 2º)", "Atinge também o visado ou o resultado pretendido: regra do concurso de crimes (art. 79)."],
+  ["CPM × CP", "Reparar o dano antes do julgamento é <b>atenuante</b> no CPM (art. 72, III, b), e não o 'arrependimento posterior' do CP."]
+ ],
+ pegadinhas: [
+  ["No CPM, o erro de direito escusável isenta de pena.", "Só atenua ou substitui; e não vale para crime contra o dever militar."],
+  ["No crime impossível, pune-se a tentativa com redução.", "Nenhuma pena é aplicável (art. 32)."],
+  ["A tentativa sempre tem redução obrigatória.", "Excepcional gravidade: o juiz pode aplicar a pena do consumado."],
+  ["Pelo resultado agravador responde-se só pelo nexo causal.", "Exige pelo menos culpa (art. 34)."]
+ ],
+ cartoes: [
+  ["Mnemônico das fontes do dever de agir?", "L-A-I: Lei · Assumiu · Ingerência (comportamento anterior que criou o risco)."],
+  ["Atirou para matar, a vítima ferida morre no capotamento da ambulância. Responde por quê?", "Tentativa de homicídio: a causa superveniente, por si só, produziu a morte (art. 29, § 1º)."],
+  ["Quem induz outro em erro de fato responde?", "Sim: o terceiro que provocou o erro responde por dolo ou culpa, conforme o caso (art. 36, § 2º)."],
+  ["Qual o conceito de dolo no CPM?", "Quis o resultado (direto) ou assumiu o risco de produzi-lo (eventual) — art. 33, I."]
+ ]
+}
+];
+
+// Questões: tipo "mc" (alternativas embaralháveis) ou "as" (assertivas, não embaralhar)
+// c = índice da correta na ordem escrita
+const QUESTOES = [
+// ---------------- Módulo 1 ----------------
+{m:"m1", a:A1, t:"as", enun:"Considere as afirmativas sobre a lei penal militar no tempo:<br>I. A lei posterior que de qualquer modo favorece o agente aplica-se retroativamente, ainda quando já tenha sobrevindo sentença condenatória irrecorrível.<br>II. Para reconhecer a lei mais favorável, o juiz pode aplicar a parte benéfica da lei nova juntamente com a parte benéfica da lei anterior.<br>III. As medidas de segurança regem-se pela lei vigente ao tempo da prática do fato.<br>IV. A lei temporária aplica-se ao fato praticado durante sua vigência, embora decorrido o período de sua duração.<br>Estão corretas apenas:",
+ alt:["I e II.","I e IV.","II e III.","I, III e IV.","III e IV."], c:1,
+ com:"I e IV corretas (art. 2º, § 1º, e art. 4º). II errada: o art. 2º, § 2º manda considerar cada lei separadamente, no conjunto de suas normas — não se combinam leis. III errada: vale a lei do tempo da sentença, prevalecendo a do tempo da execução, se diversa (art. 3º)."},
+{m:"m1", a:A1, t:"mc", enun:"O Soldado A, em Garanhuns, entrega ao Soldado B a arma com que este, em Caruaru, efetua disparos contra um colega, que vem a morrer dias depois em hospital no Recife. Segundo o CPM, considera-se praticado o crime:",
+ alt:["apenas em Caruaru, onde se desenvolveu a execução.","apenas no Recife, onde se produziu o resultado.","em Garanhuns, Caruaru e Recife, pois o CPM considera o lugar da atividade, inclusive da participação, e o do resultado.","em Caruaru e Recife, pois o lugar da participação é irrelevante.","no lugar em que o autor deveria ter agido para evitar o resultado."], c:2,
+ com:"Art. 6º: lugar em que se desenvolveu a atividade criminosa, no todo ou em parte, <b>ainda que sob forma de participação</b>, e onde se produziu ou deveria produzir-se o resultado (ubiquidade). A alternativa do 'lugar em que deveria ter agido' é a regra dos crimes omissivos, que não é o caso."},
+{m:"m1", a:A1, t:"mc", enun:"Um navio mercante de propriedade privada, militarmente utilizado por ordem legal de autoridade competente em missão humanitária, está ancorado em porto estrangeiro quando um militar brasileiro a bordo pratica crime militar. O agente chegou a ser processado pela justiça local. Quanto à lei penal militar brasileira, é correto afirmar que:",
+ alt:["não se aplica, porque o navio é de propriedade privada.","não se aplica, porque o agente já está sendo processado no estrangeiro.","aplica-se, pois o navio é considerado extensão do território nacional, ainda que de propriedade privada, e a lei militar incide mesmo que o agente esteja sendo processado no estrangeiro.","aplica-se somente se houver requisição do Ministério da Defesa.","aplica-se apenas se o crime atentar contra a segurança externa do País."], c:2,
+ com:"Art. 7º, caput (aplica-se ainda que o agente esteja sendo processado ou tenha sido julgado pela justiça estrangeira) e § 1º (navios militarmente utilizados ou ocupados por ordem legal de autoridade competente, ainda que de propriedade privada, são extensão do território nacional)."},
+{m:"m1", a:A1, t:"mc", enun:"Assinale a alternativa <b>INCORRETA</b> sobre as disposições gerais do Título I do CPM:",
+ alt:["O militar da reserva empregado na administração militar equipara-se ao militar em situação de atividade, para efeito da aplicação da lei penal militar.","O militar reformado conserva as responsabilidades e prerrogativas do posto ou graduação quando pratica ou contra ele é praticado crime militar.","O defeito do ato de incorporação ou matrícula não exclui a aplicação da lei penal militar, salvo se alegado ou conhecido antes da prática do crime.","Equipara-se ao comandante, para efeito da aplicação da lei penal militar, toda autoridade com função de direção.","Considera-se superior apenas o militar de posto ou graduação mais elevados, não alcançando quem, em razão da função, exerce autoridade sobre outro de igual posto ou graduação."], c:4,
+ com:"A incorreta é a última: o art. 24, II, considera superior também o militar que, em virtude da função, exerce autoridade sobre outro de igual posto ou graduação. As demais reproduzem os arts. 12, 13, 14 e 23."},
+{m:"m1", a:A1, t:"mc", enun:"O Cabo Lima, designado chefe de uma guarnição de salvamento, e o Cabo Rui, integrante dessa guarnição, são da mesma graduação. Durante a ocorrência, Rui dirige ofensas a Lima. Para a lei penal militar:",
+ alt:["não há relação de superioridade entre eles, porque têm a mesma graduação.","Lima é considerado superior de Rui, em virtude da função que exerce sobre militar de igual graduação, e Rui é considerado inferior hierárquico.","Rui é considerado superior, por ser o ofensor.","a superioridade depende exclusivamente da antiguidade de cada um.","a superioridade funcional só existe em tempo de guerra."], c:1,
+ com:"Art. 24, II, e parágrafo único (redação da Lei 14.688/2023): é superior o militar que, em virtude da função, exerce autoridade sobre outro de igual posto ou graduação; quem está sob essa autoridade é inferior hierárquico."},
+{m:"m1", a:A1, t:"mc", enun:"Assinale a alternativa correta:",
+ alt:["Na contagem de prazo do CPM, exclui-se o dia do começo.","Para os efeitos penais, salário mínimo é o maior mensal vigente no país ao tempo da sentença.","O CPM compreende as transgressões disciplinares de natureza grave.","As regras gerais do CPM não se aplicam aos fatos incriminados por lei penal militar especial, ainda que esta seja omissa.","Os crimes contra as instituições militares definidos no CPM concorrem com os de mesma natureza previstos em outras leis, prevalecendo o de pena mais grave."], c:1,
+ com:"Art. 17, parte final. Erros: o dia do começo é incluído (art. 16); o CPM não compreende infrações disciplinares (art. 19); as regras gerais aplicam-se à lei especial se ela não dispuser de modo diverso (art. 17); os crimes do CPM contra a segurança externa ou as instituições militares <b>excluem</b> os de mesma natureza (art. 28)."},
+// ---------------- Módulo 2 ----------------
+{m:"m2", a:A2, t:"mc", enun:"Durante ocorrência de salvamento em via pública, o Cabo X, do CBMPE, em serviço, dirige ofensas racistas a um civil, conduta tipificada apenas na Lei 7.716/1989, e não no CPM. É correto afirmar que se trata de:",
+ alt:["crime comum, julgado pela Justiça comum, porque a conduta não está prevista no CPM.","crime militar por extensão (art. 9º, II, c), julgado pela Justiça Militar estadual, pelo juiz de direito singularmente.","crime militar por extensão, julgado pelo Conselho de Justiça.","crime comum, porque o fato ocorreu fora de lugar sujeito à administração militar.","crime militar, julgado pelo Tribunal do Júri."], c:1,
+ com:"Desde a Lei 13.491/2017, o inciso II abrange os crimes 'previstos neste Código e os previstos na legislação penal'. Militar em serviço contra civil, ainda que fora do quartel → alínea c. Vítima civil → juiz de direito do juízo militar, singularmente (CF, art. 125, § 5º)."},
+{m:"m2", a:A2, t:"mc", enun:"Um Subtenente da reserva remunerada do CBMPE, designado para trabalhar na administração do almoxarifado da corporação, desvia equipamentos ali guardados. Assinale a correta:",
+ alt:["Aplica-se o art. 9º, III, a, e o julgamento cabe à Justiça comum, por ser ele militar da reserva.","Ele se equipara ao militar em situação de atividade (art. 12), o crime enquadra-se no art. 9º, II, e, e o julgamento cabe à Justiça Militar estadual.","Não há crime militar, pois militar da reserva não pratica crime contra o patrimônio militar.","O crime é militar, mas, por ser da reserva, é julgado pela Justiça Militar da União.","O fato configura apenas infração disciplinar."], c:1,
+ com:"Art. 12: o militar da reserva ou reformado empregado na administração militar equipara-se ao militar em situação de atividade. Logo, entra no art. 9º, II, e (patrimônio sob a administração militar) e, sendo militar do Estado, é julgado pela JME."},
+{m:"m2", a:A2, t:"as", enun:"Sobre a competência para julgar crimes militares de militares dos Estados, analise:<br>I. Homicídio doloso de civil praticado por bombeiro militar em serviço é julgado pelo Tribunal do Júri.<br>II. Lesão corporal culposa de civil praticada por bombeiro em serviço é julgada pelo juiz de direito do juízo militar, singularmente.<br>III. Crime militar de bombeiro contra outro bombeiro em atividade é julgado pelo Conselho de Justiça, sob a presidência de juiz de direito.<br>IV. A Justiça Militar estadual julga o civil que comete crime contra o patrimônio sob a administração militar estadual.<br>Estão corretas:",
+ alt:["I e II, apenas.","I, II e III, apenas.","II e IV, apenas.","I, III e IV, apenas.","I, II, III e IV."], c:1,
+ com:"I: art. 9º, § 1º, e CF 125, § 4º. II e III: CF 125, § 5º (contra civil → juiz singular; demais → Conselho). IV errada: a JME estadual só julga militares do Estado; o civil vai à Justiça comum (Súm. 53/STJ), ainda que o crime seja militar."},
+{m:"m2", a:A2, t:"mc", enun:"Um Sargento do CBMPE, da ativa e de folga, agride em um shopping um Subtenente reformado da mesma corporação, por desavença de vizinhança, sem qualquer relação com o serviço. Pela letra do art. 9º do CPM, o fato é:",
+ alt:["crime militar (II, a), porque ambos são militares.","crime militar (II, b), porque a vítima é reformada.","crime militar, porque o reformado conserva as prerrogativas do posto (art. 13).","crime comum, porque nenhuma alínea do art. 9º se ajusta ao caso.","crime militar (III, a), por atingir a instituição militar."], c:3,
+ com:"A alínea a exige vítima também em situação de atividade; a b exige lugar sujeito à administração militar; a c exige serviço ou razão da função. Nada se encaixa → crime comum. O art. 13 só incide quando o crime <b>já é</b> militar; não cria crime militar."},
+{m:"m2", a:A2, t:"mc", enun:"Sobre o art. 9º do CPM, assinale a correta:",
+ alt:["O inciso I exige que o agente seja militar em situação de atividade.","Os crimes do inciso I são militares qualquer que seja o agente, salvo disposição especial; se o agente for civil e o crime atingir instituição militar estadual, o julgamento será da Justiça comum.","Após a Lei 13.491/2017, todo crime da legislação penal comum praticado por militar da ativa passou a ser crime militar.","Continua vigente a alínea que considerava militar o crime praticado por militar fora de serviço com arma da corporação.","O inciso III alcança o militar da ativa que pratica crime contra a ordem administrativa militar."], c:1,
+ com:"Inciso I: 'qualquer que seja o agente, salvo disposição especial'; mas civil não é julgado pela JME estadual (CF 125, § 4º; Súm. 53). A 13.491 só alcança as hipóteses do inciso II. A alínea f foi revogada em 1996. O inciso III trata de reserva, reformado ou civil; o militar da ativa contra a ordem administrativa está no II, e."},
+// ---------------- Módulo 3 ----------------
+{m:"m3", a:A3, t:"as", enun:"Analise as afirmativas:<br>I. A Constituição admite prisão, sem flagrante e sem ordem judicial, nos casos de transgressão militar ou crime propriamente militar definidos em lei.<br>II. Para efeito de reincidência no Código Penal comum, não se consideram os crimes militares próprios.<br>III. Crime militar impróprio é aquele que somente o militar pode praticar, embora também previsto na lei comum.<br>IV. O homicídio praticado por militar da ativa contra militar da ativa é crime propriamente militar, por estar previsto no CPM.<br>Estão corretas apenas:",
+ alt:["I e II.","I e III.","II e IV.","I, II e IV.","III e IV."], c:0,
+ com:"I: CF, art. 5º, LXI. II: CP, art. 64, II. III errada: impróprio é o crime comum na essência, que qualquer pessoa pode praticar. IV errada: homicídio existe na lei comum → impróprio, ainda que militar pelo art. 9º, II, a."},
+{m:"m3", a:A3, t:"mc", enun:"Segundo a literalidade das súmulas do STJ, indique a Justiça competente, na ordem: (1) bombeiro do CBMPE que, em serviço de apoio na Paraíba, comete crime militar; (2) civil que danifica viatura do CBMPE no pátio do quartel; (3) policial militar que, numa mesma ação, pratica crime militar e crime comum simultâneo; (4) policial militar que facilita a fuga de preso de estabelecimento penal.",
+ alt:["JM da Paraíba · JME de PE · JME para ambos · JME.","JME de PE · Justiça comum · JME para o militar e Justiça comum para o comum · Justiça comum.","JME de PE · JME de PE · Justiça comum para ambos · JME.","Justiça comum · Justiça comum · JME para ambos · Justiça comum.","JME de PE · Justiça comum · Justiça comum para ambos · JME."], c:1,
+ com:"(1) Súm. 78: JM da corporação, ainda que o delito seja em outra UF. (2) Súm. 53: civil × instituição militar estadual → Justiça comum. (3) Súm. 90: cada Justiça julga o seu crime. (4) Súm. 75: fuga de preso de estabelecimento penal → Justiça comum."},
+{m:"m3", a:A3, t:"mc", enun:"Considerando as alterações da Lei 13.491/2017 e as súmulas do STJ, é correto afirmar que:",
+ alt:["a Súmula 47 permanece aplicável: o militar de folga que usa arma da corporação contra civil comete crime militar.","a Súmula 53 permite que a Justiça Militar estadual julgue civil quando o crime atinge patrimônio militar estadual.","o abuso de autoridade praticado por militar estadual em serviço pode configurar crime militar por extensão, o que esvaziou a Súmula 172.","pela Súmula 78, o militar estadual que comete crime em outro Estado é julgado pela Justiça Militar do local do fato.","pela Súmula 90, havendo crime militar e crime comum simultâneos, a Justiça Militar atrai o julgamento de ambos."], c:2,
+ com:"Com a 13.491, crimes da legislação penal (como a Lei de Abuso de Autoridade) praticados nas hipóteses do inciso II passaram a ser militares, esvaziando a Súm. 172. A Súm. 47 ficou superada com a revogação da alínea f (1996). As demais invertem o conteúdo das Súmulas 53, 78 e 90."},
+{m:"m3", a:A3, t:"mc", enun:"Qual das condutas abaixo configura crime militar <b>por extensão</b>?",
+ alt:["Deserção de soldado do CBMPE.","Furto de material da corporação por militar da ativa.","Lesão corporal praticada por militar em serviço contra civil.","Tortura de civil praticada por militar em serviço para obter confissão.","Homicídio de militar da ativa contra militar da ativa."], c:3,
+ com:"Crime militar por extensão é o previsto <b>só</b> na legislação penal comum (aqui, Lei 9.455/1997) que se torna militar por enquadrar-se no inciso II do art. 9º. Deserção é propriamente militar; furto, lesão e homicídio estão no próprio CPM (impropriamente militares)."},
+// ---------------- Módulo 4 ----------------
+{m:"m4", a:A4, t:"as", enun:"Comparando o CPM com o Código Penal comum, analise:<br>I. No CPM, em caso de excepcional gravidade, o juiz pode aplicar à tentativa a pena do crime consumado.<br>II. No CPM, o erro de direito escusável isenta de pena, como o erro de proibição inevitável no CP.<br>III. No CPM, a reparação do dano antes do julgamento é circunstância atenuante, e não causa de diminuição de um a dois terços.<br>IV. O conceito de crime culposo do CPM menciona expressamente a culpa consciente.<br>Estão corretas apenas:",
+ alt:["I e II.","II e III.","I, III e IV.","II, III e IV.","I e IV."], c:2,
+ com:"I: art. 30, parágrafo único. II errada: no CPM o erro de direito só atenua ou substitui a pena, e não se aplica a crimes contra o dever militar (art. 35). III: art. 72, III, b. IV: art. 33, II ('prevendo-o, supõe levianamente que não se realizaria ou que poderia evitá-lo')."},
+{m:"m4", a:A4, t:"mc", enun:"O Soldado Teo dispara contra o Cabo Ary com intenção de matá-lo, ferindo-o no braço. Durante o socorro, a ambulância capota e Ary morre em razão dos ferimentos do acidente. Pelo CPM, Teo responde por:",
+ alt:["homicídio consumado, pois sem o disparo Ary não estaria na ambulância.","tentativa de homicídio, porque a causa superveniente relativamente independente, por si só, produziu o resultado.","lesão corporal culposa.","homicídio culposo.","nenhum crime, pois o resultado não lhe é imputável."], c:1,
+ com:"Art. 29, § 1º: a superveniência de causa relativamente independente exclui a imputação quando, por si só, produziu o resultado; os fatos anteriores imputam-se a quem os praticou. Como havia dolo de matar, os atos anteriores configuram tentativa de homicídio."},
+{m:"m4", a:A4, t:"mc", enun:"Identifique a fonte do dever de agir (art. 29, § 2º) em cada caso: (1) guarda-vidas do CBMPE em serviço vê banhista se afogando; (2) vizinho que se comprometeu a vigiar uma criança na piscina; (3) militar que acendeu uma fogueira de demonstração e se afastou, deixando o fogo se alastrar.",
+ alt:["Lei · lei · assunção.","Assunção · lei · ingerência.","Lei · assunção da responsabilidade · comportamento anterior que criou o risco.","Ingerência · assunção · lei.","Lei · ingerência · assunção."], c:2,
+ com:"Mnemônico L-A-I: (1) obrigação legal de proteção; (2) quem, de outra forma, assumiu a responsabilidade de impedir o resultado; (3) quem, com seu comportamento anterior, criou o risco (ingerência). Lembre: a omissão só é relevante se o omitente devia <b>e podia</b> agir."},
+{m:"m4", a:A4, t:"mc", enun:"O Cabo Rufino, querendo matar um desafeto, invade-lhe o quarto e dispara contra o corpo deitado na cama. A perícia comprova que a vítima já havia morrido de infarto horas antes. Segundo o CPM:",
+ alt:["responde por tentativa de homicídio, com pena reduzida de um a dois terços.","responde por homicídio consumado, pois agiu com dolo.","nenhuma pena é aplicável, por absoluta impropriedade do objeto (crime impossível).","responde pela tentativa, podendo o juiz aplicar a pena do consumado por excepcional gravidade.","há desistência voluntária, respondendo pelos atos já praticados."], c:2,
+ com:"Art. 32: por absoluta impropriedade do objeto, é impossível consumar-se o crime — nenhuma pena é aplicável (não há tentativa punível). Pode haver crime autônomo por outros atos (ex.: a invasão), mas não homicídio."},
+{m:"m4", a:A4, t:"mc", enun:"Querendo prejudicar o Soldado Caio, o Sargento Vaz avisa falsamente à sentinela Lúcio que o vulto que se aproxima no escuro é um invasor armado que acabara de atirar. Lúcio, enganado de forma plenamente escusável, dispara e fere Caio, que voltava da ronda. Segundo o CPM:",
+ alt:["Lúcio responde por lesão dolosa e Vaz é isento.","Lúcio é isento de pena por erro de fato, e Vaz, que provocou o erro, responde pelo crime.","ambos respondem por lesão culposa.","Lúcio responde por lesão culposa e Vaz por nada.","Lúcio tem a pena apenas atenuada, por erro de direito."], c:1,
+ com:"Art. 36: é isento de pena quem, por erro plenamente escusável, supõe situação de fato que tornaria a ação legítima (legítima defesa putativa). § 2º: se o erro é provocado por terceiro, este responde pelo crime, a título de dolo ou culpa, conforme o caso."},
+{m:"m4", a:A4, t:"mc", enun:"O Soldado Davi atira para matar um civil, seu desafeto, mas, por erro de pontaria, atinge e mata um Coronel do CBMPE que passava. Segundo o art. 37 do CPM:",
+ alt:["responde como se tivesse atingido o civil visado, sem se considerarem as qualidades do Coronel.","responde por crime contra superior, já que a vítima real é oficial.","responde por homicídio culposo do Coronel e tentativa contra o civil.","é isento de pena, por erro de execução.","responde por homicídio culposo apenas."], c:0,
+ com:"Art. 37: atingida uma pessoa em vez de outra, responde-se como se o crime fosse contra a pessoa visada; consideram-se as condições e qualidades da pessoa que se queria atingir, não as da vítima real. Se também tivesse atingido o civil, aplicar-se-ia a regra do concurso de crimes (art. 37, § 2º)."},
+{m:"m4", a:A4, t:"mc", enun:"Assinale a alternativa <b>INCORRETA</b>:",
+ alt:["Salvo os casos expressos em lei, ninguém pode ser punido por fato previsto como crime senão quando o pratica dolosamente.","Pelos resultados que agravam especialmente as penas só responde o agente quando os houver causado, pelo menos, culposamente.","Há dolo quando o agente quis o resultado ou assumiu o risco de produzi-lo.","Há culpa quando o agente deixa de empregar a cautela, atenção ou diligência ordinária ou especial a que estava obrigado em face das circunstâncias.","Pelo resultado agravador o agente responde sempre que houver nexo causal, independentemente de culpa."], c:4,
+ com:"A incorreta contraria o art. 34 (nenhuma pena sem culpabilidade): o resultado agravador exige, ao menos, culpa. As demais reproduzem o art. 33, I, II e parágrafo único."},
+// ---------------- Desafio final (misto) ----------------
+{m:"fim", a:A2, t:"mc", enun:"O 2º Sargento Paes, do CBMPE, em missão de apoio em Alagoas, desvia em proveito próprio equipamentos da corporação que estavam sob sua guarda. Quanto à competência, é correto afirmar:",
+ alt:["Justiça Militar de Alagoas, pelo lugar do crime.","Justiça Militar de Pernambuco, pelo juiz de direito singularmente, por ser crime cometido fora do Estado.","Justiça Militar de Pernambuco, pelo Conselho de Justiça, pois não se trata de crime contra civil.","Justiça comum de Pernambuco, por se tratar de peculato.","Tribunal do Júri."], c:2,
+ com:"Crime militar (art. 9º, II, e). Súm. 78: julgado pela JM da corporação do agente, ainda que em outra UF. Como a vítima é a administração militar, e não um civil, o órgão é o Conselho de Justiça (CF 125, § 5º)."},
+{m:"fim", a:A4, t:"mc", enun:"O Cabo Nilo dispara uma vez contra o Sargento Gil, querendo matá-lo, e erra. Tendo ainda munição e nada que o impedisse, desiste por conta própria de prosseguir. Segundo o CPM:",
+ alt:["responde por tentativa de homicídio, com a pena reduzida.","responde só pelos atos já praticados, por desistência voluntária.","há arrependimento eficaz, com redução de pena.","responde por homicídio consumado, por excepcional gravidade.","há crime impossível."], c:1,
+ com:"Art. 31: quem, voluntariamente, desiste de prosseguir na execução só responde pelos atos já praticados — afasta a tentativa de homicídio. Arrependimento eficaz seria se tivesse esgotado a execução e impedido o resultado."},
+{m:"fim", a:A4, t:"mc", enun:"Na troca de turno, à noite, a sentinela Bruno vê alguém pular o muro do quartel e, sem pedir a senha nem conferir quem era, como mandavam as normas, atira e fere um colega que voltava de licença. Se o erro sobre a situação de fato derivou de culpa de Bruno, ele:",
+ alt:["é isento de pena, por erro de fato.","responde por lesão corporal dolosa.","responde por lesão corporal culposa, se o fato for punível como crime culposo.","responde por crime impossível.","tem a pena apenas atenuada, por erro de direito."], c:2,
+ com:"Art. 36, § 1º: se o erro deriva de culpa, a este título responde o agente, se o fato é punível como crime culposo. A isenção só vale para o erro plenamente escusável (caput)."},
+{m:"fim", a:A1, t:"mc", enun:"O Soldado Inácio, escalado para guarnecer posto de sentinela no quartel de Garanhuns, não comparece e permanece em casa, em Caruaru. Para o CPM, considera-se praticado o fato:",
+ alt:["em Caruaru, onde o omitente estava.","em Garanhuns, lugar em que deveria realizar-se a ação omitida.","no lugar da sede do comando-geral, no Recife.","em Caruaru e Garanhuns, pela teoria da ubiquidade.","no lugar em que o comandante tomou conhecimento da falta."], c:1,
+ com:"Art. 6º, parte final: nos crimes omissivos, o fato considera-se praticado no lugar em que deveria realizar-se a ação omitida."},
+{m:"fim", a:A3, t:"mc", enun:"Um Soldado do CBMPE é flagrado dormindo enquanto estava de sentinela. Sobre esse crime, é correto afirmar:",
+ alt:["é impropriamente militar, porque também está previsto no Código Penal comum.","é crime militar com base no art. 9º, I, propriamente militar, e admite prisão sem flagrante e sem ordem judicial, nos termos da lei.","é crime militar por extensão.","é crime militar apenas se praticado em tempo de guerra.","eventual condenação gera reincidência para um futuro crime comum."], c:1,
+ com:"Dormir em serviço só existe no CPM e só o militar pratica → propriamente militar, enquadrado no inciso I (crime não previsto na lei comum). Consequências: CF 5º, LXI, e não gera reincidência no CP (art. 64, II)."},
+{m:"fim", a:A1, t:"mc", enun:"Após o trânsito em julgado da condenação de um militar, entra em vigor lei que deixa de considerar crime o fato praticado. Nesse caso:",
+ alt:["a lei nova não se aplica, por respeito à coisa julgada.","cessam a execução e os efeitos penais da sentença condenatória.","apenas a pena é reduzida pela metade.","a lei nova só se aplica se o condenado ainda não tiver começado a cumprir pena.","cessam os efeitos civis da condenação, mas a pena continua a ser executada."], c:1,
+ com:"Art. 2º (lei supressiva de incriminação): ninguém pode ser punido por fato que lei posterior deixa de considerar crime, cessando, em virtude dela, a própria vigência da sentença condenatória irrecorrível, salvo quanto aos efeitos de natureza civil."}
+];
+</script>
+<script>(function(){
+const LS = "rev_dpm_ap1a4_v1";
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", `🏁 Desafio final (misturado) <span class="tempo">⏱ ~8 min</span>`));
+  fim.appendChild(el("div","sub","Sem olhar os quadros. Casos que cruzam os quatro assuntos."));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  [["m1","1 · Lei"],["m2","2 · Art. 9º"],["m3","3 · Próprio/súmulas"],["m4","4 · Do crime"],["fim","🏁 Final"]].forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return [A1,A2,A3,A4].map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. Releia o quadro do módulo dessas questões antes de abrir a apostila 5.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = "Caderno de revisão – Penal Militar, apostilas 1 a 4";
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

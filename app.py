@@ -218,6 +218,19 @@ def get_db():
 
 ORIENTACOES_PADRAO_PATH = os.path.join(BASE_DIR, "orientacoes_cfo.json")
 
+def _linha_do_app(linha):
+    """Linhas que o app mantém sozinho na orientação do bloco (links de revisão interativa e de apostila)."""
+    l = linha.strip()
+    return l.startswith("🔁 **Revisões interativas") or l.startswith("📄 **Apostila")
+
+def _chave_topico(nome):
+    """Mesma limpeza de limpar_nome_topico (que é definida mais abaixo e ainda não existe quando o banco é preparado)."""
+    import re
+    t = str(nome).split(" · ", 1)[-1].strip()
+    t = re.sub(r"\s*\((parte \d+|questões)\)\s*$", "", t, flags=re.IGNORECASE)
+    t = re.sub(r"^(Lei seca|Continuação):\s*", "", t, flags=re.IGNORECASE)
+    return t.strip()
+
 def carregar_orientacoes_padrao(c):
     """Carrega as orientações que vêm com o app (orientacoes_cfo.json).
     Só grava quando o arquivo muda, e nunca substitui uma orientação que você editou."""
@@ -227,7 +240,7 @@ def carregar_orientacoes_padrao(c):
         with open(ORIENTACOES_PADRAO_PATH, "rb") as f:
             conteudo = f.read()
         import hashlib, json
-        assinatura = hashlib.sha1(conteudo).hexdigest()
+        assinatura = hashlib.sha1(conteudo + b"|linhas-do-app-v2").hexdigest()
         c.execute("SELECT valor FROM configuracoes WHERE chave = 'orientacoes_padrao_versao'")
         res = c.fetchone()
         if res and res[0] == assinatura:
@@ -239,6 +252,21 @@ def carregar_orientacoes_padrao(c):
                 c.execute("""INSERT INTO orientacoes (materia, topico, texto, origem) VALUES (?, ?, ?, 'padrao')
                              ON CONFLICT(materia, topico) DO UPDATE SET texto = excluded.texto
                              WHERE orientacoes.origem = 'padrao'""", (materia, topico, texto))
+        # NOVO (13/12/2026): nas orientações que você editou, as linhas que o app mantém
+        # (🔁 revisões interativas e 📄 apostila) também são atualizadas; o resto do seu texto fica como está.
+        padrao = {}
+        for o in dados.get("orientacoes", []):
+            materia, topico, texto = (str(o.get(k, "")).strip() for k in ("materia", "topico", "texto"))
+            if materia and topico:
+                padrao[(materia, _chave_topico(topico))] = [l for l in texto.split("\n") if _linha_do_app(l)]
+        for materia, topico, texto in c.execute("SELECT materia, topico, texto FROM orientacoes WHERE origem = 'usuario'").fetchall():
+            gerenciadas = padrao.get((materia, _chave_topico(topico)))
+            if gerenciadas is None:
+                continue
+            proprias = [l for l in (texto or "").split("\n") if not _linha_do_app(l)]
+            novo = "\n".join(gerenciadas + proprias).strip()
+            if novo != (texto or "").strip():
+                c.execute("UPDATE orientacoes SET texto = ? WHERE materia = ? AND topico = ?", (novo, materia, topico))
         c.execute("INSERT OR REPLACE INTO configuracoes (chave, valor) VALUES ('orientacoes_padrao_versao', ?)",
                   (assinatura,))
     except Exception:

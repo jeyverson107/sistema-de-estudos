@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão – Informática 2: Windows 11, hardware e backup</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>🔁 Revisão – Informática 2: Windows 11, hardware e backup</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 20 min):</b> leia o <b>⚡ Em 1 minuto</b>, passe o olho no quadro e nas pegadinhas, tente responder os cartões <b>🧠</b> <u>antes</u> de tocar e faça as 12 questões. Errou? Volte ao quadro.<br><small>As respostas ficam salvas neste aparelho. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app. Base: Edital CBMPE 2026, Informática; documentação da Microsoft (atalhos do Windows e comandos do Prompt).</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Informática";
+const ASSUNTO = "Windows 11, hardware e backup";
+const NOME = "Caderno de revisão – Informática, apostila 2";
+const FONTE = "Edital CBMPE 2026, Informática; documentação da Microsoft (atalhos do Windows e comandos do Prompt)";
+const MODULO = {"titulo": "Windows 11, hardware e backup", "sub": "Memórias, periféricos, atalhos, arquivos, Prompt e tipos de backup", "min": 20, "minuto": ["<b>CPU</b> = UC (controla) + ULA (calcula) + registradores. <b>Memórias:</b> registradores &gt; cache (SRAM) &gt; RAM (DRAM, DDR5; <u>volátil</u>, acesso aleatório) &gt; SSD &gt; HD. ROM/flash/BIOS/UEFI não são voláteis. SSD é mais rápido que HD e mais lento que a RAM.", "<b>Periféricos:</b> entrada (teclado, mouse, <u>scanner</u>, webcam), saída (monitor, impressora), mistos (touch, multifuncional, modem). Placa-mãe, CPU e RAM <u>não</u> são periféricos. 1 byte = 8 bits; K-M-G-T multiplicam por 1.024.", "<b>Atalhos:</b> Win + E (Explorador), D (área de trabalho), L (bloquear), I (Configurações), R (Executar), X (Link Rápido), V (histórico da área de transferência), Shift + S (recorte), Ctrl + D (nova área virtual). Ctrl + Shift + Esc = Gerenciador de Tarefas. Shift + Delete = exclui sem Lixeira.", "<b>Arquivos:</b> proibidos \\ / : * ? \" &lt; &gt; |. Renomear a extensão não converte. Arrastar na mesma unidade <u>move</u>; para outra unidade <u>copia</u>; Ctrl copia, Shift move, Alt cria atalho. Pen drive e rede não usam Lixeira.", "<b>Backup:</b> completo (tudo; desmarca); incremental (desde o último backup de qualquer tipo; desmarca; rápido de fazer, restaura completo + <u>todos</u> os incrementais); diferencial (desde o último completo; não desmarca; restaura completo + <u>último</u> diferencial). Regra 3-2-1. RAID 1 não é backup."], "quadro": [["Painel de Controle no Windows 11", "Continua existindo ao lado de Configurações."], ["Prompt de Comando", "Aplicativo (cmd.exe), não categoria do Painel."], ["md / rd / cd", "Cria pasta / remove pasta / muda de pasta (cd .. sobe)."], ["ipconfig / ping / tracert", "Mostra IP / testa resposta / mostra a rota."], ["del", "Exclui arquivo sem passar pela Lixeira."], ["Suspender × hibernar", "Suspender mantém na RAM; hibernar grava a RAM no disco e desliga."], ["Versões anteriores", "Vêm do Histórico de Arquivos (botão direito > Propriedades)."], ["Windows Sandbox", "Ambiente isolado e temporário para testar programas."]], "pegadinhas": [["A RAM é não volátil.", "É volátil."], ["O scanner é dispositivo de saída.", "É de entrada."], ["Win + X abre o Menu Iniciar em tela cheia.", "Abre o menu de Link Rápido."], ["Excluir do pen drive com Delete manda para a Lixeira.", "Exclui permanentemente."], ["Incremental copia o que mudou desde o último completo.", "Isso é o diferencial."]], "cartoes": [["Atalho que cria uma nova área de trabalho virtual?", "Win + Ctrl + D."], ["Memória estática, rápida, de baixo consumo, usada na cache?", "SRAM."], ["Regra 3-2-1?", "3 cópias, 2 mídias, 1 fora do local."], ["Arrastar de C: para o pen drive faz o quê?", "Copia (unidades diferentes)."]]};
+const QUESTOES = [{"enun": "Entre as memórias abaixo, a que NÃO é volátil é a", "alt": ["memória flash de um SSD.", "RAM DDR5.", "memória cache L2.", "SRAM do processador.", "registrador da CPU."], "c": 0, "com": "Flash (família EEPROM) guarda os dados sem energia: SSD, pen drive, chip da BIOS/UEFI. RAM (DRAM), cache (SRAM) e registradores perdem tudo ao desligar."}, {"enun": "Associe os dispositivos às classes: scanner; monitor; impressora multifuncional; teclado. A sequência correta é", "alt": ["entrada; saída; entrada e saída; entrada.", "saída; saída; saída; entrada.", "entrada; entrada e saída; saída; entrada.", "saída; saída; entrada e saída; entrada.", "entrada; saída; saída; entrada e saída."], "c": 0, "com": "Scanner leva a imagem para dentro: entrada. Monitor: saída. Multifuncional imprime (saída) e digitaliza (entrada): mista. Teclado: entrada."}, {"enun": "Um arquivo de 3 MB, em kilobytes, tem", "alt": ["3.072 KB.", "3.000 KB.", "24 KB.", "3.145.728 KB.", "384 KB."], "c": 0, "com": "1 MB = 1.024 KB → 3 × 1.024 = 3.072 KB. \"3.145.728\" é o valor em bytes (3 × 1.024 × 1.024); \"24\" confunde com bits (× 8)."}, {"enun": "Sobre HD e SSD, assinale a correta.", "alt": ["O SSD usa memória flash, sem partes móveis, e é mais rápido que o HD, embora mais lento que a RAM.", "O SSD é mais rápido que a memória RAM e pode substituí-la.", "O HD é mais resistente a impactos que o SSD.", "O SSD é uma memória volátil.", "O HD organiza os dados em células de memória flash."], "c": 0, "com": "SSD: flash, não volátil, silencioso, resistente a impacto, mais caro por GB. Na velocidade: RAM &gt; SSD &gt; HD. O HD tem discos magnéticos e cabeça de leitura (partes móveis)."}, {"enun": "Ao sair do posto por alguns minutos, o militar quer bloquear o computador sem fechar os programas. No Windows 11, o atalho é", "alt": ["Win + L.", "Win + D.", "Win + E.", "Alt + F4.", "Ctrl + Shift + Esc."], "c": 0, "com": "Win + L (Lock) bloqueia. Win + D mostra a área de trabalho (não bloqueia); Win + E abre o Explorador; Alt + F4 fecha a janela; Ctrl + Shift + Esc abre o Gerenciador de Tarefas."}, {"enun": "Para recortar só um trecho da tela e colá-lo num relatório, o atalho do Windows 11 é", "alt": ["Win + Shift + S.", "Win + V.", "Win + PrtScn.", "Win + Tab.", "Win + .(ponto)."], "c": 0, "com": "Win + Shift + S abre a Ferramenta de Captura em modo de recorte. Win + PrtScn salva a tela inteira em Imagens > Capturas de Tela; Win + V é o histórico da área de transferência; Win + . abre os emojis."}, {"enun": "No Windows, é INVÁLIDO o nome de arquivo", "alt": ["Escala|Dezembro.xlsx", "Escala_Dezembro.xlsx", "Escala-Dez (v2).xlsx", "Escala.Dez.2026.xlsx", "Escala #12 & Plantão.xlsx"], "c": 0, "com": "A barra vertical (pipe, |) está entre os 9 caracteres proibidos: \\ / : * ? \" &lt; &gt; |. Sublinhado, hífen, parênteses, vários pontos, # e &amp; são permitidos."}, {"enun": "Um militar selecionou um arquivo no pen drive e pressionou Delete. O arquivo", "alt": ["é excluído permanentemente, sem passar pela Lixeira.", "vai para a Lixeira do disco C:.", "vai para uma Lixeira própria do pen drive, de onde pode ser restaurado.", "fica oculto, mas continua ocupando espaço.", "só é excluído depois de reiniciar o computador."], "c": 0, "com": "Itens de pen drive, cartão de memória e unidades de rede não vão para a Lixeira: Delete os exclui de vez (como Shift + Delete no disco local). A Lixeira atende ao disco local."}, {"enun": "No Explorador de Arquivos, arrastar um arquivo do disco C: para um pen drive, segurando a tecla Shift,", "alt": ["move o arquivo.", "copia o arquivo.", "cria um atalho no pen drive.", "exclui o arquivo do C: sem copiar.", "compacta o arquivo em ZIP."], "c": 0, "com": "Sem tecla: entre unidades diferentes, copia; na mesma unidade, move. Ctrl força cópia; <u>Shift força mover</u>; Alt (ou Ctrl + Shift) cria atalho."}, {"enun": "No Prompt de Comando, o comando que mostra o endereço IP, a máscara e o gateway do computador é", "alt": ["ipconfig.", "ping.", "tracert.", "dir.", "md."], "c": 0, "com": "ipconfig (\"IP configuração\"; /all detalha). ping testa se outra máquina responde; tracert mostra a rota; dir lista arquivos; md cria pasta."}, {"enun": "Uma seção faz backup completo no domingo e backup incremental de segunda a quinta, no fim do expediente. Na sexta de manhã o disco falhou. Para recuperar tudo, devem ser restaurados", "alt": ["o completo de domingo e os incrementais de segunda, terça, quarta e quinta, em ordem.", "apenas o completo de domingo.", "o completo de domingo e só o incremental de quinta.", "apenas o incremental de quinta.", "os incrementais de segunda a quinta, sem o completo."], "c": 0, "com": "Cada incremental copia só o que mudou desde o backup anterior (de qualquer tipo); por isso a restauração exige o completo + todos os incrementais, em ordem (5 conjuntos). Com diferencial, bastariam o completo e o último diferencial."}, {"enun": "Analise as afirmativas.<br>I. O espelhamento de discos (RAID 1) substitui o backup.<br>II. O backup diferencial copia o que mudou desde o último backup completo.<br>III. No Windows 11, o Painel de Controle foi totalmente extinto.<br>IV. Pela regra 3-2-1, mantêm-se 3 cópias, em 2 mídias diferentes, com 1 fora do local.<br>Está correto o que se afirma em", "alt": ["I, II, III e IV.", "I e III, apenas.", "II e IV, apenas.", "I e II, apenas.", "II, III e IV, apenas."], "c": 2, "fixa": true, "com": "I – errada: se o arquivo for apagado ou criptografado, o espelho repete o estrago. II – certa. III – errada: continua existindo ao lado de Configurações. IV – certa."}];
+</script>
+<script>
+(function(){
+const LS = "rev_Revisao_Informatica_02";
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+function montar(){
+  const conteudo = $("#conteudo"); const m = MODULO;
+  const sec = el("section","mod"); sec.id = "m1";
+  sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+  sec.appendChild(el("div","sub", m.sub));
+  sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+  sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+  sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+  const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+  m.cartoes.forEach((c,k)=>{
+    const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+    const chave = "c_"+k; if (st.vistos[chave]) card.classList.add("aberto");
+    card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+    cart.appendChild(card);
+  });
+  sec.appendChild(cart);
+  sec.appendChild(el("h3","qt", `✍️ Questões (${QUESTOES.length})`));
+  QUESTOES.forEach((q,k)=>sec.appendChild(blocoQuestao(q, k+1)));
+  const res = el("div","caixa resultado"); res.id = "resultado"; sec.appendChild(res);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function contagem(){
+  const por = {}, ordem = [];
+  QUESTOES.forEach(q=>{ const k = q.a || ASSUNTO; if (!por[k]) { por[k] = {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0}; ordem.push(k); }
+    if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c, p = por[k]; p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; } });
+  return ordem.map(k=>por[k]);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Releia o quadro e as pegadinhas acima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it.filter(i=>i.resp>0), min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(itens, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  itens.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  const cr = itens.reduce((s,i)=>s+i.cresp,0), ca = itens.reduce((s,i)=>s+i.cac,0), hr = itens.reduce((s,i)=>s+i.hresp,0), ha = itens.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:q.a||ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens, erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

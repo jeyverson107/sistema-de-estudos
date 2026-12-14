@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão – Informática 3: Excel e Calc</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>🔁 Revisão – Informática 3: Excel e Calc</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 22 min):</b> leia o <b>⚡ Em 1 minuto</b>, passe o olho no quadro e nas pegadinhas, tente responder os cartões <b>🧠</b> <u>antes</u> de tocar e faça as 12 questões. Errou? Volte ao quadro.<br><small>As respostas ficam salvas neste aparelho. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app. Base: Edital CBMPE 2026, Informática; ajuda oficial do Microsoft Excel e da LibreOffice.</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Informática";
+const ASSUNTO = "Excel e Calc";
+const NOME = "Caderno de revisão – Informática, apostila 3";
+const FONTE = "Edital CBMPE 2026, Informática; ajuda oficial do Microsoft Excel e da LibreOffice";
+const MODULO = {"titulo": "Excel e Calc", "sub": "Operadores, referências, funções, erros e diferenças entre os dois", "min": 22, "minuto": ["<b>Básico:</b> fórmula começa com =; argumentos separados por <u>;</u>; intervalo A1:C3. Outra planilha: Excel <u>Plan2!A1</u>; Calc <u>Plan2.A1</u>. F4 alterna as referências nos dois. Arquivos: .xlsx (Excel) e .ods (Calc).", "<b>Precedência:</b> ( ) → negação → % → ^ → * / → + − → &amp; → comparações; mesmo nível, da esquerda para a direita. No Excel, =−2^2 dá 4.", "<b>Referências:</b> o $ tranca só o que vem logo depois: $A1 trava a coluna; A$1 trava a linha; $A$1 trava tudo. Ao copiar, some o deslocamento de colunas e linhas ao que estiver livre.", "<b>Funções:</b> MÉDIA ignora vazias e texto, mas conta o zero; CONT.NÚM (números) × CONT.VALORES (não vazias); SOMASE(onde; o quê; o que somo); PROCV procura na <u>1ª coluna</u> e conta a coluna a partir da matriz (FALSO = exata); INT vai para baixo, TRUNCAR só corta.", "<b>Erros:</b> #DIV/0! (divisão por zero/vazia), #NOME? (nome errado ou texto sem aspas), #REF! (referência excluída), #VALOR! (texto em conta), #N/D (PROCV não achou), ##### (coluna estreita). <b>Alça:</b> um único número – Excel copia, Calc incrementa."], "quadro": [["ARRED(n; −2)", "Arredonda para a centena: ARRED(1234; −2) = 1200."], ["MOD", "Resto: MOD(17; 4) = 1."], ["TETO", "Para cima até o múltiplo: TETO(23; 5) = 25."], ["SOMASES", "O intervalo de soma vem primeiro."], ["E / OU", "E: todas verdadeiras; OU: pelo menos uma."], ["PROCX", "Não existe no Excel 2019 (chegou no 365/2021)."], ["Atalhos Excel", "Alt + = AutoSoma; F2 edita; Ctrl + ; data atual; Ctrl + 1 Formatar Células."], ["Limite", "1.048.576 linhas × 16.384 colunas (até XFD), nos dois."]], "pegadinhas": [["No Calc, outra planilha é =Plan2!A1.", "No Calc é ponto: =Plan2.A1."], ["$A1 trava a linha 1.", "Trava a coluna A."], ["MÉDIA conta vazias como zero.", "Ignora vazias; o zero digitado conta."], ["PROCV com FALSO faz busca aproximada.", "FALSO = exata."], ["INT(−4,5) = −4.", "INT(−4,5) = −5; TRUNCAR(−4,5) = −4."]], "cartoes": [["=10−4/2*3+2^2?", "8."], ["D2 com =B2*$G$1+C$1 copiada para F5?", "=D5*$G$1+E$1."], ["Arrastar o número 5 sozinho: Excel × Calc?", "Excel copia (5, 5…); Calc incrementa (5, 6…)."], ["=SE(2&gt;3;\"A\";B) retorna?", "#NOME? (B sem aspas)."]]};
+const QUESTOES = [{"enun": "Considere a planilha (igual no Excel 2019 e no Calc 7):<table style=\"border-collapse:collapse;margin:6px 0;font-size:.92em\"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><th>1</th><td>Unidade</td><td>Tipo</td><td>Ocorrências</td></tr><tr><th>2</th><td>1º GB</td><td>incêndio</td><td>40</td></tr><tr><th>3</th><td>2º GB</td><td>resgate</td><td>25</td></tr><tr><th>4</th><td>3º GB</td><td>incêndio</td><td>35</td></tr><tr><th>5</th><td>4º GB</td><td>resgate</td><td>(vazia)</td></tr><tr><th>6</th><td>5º GB</td><td>APH</td><td>0</td></tr></table>O resultado de =SOMASE(B2:B6;\"incêndio\";C2:C6) é", "alt": ["75.", "2.", "40.", "100.", "35."], "c": 0, "com": "Linhas com \"incêndio\" em B: 2 e 4. Soma de C nessas linhas: 40 + 35 = 75. \"2\" é o que o CONT.SE daria (contar, não somar)."}, {"enun": "Considere a planilha (igual no Excel 2019 e no Calc 7):<table style=\"border-collapse:collapse;margin:6px 0;font-size:.92em\"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><th>1</th><td>Unidade</td><td>Tipo</td><td>Ocorrências</td></tr><tr><th>2</th><td>1º GB</td><td>incêndio</td><td>40</td></tr><tr><th>3</th><td>2º GB</td><td>resgate</td><td>25</td></tr><tr><th>4</th><td>3º GB</td><td>incêndio</td><td>35</td></tr><tr><th>5</th><td>4º GB</td><td>resgate</td><td>(vazia)</td></tr><tr><th>6</th><td>5º GB</td><td>APH</td><td>0</td></tr></table>O resultado de =MÉDIA(C2:C6) é", "alt": ["25.", "20.", "33,33.", "100.", "30."], "c": 0, "com": "MÉDIA ignora a célula vazia (C5), mas conta o zero (C6): (40 + 25 + 35 + 0)/4 = 100/4 = 25. \"20\" divide por 5 (tratou a vazia como zero); \"33,33\" ignorou também o zero."}, {"enun": "Considere a planilha (igual no Excel 2019 e no Calc 7):<table style=\"border-collapse:collapse;margin:6px 0;font-size:.92em\"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><th>1</th><td>Unidade</td><td>Tipo</td><td>Ocorrências</td></tr><tr><th>2</th><td>1º GB</td><td>incêndio</td><td>40</td></tr><tr><th>3</th><td>2º GB</td><td>resgate</td><td>25</td></tr><tr><th>4</th><td>3º GB</td><td>incêndio</td><td>35</td></tr><tr><th>5</th><td>4º GB</td><td>resgate</td><td>(vazia)</td></tr><tr><th>6</th><td>5º GB</td><td>APH</td><td>0</td></tr></table>O resultado de =CONT.SE(C2:C6;\"&gt;=25\") é", "alt": ["3.", "2.", "4.", "100.", "5."], "c": 0, "com": "Valores ≥ 25: 40, 25 e 35 → 3. O 25 entra por causa do \"maior ou igual\". \"2\" esquece o 25; a vazia e o zero não atendem."}, {"enun": "Considere a planilha (igual no Excel 2019 e no Calc 7):<table style=\"border-collapse:collapse;margin:6px 0;font-size:.92em\"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><th>1</th><td>Unidade</td><td>Tipo</td><td>Ocorrências</td></tr><tr><th>2</th><td>1º GB</td><td>incêndio</td><td>40</td></tr><tr><th>3</th><td>2º GB</td><td>resgate</td><td>25</td></tr><tr><th>4</th><td>3º GB</td><td>incêndio</td><td>35</td></tr><tr><th>5</th><td>4º GB</td><td>resgate</td><td>(vazia)</td></tr><tr><th>6</th><td>5º GB</td><td>APH</td><td>0</td></tr></table>O resultado de =PROCV(\"3º GB\";A2:C6;3;FALSO) é", "alt": ["35.", "incêndio.", "3.", "40.", "#N/D."], "c": 0, "com": "PROCV procura \"3º GB\" na 1ª coluna da matriz (A), acha na linha 4 e devolve a 3ª coluna da matriz (C): 35. A coluna 2 daria \"incêndio\"; #N/D só se não encontrasse."}, {"enun": "No Excel 2019, o resultado da fórmula =20−6/3*2+3^2 é", "alt": ["25.", "7.", "17.", "29.", "41."], "c": 0, "com": "1º potência: 3^2 = 9. 2º divisão e multiplicação, da esquerda para a direita: 6/3 = 2; 2*2 = 4. 3º soma e subtração, da esquerda para a direita: 20 − 4 + 9 = 25. \"7\" soma 4 + 9 antes de subtrair."}, {"enun": "A célula D4 contém =A1*$C$2+B$3. Ela é copiada para F7. A fórmula em F7 será", "alt": ["=C4*$C$2+D$3", "=C4*$C$2+D$6", "=A1*$C$2+B$3", "=C4*$E$5+D$3", "=D4*$C$2+D$3"], "c": 0, "com": "Deslocamento: D → F = +2 colunas; 4 → 7 = +3 linhas. A1 (livre) → C4. $C$2 (tudo travado) não muda. B$3 (linha travada) → só a coluna anda: D$3. \"D$6\" moveu a linha travada."}, {"enun": "Sobre diferenças entre o Excel 2019 e o LibreOffice Calc 7, assinale a correta.", "alt": ["Para referenciar a célula B3 da planilha Plan2, usa-se =Plan2!B3 no Excel e =Plan2.B3 no Calc.", "No Calc, a tecla F4 não alterna as referências relativas e absolutas.", "Ao arrastar pela alça uma célula com o número 5, o Excel incrementa (6, 7…) e o Calc copia.", "O Calc não abre nem salva arquivos .xlsx.", "No Excel os argumentos das funções são separados por ponto e no Calc por ponto e vírgula."], "c": 0, "com": "Excel: ponto de exclamação; Calc: ponto. F4 alterna nos dois. Com um único número, o Excel copia e o Calc incrementa (o contrário do que diz a alternativa). O Calc abre e salva .xlsx. Os dois usam ponto e vírgula."}, {"enun": "O resultado de =INT(−3,7)+TRUNCAR(−3,7) é", "alt": ["−7.", "−6.", "−8.", "−7,4.", "0."], "c": 0, "com": "INT arredonda para baixo até o inteiro: INT(−3,7) = −4. TRUNCAR só corta as casas: −3. Soma: −4 + (−3) = −7. \"−8\" faz −4 duas vezes; \"−6\" faz −3 duas vezes."}, {"enun": "Considere a planilha (igual no Excel 2019 e no Calc 7):<table style=\"border-collapse:collapse;margin:6px 0;font-size:.92em\"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><th>1</th><td>Unidade</td><td>Tipo</td><td>Ocorrências</td></tr><tr><th>2</th><td>1º GB</td><td>incêndio</td><td>40</td></tr><tr><th>3</th><td>2º GB</td><td>resgate</td><td>25</td></tr><tr><th>4</th><td>3º GB</td><td>incêndio</td><td>35</td></tr><tr><th>5</th><td>4º GB</td><td>resgate</td><td>(vazia)</td></tr><tr><th>6</th><td>5º GB</td><td>APH</td><td>0</td></tr></table>A fórmula =SOMA(C2:C4)/C6 retorna", "alt": ["#DIV/0!", "100.", "#VALOR!", "#N/D", "0."], "c": 0, "com": "C6 vale 0: divisão por zero → #DIV/0! (também ocorre com divisor vazio). #VALOR! seria texto numa operação; #N/D, valor não encontrado pelo PROCV."}, {"enun": "Considere a planilha (igual no Excel 2019 e no Calc 7):<table style=\"border-collapse:collapse;margin:6px 0;font-size:.92em\"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><th>1</th><td>Unidade</td><td>Tipo</td><td>Ocorrências</td></tr><tr><th>2</th><td>1º GB</td><td>incêndio</td><td>40</td></tr><tr><th>3</th><td>2º GB</td><td>resgate</td><td>25</td></tr><tr><th>4</th><td>3º GB</td><td>incêndio</td><td>35</td></tr><tr><th>5</th><td>4º GB</td><td>resgate</td><td>(vazia)</td></tr><tr><th>6</th><td>5º GB</td><td>APH</td><td>0</td></tr></table>O resultado de =SE(E(C3&gt;30;B3=\"resgate\");\"alerta\";\"normal\") é", "alt": ["normal.", "alerta.", "VERDADEIRO.", "FALSO.", "#NOME?"], "c": 0, "com": "E exige todos os testes verdadeiros. C3 = 25 &gt; 30? FALSO. B3 = \"resgate\"? VERDADEIRO. E(FALSO; VERDADEIRO) = FALSO → o SE devolve \"normal\". Com OU, daria \"alerta\"."}, {"enun": "O resultado de =ARRED(1567,8;−2) é", "alt": ["1600.", "1500.", "1567,80.", "1568.", "1570."], "c": 0, "com": "Casas negativas arredondam à esquerda da vírgula: −2 = centena. 1567,8 está mais perto de 1600 que de 1500. \"1570\" usa −1 (dezena); \"1568\" usa 0 casas."}, {"enun": "Analise as afirmativas sobre Excel e Calc.<br>I. Na referência $A1, a linha 1 fica travada ao copiar.<br>II. No PROCV, o argumento FALSO indica correspondência exata.<br>III. A função MÉDIA ignora células vazias do intervalo.<br>IV. O Excel 2019 tem a função PROCX.<br>Está correto o que se afirma em", "alt": ["I e II, apenas.", "I e IV, apenas.", "II, III e IV, apenas.", "II e III, apenas.", "I, II, III e IV."], "c": 3, "fixa": true, "com": "I – errada: $A1 trava a coluna A; quem trava a linha é A$1. II – certa. III – certa (mas conta o zero digitado). IV – errada: PROCX chegou no Microsoft 365/Excel 2021."}];
+</script>
+<script>
+(function(){
+const LS = "rev_Revisao_Informatica_03";
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+function montar(){
+  const conteudo = $("#conteudo"); const m = MODULO;
+  const sec = el("section","mod"); sec.id = "m1";
+  sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+  sec.appendChild(el("div","sub", m.sub));
+  sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+  sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+  sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+  const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+  m.cartoes.forEach((c,k)=>{
+    const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+    const chave = "c_"+k; if (st.vistos[chave]) card.classList.add("aberto");
+    card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+    cart.appendChild(card);
+  });
+  sec.appendChild(cart);
+  sec.appendChild(el("h3","qt", `✍️ Questões (${QUESTOES.length})`));
+  QUESTOES.forEach((q,k)=>sec.appendChild(blocoQuestao(q, k+1)));
+  const res = el("div","caixa resultado"); res.id = "resultado"; sec.appendChild(res);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function contagem(){
+  const por = {}, ordem = [];
+  QUESTOES.forEach(q=>{ const k = q.a || ASSUNTO; if (!por[k]) { por[k] = {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0}; ordem.push(k); }
+    if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c, p = por[k]; p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; } });
+  return ordem.map(k=>por[k]);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Releia o quadro e as pegadinhas acima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it.filter(i=>i.resp>0), min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(itens, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  itens.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  const cr = itens.reduce((s,i)=>s+i.cresp,0), ca = itens.reduce((s,i)=>s+i.cac,0), hr = itens.reduce((s,i)=>s+i.hresp,0), ha = itens.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:q.a||ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens, erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão – Informática 1: segurança da informação</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>🔁 Revisão – Informática 1: segurança da informação</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 20 min):</b> leia o <b>⚡ Em 1 minuto</b>, passe o olho no quadro e nas pegadinhas, tente responder os cartões <b>🧠</b> <u>antes</u> de tocar e faça as 12 questões. Errou? Volte ao quadro.<br><small>As respostas ficam salvas neste aparelho. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app. Base: Edital CBMPE 2026, Informática, item 3; Cartilha de Segurança para Internet (CERT.br); MP 2.200-2/2001 (ICP-Brasil).</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Informática";
+const ASSUNTO = "segurança da informação";
+const NOME = "Caderno de revisão – Informática, apostila 1";
+const FONTE = "Edital CBMPE 2026, Informática, item 3; Cartilha de Segurança para Internet (CERT.br); MP 2.200-2/2001 (ICP-Brasil)";
+const MODULO = {"titulo": "Segurança da informação", "sub": "Pilares, malware, golpes, proteção, autenticação e criptografia", "min": 20, "minuto": ["<b>Pilares CIDA + N:</b> Confidencialidade (só quem pode lê), Integridade (não alterada), Disponibilidade (acessível quando precisa), Autenticidade (autor verdadeiro), Não repúdio (não pode negar). DoS/DDoS fere a <u>disponibilidade</u>. Vulnerabilidade = fraqueza interna; ameaça = quem ataca.", "<b>Malware:</b> vírus (gruda em arquivo, precisa ser executado); worm (anda sozinho pela rede); bot (como worm + <u>comunicação com o invasor</u>, vira zumbi); trojan (parece útil, faz algo oculto, não se replica); backdoor (porta de volta); rootkit (esconde); ransomware (sequestra e pede resgate); keylogger (teclas) × screenlogger (tela).", "<b>Golpes:</b> phishing (isca, link falso); spear phishing (alvo certo); smishing (SMS) e vishing (voz); pharming (DNS adulterado: digita o endereço certo e cai no falso). O cadeado do HTTPS indica conexão cifrada, <u>não</u> site honesto.", "<b>Proteção:</b> antivírus detecta e remove (assinatura, heurística; quarentena); firewall <u>filtra o tráfego</u> por regras (não remove vírus); IDS detecta, IPS bloqueia; atualização corrige falhas; backup garante disponibilidade. MFA = fatores de categorias diferentes (sei, tenho, sou).", "<b>Criptografia:</b> simétrica (uma chave; AES) × assimétrica (par; RSA). Sigilo: cifre com a <u>pública do destinatário</u>; assinatura: <u>privada do remetente</u>. Assinatura digital = Autenticidade, Integridade, Não repúdio (AIN), sem sigilo. Hash é unidirecional. Certificado: AC assina; A1 em arquivo, A3 em token/cartão."], "quadro": [["Vírus polimórfico", "Muda a assinatura a cada infecção."], ["Time bomb", "Ativado numa data/hora predeterminada."], ["Vírus de macro", "Age ao abrir documento do Word/Excel."], ["Hijacker", "Altera página inicial e buscador do navegador."], ["Esteganografia", "Esconde a existência da mensagem (não a torna ilegível)."], ["ICP-Brasil", "MP 2.200-2/2001; raiz: ITI; AR só identifica o titular."], ["Firewall stateful", "Acompanha o estado das conexões."], ["Navegação privativa", "Não grava histórico no aparelho; não esconde do provedor nem protege de malware."]], "pegadinhas": [["Worm precisa de arquivo hospedeiro.", "Quem precisa é o vírus."], ["O firewall remove vírus instalados.", "Quem remove é o antivírus."], ["Assinatura digital garante confidencialidade.", "Garante autenticidade, integridade e não repúdio."], ["Senha + PIN é autenticação em dois fatores.", "Os dois são \"algo que sei\"."], ["Certificado A3 fica em arquivo.", "A3 = token/cartão; A1 = arquivo."]], "cartoes": [["Vírus que se altera a cada infecção?", "Polimórfico."], ["Sigilo na assimétrica: qual chave?", "Pública do destinatário."], ["Digitou o endereço certo e caiu em site falso?", "Pharming (DNS adulterado)."], ["Spam e hoax são malware?", "Não: spam é prática; hoax é boato."]]};
+const QUESTOES = [{"enun": "O portal de serviços de uma corporação ficou fora do ar depois de receber, ao mesmo tempo, milhões de requisições vindas de milhares de computadores infectados. O ataque e o pilar atingido são, respectivamente,", "alt": ["DDoS e disponibilidade.", "phishing e confidencialidade.", "DDoS e confidencialidade.", "pharming e integridade.", "spoofing e autenticidade."], "c": 0, "com": "Muitos computadores (botnet) sobrecarregando o serviço até parar = DDoS (negação de serviço distribuída). Ele derruba o serviço, não rouba dados: fere a disponibilidade."}, {"enun": "No quartel, o computador da seção de pessoal está com o Windows sem atualizações há dois anos. Em segurança da informação, essa situação é classificada como", "alt": ["vulnerabilidade.", "ameaça.", "incidente.", "exploit.", "ataque de força bruta."], "c": 0, "com": "Vulnerabilidade é a fraqueza interna que pode ser explorada. Ameaça é o agente externo (hacker, malware); exploit é o código que explora a falha; incidente é o evento que já aconteceu."}, {"enun": "Um programa malicioso se propagou sozinho pela rede, explorando falhas dos computadores, e passou a receber comandos de um servidor do invasor, que usou as máquinas para enviar spam. Trata-se de um", "alt": ["bot.", "vírus de macro.", "cavalo de Troia.", "worm, apenas, pois se propaga sozinho.", "adware."], "c": 0, "com": "Bot: propaga-se como o worm, mas tem <u>mecanismo de comunicação com o invasor</u>, que controla a máquina à distância (zumbi); o conjunto forma a botnet. O detalhe \"recebe comandos\" afasta o worm."}, {"enun": "Para fugir de espiões de teclado, um banco passou a usar teclado virtual clicável na tela. Mesmo assim, as senhas podem ser capturadas por um", "alt": ["screenlogger.", "keylogger.", "rootkit.", "backdoor.", "hijacker."], "c": 0, "com": "Screenlogger captura a tela e a posição do clique, vencendo o teclado virtual. Keylogger captura teclas digitadas; rootkit esconde o invasor; backdoor permite que ele volte; hijacker altera o navegador."}, {"enun": "O comandante de uma unidade recebeu e-mail com seu nome, posto e número de matrícula, assinado com o nome de um oficial do Estado-Maior, pedindo que confirmasse a senha do sistema num link. Esse golpe é um", "alt": ["spear phishing.", "pharming.", "hoax.", "DDoS.", "vishing."], "c": 0, "com": "Phishing direcionado a uma pessoa específica, com dados reais dela = spear phishing (\"arpão\"). Pharming adultera o DNS (sem isca); vishing é por voz; hoax é boato."}, {"enun": "Sobre o firewall, assinale a correta.", "alt": ["Controla o tráfego de entrada e de saída da rede segundo regras, permitindo ou bloqueando conexões.", "Examina os arquivos do disco e remove os vírus encontrados.", "Impede que o usuário abra um anexo infectado recebido por e-mail.", "Garante proteção total contra qualquer ameaça quando está atualizado.", "É o mesmo que antispam."], "c": 0, "com": "Firewall filtra conexões por regras (portas, endereços, programas). Não remove vírus nem examina arquivos (isso é antivírus), não impede o usuário de abrir anexos, e nenhum mecanismo garante proteção total."}, {"enun": "Configura autenticação em dois fatores (2FA) o acesso que exige", "alt": ["impressão digital e cartão de acesso.", "senha e PIN.", "senha e resposta a uma pergunta secreta.", "duas senhas diferentes.", "login e senha."], "c": 0, "com": "Fatores: algo que sei (senha, PIN, pergunta), algo que tenho (cartão, token, celular) e algo que sou (biometria). Digital (sou) + cartão (tenho) são categorias diferentes. As demais combinam dois \"sei\"."}, {"enun": "Na criptografia assimétrica, para que só o destinatário consiga ler uma mensagem, o remetente deve cifrá-la com", "alt": ["a chave pública do destinatário.", "a sua própria chave privada.", "a sua própria chave pública.", "a chave privada do destinatário.", "uma chave simétrica conhecida de todos."], "c": 0, "com": "Sigilo: cifra com a pública do destinatário (o \"cadeado dele\"); só a privada dele abre. Cifrar com a própria privada é o que se faz na assinatura (todos conseguem conferir com a pública do remetente). Ninguém além do dono tem a privada do destinatário."}, {"enun": "Um ofício eletrônico foi assinado digitalmente pelo comandante. A assinatura digital garante", "alt": ["autenticidade, integridade e não repúdio, mas não confidencialidade.", "confidencialidade, integridade e disponibilidade.", "apenas a confidencialidade do conteúdo.", "autenticidade e confidencialidade, mas não integridade.", "disponibilidade do documento em qualquer computador."], "c": 0, "com": "Assinatura = hash cifrado com a chave privada do signatário. Garante quem assinou (autenticidade), que nada mudou (integridade) e que ele não pode negar (não repúdio) — AIN. O documento continua legível: sem sigilo."}, {"enun": "Sobre funções hash e esteganografia, assinale a correta.", "alt": ["O hash gera um resumo de tamanho fixo e não permite recuperar o texto original; a esteganografia esconde a existência da mensagem.", "O hash é uma criptografia reversível, que permite recuperar o texto com a chave certa.", "A esteganografia torna a mensagem ilegível, como a criptografia.", "Uma pequena alteração no arquivo não altera o hash.", "O MD5 é hoje o hash mais seguro recomendado."], "c": 0, "com": "Hash é unidirecional e muda completamente com qualquer alteração (serve para integridade). Esteganografia oculta a mensagem (ex.: dentro de uma imagem); criptografia a deixa visível porém ilegível. MD5 e SHA-1 são considerados fracos."}, {"enun": "Sobre o certificado digital no padrão ICP-Brasil, assinale a correta.", "alt": ["O certificado A3 guarda a chave privada em hardware (token ou cartão), e quem assina o certificado é a Autoridade Certificadora.", "O certificado A1 é armazenado em token ou cartão, e o A3 em arquivo no computador.", "A Autoridade de Registro é quem assina digitalmente o certificado.", "O certificado digital liga a chave privada do titular a qualquer pessoa que a solicite.", "O cadeado do HTTPS prova que o site pertence a uma instituição honesta."], "c": 0, "com": "A3 = hardware; A1 = arquivo. A AC assina o certificado (identidade eletrônica que liga a <u>chave pública</u> ao titular); a AR só confere os documentos. O cadeado indica conexão criptografada, não honestidade."}, {"enun": "Analise as afirmativas.<br>I. A navegação privativa não esconde a navegação do provedor de internet.<br>II. O cavalo de Troia se replica infectando outros arquivos.<br>III. O cadeado do HTTPS indica conexão criptografada, mas não garante que o site é legítimo.<br>IV. Manter o sistema atualizado corrige vulnerabilidades conhecidas.<br>Está correto o que se afirma em", "alt": ["I, III e IV, apenas.", "I, II, III e IV.", "II e III, apenas.", "II e IV, apenas.", "I e II, apenas."], "c": 0, "fixa": true, "com": "I – certa: só não grava os dados no aparelho. II – errada: trojan não se replica; depende de o usuário instalá-lo. III – certa: golpistas também usam HTTPS. IV – certa (o WannaCry explorou falha já corrigida)."}];
+</script>
+<script>
+(function(){
+const LS = "rev_Revisao_Informatica_01";
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+function montar(){
+  const conteudo = $("#conteudo"); const m = MODULO;
+  const sec = el("section","mod"); sec.id = "m1";
+  sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+  sec.appendChild(el("div","sub", m.sub));
+  sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+  sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+  sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+  const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+  m.cartoes.forEach((c,k)=>{
+    const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+    const chave = "c_"+k; if (st.vistos[chave]) card.classList.add("aberto");
+    card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+    cart.appendChild(card);
+  });
+  sec.appendChild(cart);
+  sec.appendChild(el("h3","qt", `✍️ Questões (${QUESTOES.length})`));
+  QUESTOES.forEach((q,k)=>sec.appendChild(blocoQuestao(q, k+1)));
+  const res = el("div","caixa resultado"); res.id = "resultado"; sec.appendChild(res);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function contagem(){
+  const por = {}, ordem = [];
+  QUESTOES.forEach(q=>{ const k = q.a || ASSUNTO; if (!por[k]) { por[k] = {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0}; ordem.push(k); }
+    if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c, p = por[k]; p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; } });
+  return ordem.map(k=>por[k]);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Releia o quadro e as pegadinhas acima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it.filter(i=>i.resp>0), min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(itens, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  itens.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  const cr = itens.reduce((s,i)=>s+i.cresp,0), ca = itens.reduce((s,i)=>s+i.cac,0), hr = itens.reduce((s,i)=>s+i.hresp,0), ha = itens.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:q.a||ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens, erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

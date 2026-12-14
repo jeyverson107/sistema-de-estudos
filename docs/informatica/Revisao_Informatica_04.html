@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão – Informática 4: internet, nuvem e editores</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>🔁 Revisão – Informática 4: internet, nuvem e editores</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 20 min):</b> leia o <b>⚡ Em 1 minuto</b>, passe o olho no quadro e nas pegadinhas, tente responder os cartões <b>🧠</b> <u>antes</u> de tocar e faça as 12 questões. Errou? Volte ao quadro.<br><small>As respostas ficam salvas neste aparelho. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app. Base: Edital CBMPE 2026, Informática; ajuda oficial da Microsoft e da LibreOffice; NIST SP 800-145 (nuvem).</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Informática";
+const ASSUNTO = "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)";
+const NOME = "Caderno de revisão – Informática, apostila 4";
+const FONTE = "Edital CBMPE 2026, Informática; ajuda oficial da Microsoft e da LibreOffice; NIST SP 800-145 (nuvem)";
+const MODULO = {"titulo": "Internet, nuvem e editores", "sub": "Intranet, protocolos, e-mail, navegadores, nuvem, Word × Writer, PowerPoint × Impress", "min": 20, "minuto": ["<b>Internet</b> (pública, TCP/IP) × <b>intranet</b> (privada, <u>mesmas tecnologias</u>; acesso de fora por VPN; não precisa estar ligada à internet) × <b>extranet</b> (parte da intranet aberta a parceiros, com login).", "<b>Protocolos:</b> HTTP 80 / HTTPS 443; SMTP envia (Saída); POP3 <u>puxa</u> para o aparelho; IMAP mantém no servidor e <u>sincroniza</u>; DNS traduz nomes em IP; DHCP dá IP automático; FTP 20/21; SSH 22. <b>E-mail:</b> Cco é oculto; \"Responder a todos\" não chega ao Cco; encaminhar leva anexos.", "<b>Navegador:</b> Ctrl + T nova guia; Ctrl + Shift + T reabre a fechada; Ctrl + H histórico; Ctrl + J downloads; Ctrl + D favorito; Ctrl + Shift + N anônima (Chrome). <b>Google:</b> \"frase exata\", −exclui, site:, filetype:, OR.", "<b>Nuvem</b> (NIST): autoatendimento, amplo acesso, pool, <u>elasticidade</u>, serviço medido. SaaS (software pronto: Gmail), PaaS (plataforma para desenvolver), IaaS (máquinas virtuais). Pública, privada, comunitária, híbrida. Sincronização <u>não é</u> backup.", "<b>Word (PT)</b> usa iniciais em português: Ctrl + N negrito, S sublinhado, <u>B salvar</u>, T selecionar tudo, L localizar. <b>Writer</b> segue o inglês: B negrito, U sublinhado, S salvar, A tudo. Sumário: estilos de título + Referências > Sumário. <b>Apresentação:</b> F5 do início, Shift + F5 do atual; Slide Mestre para o logotipo em todos; transição (entre slides) × animação (objeto)."], "quadro": [["Deep × dark web", "Deep: não indexada; dark: exige software específico (Tor)."], ["TCP × UDP", "TCP confiável e orientado à conexão; UDP rápido, sem garantia."], ["IPv4 × IPv6", "32 bits × 128 bits."], ["Domínios", ".gov.br governo; .mil.br Forças Armadas; .jus.br Judiciário."], ["Formatos", "Word .docx / Writer .odt; PowerPoint .pptx (.ppsx abre em apresentação) / Impress .odp."], ["Guias do Word", "Página Inicial, Inserir, Design, Layout, Referências, Correspondências, Revisão, Exibir."], ["Revisão (Word)", "Ortografia, Dicionário de Sinônimos, Contagem de Palavras, Controlar Alterações."], ["Writer", "Exportar como PDF no menu Arquivo; Ctrl + Shift + O visualiza a impressão."]], "pegadinhas": [["A intranet usa protocolos diferentes dos da internet.", "Usa as mesmas tecnologias."], ["Quem está em Cco recebe o \"Responder a todos\".", "Não recebe."], ["No Word em português, Ctrl + S salva.", "Ctrl + B salva; Ctrl + S sublinha."], ["Sincronizar com a nuvem é fazer backup.", "Exclusão e ransomware também sincronizam."], ["Animação é o efeito entre slides.", "Isso é transição; animação é no objeto."]], "cartoes": [["SMTP, POP, IMAP?", "Sai; Puxa para o aparelho; fica no servidor e sincroniza."], ["Pizza da nuvem?", "IaaS forno; PaaS massa pronta; SaaS pizza na mesa."], ["Apresentar a partir do slide atual?", "Shift + F5."], ["Buscar só PDF no Google?", "filetype:pdf."]]};
+const QUESTOES = [{"enun": "Sobre a intranet de uma corporação militar, assinale a correta.", "alt": ["Usa as mesmas tecnologias da internet (TCP/IP, HTTP, navegador) e pode ser acessada de fora por VPN, por usuários autorizados.", "Usa protocolos próprios, diferentes dos da internet.", "Só pode ser acessada de dentro do prédio da corporação.", "Precisa estar conectada à internet para funcionar.", "É aberta ao público em geral, sem autenticação."], "c": 0, "com": "Intranet é rede privada que usa as tecnologias da internet. Com VPN e autorização, acessa-se de fora; ela funciona mesmo isolada da internet. Aberta ao público seria a internet."}, {"enun": "O portal interno do CBMPE liberou, com login e senha pela internet, um módulo para a empresa que faz a manutenção das viaturas lançar as ordens de serviço. Esse módulo é um exemplo de", "alt": ["extranet.", "intranet pública.", "deep web.", "nuvem comunitária.", "rede PAN."], "c": 0, "com": "Extranet é a parte da intranet aberta, via internet e com autenticação, a parceiros externos (fornecedores, outros órgãos)."}, {"enun": "Um militar quer ler os mesmos e-mails no celular e no computador, com as pastas e as mensagens lidas sincronizadas, mantendo tudo no servidor. O protocolo de recebimento adequado é o", "alt": ["IMAP.", "POP3.", "SMTP.", "FTP.", "DHCP."], "c": 0, "com": "IMAP mantém as mensagens no servidor e sincroniza vários dispositivos. POP3 baixa para um aparelho (em regra, retirando do servidor); SMTP é de envio; FTP transfere arquivos; DHCP atribui IP."}, {"enun": "O comandante enviou um e-mail com Para: Ten. Alves; Cc: Sgt. Brito; Cco: Cb. Costa. O Sgt. Brito clicou em \"Responder a todos\". A resposta chegará a", "alt": ["comandante e Ten. Alves.", "comandante, Ten. Alves e Cb. Costa.", "apenas ao comandante.", "Ten. Alves e Cb. Costa.", "todos, inclusive o próprio Sgt. Brito."], "c": 0, "com": "\"Responder a todos\" vai ao remetente e aos do Para e do Cc. Ninguém além do remetente sabe que o Cb. Costa recebeu (Cco), então ele não entra."}, {"enun": "Num navegador como o Chrome ou o Edge, o atalho que reabre a última guia fechada é", "alt": ["Ctrl + Shift + T.", "Ctrl + T.", "Ctrl + W.", "Ctrl + Shift + N.", "Ctrl + H."], "c": 0, "com": "Ctrl + Shift + T reabre a guia fechada. Ctrl + T abre guia nova; Ctrl + W fecha; Ctrl + Shift + N abre janela anônima/InPrivate; Ctrl + H mostra o histórico."}, {"enun": "Na pesquisa do Google, para buscar o edital apenas em arquivos PDF hospedados em sites do governo de Pernambuco, a consulta adequada é", "alt": ["edital filetype:pdf site:pe.gov.br", "edital −pdf site:pe.gov.br", "\"edital pdf\" OR pe.gov.br", "edital site:pdf filetype:pe.gov.br", "edital * pdf * pe.gov.br"], "c": 0, "com": "filetype: restringe o tipo de arquivo e site: restringe o domínio. O hífen exclui a palavra; aspas buscam frase exata; OR busca um termo ou outro; * é curinga dentro de frase."}, {"enun": "Um órgão contratou de um provedor máquinas virtuais, rede e armazenamento, e instala nelas o próprio sistema operacional e os programas. Esse modelo de serviço de nuvem é o", "alt": ["IaaS.", "SaaS.", "PaaS.", "nuvem híbrida.", "nuvem comunitária."], "c": 0, "com": "IaaS: aluga-se a infraestrutura (o \"forno\"), e o cliente cuida do resto. SaaS entrega o software pronto (Gmail); PaaS entrega a plataforma para desenvolver. Híbrida e comunitária são modelos de implantação, não de serviço."}, {"enun": "Um militar apagou, no notebook, um arquivo da pasta sincronizada do OneDrive. Em seguida,", "alt": ["o arquivo também é excluído da nuvem e dos outros aparelhos sincronizados, indo para a lixeira do serviço por um prazo.", "o arquivo continua intacto na nuvem, pois a sincronização funciona como backup.", "o arquivo só some do notebook; nos outros aparelhos permanece.", "o OneDrive bloqueia a exclusão de arquivos sincronizados.", "o arquivo vira um atalho com ícone de nuvem."], "c": 0, "com": "Sincronizar replica tudo, inclusive exclusões (e arquivos criptografados por ransomware). Por isso sincronização não é backup; o item fica um tempo na lixeira do serviço."}, {"enun": "No Word 2019 em português, o atalho Ctrl + B", "alt": ["salva o documento.", "aplica negrito.", "seleciona todo o texto.", "abre a janela Localizar.", "aplica sublinhado."], "c": 0, "com": "No Word em português: Ctrl + B salva (salBar), Ctrl + N negrito, Ctrl + S sublinhado, Ctrl + T seleciona tudo, Ctrl + L localiza. No Writer, Ctrl + B é negrito (padrão inglês)."}, {"enun": "Para que o Word 2019 gere o sumário automático de uma apostila, é preciso", "alt": ["aplicar os estilos de título (Título 1, Título 2) aos títulos e depois usar Referências > Sumário.", "deixar os títulos em negrito e tamanho 16 e usar Inserir > Sumário.", "usar a guia Correspondências > Sumário.", "digitar o sumário manualmente com os números das páginas.", "aplicar Marca d'Água em cada título, na guia Design."], "c": 0, "com": "O sumário automático é montado a partir dos estilos de título. Formatar à mão (negrito, tamanho) não basta. O comando fica em Referências > Sumário."}, {"enun": "Sobre o PowerPoint 2019 e o Impress 7, assinale a correta.", "alt": ["Nos dois, Shift + F5 inicia a apresentação a partir do slide atual, e o logotipo em todos os slides se coloca pelo slide mestre.", "Animação é o efeito aplicado na passagem de um slide para outro.", "O Impress não abre arquivos .pptx.", "F5 inicia a apresentação a partir do slide atual.", "O formato nativo do Impress é o .pptx."], "c": 0, "com": "F5 = do começo; Shift + F5 = do slide atual (nos dois). Slide mestre padroniza todos os slides. Transição é entre slides; animação é no objeto. O Impress salva em .odp e abre/salva .pptx."}, {"enun": "Analise as afirmativas.<br>I. Download é o envio de um arquivo do computador do usuário para a internet.<br>II. A porta padrão do HTTPS é a 443.<br>III. Transição é o efeito aplicado na passagem de um slide para outro.<br>IV. No Writer, gera-se PDF pelo menu Arquivo > Exportar como PDF.<br>Está correto o que se afirma em", "alt": ["II e IV, apenas.", "I e II, apenas.", "II, III e IV, apenas.", "I e III, apenas.", "I, II, III e IV."], "c": 2, "fixa": true, "com": "I – errada: isso é upload; download é baixar. II – certa (HTTP 80). III – certa. IV – certa."}];
+</script>
+<script>
+(function(){
+const LS = "rev_Revisao_Informatica_04";
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+function montar(){
+  const conteudo = $("#conteudo"); const m = MODULO;
+  const sec = el("section","mod"); sec.id = "m1";
+  sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+  sec.appendChild(el("div","sub", m.sub));
+  sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+  sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+  sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+  const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+  m.cartoes.forEach((c,k)=>{
+    const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+    const chave = "c_"+k; if (st.vistos[chave]) card.classList.add("aberto");
+    card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+    cart.appendChild(card);
+  });
+  sec.appendChild(cart);
+  sec.appendChild(el("h3","qt", `✍️ Questões (${QUESTOES.length})`));
+  QUESTOES.forEach((q,k)=>sec.appendChild(blocoQuestao(q, k+1)));
+  const res = el("div","caixa resultado"); res.id = "resultado"; sec.appendChild(res);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function contagem(){
+  const por = {}, ordem = [];
+  QUESTOES.forEach(q=>{ const k = q.a || ASSUNTO; if (!por[k]) { por[k] = {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0}; ordem.push(k); }
+    if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c, p = por[k]; p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; } });
+  return ordem.map(k=>por[k]);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Releia o quadro e as pegadinhas acima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it.filter(i=>i.resp>0), min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(itens, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  itens.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  const cr = itens.reduce((s,i)=>s+i.cresp,0), ca = itens.reduce((s,i)=>s+i.cac,0), hr = itens.reduce((s,i)=>s+i.hresp,0), ha = itens.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:q.a||ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens, erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão – Português 12: coesão e relações semânticas</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>🔁 Revisão – Português 12: coesão e relações semânticas</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 16 min):</b> leia o <b>⚡ Em 1 minuto</b>, passe o olho no quadro e nas pegadinhas, tente responder os cartões <b>🧠</b> <u>antes</u> de tocar e faça as 10 questões. Errou? Volte ao quadro.<br><small>As respostas ficam salvas neste aparelho. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app. Base: Edital CBMPE 2026, Anexo II, Língua Portuguesa, itens 11 e 4.</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Língua Portuguesa";
+const ASSUNTO = "Coesão e relações semânticas";
+const NOME = "Caderno de revisão – Português, apostila 12";
+const FONTE = "Edital CBMPE 2026, Anexo II, Língua Portuguesa, itens 11 e 4";
+const MODULO = {"titulo": "Coesão e relações semânticas", "sub": "Retomadas, conectivos e troca de conectivos sem mudar o sentido", "min": 16, "minuto": ["<b>Coesão</b> = ligação gramatical (retomar e conectar); <b>coerência</b> = sentido lógico. <b>Anáfora</b> retoma o já dito; <b>catáfora</b> antecipa (\"disse apenas isto: …\"); <b>elipse</b> omite termo recuperável; substituição lexical evita repetição.", "<b>\"X retoma Y\":</b> procure o referente antes; substitua e confira sentido, <u>gênero e número</u>. Na enumeração, este = último; aquele = primeiro. \"O qual\" desfaz ambiguidade.", "<b>Relações:</b> adição; oposição (mas, porém, contudo, todavia, no entanto); concessão (embora, ainda que, apesar de); causa (porque, já que, visto que, como no início); consequência (tão… que); conclusão (logo, portanto, por conseguinte); condição; finalidade; tempo; conformidade; proporção; alternância; explicação.", "<b>Trocar conectivo:</b> 1) mesma relação? 2) gramática certa (embora, ainda que, caso → subjuntivo; apesar de → infinitivo)? 3) pontuação ajustada (deslocado entre vírgulas).", "<b>Duplo sentido:</b> como (causa, conformidade, comparação); desde que (condição + subjuntivo × tempo + indicativo); à medida que (proporção) × na medida em que (causa); enquanto (tempo ou contraste); pois (antes do verbo, explica; depois, conclui)."], "quadro": [["Anáfora", "\"Vi o tenente e o cumprimentei.\""], ["Catáfora", "\"Ele disse apenas isto: 'Cumpram a missão'.\""], ["Elipse", "\"O soldado chegou cedo. Ø Saiu tarde.\""], ["Mesma relação de conclusão", "logo = portanto = por isso = por conseguinte."], ["Mesma relação de concessão", "embora = ainda que = conquanto = não obstante."]], "pegadinhas": [["\"Portanto\" pode virar \"porque\" sem mudar o sentido.", "Conclusão × causa: inverte."], ["\"Como\" no início é sempre comparação.", "No início, em geral é causa."], ["\"Embora estava ferido…\"", "\"Embora estivesse\" (subjuntivo)."], ["\"Na medida em que\" = proporção.", "É causa; proporção é \"à medida que\"."]], "cartoes": [["\"Contudo\" pode ser trocado por…", "porém, todavia, no entanto, entretanto."], ["\"Desde que estude\": valor?", "Condição."], ["\"Desde que entrou\": valor?", "Tempo."], ["\"Um treina, enquanto o outro descansa\"?", "Contraste."]]};
+const QUESTOES = [{"enun": "Em \"Os bombeiros encontraram a criança no escombro e a levaram ao hospital\", o pronome \"a\" retoma", "alt": ["a criança.", "os bombeiros.", "o escombro.", "o hospital.", "a ação de encontrar."], "c": 0, "com": "\"A\" (feminino singular) só concorda com \"a criança\", que é quem foi levada. É uma anáfora."}, {"enun": "Há catáfora (termo que antecipa o que será dito) em", "alt": ["O comandante fez apenas este pedido: que ninguém saísse do posto.", "O comandante chegou, e todos o cumprimentaram.", "O comandante e o subcomandante chegaram; este, mais cedo.", "O comandante chegou cedo. Saiu tarde.", "O comandante, que era engenheiro, assinou o laudo."], "c": 0, "com": "\"Este pedido\" anuncia o que vem depois dos dois-pontos: catáfora. As demais retomam o já dito (anáfora: \"o\", \"este\", \"que\") ou omitem o sujeito (elipse: \"Saiu tarde\")."}, {"enun": "Em \"A equipe treinou exaustivamente; contudo, não venceu a competição\", o conectivo pode ser substituído, sem alteração de sentido, por", "alt": ["no entanto.", "portanto.", "porque.", "desde que.", "à medida que."], "c": 0, "com": "\"Contudo\" é adversativo (oposição), como \"no entanto\", \"porém\", \"todavia\". \"Portanto\" daria conclusão; \"porque\", causa; \"desde que\", condição; \"à medida que\", proporção."}, {"enun": "Em \"Como a ponte desabou, a viatura fez outro trajeto\", o conectivo \"como\" expressa", "alt": ["causa.", "comparação.", "conformidade.", "concessão.", "proporção."], "c": 0, "com": "\"Como\" no início, equivalendo a \"já que\": causa. A queda da ponte motivou a mudança."}, {"enun": "O conectivo \"desde que\" expressa condição em", "alt": ["A licença será concedida, desde que o militar apresente o atestado.", "Desde que entrou no CBMPE, ele estuda à noite.", "Desde que o sol nasceu, a tropa marcha.", "Não o vejo desde que se mudou.", "Desde que chegou, o cabo não descansou."], "c": 0, "com": "Condição: \"desde que\" + subjuntivo (apresente) = caso apresente. Com indicativo (entrou, nasceu, se mudou, chegou), indica tempo (a partir de quando)."}, {"enun": "Em \"À medida que o fogo avançava, a guarnição recuava\", a relação expressa é de", "alt": ["proporção.", "causa.", "finalidade.", "concessão.", "alternância."], "c": 0, "com": "Um fato cresce conforme o outro: proporção. Não confunda com \"na medida em que\", que indica causa."}, {"enun": "Em \"O sargento revisava a escala, enquanto o cabo dormia no alojamento\", o conectivo \"enquanto\" expressa", "alt": ["contraste entre as ações.", "condição.", "finalidade.", "consequência.", "conclusão."], "c": 0, "com": "Além de tempo, \"enquanto\" pode marcar contraste entre duas ações (um trabalha, o outro dorme). Aqui o contraste é o sentido destacado."}, {"enun": "\"Choveu muito; por isso, a instrução foi adiada.\" Mantém o sentido e a correção a reescrita", "alt": ["Como choveu muito, a instrução foi adiada.", "Embora tenha chovido muito, a instrução foi adiada.", "Choveu muito, porque a instrução foi adiada.", "Caso chovesse muito, a instrução foi adiada.", "Choveu muito; contudo, a instrução foi adiada."], "c": 0, "com": "A relação é causa → consequência; \"Como choveu…\" mantém a causa. \"Embora\" e \"contudo\" criam oposição; \"porque\" inverte a causa; \"caso\" cria condição (e com tempo verbal incoerente)."}, {"enun": "\"Embora estivesse cansado, o soldado terminou a corrida.\" Está correta e mantém o sentido a reescrita", "alt": ["Apesar de estar cansado, o soldado terminou a corrida.", "Apesar de que estava cansado, porque terminou a corrida.", "Embora estava cansado, o soldado terminou a corrida.", "Porque estava cansado, o soldado terminou a corrida.", "Estava cansado; logo, o soldado terminou a corrida."], "c": 0, "com": "Concessão com \"apesar de\" + infinitivo mantém o sentido. \"Embora\" exige subjuntivo (\"estivesse\"); \"porque\" e \"logo\" mudam a relação para causa e conclusão."}, {"enun": "Analise as afirmativas.<br>I. Em \"O tenente chegou cedo. Saiu tarde.\", há elipse do sujeito na segunda oração.<br>II. \"Portanto\" e \"por conseguinte\" expressam a mesma relação.<br>III. Em \"Agiu como mandava o protocolo\", \"como\" expressa conformidade.<br>IV. \"Na medida em que\" e \"à medida que\" expressam sempre a mesma relação.<br>Está correto o que se afirma em", "alt": ["I, II, III e IV.", "I e IV, apenas.", "I, II e III, apenas.", "III e IV, apenas.", "II e IV, apenas."], "c": 2, "fixa": true, "com": "I – certa. II – certa (conclusão). III – certa (= conforme). IV – errada: \"na medida em que\" é causa; \"à medida que\" é proporção."}];
+</script>
+<script>
+(function(){
+const LS = "rev_Revisao_Portugues_12";
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+function montar(){
+  const conteudo = $("#conteudo"); const m = MODULO;
+  const sec = el("section","mod"); sec.id = "m1";
+  sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+  sec.appendChild(el("div","sub", m.sub));
+  sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+  sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+  sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+  const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+  m.cartoes.forEach((c,k)=>{
+    const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+    const chave = "c_"+k; if (st.vistos[chave]) card.classList.add("aberto");
+    card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+    cart.appendChild(card);
+  });
+  sec.appendChild(cart);
+  sec.appendChild(el("h3","qt", `✍️ Questões (${QUESTOES.length})`));
+  QUESTOES.forEach((q,k)=>sec.appendChild(blocoQuestao(q, k+1)));
+  const res = el("div","caixa resultado"); res.id = "resultado"; sec.appendChild(res);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function contagem(){
+  const por = {}, ordem = [];
+  QUESTOES.forEach(q=>{ const k = q.a || ASSUNTO; if (!por[k]) { por[k] = {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0}; ordem.push(k); }
+    if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c, p = por[k]; p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; } });
+  return ordem.map(k=>por[k]);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Releia o quadro e as pegadinhas acima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it.filter(i=>i.resp>0), min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(itens, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  itens.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  const cr = itens.reduce((s,i)=>s+i.cresp,0), ca = itens.reduce((s,i)=>s+i.cac,0), hr = itens.reduce((s,i)=>s+i.hresp,0), ha = itens.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:q.a||ASSUNTO, real:false, r:"ELABORADA PARA TREINO – revisão", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:FONTE}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens, erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

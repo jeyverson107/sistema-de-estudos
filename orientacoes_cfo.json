@@ -636,42 +636,42 @@
   {
    "materia": "Estatística",
    "topico": "média, moda, mediana",
-   "texto": "🔁 **Revisões interativas – revisão acumulada dos assuntos já estudados (≈ 25 min, um link só):** [▶️ Revisão acumulada – apostila 1](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Acumulada.html?ap=1)\n📄 **Apostila (estude por ela):** [Estatística 2 – Média, mediana e moda (PDF)](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Estatistica_02_Media_Mediana_Moda.pdf)\n**Medidas de tendência central.**\n- Média aritmética simples e ponderada; mediana em lista par e ímpar; moda.\n- Cálculo a partir de tabela de frequência.\n- Divisão: 30 min de teoria + 60 min de exercícios."
+   "texto": "🔁 **Revisões interativas – revisão acumulada dos assuntos já estudados (≈ 25 min, um link só):** [▶️ Revisão acumulada – 1 assunto anterior](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Acumulada.html?ap=1)\n📄 **Apostila (estude por ela):** [Estatística 2 – Média, mediana e moda (PDF)](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Estatistica_02_Media_Mediana_Moda.pdf)\n**Medidas de tendência central.**\n- Média aritmética simples e ponderada; mediana em lista par e ímpar; moda.\n- Cálculo a partir de tabela de frequência.\n- Divisão: 30 min de teoria + 60 min de exercícios."
   },
   {
    "materia": "Estatística",
    "topico": "variância, desvio, CV, boxplot",
-   "texto": "🔁 **Revisões interativas – revisão acumulada dos assuntos já estudados (≈ 25 min, um link só):** [▶️ Revisão acumulada – apostilas 1 e 2](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Acumulada.html?ap=1,2)\n📄 **Apostila (estude por ela):** [Estatística 3 – Variância, desvio-padrão, CV e box plot (PDF)](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Estatistica_03_Dispersao_Boxplot.pdf)\n**Medidas de posição e de dispersão (item 4 do edital).**\n- Amplitude, variância, desvio-padrão e coeficiente de variação (CV = desvio ÷ média).\n- Medidas de posição: quartis, decis e percentis. **Gráfico de caixa e bigodes (boxplot): como ler** (mediana, quartis, amplitude interquartil, valores atípicos).\n- Divisão: 30 min de teoria + 60 min de exercícios."
+   "texto": "🔁 **Revisões interativas – revisão acumulada dos assuntos já estudados (≈ 25 min, um link só):** [▶️ Revisão acumulada – 2 assuntos anteriores](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Acumulada.html?ap=1,2)\n📄 **Apostila (estude por ela):** [Estatística 3 – Variância, desvio-padrão, CV e box plot (PDF)](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Estatistica_03_Dispersao_Boxplot.pdf)\n**Medidas de posição e de dispersão (item 4 do edital).**\n- Amplitude, variância, desvio-padrão e coeficiente de variação (CV = desvio ÷ média).\n- Medidas de posição: quartis, decis e percentis. **Gráfico de caixa e bigodes (boxplot): como ler** (mediana, quartis, amplitude interquartil, valores atípicos).\n- Divisão: 30 min de teoria + 60 min de exercícios."
   },
   {
    "materia": "Estatística",
    "topico": "probabilidade",
-   "texto": "🔁 **Revisões interativas – revisão acumulada dos assuntos já estudados (≈ 25 min, um link só):** [▶️ Revisão acumulada – apostilas 1 a 3](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Acumulada.html?ap=1,2,3)\n📄 **Apostila (estude por ela):** [Estatística 4 – Probabilidade (PDF)](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Estatistica_04_Probabilidade.pdf)\n**Probabilidade (item 2 do edital: definições clássica, geométrica e axiomática).**\n- Clássica (casos favoráveis ÷ possíveis), geométrica (razão entre comprimentos ou áreas) e axiomática (os axiomas de Kolmogorov e suas consequências).\n- Eventos complementares, união e interseção, probabilidade condicional e eventos independentes. Combine com contagem (permutação e combinação).\n- Divisão: 30 min de teoria + 60 min de exercícios."
+   "texto": "🔁 **Revisões interativas – revisão acumulada dos assuntos já estudados (≈ 25 min, um link só):** [▶️ Revisão acumulada – 3 assuntos anteriores](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Acumulada.html?ap=1,2,3)\n📄 **Apostila (estude por ela):** [Estatística 4 – Probabilidade (PDF)](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Estatistica_04_Probabilidade.pdf)\n**Probabilidade (item 2 do edital: definições clássica, geométrica e axiomática).**\n- Clássica (casos favoráveis ÷ possíveis), geométrica (razão entre comprimentos ou áreas) e axiomática (os axiomas de Kolmogorov e suas consequências).\n- Eventos complementares, união e interseção, probabilidade condicional e eventos independentes. Combine com contagem (permutação e combinação).\n- Divisão: 30 min de teoria + 60 min de exercícios."
   },
   {
    "materia": "Estatística",
    "topico": "variáveis aleatórias e distribuições",
-   "texto": "🔁 **Revisões interativas – revisão acumulada dos assuntos já estudados (≈ 25 min, um link só):** [▶️ Revisão acumulada – apostilas 1 a 4](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Acumulada.html?ap=1,2,3,4)\n**Variáveis aleatórias.**\n- Discretas × contínuas; função de probabilidade e de densidade; esperança e variância.\n- Distribuições binomial e normal (como ler a tabela da normal padrão).\n- Divisão: 40 min de teoria + 50 min de exercícios."
+   "texto": "🔁 **Revisões interativas – revisão acumulada dos assuntos já estudados (≈ 25 min, um link só):** [▶️ Revisão acumulada – 4 assuntos anteriores](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Acumulada.html?ap=1,2,3,4)\n**Variáveis aleatórias.**\n- Discretas × contínuas; função de probabilidade e de densidade; esperança e variância.\n- Distribuições binomial e normal (como ler a tabela da normal padrão).\n- Divisão: 40 min de teoria + 50 min de exercícios."
   },
   {
    "materia": "Estatística",
    "topico": "testes t, F e ANOVA (interpretação)",
-   "texto": "🔁 **Revisões interativas – revisão acumulada dos assuntos já estudados (≈ 25 min, um link só):** [▶️ Revisão acumulada – apostilas 1 a 4](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Acumulada.html?ap=1,2,3,4)\n**Testes de hipóteses, só a interpretação.**\n- Hipótese nula × alternativa, nível de significância, p-valor, erros tipo I e II.\n- Para que servem os testes t, F e a ANOVA (comparar médias e variâncias). Não aprofunde em cálculos.\n- Divisão: 40 min de teoria + 50 min de questões conceituais."
+   "texto": "🔁 **Revisões interativas – revisão acumulada dos assuntos já estudados (≈ 25 min, um link só):** [▶️ Revisão acumulada – 4 assuntos anteriores](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Acumulada.html?ap=1,2,3,4)\n**Testes de hipóteses, só a interpretação.**\n- Hipótese nula × alternativa, nível de significância, p-valor, erros tipo I e II.\n- Para que servem os testes t, F e a ANOVA (comparar médias e variâncias). Não aprofunde em cálculos.\n- Divisão: 40 min de teoria + 50 min de questões conceituais."
   },
   {
    "materia": "Estatística",
    "topico": "regressão linear",
-   "texto": "🔁 **Revisões interativas – revisão acumulada dos assuntos já estudados (≈ 25 min, um link só):** [▶️ Revisão acumulada – apostilas 1 a 4](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Acumulada.html?ap=1,2,3,4)\n**Regressão linear simples.**\n- Reta de regressão (y = a + bx), interpretação da inclinação e coeficiente de correlação e de determinação.\n- Divisão: 40 min de teoria + 50 min de exercícios."
+   "texto": "🔁 **Revisões interativas – revisão acumulada dos assuntos já estudados (≈ 25 min, um link só):** [▶️ Revisão acumulada – 4 assuntos anteriores](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Acumulada.html?ap=1,2,3,4)\n**Regressão linear simples.**\n- Reta de regressão (y = a + bx), interpretação da inclinação e coeficiente de correlação e de determinação.\n- Divisão: 40 min de teoria + 50 min de exercícios."
   },
   {
    "materia": "Estatística",
    "topico": "questões AOCP",
-   "texto": "🔁 **Revisões interativas – revisão acumulada dos assuntos já estudados (≈ 25 min, um link só):** [▶️ Revisão acumulada – apostilas 1 a 4](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Acumulada.html?ap=1,2,3,4)\n**Revisão de Estatística por questões.**\n- 1h10 de questões misturando descritiva e probabilidade.\n- 20 min no caderno de erros."
+   "texto": "🔁 **Revisões interativas – revisão acumulada dos assuntos já estudados (≈ 25 min, um link só):** [▶️ Revisão acumulada – 4 assuntos anteriores](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Acumulada.html?ap=1,2,3,4)\n**Revisão de Estatística por questões.**\n- 1h10 de questões misturando descritiva e probabilidade.\n- 20 min no caderno de erros."
   },
   {
    "materia": "Estatística",
    "topico": "revisão e questões",
-   "texto": "🔁 **Revisões interativas – revisão acumulada dos assuntos já estudados (≈ 25 min, um link só):** [▶️ Revisão acumulada – apostilas 1 a 4](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Acumulada.html?ap=1,2,3,4)\n**Revisão final de Estatística.**\n- Revise fórmulas (média, mediana, variância, desvio, CV, probabilidade) num resumo de uma página.\n- Depois: questões até o fim do bloco."
+   "texto": "🔁 **Revisões interativas – revisão acumulada dos assuntos já estudados (≈ 25 min, um link só):** [▶️ Revisão acumulada – 4 assuntos anteriores](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Acumulada.html?ap=1,2,3,4)\n**Revisão final de Estatística.**\n- Revise fórmulas (média, mediana, variância, desvio, CV, probabilidade) num resumo de uma página.\n- Depois: questões até o fim do bloco."
   },
   {
    "materia": "Matemática",
@@ -971,12 +971,12 @@
   {
    "materia": "Estatística",
    "topico": "Revisão e questões",
-   "texto": "🔁 **Revisões interativas – revisão acumulada dos assuntos já estudados (≈ 25 min, um link só):** [▶️ Revisão acumulada – apostilas 1 a 4](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Acumulada.html?ap=1,2,3,4)\n**Revisão de Estatística.** Resumo de fórmulas em uma página + questões até o fim do bloco."
+   "texto": "🔁 **Revisões interativas – revisão acumulada dos assuntos já estudados (≈ 25 min, um link só):** [▶️ Revisão acumulada – 4 assuntos anteriores](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Acumulada.html?ap=1,2,3,4)\n**Revisão de Estatística.** Resumo de fórmulas em uma página + questões até o fim do bloco."
   },
   {
    "materia": "Estatística",
    "topico": "Revisão leve",
-   "texto": "🔁 **Revisões interativas – revisão acumulada dos assuntos já estudados (≈ 25 min, um link só):** [▶️ Revisão acumulada – apostilas 1 a 4](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Acumulada.html?ap=1,2,3,4)\n**Revisão leve.** Releia o resumo de fórmulas e faça 10 questões."
+   "texto": "🔁 **Revisões interativas – revisão acumulada dos assuntos já estudados (≈ 25 min, um link só):** [▶️ Revisão acumulada – 4 assuntos anteriores](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Acumulada.html?ap=1,2,3,4)\n**Revisão leve.** Releia o resumo de fórmulas e faça 10 questões."
   },
   {
    "materia": "Química",
@@ -1026,7 +1026,7 @@
   {
    "materia": "Estatística",
    "topico": "Revisão dirigida pelo desempenho + questões AOCP",
-   "texto": "🔁 **Revisões interativas – revisão acumulada dos assuntos já estudados (≈ 25 min, um link só):** [▶️ Revisão acumulada – apostilas 1 a 4](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Acumulada.html?ap=1,2,3,4)\n**Revisão dirigida pelo seu desempenho.** O app escolheu esta matéria porque é onde você ainda pode ganhar mais pontos.\n- 30 min: caderno de erros desta matéria (releia a regra ou o artigo de cada erro).\n- Resto do bloco: questões da banca Instituto AOCP nos assuntos em que você mais errou.\n- Registre as questões em 📝 Registrar Questões: é isso que mantém a análise certa."
+   "texto": "🔁 **Revisões interativas – revisão acumulada dos assuntos já estudados (≈ 25 min, um link só):** [▶️ Revisão acumulada – 4 assuntos anteriores](https://jeyverson107.github.io/sistema-de-estudos/estatistica/Revisao_Acumulada.html?ap=1,2,3,4)\n**Revisão dirigida pelo seu desempenho.** O app escolheu esta matéria porque é onde você ainda pode ganhar mais pontos.\n- 30 min: caderno de erros desta matéria (releia a regra ou o artigo de cada erro).\n- Resto do bloco: questões da banca Instituto AOCP nos assuntos em que você mais errou.\n- Registre as questões em 📝 Registrar Questões: é isso que mantém a análise certa."
   },
   {
    "materia": "Matemática",

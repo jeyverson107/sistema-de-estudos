@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão acumulada – Física</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+
+details.res{border:1px solid #d6dde8;border-radius:10px;margin:8px 0;background:#fff}
+details.res>summary{cursor:pointer;padding:10px 12px;font-weight:600;color:#1F3A5F;list-style:none}
+details.res>summary::before{content:"▸ ";}
+details[open].res>summary::before{content:"▾ ";}
+details.res .dentro{padding:0 12px 10px}
+.etq{display:inline-block;font-size:.78em;background:#eef3fa;color:#1F3A5F;border-radius:6px;padding:1px 6px;margin-left:6px}
+</style></head><body>
+<header><h1 id="tit">🔁 Revisão acumulada – Física</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 25 min):</b> uma revisão só, com <u>todos os assuntos que você já estudou</u> nesta matéria. Abra no 📚 Resumo apenas o assunto em que estiver inseguro e faça as 20 questões sorteadas entre todos eles. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app (o resultado vem separado por assunto).<br><small>As respostas ficam salvas neste aparelho. A cada <b>🎲 Nova revisão</b> saem outras questões, e as que você errou voltam com prioridade. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar.</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Física";
+const ROTULO = "Física";
+const ORDEM = [2, 1];
+const APOSTILAS = [{"n": 1, "titulo": "Trabalho, energia, potência e gravitação", "assunto": "trabalho, energia, potência e gravitação", "base": "Edital CBMPE 2026, Física, itens 3 e 4; mecânica clássica (g = 10 m/s²)", "minuto": ["<b>Trabalho</b> τ = F·d·cos θ (J). Força perpendicular ao deslocamento não trabalha (normal no piso, centrípeta). Força variável: τ = <u>área</u> do gráfico F × d. Peso: τ = ±m·g·h, só depende do desnível.", "<b>Energias:</b> E<sub>c</sub> = m·v²/2; E<sub>p</sub> = m·g·h; E<sub>el</sub> = k·x²/2. Sem atrito, E<sub>m</sub> se conserva (queda: v² = 2gh). Com atrito, energia dissipada = E<sub>m</sub> inicial − E<sub>m</sub> final. Teorema: τ<sub>resultante</sub> = ΔE<sub>c</sub> (vale sempre).", "<b>Potência</b> P = τ/Δt = F·v (W); 1 cv ≈ 735 W; 1 kWh = 3,6·10⁶ J. <b>Rendimento</b> η = P<sub>útil</sub>/P<sub>total</sub> &lt; 1: a consumida é <u>útil ÷ η</u>.", "<b>Gravitação:</b> F = G·M·m/d² (inverso do quadrado: d × 2 → F ÷ 4). g = GM/R²; numa altura h, troque R por R + h. Ação e reação: a Terra puxa a Lua com a mesma força que a Lua puxa a Terra.", "<b>Kepler:</b> 1ª – elipses, Sol num foco; 2ª – áreas iguais em tempos iguais (<u>mais rápido no periélio</u>); 3ª – T²/R³ constante (R × 4 → T × 8). Marés de sizígia (Lua nova e cheia) são as maiores. Big Bang ≈ 13,8 bilhões de anos."], "quadro": [["θ &lt; 90° / θ &gt; 90°", "Trabalho motor (+) / resistente (−)."], ["Velocidade constante", "Resultante nula → trabalho total zero."], ["Queda livre", "v = √(2gh); a massa se cancela."], ["Frenagem", "F·d = m·v²/2 (v em m/s: km/h ÷ 3,6)."], ["Gravidade em h = R", "Distância 2R → g/4 ≈ 2,5 m/s²."], ["Imponderabilidade", "Nave e astronauta em queda livre; g lá ≈ 90% da superfície."], ["Velocidade orbital e de escape", "Não dependem da massa do satélite."], ["Sequência histórica", "Ptolomeu (geocentrismo) → Copérnico (heliocentrismo, 1543) → Kepler → Newton (1687) → Big Bang."]], "pegadinhas": [["A normal realiza trabalho num piso horizontal.", "Não: é perpendicular ao deslocamento."], ["Distância dobrada → força gravitacional pela metade.", "Pela quarta parte."], ["O planeta é mais rápido no afélio.", "No periélio."], ["P<sub>total</sub> = P<sub>útil</sub> × rendimento.", "P<sub>total</sub> = P<sub>útil</sub> ÷ rendimento."], ["No espaço o astronauta flutua porque g = 0.", "Está em queda livre junto com a nave."]], "q": [{"enun": "Um bombeiro arrasta uma maca por 8 m, puxando a alça com força de 250 N inclinada de θ em relação ao chão (cos θ = 0,6 e sen θ = 0,8). O trabalho realizado por essa força é", "alt": ["1.200 J.", "2.000 J.", "1.600 J.", "960 J.", "zero."], "c": 0, "com": "τ = F·d·cos θ = 250 × 8 × 0,6 = 1.200 J. \"2.000 J\" esquece o cos θ; \"1.600 J\" usa o seno (a componente vertical não trabalha num deslocamento horizontal).", "fixa": false}, {"enun": "A força que atua sobre um carrinho cresce linearmente de 10 N para 30 N enquanto ele se desloca 6 m, na direção da força. O trabalho dessa força é", "alt": ["120 J.", "180 J.", "60 J.", "240 J.", "90 J."], "c": 0, "com": "Força variável: τ = área do gráfico F × d. O gráfico é um trapézio: (30 + 10) × 6/2 = 120 J. \"180 J\" usa só a força final (30 × 6); \"60 J\", só a inicial; \"90 J\" é a área do triângulo 30 × 6/2, sem a base de 10 N.", "fixa": false}, {"enun": "Uma ferramenta cai, a partir do repouso, do alto de uma plataforma a 45 m de altura. Desprezando a resistência do ar (g = 10 m/s²), ela atinge o solo com velocidade de", "alt": ["30 m/s.", "21,2 m/s.", "900 m/s.", "15 m/s.", "45 m/s."], "c": 0, "com": "m·g·h = m·v²/2 → v² = 2gh = 2 × 10 × 45 = 900 → v = 30 m/s (108 km/h). \"21,2 m/s\" esquece o 2 (v² = 450); \"900\" esquece a raiz.", "fixa": false}, {"enun": "Uma vítima de 60 kg desce, a partir do repouso, por um tubo de evacuação de 4 m de altura e chega à base com 6 m/s. A energia dissipada pelo atrito no trajeto foi de (g = 10 m/s²)", "alt": ["1.320 J.", "1.080 J.", "2.400 J.", "3.480 J.", "1.200 J."], "c": 0, "com": "E<sub>m</sub> inicial = m·g·h = 60 × 10 × 4 = 2.400 J. E<sub>m</sub> final = 60 × 6²/2 = 1.080 J. Dissipada = 2.400 − 1.080 = 1.320 J. \"1.080 J\" é a cinética final; \"3.480 J\" soma as duas em vez de subtrair.", "fixa": false}, {"enun": "Uma viatura de 1.500 kg trafega a 54 km/h quando freia; uma força de atrito constante de 4.500 N atua até a parada. A distância de frenagem é", "alt": ["37,5 m.", "486 m.", "75 m.", "18,75 m.", "12 m."], "c": 0, "com": "54 km/h ÷ 3,6 = 15 m/s. E<sub>c</sub> = 1.500 × 15²/2 = 168.750 J. Teorema da energia cinética: 4.500·d = 168.750 → d = 37,5 m. \"486 m\" usa 54 sem converter para m/s; \"75 m\" esquece o /2 da cinética.", "fixa": false}, {"enun": "Uma mola de constante 1.800 N/m, comprimida 10 cm, lança um bloco de 0,5 kg sobre um piso sem atrito. A velocidade do bloco ao deixar a mola é", "alt": ["6 m/s.", "19 m/s.", "3 m/s.", "36 m/s.", "4,2 m/s."], "c": 0, "com": "x = 0,1 m. E<sub>el</sub> = 1.800 × 0,1²/2 = 9 J. Toda vira cinética: 9 = 0,5·v²/2 → v² = 36 → v = 6 m/s. \"19 m/s\" esquece de elevar x ao quadrado (90 J); \"36\" esquece a raiz.", "fixa": false}, {"enun": "Uma motobomba de rendimento 80% eleva 900 L de água (900 kg) a 12 m de altura em 1,5 minuto. A potência que ela consome é (g = 10 m/s²)", "alt": ["1.500 W.", "1.200 W.", "960 W.", "108.000 W.", "72.000 W."], "c": 0, "com": "Trabalho útil: 900 × 10 × 12 = 108.000 J. Tempo: 1,5 min = 90 s → P<sub>útil</sub> = 1.200 W. Consumida: 1.200/0,8 = 1.500 W. \"960 W\" multiplica pelo rendimento (a consumida é sempre maior); \"72.000 W\" usa 1,5 como se fosse em segundos.", "fixa": false}, {"enun": "Um guincho ergue uma vítima com força constante de 4.000 N, à velocidade constante de 0,25 m/s. A potência desenvolvida pelo guincho é", "alt": ["1.000 W.", "16.000 W.", "4.000 W.", "100 W.", "1.360 W."], "c": 0, "com": "Velocidade constante: P = F·v = 4.000 × 0,25 = 1.000 W (≈ 1,36 cv). \"16.000 W\" divide a força pela velocidade; \"1.360\" confunde com o valor em cv × 1.000.", "fixa": false}, {"enun": "Dois corpos se atraem com força gravitacional F. Se a massa de um deles dobrar, a do outro cair pela metade e a distância entre os centros triplicar, a nova força será", "alt": ["F/9.", "F/3.", "F/6.", "2F/9.", "9F."], "c": 0, "com": "F = G·M·m/d². Massas: 2 × 1/2 = 1 (não muda). Distância × 3 → divide por 3² = 9. Nova força = F/9. \"F/3\" esquece o quadrado da distância.", "fixa": false}, {"enun": "Com g = 10 m/s² na superfície da Terra, a aceleração da gravidade a uma altura igual a duas vezes o raio terrestre, acima da superfície, vale aproximadamente", "alt": ["1,1 m/s².", "2,5 m/s².", "3,3 m/s².", "5 m/s².", "10 m/s²."], "c": 0, "com": "Altura 2R → distância ao centro R + 2R = 3R. g = GM/(3R)² = g₀/9 ≈ 10/9 ≈ 1,1 m/s². \"2,5 m/s²\" usa distância 2R (seria altura igual a R); \"5 m/s²\" divide só pela distância, sem o quadrado.", "fixa": false}, {"enun": "Um planeta hipotético tem raio médio de órbita 16 vezes maior que o da Terra. Pela 3ª Lei de Kepler, seu período de translação é", "alt": ["64 anos.", "16 anos.", "256 anos.", "4.096 anos.", "32 anos."], "c": 0, "com": "T²/R³ constante: T² = 16³ = 4.096 → T = √4.096 = 64 anos. \"16\" faz T proporcional a R; \"256\" a R²; \"4.096\" esquece a raiz.", "fixa": false}, {"enun": "Analise as afirmativas.<br>I. Num piso horizontal, a força normal não realiza trabalho sobre um corpo que desliza.<br>II. As marés de maior amplitude (sizígia) ocorrem nas fases de quarto crescente e quarto minguante.<br>III. Pela 2ª Lei de Kepler, um planeta é mais rápido quando está mais próximo do Sol.<br>IV. O astronauta flutua na estação espacial porque lá a gravidade é nula.<br>Está correto o que se afirma em", "alt": ["I e III, apenas.", "I, III e IV, apenas.", "I e II, apenas.", "II e IV, apenas.", "I, II, III e IV."], "c": 0, "com": "I – certa: a normal é perpendicular ao deslocamento (cos 90° = 0). II – errada: sizígia é na Lua nova e na cheia (Sol, Terra e Lua alinhados); nos quartos ocorrem as de quadratura (menores). III – certa: áreas iguais em tempos iguais → mais rápido no periélio. IV – errada: a gravidade lá é cerca de 90% da superfície; nave e astronauta estão em queda livre juntos.", "fixa": true}]}, {"n": 2, "titulo": "Dinâmica, quantidade de movimento e equilíbrio", "assunto": "dinâmica (Leis de Newton), quantidade de movimento e equilíbrio", "base": "Edital CBMPE 2026, Física (dinâmica, impulso, colisões e estática); mecânica clássica (g = 10 m/s²)", "minuto": ["<b>Leis de Newton (IFA):</b> Inércia – resultante nula → repouso <u>ou MRU</u>; F<sub>R</sub> = m·a (a tem o sentido da resultante); Ação e reação – mesma intensidade, sentidos opostos, em <u>corpos diferentes</u> (nunca se anulam). Recuo do esguicho é ação e reação.", "<b>Forças:</b> P = m·g; F<sub>at</sub> = μ·N (contra o movimento); Hooke F = k·x. Plano inclinado: P<sub>x</sub> = P·sen θ, N = P·cos θ; sem atrito a = g·sen θ; na iminência μ = <u>tg θ</u> (massa não importa). Normal <u>não</u> é reação do peso.", "<b>Impulso</b> I = F·Δt = ΔQ, com Q = m·v (vetor!). Mais tempo de contato → menos força (airbag, colchão). Se o corpo volta, some os módulos das velocidades.", "<b>Colisões</b> (sistema isolado): a quantidade de movimento <u>sempre</u> se conserva; a energia cinética só na elástica. Perfeitamente inelástica: ficam juntos e perdem o máximo de energia. Explosão e recuo: Q total antes = 0.", "<b>Equilíbrio:</b> ponto material ΣF = 0; corpo extenso ΣF = 0 e ΣM = 0, com M = F·d. Alavanca: braço maior, força menor. Estável (volta), instável (se afasta), indiferente (fica)."], "quadro": [["1ª Lei", "Resultante nula: repouso ou movimento retilíneo uniforme."], ["MCU", "Resultante não nula: é a centrípeta."], ["Elástica", "Conserva Q e E<sub>c</sub>; e = 1."], ["Parcialmente elástica", "Conserva Q; perde parte da E<sub>c</sub>; 0 &lt; e &lt; 1."], ["Perfeitamente inelástica", "Conserva Q; ficam juntos; e = 0."], ["Momento", "M = F·d, com d = distância do apoio até a linha da força."], ["Três forças em equilíbrio", "Formam um triângulo fechado."]], "pegadinhas": [["Ação e reação se anulam.", "Atuam em corpos diferentes; não se anulam."], ["A normal é a reação do peso.", "Não: a reação do peso é o corpo puxando a Terra."], ["Resultante nula implica repouso.", "Repouso ou MRU."], ["Na colisão inelástica, Q não se conserva.", "Conserva; perde-se energia cinética."], ["Na iminência de deslizar, μ = sen θ.", "μ = tg θ."]], "q": [{"enun": "Um bombeiro puxa, com força horizontal de 300 N, um fardo de 50 kg sobre um piso com coeficiente de atrito cinético 0,4 (g = 10 m/s²). A aceleração do fardo é", "alt": ["2 m/s².", "6 m/s².", "10 m/s².", "4 m/s².", "zero, pois o atrito equilibra a força."], "c": 0, "com": "P = 500 N = N (piso horizontal). F<sub>at</sub> = 0,4 × 500 = 200 N. F<sub>R</sub> = 300 − 200 = 100 N → a = 100/50 = 2 m/s². \"6 m/s²\" esquece o atrito; \"10 m/s²\" soma o atrito à força.", "fixa": false}, {"enun": "Um bloco de 5 kg desce uma rampa sem atrito inclinada de θ (sen θ = 0,6 e cos θ = 0,8), com g = 10 m/s². A aceleração do bloco e a força normal valem, respectivamente,", "alt": ["6 m/s² e 40 N.", "8 m/s² e 30 N.", "6 m/s² e 50 N.", "10 m/s² e 50 N.", "6 m/s² e 30 N."], "c": 0, "com": "Ao longo da rampa: P·sen θ = m·a → a = g·sen θ = 10 × 0,6 = 6 m/s². Perpendicular: N = P·cos θ = 50 × 0,8 = 40 N. \"8 e 30\" troca seno e cosseno; \"50 N\" é o peso (N só é igual a P no plano horizontal).", "fixa": false}, {"enun": "Um bloco fica na iminência de escorregar quando uma rampa atinge certo ângulo θ. Se, no lugar dele, for colocado um bloco do mesmo material com o dobro da massa, a iminência ocorrerá", "alt": ["no mesmo ângulo θ, pois μ = tg θ não depende da massa.", "num ângulo menor, pois o peso é maior.", "num ângulo maior, pois o atrito dobra.", "no ângulo de 45°, qualquer que seja o material.", "num ângulo igual à metade de θ."], "c": 0, "com": "Na iminência: μ·m·g·cos θ = m·g·sen θ → μ = tg θ. Massa e g se cancelam; com o mesmo material (mesmo μ), o ângulo é o mesmo. Dobrar a massa dobra o atrito máximo, mas também dobra a componente do peso.", "fixa": false}, {"enun": "Um caminhão de 10 t colide com um carro de 1 t. Durante o choque, a força que o caminhão exerce sobre o carro, comparada à que o carro exerce sobre o caminhão, é", "alt": ["de mesma intensidade e sentido oposto.", "dez vezes maior.", "dez vezes menor.", "maior, porque o caminhão estava mais rápido.", "nula, pois as duas se anulam."], "c": 0, "com": "3ª Lei: ação e reação têm sempre a mesma intensidade e sentidos opostos, mesmo com massas diferentes. O carro sofre mais <u>aceleração</u> (a = F/m, massa menor), por isso se deforma mais. Não se anulam porque atuam em corpos diferentes.", "fixa": false}, {"enun": "Uma bola de 0,4 kg, em repouso, é chutada e sai a 25 m/s; o contato com o pé dura 0,05 s. A força média do chute é", "alt": ["200 N.", "10 N.", "500 N.", "0,5 N.", "50 N."], "c": 0, "com": "ΔQ = 0,4 × 25 − 0 = 10 kg·m/s. I = F·Δt = ΔQ → F = 10/0,05 = 200 N. \"10 N\" é o impulso (N·s), não a força; \"500 N\" divide 25 por 0,05 sem a massa.", "fixa": false}, {"enun": "Uma bola de 0,2 kg atinge uma parede a 10 m/s e volta, na mesma direção, a 8 m/s. O módulo da variação da quantidade de movimento é", "alt": ["3,6 kg·m/s.", "0,4 kg·m/s.", "2,0 kg·m/s.", "1,6 kg·m/s.", "36 kg·m/s."], "c": 0, "com": "Q é vetor. Adotando positivo o sentido de ida: Q<sub>i</sub> = +2 kg·m/s; Q<sub>f</sub> = −1,6 kg·m/s. ΔQ = −1,6 − 2 = −3,6 → módulo 3,6 kg·m/s. \"0,4\" subtrai os módulos como se a bola seguisse no mesmo sentido.", "fixa": false}, {"enun": "Uma viatura de 2.400 kg, a 10 m/s, bate na traseira de um carro de 1.600 kg parado, e os dois seguem presos. A velocidade do conjunto logo após o choque é", "alt": ["6 m/s.", "10 m/s.", "7,75 m/s.", "4 m/s.", "15 m/s."], "c": 0, "com": "Conservação de Q: 2.400 × 10 = (2.400 + 1.600)·v → v = 24.000/4.000 = 6 m/s. \"7,75 m/s\" conserva a energia cinética, o que não vale em choque inelástico.", "fixa": false}, {"enun": "Na mesma situação (viatura de 2.400 kg a 10 m/s que se prende a um carro de 1.600 kg parado e seguem juntos a 6 m/s), a energia cinética dissipada no choque é", "alt": ["48.000 J.", "120.000 J.", "72.000 J.", "0 J.", "24.000 J."], "c": 0, "com": "Antes: 2.400 × 10²/2 = 120.000 J. Depois: 4.000 × 6²/2 = 72.000 J. Dissipada: 120.000 − 72.000 = 48.000 J (vira calor, som e deformação). \"0 J\" valeria só para colisão elástica.", "fixa": false}, {"enun": "Um fuzil de 4 kg, inicialmente em repouso, dispara um projétil de 10 g a 800 m/s. A velocidade de recuo do fuzil é", "alt": ["2 m/s.", "0,2 m/s.", "20 m/s.", "8 m/s.", "3.200 m/s."], "c": 0, "com": "Q antes = 0 → 0 = 0,01 × 800 − 4·v → v = 8/4 = 2 m/s (sentido oposto). \"20 m/s\" usa 10 g como 0,1 kg; \"0,2\" erra a vírgula na massa.", "fixa": false}, {"enun": "Para erguer um escombro de 900 N, um bombeiro usa uma barra com apoio a 0,3 m do escombro e aplica a força, do outro lado, a 1,8 m do apoio. A força mínima necessária é", "alt": ["150 N.", "5.400 N.", "300 N.", "600 N.", "162 N."], "c": 0, "com": "Momentos em relação ao apoio: 900 × 0,3 = F × 1,8 → F = 270/1,8 = 150 N. \"5.400 N\" inverte a razão dos braços; quanto maior o braço, menor a força.", "fixa": false}, {"enun": "Um corpo de 3 kg está pendurado, em equilíbrio, numa mola de constante elástica 600 N/m (g = 10 m/s²). A deformação da mola é", "alt": ["5 cm.", "0,5 cm.", "20 cm.", "50 cm.", "2 cm."], "c": 0, "com": "Equilíbrio: k·x = m·g → 600·x = 30 → x = 0,05 m = 5 cm. \"20 cm\" inverte a divisão (600/30); \"0,5 cm\" erra a conversão de m para cm.", "fixa": false}, {"enun": "Analise as afirmativas.<br>I. Ação e reação nunca se anulam, pois atuam em corpos diferentes.<br>II. No movimento circular uniforme, a força resultante é nula, já que a velocidade tem módulo constante.<br>III. Numa colisão perfeitamente inelástica de um sistema isolado, a quantidade de movimento total se conserva.<br>IV. Se a força resultante sobre um corpo é nula, ele está necessariamente em repouso.<br>Está correto o que se afirma em", "alt": ["I, III e IV, apenas.", "I e II, apenas.", "II e IV, apenas.", "I e III, apenas.", "I, II, III e IV."], "c": 3, "com": "I – certa (3ª Lei). II – errada: no MCU a direção da velocidade muda; a resultante é a centrípeta. III – certa: Q se conserva em toda colisão de sistema isolado; perde-se energia cinética. IV – errada: pode estar em MRU (1ª Lei).", "fixa": true}]}];
+</script>
+<script>
+(function(){
+const PASTA = "fisica";
+const params = new URLSearchParams(location.search);
+let pedidos = (params.get("ap")||"").split(/[,.\s]+/).map(x=>parseInt(x,10)).filter(x=>!isNaN(x));
+const disp = APOSTILAS.map(a=>a.n);
+pedidos = pedidos.filter(n=>disp.includes(n));
+if (!pedidos.length) pedidos = ORDEM.filter(n=>disp.includes(n));
+const SEL = pedidos.map(n=>APOSTILAS.find(a=>a.n===n));
+const CH = pedidos.join(",");
+const LS = "acum_"+PASTA+"_"+CH, LH = "acum_"+PASTA+"_hist";
+const ler = k=>{ try { return JSON.parse(localStorage.getItem(k)||"null"); } catch(e){ return null; } };
+const gravar = (k,v)=>{ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+let hist = ler(LH) || {};
+let st = ler(LS);
+function sortear(){
+  const rnd = a=>{ for (let k=a.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [a[k],a[j]]=[a[j],a[k]]; } return a; };
+  const filas = SEL.map(ap=>{
+    const lista = ap.q.map((_,i)=>i);
+    rnd(lista);
+    lista.sort((x,y)=>{ const hx = hist[ap.n+"_"+x]||{}, hy = hist[ap.n+"_"+y]||{};
+      return ((hy.e||0)-(hx.e||0)) || ((hx.v||0)-(hy.v||0)); });
+    return {n:ap.n, lista};
+  });
+  const total = Math.min(20, SEL.reduce((s,a)=>s+a.q.length,0));
+  const escolhidas = []; let k = 0; const ordemFilas = rnd(filas.slice());
+  while (escolhidas.length < total){
+    const f = ordemFilas[k % ordemFilas.length]; k++;
+    if (f.lista.length) escolhidas.push([f.n, f.lista.shift()]);
+  }
+  return rnd(escolhidas);
+}
+if (!st || !st.sel || !st.sel.length) st = {sel: sortear(), resp:{}, risc:{}, chute:{}, ordem:{}, ini: Date.now(), contou:{}};
+const QUESTOES = st.sel.map(([n,i],k)=>{ const ap = APOSTILAS.find(a=>a.n===n); const q = ap.q[i];
+  return {id:k+1, chave:n+"_"+i, ap:n, a:(q.a_override||ap.assunto), f:ap.base, enun:q.enun, alt:q.alt, c:q.c, com:q.com, fixa:q.fixa}; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+const salvar = ()=>gravar(LS, st);
+salvar();
+const L = "ABCDE";
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function nomeAps(){ const ns = pedidos.slice().sort((a,b)=>a-b);
+  if (ns.length===1) return "apostila "+ns[0];
+  const seq = ns.length>2 && ns.every((v,i)=>i===0||v===ns[i-1]+1);
+  return "apostilas "+(seq ? ns[0]+" a "+ns[ns.length-1] : ns.slice(0,-1).join(", ")+" e "+ns[ns.length-1]); }
+const NOME = "Caderno de revisão acumulada – "+ROTULO+" ("+nomeAps()+")";
+function blocoQuestao(q){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${q.id}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig;
+      if (!st.contou[q.id]) { const h = hist[q.chave] || {}; h.v = (h.v||0)+1; h.e = (orig===q.c) ? 0 : 1; hist[q.chave] = h; gravar(LH, hist); st.contou[q.id] = true; }
+      salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>. <span class="etq">Apostila ${q.ap} – ${q.a}</span><br>${q.com}`;
+}
+function montar(){
+  document.title = "Revisão acumulada – "+ROTULO+" ("+nomeAps()+")";
+  $("#tit").textContent = "🔁 Revisão acumulada – "+ROTULO+" ("+nomeAps()+")";
+  const conteudo = $("#conteudo");
+  const res = el("section","mod");
+  res.appendChild(el("h2","", `📚 Resumo dos assuntos já estudados <span class="tempo">toque para abrir</span>`));
+  res.appendChild(el("div","sub", "Abra só o assunto em que estiver inseguro. Depois vá para as questões."));
+  SEL.forEach(ap=>{
+    const d = el("details","res");
+    d.appendChild(el("summary","", `Apostila ${ap.n} – ${ap.titulo}`));
+    const dentro = el("div","dentro");
+    dentro.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${ap.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    dentro.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${ap.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    dentro.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${ap.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    d.appendChild(dentro); res.appendChild(d);
+  });
+  conteudo.appendChild(res);
+  const sec = el("section","mod");
+  sec.appendChild(el("h2","", `✍️ Questões misturadas (${QUESTOES.length}) <span class="tempo">⏱ ~${Math.round(QUESTOES.length*1.2)} min</span>`));
+  sec.appendChild(el("div","sub", "Sorteadas entre todos os assuntos acima. As que você errou antes voltam com prioridade; o assunto aparece depois que você responde."));
+  QUESTOES.forEach(q=>sec.appendChild(blocoQuestao(q)));
+  const r = el("div","caixa resultado"); r.id = "resultado"; sec.appendChild(r);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function contagem(){
+  const por = {}, ordem = [];
+  QUESTOES.forEach(q=>{ const k = q.a; if (!por[k]) { por[k] = {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0}; ordem.push(k); }
+    if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c, p = por[k]; p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; } });
+  return ordem.map(k=>por[k]);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (resp) h += `<ul>${it.filter(i=>i.resp).map(i=>`<li>${i.a}: ${i.ac}/${i.resp}</li>`).join("")}</ul>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Abra o resumo do assunto delas lá em cima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="novo" class="btn sec">🎲 Nova revisão (novo sorteio)</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it.filter(i=>i.resp>0), min, errs);
+  $("#novo").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo para sortear outras questões (as respostas desta rodada saem da tela; o que você errou continua guardado para voltar)."; setTimeout(()=>pedido=0, 5000); return false; }
+function copiar(itens, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  itens.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  const cr = itens.reduce((s,i)=>s+i.cresp,0), ca = itens.reduce((s,i)=>s+i.cac,0), hr = itens.reduce((s,i)=>s+i.hresp,0), ha = itens.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:q.a, real:false, r:"ELABORADA PARA TREINO – revisão acumulada", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:q.f}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens, erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

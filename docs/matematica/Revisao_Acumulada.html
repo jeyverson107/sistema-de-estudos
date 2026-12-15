@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão acumulada – Matemática</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+
+details.res{border:1px solid #d6dde8;border-radius:10px;margin:8px 0;background:#fff}
+details.res>summary{cursor:pointer;padding:10px 12px;font-weight:600;color:#1F3A5F;list-style:none}
+details.res>summary::before{content:"▸ ";}
+details[open].res>summary::before{content:"▾ ";}
+details.res .dentro{padding:0 12px 10px}
+.etq{display:inline-block;font-size:.78em;background:#eef3fa;color:#1F3A5F;border-radius:6px;padding:1px 6px;margin-left:6px}
+</style></head><body>
+<header><h1 id="tit">🔁 Revisão acumulada – Matemática</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div></header>
+<main>
+<div class="intro"><b>Como usar (≈ 25 min):</b> uma revisão só, com <u>todos os assuntos que você já estudou</u> nesta matéria. Abra no 📚 Resumo apenas o assunto em que estiver inseguro e faça as 20 questões sorteadas entre todos eles. Ao terminar, toque em <b>📋 Copiar resultado</b> e cole no bloco do app (o resultado vem separado por assunto).<br><small>As respostas ficam salvas neste aparelho. A cada <b>🎲 Nova revisão</b> saem outras questões, e as que você errou voltam com prioridade. Use ✂️ para riscar alternativas e marque 🎲 quando for chutar.</small></div>
+<div id="conteudo"></div>
+</main>
+<footer>CFO CBMPE 2027 · revisão feita com o Claude · questões elaboradas no estilo Instituto AOCP · confira sempre o texto atualizado da lei.</footer>
+<script>
+const MATERIA = "Matemática";
+const ROTULO = "Matemática";
+const ORDEM = [2, 1];
+const APOSTILAS = [{"n": 1, "titulo": "Funções, equações e inequações", "assunto": "funções (inclusive exponencial e logarítmica), equações e inequações", "base": "Edital CBMPE 2026, Matemática, item 4; teoria clássica de funções e logaritmos", "minuto": ["<b>Função afim</b> f(x) = ax + b: <u>a</u> é a taxa (quanto muda por unidade), <u>b</u> é o valor inicial; raiz x = −b/a; a &gt; 0 cresce, a &lt; 0 decresce. Composta (f∘g)(x) = f(g(x)): aplica <u>g primeiro</u>. Inversa: troque x por y e isole y.", "<b>Quadrática</b> f(x) = ax² + bx + c: Δ = b² − 4ac; x = (−b ± √Δ)/2a; soma −b/a, produto c/a. Vértice x<sub>v</sub> = −b/2a (onde ocorre) e y<sub>v</sub> = −Δ/4a (o valor máximo/mínimo). a &gt; 0 tem mínimo; a &lt; 0 tem máximo.", "<b>Exponencial</b> aˣ (a &gt; 0, a ≠ 1): sempre positiva, passa por (0, 1). Equação: escreva os dois lados na <u>mesma base</u> e iguale os expoentes.", "<b>Logaritmo</b> log<sub>b</sub> a = x ⇔ bˣ = a (a &gt; 0, b &gt; 0, b ≠ 1). Produto vira soma, divisão vira subtração, expoente desce multiplicando. log 2 ≈ 0,30; log 3 ≈ 0,48. Na equação, <u>teste a condição de existência</u>.", "<b>Inequações:</b> dividiu ou multiplicou por negativo, <u>inverte o sinal</u>. 2º grau com a &gt; 0: negativa entre as raízes. Quociente: a raiz do denominador fica sempre <u>aberta</u>."], "quadro": [["Domínio", "Denominador ≠ 0; raiz de índice par ≥ 0; logaritmando &gt; 0."], ["Δ", "Δ &gt; 0: duas raízes; Δ = 0: raiz dupla; Δ &lt; 0: nenhuma raiz real."], ["Área máxima", "Retângulo de perímetro fixo (4 lados): o quadrado tem a maior área."], ["Base 0 &lt; b &lt; 1", "Exponencial e logarítmica decrescentes."], ["log 5", "log(10/2) = 1 − 0,30 = 0,70."], ["Mudança de base", "log<sub>b</sub> a = log a / log b."], ["Modular", "|A| = k (k &gt; 0) → A = k ou A = −k; |A| = número negativo não tem solução."], ["Expoente ímpar", "(x − 1)³ tem o sinal de (x − 1); expoente par deixa ≥ 0."]], "pegadinhas": [["Em f(x) = ax + b, b é a taxa de variação.", "a é a taxa; b é o valor inicial."], ["log(m·n) = log m · log n.", "log m + log n."], ["−2x &gt; 6 → x &gt; −3.", "x &lt; −3 (inverteu ao dividir por negativo)."], ["Altura máxima do jato = x<sub>v</sub>.", "x<sub>v</sub> é onde ocorre; a altura é y<sub>v</sub> = f(x<sub>v</sub>)."], ["Na inequação-quociente, a raiz do denominador entra com ≥.", "Nunca entra (bola aberta)."]], "q": [{"enun": "Sejam f(x) = 3x − 2 e g(x) = x + 5. A função inversa de (f∘g)(x) é", "alt": ["(x − 13)/3.", "(x + 13)/3.", "3x + 13.", "(x − 3)/3.", "3x + 3."], "c": 0, "com": "(f∘g)(x) = f(g(x)) = 3(x + 5) − 2 = 3x + 13. Inversa: x = 3y + 13 → y = (x − 13)/3. \"3x + 13\" é a própria composta, sem inverter. \"(x − 3)/3\" vem de aplicar as inversas na ordem errada (f⁻¹ depois de g⁻¹); a ordem certa é g⁻¹(f⁻¹(x)) = (x + 2)/3 − 5 = (x − 13)/3. Caminho mais seguro: compor primeiro e inverter depois.", "fixa": false}, {"enun": "O domínio da função h(x) = √(5 − x) / (x + 2), nos reais, é", "alt": ["{x ∈ ℝ | x ≤ 5 e x ≠ −2}.", "{x ∈ ℝ | x &lt; 5 e x ≠ −2}.", "{x ∈ ℝ | x ≥ 5}.", "{x ∈ ℝ | −2 &lt; x ≤ 5}.", "{x ∈ ℝ | x ≤ 5}."], "c": 0, "com": "Raiz: 5 − x ≥ 0 → x ≤ 5 (o 5 entra, √0 = 0). Denominador: x + 2 ≠ 0 → x ≠ −2. Os números menores que −2 também servem, por isso \"−2 &lt; x ≤ 5\" está incompleto.", "fixa": false}, {"enun": "Uma viatura de combate a incêndio sai com 4.500 L e lança 180 L por minuto. O volume ficará abaixo de 1.260 L", "alt": ["depois de 18 minutos.", "antes de 18 minutos.", "depois de 25 minutos.", "depois de 7 minutos.", "a partir de 18 minutos, inclusive."], "c": 0, "com": "V(t) = 4.500 − 180t &lt; 1.260 → −180t &lt; −3.240 → t &gt; 18 (inverte ao dividir por −180). Em t = 18 o volume é exatamente 1.260 L, ainda não está abaixo. \"Antes de 18\" vem de não inverter o sinal; 25 min é quando o tanque zera.", "fixa": false}, {"enun": "A altura (em m) do jato de um esguicho é h(x) = −0,25x² + 3x + 0,5, sendo x a distância horizontal (em m). A altura máxima do jato é", "alt": ["9,5 m.", "6 m.", "9 m.", "12 m.", "18,5 m."], "c": 0, "com": "x<sub>v</sub> = −b/2a = −3/(2·(−0,25)) = 6 m (onde ocorre o máximo). h(6) = −0,25·36 + 3·6 + 0,5 = −9 + 18 + 0,5 = 9,5 m. \"6 m\" é x<sub>v</sub>; \"9 m\" esquece o 0,5; \"12 m\" é o alcance aproximado; \"18,5\" esquece o −9.", "fixa": false}, {"enun": "Com 56 m de fita zebrada, uma equipe vai isolar uma área retangular encostada no muro de um galpão (o muro forma um dos lados, sem fita). A maior área que pode ser isolada é", "alt": ["392 m².", "196 m².", "784 m².", "336 m².", "448 m²."], "c": 0, "com": "Fita em 3 lados: 2x + y = 56 → y = 56 − 2x. A(x) = x(56 − 2x) = −2x² + 56x. x<sub>v</sub> = −56/(2·(−2)) = 14 → y = 28. A = 14·28 = 392 m². \"196 m²\" é o quadrado 14 × 14 de quem usa os 4 lados (a regra do quadrado só vale com fita nos 4 lados).", "fixa": false}, {"enun": "Na equação x² − 9x + k = 0, uma das raízes é o dobro da outra. O valor de k é", "alt": ["18.", "9.", "27.", "6.", "20."], "c": 0, "com": "Raízes r e 2r. Soma = −b/a = 9 → 3r = 9 → r = 3; raízes 3 e 6. Produto = c/a = k = 3·6 = 18. Confere: Δ = 81 − 72 = 9 &gt; 0.", "fixa": false}, {"enun": "O valor de x que satisfaz 27ˣ⁻¹ = 9ˣ⁺¹ é", "alt": ["5.", "1.", "−5.", "3.", "2/3."], "c": 0, "com": "Base 3: (3³)ˣ⁻¹ = (3²)ˣ⁺¹ → 3x − 3 = 2x + 2 → x = 5. Erro comum: igualar x − 1 = x + 1 sem converter as bases (não tem solução) ou errar o sinal ao distribuir.", "fixa": false}, {"enun": "Uma cultura de bactérias segue P(t) = 250 · 2^(t/3), com t em horas. A população chegará a 4.000 bactérias em", "alt": ["12 horas.", "4 horas.", "16 horas.", "8 horas.", "48 horas."], "c": 0, "com": "250 · 2^(t/3) = 4.000 → 2^(t/3) = 16 = 2⁴ → t/3 = 4 → t = 12 h. \"4 horas\" é t/3 (esqueceu de multiplicar por 3); \"16\" é 4.000/250.", "fixa": false}, {"enun": "Considerando log 2 = 0,30 e log 3 = 0,48, o valor de log 1,2 é", "alt": ["0,08.", "1,08.", "0,18.", "0,28.", "−0,08."], "c": 0, "com": "1,2 = 12/10 = 2²·3/10 → log 1,2 = 2·0,30 + 0,48 − 1 = 1,08 − 1 = 0,08. \"1,08\" é log 12 (esqueceu de dividir por 10); \"−0,08\" erra o sinal.", "fixa": false}, {"enun": "O conjunto solução de log₂ x + log₂(x − 6) = 4, nos reais, é", "alt": ["{8}.", "{−2, 8}.", "{−2}.", "{4}.", "∅."], "c": 0, "com": "Condição: x &gt; 0 e x &gt; 6 → x &gt; 6. log₂[x(x − 6)] = 4 → x² − 6x = 16 → x² − 6x − 16 = 0 → x = 8 ou x = −2. Só 8 atende à condição. Quem não testa a condição marca {−2, 8}.", "fixa": false}, {"enun": "Quantos números inteiros satisfazem a inequação (2x − 6)/(x + 1) ≤ 0?", "alt": ["4.", "3.", "5.", "6.", "2."], "c": 0, "com": "Numerador zera em 3 (entra, por causa do ≤); denominador zera em −1 (nunca entra). Quociente negativo entre −1 e 3: S = ]−1, 3]. Inteiros: 0, 1, 2 e 3 → 4. \"5\" inclui o −1 (divisão por zero); \"3\" esquece o 3.", "fixa": false}, {"enun": "Analise as afirmativas.<br>I. f(x) = 5 − 2x é decrescente e tem raiz x = 2,5.<br>II. g(x) = −x² + 6x − 5 tem valor máximo igual a 4, atingido em x = 3.<br>III. A função h(x) = log₃ x está definida para todo x ≥ 0.<br>IV. A equação |x − 2| = −3 tem duas soluções reais.<br>Está correto o que se afirma em", "alt": ["II e IV, apenas.", "I e II, apenas.", "I e IV, apenas.", "I, II, III e IV.", "I, II e III, apenas."], "c": 1, "com": "I – certa: a = −2 &lt; 0; raiz −b/a = −5/(−2) = 2,5. II – certa: x<sub>v</sub> = −6/(−2) = 3; Δ = 36 − 20 = 16; y<sub>v</sub> = −16/(−4) = 4. III – errada: log exige x &gt; 0 (log 0 não existe). IV – errada: módulo nunca é negativo, não há solução.", "fixa": true}]}, {"n": 2, "titulo": "Juros, PA e PG", "assunto": "juros, PA e PG", "base": "Edital CBMPE 2026, Matemática (matemática financeira e sequências); fórmulas clássicas de juros, PA e PG", "minuto": ["<b>Juros simples:</b> J = C·i·t e M = C(1 + i·t); os juros de cada período são sempre sobre o capital inicial (crescem como <u>PA</u>). Taxa em <u>decimal</u> (2% = 0,02) e tempo na <u>mesma unidade</u> da taxa; ano comercial = 360 dias.", "<b>Juros compostos:</b> M = C(1 + i)ᵗ, juros sobre juros (crescem como <u>PG</u>). No 1º período, simples e compostos dão o mesmo; a diferença aparece do 2º em diante.", "<b>Taxas:</b> proporcionais (12% a.a. = 1% a.m.) só em juros simples; em compostos, use as <u>equivalentes</u>: (1 + i<sub>ano</sub>) = (1 + i<sub>mês</sub>)¹². Taxa nominal \"capitalizada mensalmente\" se divide para achar a efetiva do período.", "<b>PA:</b> aₙ = a₁ + (n − 1)·r; Sₙ = (a₁ + aₙ)·n/2; termo do meio = média dos vizinhos (2b = a + c); k meios entre a e b → r = (b − a)/(k + 1).", "<b>PG:</b> aₙ = a₁·qⁿ⁻¹; Sₙ = a₁(qⁿ − 1)/(q − 1); b² = a·c; soma infinita S = a₁/(1 − q), só se −1 &lt; q &lt; 1 (quique de bola: conte subida e descida)."], "quadro": [["J simples", "J = C·i·t (i em decimal, t na unidade da taxa)."], ["M composto", "M = C(1 + i)ᵗ."], ["Equivalência", "1% a.m. composto ≈ 12,68% a.a.; 10% a.s. composto = 21% a.a."], ["Nominal × efetiva", "24% a.a. capitalizados mensalmente = 2% a.m. efetivos ≈ 26,8% a.a."], ["PA crescente/decrescente", "r &gt; 0 / r &lt; 0; constante se r = 0."], ["PG alternante", "q negativo: os sinais se alternam."], ["Interpolação", "k meios → k + 2 termos no total."]], "pegadinhas": [["Usar 5 na fórmula para uma taxa de 5%.", "Usar 0,05."], ["Taxa ao ano com tempo em meses.", "Converter para a mesma unidade."], ["aₙ = a₁ + n·r.", "aₙ = a₁ + (n − 1)·r."], ["12% a.a. composto = 1% a.m. composto.", "Isso é taxa proporcional (simples)."], ["Soma infinita com q = 2.", "Só existe com −1 &lt; q &lt; 1."]], "q": [{"enun": "Um capital de R$ 4.500,00 é aplicado a juros simples de 1,2% ao mês durante 10 meses. Os juros obtidos são de", "alt": ["R$ 540,00.", "R$ 5.040,00.", "R$ 54,00.", "R$ 450,00.", "R$ 600,00."], "c": 0, "com": "J = C·i·t = 4.500 × 0,012 × 10 = R$ 540,00. \"R$ 5.040\" é o montante (C + J), não os juros; \"R$ 54\" usa 0,0012 (vírgula no lugar errado).", "fixa": false}, {"enun": "R$ 9.000,00 são aplicados a juros simples de 18% ao ano por 80 dias (ano comercial de 360 dias). Os juros são de", "alt": ["R$ 360,00.", "R$ 1.620,00.", "R$ 355,07.", "R$ 120,00.", "R$ 405,00."], "c": 0, "com": "18% a.a. ÷ 360 = 0,05% a.d. = 0,0005. J = 9.000 × 0,0005 × 80 = R$ 360. \"R$ 1.620\" é o juro de 1 ano inteiro; \"R$ 355,07\" usa o ano civil (365 dias), mas o enunciado manda o comercial (360).", "fixa": false}, {"enun": "R$ 5.000,00 aplicados por 3 meses a 4% ao mês. A diferença entre o montante em juros compostos e o montante em juros simples é, aproximadamente,", "alt": ["R$ 24,32.", "R$ 0,00.", "R$ 8,00.", "R$ 600,00.", "R$ 624,32."], "c": 0, "com": "Simples: 5.000 × (1 + 0,04 × 3) = R$ 5.600,00. Compostos: 5.000 × 1,04³ = 5.000 × 1,124864 = R$ 5.624,32. Diferença: R$ 24,32 (juros sobre juros). \"R$ 8,00\" seria a diferença com só 2 meses; \"R$ 624,32\" são os juros compostos.", "fixa": false}, {"enun": "Qual capital, aplicado a juros simples de 1,5% ao mês, rende R$ 360,00 de juros em 6 meses?", "alt": ["R$ 4.000,00.", "R$ 3.240,00.", "R$ 40,00.", "R$ 2.400,00.", "R$ 5.400,00."], "c": 0, "com": "J = C·i·t → 360 = C × 0,015 × 6 = C × 0,09 → C = 360/0,09 = R$ 4.000,00. \"R$ 40\" usa 9 em vez de 0,09; \"R$ 3.240\" multiplica em vez de dividir (360 × 9).", "fixa": false}, {"enun": "Em juros compostos, uma taxa de 2% ao mês é equivalente, ao trimestre, a aproximadamente", "alt": ["6,12%.", "6,00%.", "6,24%.", "8,00%.", "5,88%."], "c": 0, "com": "(1 + i<sub>tri</sub>) = 1,02³ = 1,061208 → i ≈ 6,12%. \"6%\" é a taxa proporcional (só vale em juros simples). Em compostos a equivalente é sempre um pouco maior que a proporcional.", "fixa": false}, {"enun": "No TAF, um candidato corre 800 m no 1º dia de treino e aumenta 120 m a cada dia. No 15º dia, ele correrá", "alt": ["2.480 m.", "2.600 m.", "2.360 m.", "1.800 m.", "24.600 m."], "c": 0, "com": "PA com a₁ = 800, r = 120, n = 15: a₁₅ = 800 + 14 × 120 = 800 + 1.680 = 2.480 m. \"2.600 m\" usa n em vez de n − 1; \"24.600 m\" é a soma dos 15 dias, (800 + 2.480) × 15/2.", "fixa": false}, {"enun": "Os números (x + 1), (2x + 3) e (4x − 1) formam, nessa ordem, uma progressão aritmética. O valor de x é", "alt": ["6.", "2.", "4.", "−6.", "8."], "c": 0, "com": "Termo do meio é a média dos vizinhos: 2(2x + 3) = (x + 1) + (4x − 1) → 4x + 6 = 5x → x = 6. A PA é 7, 15, 23 (razão 8).", "fixa": false}, {"enun": "Inserindo-se 5 meios aritméticos entre 4 e 40, obtém-se uma PA de razão", "alt": ["6.", "7,2.", "9.", "5.", "36."], "c": 0, "com": "5 meios + os 2 extremos = 7 termos. a₇ = a₁ + 6r → 40 = 4 + 6r → r = 6. \"7,2\" divide 36 por 5 (esqueceu que são k + 1 intervalos); \"9\" divide por 4.", "fixa": false}, {"enun": "A soma dos 15 primeiros termos de uma PA é 600, e o primeiro termo é 12. A razão dessa PA é", "alt": ["4.", "5.", "3.", "6.", "68."], "c": 0, "com": "S₁₅ = (12 + a₁₅) × 15/2 = 600 → 12 + a₁₅ = 80 → a₁₅ = 68. Termo geral: 68 = 12 + 14r → r = 4. \"68\" é o 15º termo, não a razão.", "fixa": false}, {"enun": "Num plano de chamada da tropa, 3 militares recebem o aviso; na rodada seguinte, cada um que recebeu avisa 4 novos militares, e assim por diante. Somando as 5 primeiras rodadas (a primeira com os 3 militares), o total de militares avisados é", "alt": ["1.023.", "768.", "3.072.", "1.365.", "243."], "c": 0, "com": "PG com a₁ = 3 e q = 4. S₅ = 3 × (4⁵ − 1)/(4 − 1) = 3 × 1.023/3 = 1.023. \"768\" é só a 5ª rodada (a₅ = 3 × 4⁴); \"3.072\" é 3 × 4⁵.", "fixa": false}, {"enun": "Uma bola é solta de 15 m de altura e, a cada quique, sobe 2/5 da altura anterior. A distância vertical total percorrida até parar é", "alt": ["35 m.", "25 m.", "21 m.", "37,5 m.", "30 m."], "c": 0, "com": "Descida inicial: 15 m. Subidas: 6 + 2,4 + … = 6/(1 − 0,4) = 10 m; cada subida também é descida: 2 × 10 = 20 m. Total = 15 + 20 = 35 m. \"25 m\" esquece as descidas depois dos quiques; \"37,5 m\" aplica a soma infinita direto em 15 (15/0,4).", "fixa": false}, {"enun": "Analise as afirmativas.<br>I. Em juros simples, os montantes mês a mês formam uma progressão aritmética.<br>II. Em juros compostos, 12% ao ano equivale a 1% ao mês.<br>III. A soma infinita da PG de razão q = −1/2 existe.<br>IV. O termo geral da PA é aₙ = a₁ + n·r.<br>Está correto o que se afirma em", "alt": ["I, III e IV, apenas.", "I e III, apenas.", "I, II, III e IV.", "II e IV, apenas.", "I e II, apenas."], "c": 1, "com": "I – certa: soma-se sempre C·i. II – errada: isso é proporcionalidade (juros simples); em compostos 1% a.m. ≈ 12,68% a.a. III – certa: −1 &lt; −1/2 &lt; 1. IV – errada: é (n − 1)·r.", "fixa": true}]}];
+</script>
+<script>
+(function(){
+const PASTA = "matematica";
+const params = new URLSearchParams(location.search);
+let pedidos = (params.get("ap")||"").split(/[,.\s]+/).map(x=>parseInt(x,10)).filter(x=>!isNaN(x));
+const disp = APOSTILAS.map(a=>a.n);
+pedidos = pedidos.filter(n=>disp.includes(n));
+if (!pedidos.length) pedidos = ORDEM.filter(n=>disp.includes(n));
+const SEL = pedidos.map(n=>APOSTILAS.find(a=>a.n===n));
+const CH = pedidos.join(",");
+const LS = "acum_"+PASTA+"_"+CH, LH = "acum_"+PASTA+"_hist";
+const ler = k=>{ try { return JSON.parse(localStorage.getItem(k)||"null"); } catch(e){ return null; } };
+const gravar = (k,v)=>{ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+let hist = ler(LH) || {};
+let st = ler(LS);
+function sortear(){
+  const rnd = a=>{ for (let k=a.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [a[k],a[j]]=[a[j],a[k]]; } return a; };
+  const filas = SEL.map(ap=>{
+    const lista = ap.q.map((_,i)=>i);
+    rnd(lista);
+    lista.sort((x,y)=>{ const hx = hist[ap.n+"_"+x]||{}, hy = hist[ap.n+"_"+y]||{};
+      return ((hy.e||0)-(hx.e||0)) || ((hx.v||0)-(hy.v||0)); });
+    return {n:ap.n, lista};
+  });
+  const total = Math.min(20, SEL.reduce((s,a)=>s+a.q.length,0));
+  const escolhidas = []; let k = 0; const ordemFilas = rnd(filas.slice());
+  while (escolhidas.length < total){
+    const f = ordemFilas[k % ordemFilas.length]; k++;
+    if (f.lista.length) escolhidas.push([f.n, f.lista.shift()]);
+  }
+  return rnd(escolhidas);
+}
+if (!st || !st.sel || !st.sel.length) st = {sel: sortear(), resp:{}, risc:{}, chute:{}, ordem:{}, ini: Date.now(), contou:{}};
+const QUESTOES = st.sel.map(([n,i],k)=>{ const ap = APOSTILAS.find(a=>a.n===n); const q = ap.q[i];
+  return {id:k+1, chave:n+"_"+i, ap:n, a:(q.a_override||ap.assunto), f:ap.base, enun:q.enun, alt:q.alt, c:q.c, com:q.com, fixa:q.fixa}; });
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id] || st.ordem[q.id].length !== q.alt.length) {
+    const idx = q.alt.map((_,k)=>k);
+    if (!q.fixa) for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+const salvar = ()=>gravar(LS, st);
+salvar();
+const L = "ABCDE";
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+function nomeAps(){ const ns = pedidos.slice().sort((a,b)=>a-b);
+  if (ns.length===1) return "apostila "+ns[0];
+  const seq = ns.length>2 && ns.every((v,i)=>i===0||v===ns[i-1]+1);
+  return "apostilas "+(seq ? ns[0]+" a "+ns[ns.length-1] : ns.slice(0,-1).join(", ")+" e "+ns[ns.length-1]); }
+const NOME = "Caderno de revisão acumulada – "+ROTULO+" ("+nomeAps()+")";
+function blocoQuestao(q){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${q.id}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  st.ordem[q.id].forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig;
+      if (!st.contou[q.id]) { const h = hist[q.chave] || {}; h.v = (h.v||0)+1; h.e = (orig===q.c) ? 0 : 1; hist[q.chave] = h; gravar(LH, hist); st.contou[q.id] = true; }
+      salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa"); else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>. <span class="etq">Apostila ${q.ap} – ${q.a}</span><br>${q.com}`;
+}
+function montar(){
+  document.title = "Revisão acumulada – "+ROTULO+" ("+nomeAps()+")";
+  $("#tit").textContent = "🔁 Revisão acumulada – "+ROTULO+" ("+nomeAps()+")";
+  const conteudo = $("#conteudo");
+  const res = el("section","mod");
+  res.appendChild(el("h2","", `📚 Resumo dos assuntos já estudados <span class="tempo">toque para abrir</span>`));
+  res.appendChild(el("div","sub", "Abra só o assunto em que estiver inseguro. Depois vá para as questões."));
+  SEL.forEach(ap=>{
+    const d = el("details","res");
+    d.appendChild(el("summary","", `Apostila ${ap.n} – ${ap.titulo}`));
+    const dentro = el("div","dentro");
+    dentro.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${ap.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    dentro.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${ap.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    dentro.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${ap.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    d.appendChild(dentro); res.appendChild(d);
+  });
+  conteudo.appendChild(res);
+  const sec = el("section","mod");
+  sec.appendChild(el("h2","", `✍️ Questões misturadas (${QUESTOES.length}) <span class="tempo">⏱ ~${Math.round(QUESTOES.length*1.2)} min</span>`));
+  sec.appendChild(el("div","sub", "Sorteadas entre todos os assuntos acima. As que você errou antes voltam com prioridade; o assunto aparece depois que você responde."));
+  QUESTOES.forEach(q=>sec.appendChild(blocoQuestao(q)));
+  const r = el("div","caixa resultado"); r.id = "resultado"; sec.appendChild(r);
+  conteudo.appendChild(sec);
+  atualizarPlacar();
+}
+function contagem(){
+  const por = {}, ordem = [];
+  QUESTOES.forEach(q=>{ const k = q.a; if (!por[k]) { por[k] = {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0}; ordem.push(k); }
+    if (st.resp[q.id]===undefined) return; const ok = st.resp[q.id]===q.c, p = por[k]; p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; } });
+  return ordem.map(k=>por[k]);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p>`;
+  if (resp) h += `<ul>${it.filter(i=>i.resp).map(i=>`<li>${i.a}: ${i.ac}/${i.resp}</li>`).join("")}</ul>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.map(q=>q.id).join(", ")}. Abra o resumo do assunto delas lá em cima.</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="novo" class="btn sec">🎲 Nova revisão (novo sorteio)</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it.filter(i=>i.resp>0), min, errs);
+  $("#novo").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo para sortear outras questões (as respostas desta rodada saem da tela; o que você errou continua guardado para voltar)."; setTimeout(()=>pedido=0, 5000); return false; }
+function copiar(itens, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  let t = `RESULTADO – ${NOME} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  itens.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.map(q=>q.id).join(", "):"nenhuma"}\n`;
+  const cr = itens.reduce((s,i)=>s+i.cresp,0), ca = itens.reduce((s,i)=>s+i.cac,0), hr = itens.reduce((s,i)=>s+i.hresp,0), ha = itens.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const erros = errs.map(q=>({n:q.id, m:MATERIA, a:q.a, real:false, r:"ELABORADA PARA TREINO – revisão acumulada", e:q.enun, o:q.alt, g:q.c, marcada:st.resp[q.id], cert:st.chute[q.id]?"chute":"nao", c:q.com, f:q.f}));
+  const dados = {nome:NOME, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos:min, total:QUESTOES.length, itens, erros};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t)); else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

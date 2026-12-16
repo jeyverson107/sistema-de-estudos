@@ -1,0 +1,564 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Informática 2</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Informática 2: Windows 11, hardware e backup</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">22 questões da apostila Informática 2. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Informática";
+const AS = "Windows 11, hardware e backup";
+const CONFIG = {"chave": "quiz_informatica_02_windows11_hardware_backup_v1", "nome": "Caderno – Informática 2 (quiz da apostila)", "assuntos": ["Windows 11, hardware e backup"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Windows 11, hardware e backup", "subFinal": "22 questões da apostila (20 de provas reais e 2 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Windows 11, hardware e backup",
+"t": "as",
+"origem": "Instituto AOCP – 2025 (reconstituída a partir de amostra pública; gabarito conferido pelo Claude)",
+"nivel": "médio",
+"enun": "A memória RAM é a memória principal, que armazena temporariamente dados e instruções durante a execução dos programas. Assinale a alternativa que descreve corretamente uma propriedade dessa memória.",
+"alt": [
+"É não volátil, mantendo as informações mesmo após o desligamento do computador.",
+"Tem capacidade de armazenamento superior à dos dispositivos secundários, como os discos rígidos, mas acesso mais lento.",
+"Opera exclusivamente em modo sequencial, o que a torna inadequada para acesso rápido a dados dispersos.",
+"Oferece acesso aleatório com velocidade superior à das memórias secundárias, mas é volátil, perdendo os dados ao desligar.",
+"Funciona como armazenamento permanente do sistema operacional e dos aplicativos, dispensando a memória secundária."
+],
+"c": 3,
+"com": "D correta. A) a RAM é volátil. C) RAM = Random Access Memory, acesso aleatório. B) é o contrário: menor capacidade e acesso mais rápido que o HD. E) por ser volátil, não serve de armazenamento permanente."
+},
+{
+"m": "fim",
+"a": "Windows 11, hardware e backup",
+"t": "as",
+"origem": "Instituto AOCP – 2023 (reconstituída a partir de amostra pública; gabarito conferido pelo Claude)",
+"nivel": "médio",
+"enun": "Relacione as grandezas às respectivas equivalências. 1. 2 bytes 2. 1 kilobyte 3. 1 terabyte 4. 1 megabyte ( ) 1.024 KB ( ) 1.024 GB ( ) 16 bits ( ) 1.024 bytes A sequência correta, de cima para baixo, é",
+"alt": [
+"4 – 3 – 1 – 2.",
+"1 – 3 – 2 – 4.",
+"3 – 1 – 2 – 4.",
+"2 – 1 – 4 – 3.",
+"2 – 4 – 1 – 3."
+],
+"c": 0,
+"com": "1.024 KB = 1 MB (4); 1.024 GB = 1 TB (3); 16 bits = 2 bytes, pois 1 byte = 8 bits (1); 1.024 bytes = 1 KB (2): 4-3-1-2. As demais trocam KB, MB e TB."
+},
+{
+"m": "fim",
+"a": "Windows 11, hardware e backup",
+"t": "as",
+"origem": "Instituto AOCP – 2025 (reconstituída a partir de amostra pública; gabarito conferido pelo Claude)",
+"nivel": "médio",
+"enun": "No Windows 11 (em português), assinale a alternativa que apresenta o par de caracteres reservados que NÃO podem ser utilizados em nomes de arquivos ou pastas.",
+"alt": [
+"! e $",
+"&amp; e %",
+"# e @",
+"&lt; e *",
+"+ e ~"
+],
+"c": 3,
+"com": "Reservados: \\ / : * ? \" &lt; &gt; |. O par &lt; e * está na lista. B), C), A) e E) trazem caracteres permitidos (&amp; % # @ ! $ + ~)."
+},
+{
+"m": "fim",
+"a": "Windows 11, hardware e backup",
+"t": "as",
+"origem": "Banco de simulados Estratégia Militar (rótulo: Instituto AOCP) – CB02-12",
+"nivel": "médio",
+"enun": "No Windows 11 (em português), a Lixeira armazena temporariamente arquivos excluídos, permitindo sua recuperação. Assinale a alternativa que NÃO apresenta uma forma correta de enviar um arquivo para a Lixeira.",
+"alt": [
+"Arrastar um arquivo com o mouse diretamente até o ícone da Lixeira.",
+"Selecionar um arquivo e pressionar a tecla Delete.",
+"Clicar com o botão direito do mouse sobre o arquivo e, em seguida, na opção Excluir.",
+"Selecionar um arquivo e pressionar Ctrl + D.",
+"Selecionar um arquivo, clicar na aba Exibir do Explorador de Arquivos e procurar ali uma opção de exclusão."
+],
+"c": 4,
+"com": "O menu Exibir só muda a visualização (ícones, painel, extensões); não exclui. A), B) e C) são formas clássicas. D) no Explorador, Ctrl + D também envia para a Lixeira (a mesma questão caiu em prova real da AOCP em 2025)."
+},
+{
+"m": "fim",
+"a": "Windows 11, hardware e backup",
+"t": "as",
+"origem": "Instituto AOCP – ADEMA-SE - 2024 (ECPDF814B5CD6; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "médio",
+"enun": "Considere que, para desempenhar suas atividades administrativas e logísticas como técnico ambiental da Administração Estadual do Meio Ambiente (ADEMA), você conta com o sistema operacional Microsoft Windows 11 (em português). Consciente da eficiência dos atalhos de teclado para otimizar suas tarefas diárias, assinale a alternativa que apresenta corretamente os atalhos para escolher um modo de exibição da apresentação e para abrir as configurações de acessibilidade, respectivamente. (Obs.: O caractere “+” foi utilizado apenas para interpretação.)",
+"alt": [
+"Tecla do logotipo do Windows + P e Tecla do logotipo do Windows + U",
+"Tecla do logotipo do Windows + Shift + S e Tecla do logotipo do Windows + T",
+"Tecla do logotipo do Windows + O e Tecla do logotipo do Windows + P",
+"Tecla do logotipo do Windows + M e Tecla do logotipo do Windows + L",
+"Tecla do logotipo do Windows + H e Tecla do logotipo do Windows + J"
+],
+"c": 0,
+"com": "Win + P = Projetar (escolher como usar a segunda tela); Win + U = Acessibilidade. B) Win + Shift + S recorta a tela; Win + T percorre a barra de tarefas. C) Win + O trava a orientação da tela. D) Win + M minimiza tudo; Win + L bloqueia. E) Win + H abre a digitação por voz."
+},
+{
+"m": "fim",
+"a": "Windows 11, hardware e backup",
+"t": "as",
+"origem": "Instituto AOCP – 2025 (reconstituída a partir de amostra pública; gabarito conferido pelo Claude)",
+"nivel": "médio",
+"enun": "Assinale a alternativa que NÃO corresponde a uma categoria exibida no painel principal do Painel de Controle do Windows 11, no modo de exibição por categoria.",
+"alt": [
+"Prompt de Comando.",
+"Sistema e Segurança.",
+"Rede e Internet.",
+"Hardware e Sons.",
+"Facilidade de Acesso."
+],
+"c": 0,
+"com": "Prompt de Comando é um aplicativo, não categoria do Painel. B a E são categorias (as outras são Programas, Contas de Usuário, Aparência e Personalização, Relógio e Região)."
+},
+{
+"m": "fim",
+"a": "Windows 11, hardware e backup",
+"t": "as",
+"origem": "Instituto AOCP – 2025 (reconstituída a partir de amostra pública; gabarito conferido pelo Claude)",
+"nivel": "médio",
+"enun": "Um servidor deseja configurar o comportamento do Windows 11 ao inserir mídias removíveis, como pen drives (reprodução automática). Em qual grupo do Painel de Controle ele deve procurar essa funcionalidade?",
+"alt": [
+"Rede e Internet.",
+"Hardware e Sons.",
+"Contas de Usuário.",
+"Facilidade de Acesso.",
+"Programas."
+],
+"c": 1,
+"com": "Reprodução Automática fica em Hardware e Sons, junto de Dispositivos e Impressoras e Som. A) Rede e Internet cuida de conexões e Opções da Internet. C) contas e credenciais. D) acessibilidade. E) instalar/desinstalar e programas padrão."
+},
+{
+"m": "fim",
+"a": "Windows 11, hardware e backup",
+"t": "as",
+"origem": "Banco de simulados Estratégia Militar (rótulo: Instituto AOCP) – PM05-30",
+"nivel": "médio",
+"enun": "Sobre a regra 3-2-1 de backup, é correto afirmar que ela recomenda manter",
+"alt": [
+"três cópias dos dados em uma única mídia, duas delas criptografadas e uma delas compactada.",
+"três backups completos, dois incrementais e um diferencial a cada ciclo de proteção.",
+"três cópias dos dados, em dois tipos de mídia diferentes, com uma cópia armazenada fora do local principal.",
+"três senhas de acesso, dois fatores de autenticação e um token de segurança para proteger o backup.",
+"três dias de retenção, dois testes de verificação por semana e uma restauração por mês."
+],
+"c": 2,
+"com": "3 cópias, 2 mídias diferentes, 1 fora do local. A) uma única mídia contraria a regra. B), D) e E) inventam números com outros significados."
+},
+{
+"m": "fim",
+"a": "Windows 11, hardware e backup",
+"t": "as",
+"origem": "Instituto AOCP – Câmara de Bauru - SP - 2022 (ECPDF36B1A317; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "médio",
+"enun": "Em relação aos conceitos básicos de Hardware, assinale a alternativa correta.",
+"alt": [
+"Os discos de estado sólido (SSD) são dispositivos de armazenamento não-volátil.",
+"A memória CACHE é caracterizada como sendo somente de leitura, e suas informações são armazenadas pelo fabricante da placa mãe.",
+"A memória EPROM faz parte dos processadores modernos, sendo classificada como volátil.",
+"A sigla SATA define um tipo de memória RAM.",
+"A memória CACHE é um tipo de memória secundária, enquanto o HD é um tipo de memória primária."
+],
+"c": 0,
+"com": "SSD guarda os dados sem energia: não volátil. B) a cache é regravável e volátil (somente leitura é a ROM). C) EPROM não é volátil nem faz parte da CPU. D) SATA é barramento/interface de discos. E) é o contrário: cache é primária e HD é secundária."
+},
+{
+"m": "fim",
+"a": "Windows 11, hardware e backup",
+"t": "as",
+"origem": "Instituto AOCP – DPE-MS - 2024 (ECPDFFB7D4ABE; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "médio",
+"enun": "Uma servidora da Defensoria Pública do Estado de Mato Grosso do Sul recebeu a tarefa de atualizar um relatório importante. Ela abre o documento no Microsoft Word 2016 em português, mas percebe que o documento está em um modo \"Somente Leitura\", impedindo que qualquer edição seja realizada. Nesse caso, para conseguir editar o documento, essa servidora deve",
+"alt": [
+"utilizar o Gerenciador de Tarefas para finalizar o processo do Word 2016 em português e tentar abrir o documento novamente.",
+"reiniciar o computador em modo de segurança e tentar abrir o documento.",
+"executar o comando \"chkdsk\" no Prompt de Comando para corrigir erros de disco.",
+"clicar com o botão direito do mouse no arquivo, escolher \"Propriedades\" e desmarcar a opção \"Somente Leitura\".",
+"clicar com o botão direito do mouse no arquivo, escolher \"Opções\" e desmarcar a opção \"Somente Leitura\"."
+],
+"c": 3,
+"com": "O atributo fica em Propriedades do arquivo (botão direito). A) finalizar o Word não tira o atributo. B) modo de segurança não muda o arquivo. C) chkdsk corrige erros de disco. E) não existe item \"Opções\" com esse atributo no menu de contexto."
+},
+{
+"m": "fim",
+"a": "Windows 11, hardware e backup",
+"t": "as",
+"origem": "Instituto AOCP – 2024 (reconstituída a partir de amostra pública; gabarito conferido pelo Claude)",
+"nivel": "difícil",
+"enun": "Sobre os periféricos de computador, assinale a alternativa correta.",
+"alt": [
+"A impressora matricial utiliza tecnologia térmica, sendo ideal para imprimir recibos e etiquetas.",
+"O mouse óptico usa um sensor que detecta variações de luz na superfície, o que permite movimentar o cursor.",
+"O scanner é um dispositivo de saída usado para digitalizar documentos e imagens.",
+"O monitor LCD é um dispositivo somente de entrada, pois exibe as imagens geradas pelo sistema.",
+"O teclado mecânico é menos durável e menos preciso que o teclado de membrana."
+],
+"c": 1,
+"com": "B correta. A) a matricial é de impacto (agulhas e fita); a térmica é outra tecnologia. C) o scanner é de entrada. D) monitor é de saída. E) o mecânico é, em regra, mais durável e preciso que o de membrana."
+},
+{
+"m": "fim",
+"a": "Windows 11, hardware e backup",
+"t": "as",
+"origem": "Instituto AOCP – 2026 (reconstituída a partir de amostra pública; gabarito conferido pelo Claude)",
+"nivel": "difícil",
+"enun": "No Windows 11 (instalação padrão, em português), um usuário seleciona um arquivo armazenado em um pen drive USB e pressiona a tecla Delete (ou Del). Considerando o comportamento padrão do sistema para unidades removíveis, o arquivo",
+"alt": [
+"é enviado para a Lixeira, de onde pode ser restaurado.",
+"é transferido para a pasta Documentos do computador local.",
+"é excluído permanentemente, sem passar pela Lixeira.",
+"é movido temporariamente para a Área de Trabalho.",
+"permanece no pen drive, oculto, até a unidade ser ejetada."
+],
+"c": 2,
+"com": "Unidades removíveis (pen drive, cartão) não usam a Lixeira: o Windows pede confirmação e exclui de vez. A) a Lixeira só recebe itens de discos fixos locais. B), D) e E) não existe esse comportamento. (A alternativa E foi acrescentada nesta reconstituição; a amostra trazia quatro alternativas.)"
+},
+{
+"m": "fim",
+"a": "Windows 11, hardware e backup",
+"t": "as",
+"origem": "Instituto AOCP – 2025 (reconstituída a partir de amostra pública; gabarito conferido pelo Claude)",
+"nivel": "difícil",
+"enun": "Um analista precisa nomear arquivos no Windows 11. Assinale a alternativa que apresenta um nome de arquivo válido, considerando os caracteres especiais permitidos pelo sistema.",
+"alt": [
+"Relatório&lt;Financeiro&gt;.docx",
+"Planejamento|Anual.xlsx",
+"Controle:Orçamento_01_2024.pdf",
+"Resumo_Anual_12/2024.txt",
+"Consolidado.Mensal.01_12_2024.xlsx"
+],
+"c": 4,
+"com": "E é válido: pontos e sublinhados são permitidos, e o nome pode ter vários pontos. A) usa &lt; e &gt;. B) usa | (pipe). C) usa dois-pontos. D) usa barra /. Todos reservados."
+},
+{
+"m": "fim",
+"a": "Windows 11, hardware e backup",
+"t": "as",
+"origem": "Instituto AOCP – 2025 (reconstituída a partir de amostra pública; gabarito conferido pelo Claude)",
+"nivel": "difícil",
+"enun": "No Windows 11, assinale a alternativa que apresenta a relação INCORRETA entre o atalho de teclado e a sua função.",
+"alt": [
+"Windows + A: abre as Configurações Rápidas, com controles de volume, Wi-Fi, Bluetooth e brilho.",
+"Windows + E: abre o Explorador de Arquivos.",
+"Windows + D: minimiza ou restaura todas as janelas, exibindo ou ocultando a Área de Trabalho.",
+"Windows + L: bloqueia o computador, exigindo autenticação para retornar à sessão.",
+"Windows + X: abre o Menu Iniciar em tela cheia, listando todos os aplicativos em ordem alfabética."
+],
+"c": 4,
+"com": "E é a incorreta: Win + X abre o menu de Link Rápido (Gerenciador de Dispositivos, Terminal, Gerenciador de Tarefas etc.). A, B, C e D estão corretas no Windows 11."
+},
+{
+"m": "fim",
+"a": "Windows 11, hardware e backup",
+"t": "as",
+"origem": "Instituto AOCP – 2025 (reconstituída a partir de amostra pública; gabarito conferido pelo Claude)",
+"nivel": "difícil",
+"enun": "Um usuário do Windows 10 (em português) deseja criar uma nova área de trabalho virtual para separar janelas e aplicativos abertos. Assinale a alternativa que apresenta o procedimento correto.",
+"alt": [
+"Pressionar Windows + Ctrl + D, criando imediatamente uma nova área de trabalho virtual.",
+"Pressionar Windows + Alt + Tab para alternar entre as janelas de todos os programas abertos.",
+"Pressionar Ctrl + Shift + Esc para abrir o Gerenciador de Tarefas e criar ali a área virtual.",
+"Pressionar Windows + R e digitar \"desktopvirtual\" para habilitar múltiplas áreas de trabalho.",
+"Abrir o Painel de Controle e procurar Áreas de Trabalho Virtuais em Aparência e Personalização."
+],
+"c": 0,
+"com": "Win + Ctrl + D cria a área virtual (vale também no Windows 11). B) alternar janelas é Alt + Tab; Win + Tab abre a Visão de Tarefas. C) o Gerenciador de Tarefas não cria áreas virtuais. D) não existe o comando \"desktopvirtual\". E) não há esse item no Painel."
+},
+{
+"m": "fim",
+"a": "Windows 11, hardware e backup",
+"t": "as",
+"origem": "Instituto AOCP – 2024 (reconstituída a partir de amostra pública; gabarito conferido pelo Claude)",
+"nivel": "difícil",
+"enun": "Um servidor precisa recuperar uma versão anterior de um documento muito editado, sem perder as versões mais recentes. Assinale o procedimento correto no Windows 10 (em português).",
+"alt": [
+"Utilizar a Restauração do Sistema para retornar todo o sistema a um ponto anterior.",
+"Utilizar a função \"Voltar ao documento anterior\" no menu Arquivo do Microsoft Word.",
+"Clicar com o botão direito no arquivo, no Explorador de Arquivos, e escolher Restaurar versões anteriores.",
+"Desfragmentar o disco para que as versões antigas voltem a aparecer na pasta.",
+"Criar um novo documento e copiar manualmente o conteúdo da versão anterior."
+],
+"c": 2,
+"com": "\"Restaurar versões anteriores\" (Propriedades &gt; Versões Anteriores, alimentado pelo Histórico de Arquivos) abre/copia a versão antiga sem apagar a atual. A) a Restauração do Sistema volta configurações e programas, não documentos. B) essa função não existe no Word. D) desfragmentar não recupera versões. E) não há versão anterior para copiar sem antes recuperá-la."
+},
+{
+"m": "fim",
+"a": "Windows 11, hardware e backup",
+"t": "as",
+"origem": "Banco de simulados Estratégia Militar (rótulo: Instituto AOCP) – CB01-13",
+"nivel": "difícil",
+"enun": "Sobre os conceitos de backup e seus tipos completo (full), incremental e diferencial, assinale a alternativa correta.",
+"alt": [
+"Um backup full tem como vantagem a economia de espaço necessário para a sua realização.",
+"Um backup full é mais rápido do que um backup incremental.",
+"Um backup diferencial é mais prático que um incremental, uma vez que o diferencial soma as alterações do último backup diferencial com as novas alterações.",
+"Um backup diferencial analisa somente o último backup full para ver o que mudou desde então.",
+"Um backup full é mais rápido que um diferencial, e um incremental é mais rápido que um diferencial."
+],
+"c": 3,
+"com": "O diferencial compara com o último completo. A) o full é o que mais ocupa espaço. B) o full é o mais lento. C) o diferencial não se baseia no último diferencial, e sim no último completo. E) a primeira parte é falsa (full é mais lento que o diferencial)."
+},
+{
+"m": "fim",
+"a": "Windows 11, hardware e backup",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Em uma seção administrativa, faz-se backup completo todo domingo e backup incremental de segunda a sábado, ao fim do expediente. Na sexta-feira de manhã, antes do expediente, o servidor de arquivos falhou. Para restaurar os dados mais recentes possíveis, devem ser usados",
+"alt": [
+"somente o backup completo de domingo.",
+"o backup completo de domingo e o incremental de quinta-feira, apenas.",
+"o backup completo de domingo e os incrementais de segunda, terça, quarta e quinta-feira, nessa ordem.",
+"somente os incrementais de segunda a quinta-feira, pois cada um contém todos os arquivos.",
+"o incremental de quinta-feira, que acumula todas as alterações desde o completo."
+],
+"c": 2,
+"com": "No incremental, cada cópia só tem o que mudou desde o backup anterior: é preciso o completo + todos os incrementais, em ordem. A) perderia a semana. B) e E) descrevem o raciocínio do diferencial (o último acumula tudo). D) sem o completo, faltariam os arquivos não alterados na semana."
+},
+{
+"m": "fim",
+"a": "Windows 11, hardware e backup",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "No Prompt de Comando do Windows 11, um militar quer: (1) ver o endereço IP da sua máquina; (2) testar se o servidor 10.0.0.5 responde; (3) criar a pasta ESCALAS. Os comandos adequados são, respectivamente,",
+"alt": [
+"ping, ipconfig e rd ESCALAS.",
+"ipconfig, ping 10.0.0.5 e md ESCALAS.",
+"ipconfig, tracert 10.0.0.5 e del ESCALAS.",
+"netstat, ipconfig 10.0.0.5 e cd ESCALAS.",
+"dir, ping 10.0.0.5 e copy ESCALAS."
+],
+"c": 1,
+"com": "ipconfig mostra o IP; ping testa a resposta; md (mkdir) cria pasta. A) inverte ipconfig e ping, e rd remove pasta. C) tracert mostra a rota (testa indiretamente, mas o comando próprio é ping) e del exclui arquivos. D) ipconfig não recebe endereço como destino e cd só entra na pasta. E) dir lista e copy copia."
+},
+{
+"m": "fim",
+"a": "Windows 11, hardware e backup",
+"t": "as",
+"origem": "Instituto AOCP – POLÍCIA CIENTÍFICA-PR - 2023 (ECPDFF0697171; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "difícil",
+"enun": "Assinale a alternativa que apresenta uma afirmação correta sobre o armazenamento de informações em um SSD.",
+"alt": [
+"Dados são organizados em uma divisão de setores, trilhas e cilindros.",
+"É formado por uma memória do tipo ROM.",
+"É mais lento que o armazenamento em um HD.",
+"É mais rápido que uma memória RAM.",
+"No SSD, além do armazenamento real do SSD, existe uma memória auxiliar, similar a uma memória cache."
+],
+"c": 4,
+"com": "SSDs costumam ter, além da memória flash de armazenamento, uma memória auxiliar tipo cache. A) setores, trilhas e cilindros são do HD. B) é memória flash (não ROM). C) é mais rápido que o HD. D) é mais lento que a RAM."
+},
+{
+"m": "fim",
+"a": "Windows 11, hardware e backup",
+"t": "as",
+"origem": "Instituto AOCP – ITEP-RN - 2018 (ECPDFF57DA5D4; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "difícil",
+"enun": "Com relação aos Backups, também conhecidos como cópias de segurança, assinale a alternativa INCORRETA.",
+"alt": [
+"Para garantir que os dados, além de seguros, estejam consistentes, após a criação do backup, podese verificar se os dados gravados não estão corrompidos.",
+"Pen-Drive é um exemplo de dispositivo comumente utilizado para guardar backups.",
+"Quando se realiza backup de informações sigilosas, é recomendado que ele seja gravado de forma criptografada.",
+"Gravar os dados do backup em formato compactado é uma maneira de economizar espaço nos dispositivos de armazenamento.",
+"Para garantir que os dados não serão corrompidos, é recomendado armazenar os backups sempre no mesmo local do dispositivo de armazenamento."
+],
+"c": 4,
+"com": "E é a incorreta: guardar o backup no mesmo local do original expõe as duas cópias ao mesmo problema (pane, furto, incêndio). A, B, C e D são boas práticas: verificar a integridade, usar pen drive, criptografar dados sigilosos e compactar."
+},
+{
+"m": "fim",
+"a": "Windows 11, hardware e backup",
+"t": "as",
+"origem": "Instituto AOCP – UFS - 2024 (ECPDF0CAFCBAA; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "difícil",
+"enun": "Existem diversos conceitos fundamentais relacionados a hardware de computadores, inclusive quanto aos seus componentes. Com base nisso, associe os componentes aos seus respectivos conceitos e assinale a alternativa com a sequência correta. 1. Placa-Mãe. 2. RAM. 3. Processador. 4. ROM. 5. SSD. ( ) É o componente central de um computador que conecta todos os outros componentes, como CPU, placas de vídeo e dispositivos de armazenamento, fornecendo energia elétrica, comunicação e controle para o sistema. ( ) É o cérebro do computador e executa todas as operações de processamento. Interpreta e executa instruções de programas e aplicativos. ( ) É a memória de acesso aleatório usada para armazenar dados temporários que o computador está usando ativamente. ( ) É um tipo de memória de computador que armazena dados permanentes, como instruções de inicialização do sistema. Esses dados não podem ser alterados ou apagados. ( ) É um dispositivo de armazenamento que utiliza memória flash para armazenar dados de forma rápida e eficiente, substituindo discos rígidos tradicionais. É mais rápido e confiável do que HDDs.",
+"alt": [
+"5 – 4 – 2 – 1 – 3.",
+"1 – 3 – 2 – 4 – 5.",
+"3 – 5 – 4 – 1 – 2.",
+"1 – 4 – 5 – 3 – 2.",
+"1 – 3 – 5 – 2 – 4."
+],
+"c": 1,
+"com": "Placa-mãe (1) conecta tudo; processador (3) é o \"cérebro\"; RAM (2) guarda dados temporários em uso; ROM (4) guarda instruções permanentes de inicialização; SSD (5) usa memória flash: 1-3-2-4-5. As outras sequências trocam ROM, RAM e SSD."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

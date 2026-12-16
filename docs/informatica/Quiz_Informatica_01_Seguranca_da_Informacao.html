@@ -1,0 +1,547 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Informática 1</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Informática 1: segurança da informação</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">21 questões da apostila Informática 1. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Informática";
+const AS = "segurança da informação";
+const CONFIG = {"chave": "quiz_informatica_01_seguranca_da_informacao_v1", "nome": "Caderno – Informática 1 (quiz da apostila)", "assuntos": ["segurança da informação"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – segurança da informação", "subFinal": "21 questões da apostila (9 de provas reais e 12 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "segurança da informação",
+"t": "as",
+"origem": "Instituto AOCP – 2022 (reconstituída a partir de amostra pública; gabarito conferido pelo Claude)",
+"nivel": "fácil",
+"enun": "No Windows 10 (versão em português), ao pressionar simultaneamente a tecla com o logotipo do Windows e a tecla L, o usuário",
+"alt": [
+"limpa o histórico de navegação.",
+"pesquisa arquivos no computador.",
+"esvazia a Lixeira.",
+"bloqueia o computador.",
+"desfragmenta o disco rígido."
+],
+"c": 3,
+"com": "Windows + L bloqueia a sessão (Lock), boa prática ao se afastar do computador. A pesquisa abre com Windows + S; não há atalho padrão para esvaziar a Lixeira, limpar histórico ou desfragmentar."
+},
+{
+"m": "fim",
+"a": "segurança da informação",
+"t": "as",
+"origem": "Banco de simulados Estratégia Militar (rótulo: Instituto AOCP) – CB04-12",
+"nivel": "médio",
+"enun": "Considerando os conceitos de segurança (proteção de informação, vírus e assemelhados), o vírus que tem a habilidade de se alterar a cada infecção, o que torna sua identificação mais difícil, é um vírus do tipo",
+"alt": [
+"macro.",
+"polimórfico.",
+"encriptado.",
+"paravírus.",
+"trojan."
+],
+"c": 1,
+"com": "O polimórfico (mutante) muda sua assinatura a cada infecção, dificultando a detecção. A) vírus de macro age pela linguagem de macro de documentos. C) o encriptado cifra o próprio código, mas usa rotina fixa, sem mudar de forma a cada infecção. D) \"paravírus\" não é classificação usual da Cartilha CERT.br. E) trojan nem é vírus: não se replica."
+},
+{
+"m": "fim",
+"a": "segurança da informação",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Em relação ao firewall, assinale a alternativa correta.",
+"alt": [
+"É um programa que examina os arquivos do disco e remove os vírus encontrados.",
+"Criptografa toda a comunicação do computador com a internet, criando um túnel seguro.",
+"Dispensa o uso de antivírus, pois impede que qualquer anexo malicioso seja aberto pelo usuário.",
+"Só existe na forma de equipamento físico, não havendo versão em software.",
+"Controla o tráfego de rede de entrada e de saída de acordo com regras previamente definidas, podendo bloquear conexões."
+],
+"c": 4,
+"com": "O firewall filtra tráfego por regras (portas, endereços, programas). A) remover vírus é papel do antivírus. C) o firewall não impede o usuário de abrir anexo nem substitui o antivírus. D) existe em software (ex.: Firewall do Windows Defender) e em hardware. B) túnel criptografado é a VPN."
+},
+{
+"m": "fim",
+"a": "segurança da informação",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um bombeiro recebe um e-mail que reproduz com perfeição o layout do setor de pessoal da corporação, informando que seu contracheque será bloqueado se ele não confirmar matrícula e senha em um link. O golpe descrito é denominado",
+"alt": [
+"pharming, pois o atacante alterou o servidor DNS da corporação.",
+"phishing, pois usa mensagem falsa de instituição conhecida para induzir a vítima a fornecer dados.",
+"ransomware, pois os dados do militar ficarão sequestrados.",
+"defacement, pois houve alteração do conteúdo de uma página oficial.",
+"sniffing, pois o atacante intercepta os pacotes enviados pela rede."
+],
+"c": 1,
+"com": "Phishing: mensagem que se passa por instituição conhecida e leva a vítima a entregar dados (engenharia social). A) pharming altera o DNS: a vítima digitaria o endereço certo e cairia no falso; aqui ela clica num link. C) ransomware criptografa dados e cobra resgate. D) defacement é pichar a página do site. E) sniffing é escuta do tráfego, sem enganar o usuário."
+},
+{
+"m": "fim",
+"a": "segurança da informação",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre códigos maliciosos, assinale a alternativa correta.",
+"alt": [
+"O vírus propaga-se de forma autônoma pela rede, sem depender da execução de qualquer arquivo hospedeiro.",
+"O cavalo de Troia, além das funções que aparenta ter, executa funções ocultas e normalmente não se replica.",
+"O worm insere cópias de si mesmo em outros arquivos e só age quando o arquivo infectado é aberto pelo usuário.",
+"O rootkit tem como principal objetivo exibir propagandas não solicitadas ao usuário.",
+"O adware captura as teclas digitadas pelo usuário para obter senhas bancárias."
+],
+"c": 1,
+"com": "B correta: o trojan parece útil e faz algo escondido; não se autorreplica. A) descreve o worm, não o vírus. C) descreve o vírus, não o worm. D) rootkit esconde a presença do invasor; propaganda é adware. E) quem captura teclas é o keylogger."
+},
+{
+"m": "fim",
+"a": "segurança da informação",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um sistema exige do militar, para acessar a área restrita, a senha pessoal e um código de seis dígitos gerado por aplicativo no seu celular. Esse procedimento",
+"alt": [
+"configura autenticação em dois fatores, combinando algo que o usuário sabe com algo que ele possui.",
+"usa dois fatores da categoria \"algo que você sabe\", o que não configura autenticação multifator.",
+"é exemplo de autorização, e não de autenticação, porque define o que o usuário pode fazer.",
+"configura autenticação biométrica, pois o celular pertence ao usuário.",
+"é desnecessário quando a senha é longa e complexa, pois a senha forte já garante proteção total."
+],
+"c": 0,
+"com": "Senha (sei) + código do celular (tenho) = 2FA. B) o código do celular é fator de posse. C) provar identidade é autenticação; autorização vem depois. D) biometria seria \"algo que você é\" (digital, face). E) nada garante proteção total; a 2FA é recomendada justamente porque senhas vazam."
+},
+{
+"m": "fim",
+"a": "segurança da informação",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre criptografia simétrica e assimétrica, assinale a alternativa correta.",
+"alt": [
+"Na criptografia simétrica, cada usuário possui um par de chaves, uma pública e outra privada.",
+"O RSA é um exemplo clássico de algoritmo de criptografia simétrica.",
+"A criptografia assimétrica é mais rápida que a simétrica, por isso é preferida para grandes volumes de dados.",
+"O AES é um algoritmo simétrico, que usa a mesma chave para cifrar e decifrar.",
+"Uma função de hash é reversível desde que se conheça a chave privada utilizada."
+],
+"c": 3,
+"com": "AES é simétrico (chave única). A) par de chaves é assimétrica. B) RSA é assimétrico. C) a simétrica é a mais rápida. E) hash é unidirecional e não usa chave para ser revertido."
+},
+{
+"m": "fim",
+"a": "segurança da informação",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre certificados digitais, assinale a alternativa correta.",
+"alt": [
+"O certificado do tipo A1 é armazenado em token ou cartão inteligente, e o A3 em arquivo no computador.",
+"A chave privada do titular é publicada dentro do certificado para que terceiros possam verificar suas assinaturas.",
+"A Autoridade de Registro é quem assina digitalmente os certificados emitidos no âmbito da ICP-Brasil.",
+"O cadeado exibido pelo navegador em sites HTTPS assegura que o conteúdo do site é verdadeiro e confiável.",
+"O certificado digital vincula uma chave pública à identidade do seu titular e é assinado por uma Autoridade Certificadora."
+],
+"c": 4,
+"com": "E correta. A) está invertido: A1 = arquivo; A3 = token/cartão. C) quem assina é a AC; a AR identifica o titular. D) o cadeado indica conexão criptografada, não honestidade do conteúdo. B) o certificado contém a chave pública; a privada nunca é divulgada."
+},
+{
+"m": "fim",
+"a": "segurança da informação",
+"t": "as",
+"origem": "Instituto AOCP – UFFS - 2019 (ECPDF0640C3E9; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "médio",
+"enun": "Uma assinatura digital permite comprovar a autenticidade e a integridade de uma informação, ou seja, que ela foi realmente gerada por quem diz ter feito isso e que ela não foi alterada. Sobre Assinaturas digitais, assinale a alternativa correta.",
+"alt": [
+"A verificação da assinatura é feita com o uso da chave privada. É a chave privada, então, que deve ser compartilhada com o destinatário.",
+"A assinatura digital baseia-se no fato de que apenas o dono conhece a chave pública utilizada.",
+"Se o texto foi codificado com a chave privada, somente a própria chave privada pode decodificálo.",
+"O dono da mensagem conhece a chave privada. Se essa chave foi usada para codificar uma informação, então apenas o dono da mensagem poderia ter feito isso.",
+"Um hash (que possui tamanho fixo e reduzido) pode ser utilizado pra obter a informação original novamente."
+],
+"c": 3,
+"com": "A chave privada só o dono conhece; se ela cifrou o resumo, só o dono pode ter assinado: isso dá autenticidade e não repúdio. A) a verificação usa a chave pública, e a privada nunca é compartilhada. B) a pública é conhecida por todos. C) o que a privada cifra, a pública decifra. E) hash é unidirecional: não recupera o original."
+},
+{
+"m": "fim",
+"a": "segurança da informação",
+"t": "as",
+"origem": "Instituto AOCP – IF-MS - 2025 (ECPDFE63D2775; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "médio",
+"enun": "A segurança na internet é essencial para proteger dispositivos e informações contra ameaças digitais. Em relação aos diferentes tipos de malware, informe se é verdadeiro (V) ou falso (F) o que se afirma a seguir e assinale a alternativa com a sequência correta. ( ) Phishing é um tipo de malware que se instala em um dispositivo sem o consentimento do usuário, com o objetivo principal de exibir publicidade invasiva. ( ) Vírus são programas maliciosos projetados para interferir no funcionamento normal de um dispositivo, frequentemente se espalhando para outros dispositivos ao infectar arquivos. ( ) Ransomware é um tipo de malware que criptografa os dados da vítima, exigindo um pagamento (resgate) para restaurar o acesso a esses dados.",
+"alt": [
+"F – V – V.",
+"V – V – V.",
+"V – F – V.",
+"V – F – F.",
+"F – F – V."
+],
+"c": 0,
+"com": "1ª falsa: phishing é golpe por mensagem falsa; quem exibe propaganda é o adware. 2ª verdadeira: vírus infecta arquivos e se espalha. 3ª verdadeira: ransomware cifra e cobra resgate. Sequência F-V-V. As demais erram ao chamar phishing de malware de publicidade ou ao negar a definição de vírus/ransomware."
+},
+{
+"m": "fim",
+"a": "segurança da informação",
+"t": "as",
+"origem": "Instituto AOCP – BANESE - 2022 (ECPDFF0CE4382; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "médio",
+"enun": "A rede corporativa começou a apresentar lentidão. Os analistas da rede constataram que um tipo bem específico de software malicioso atingiu o ambiente através da rede corporativa, explorando vulnerabilidades encontradas em sistemas operacionais das estações de trabalho e consumindo recursos da rede. Além do que foi relatado, nenhum outro problema foi causado. Pela descrição desse software malicioso, a classificação mais adequada para ele seria",
+"alt": [
+"vírus.",
+"cavalo de Troia.",
+"worm.",
+"spyware.",
+"ransomware."
+],
+"c": 2,
+"com": "Chegou pela rede explorando falhas do sistema e consumiu recursos (lentidão), sem outro dano: perfil do worm. A) vírus precisa de arquivo hospedeiro executado. B) trojan depende de o usuário instalá-lo. D) spyware espiona. E) ransomware sequestraria os dados."
+},
+{
+"m": "fim",
+"a": "segurança da informação",
+"t": "as",
+"origem": "Instituto AOCP – PC-PA - 2021 (ECPDFA3292680; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "médio",
+"enun": "Qual é o aplicativo de segurança que é utilizado, de forma específica e dedicada, para barrar e remover de forma automática softwares mal-intencionados que visam à espionagem e à coleta de dados pessoais e confidenciais dentro de um computador?",
+"alt": [
+"Anti-keyloggers.",
+"Anti-botnets.",
+"Anti-rootkits.",
+"Anti-Trojan.",
+"Anti-Spyware."
+],
+"c": 4,
+"com": "O antispyware é a ferramenta dedicada contra programas espiões. A) anti-keylogger é mais restrito (só teclas). B), C) e D) miram outras pragas (botnets, rootkits, trojans), não a espionagem em geral."
+},
+{
+"m": "fim",
+"a": "segurança da informação",
+"t": "as",
+"origem": "Instituto AOCP – ADAF - AM - 2018 (ECPDFE829E1F0; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "médio",
+"enun": "Assinale a alternativa que apresenta o termo utilizado por Antivírus para denominar o local onde ficam arquivos suspeitos, porém que não foram removidos.",
+"alt": [
+"Lista Negra.",
+"Lixeira.",
+"Quarentena.",
+"Backlog.",
+"Backup."
+],
+"c": 2,
+"com": "Quarentena é a área isolada para arquivos suspeitos ainda não removidos. A) lista negra é lista de bloqueio. B) lixeira guarda arquivos excluídos pelo usuário. D) backlog é lista de pendências. E) backup é cópia de segurança."
+},
+{
+"m": "fim",
+"a": "segurança da informação",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Um usuário digitou corretamente na barra de endereços o endereço do seu banco e, mesmo assim, foi direcionado a uma página falsa, visualmente idêntica à verdadeira, que capturou seus dados. Esse ataque, que envolve a alteração do serviço de resolução de nomes, é o",
+"alt": [
+"pharming.",
+"spear phishing.",
+"spoofing de e-mail.",
+"keylogging.",
+"ataque de força bruta."
+],
+"c": 0,
+"com": "Pharming envenena o DNS: o endereço digitado está certo, mas o nome é traduzido para o IP do servidor falso. B) spear phishing é phishing direcionado por mensagem. C) spoofing de e-mail falsifica o remetente. D) keylogger registra teclas, não redireciona. E) força bruta testa senhas por tentativa e erro."
+},
+{
+"m": "fim",
+"a": "segurança da informação",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Analise as assertivas sobre os pilares da segurança da informação.<br>I. Um ataque DDoS que deixa fora do ar o sistema de despacho de viaturas compromete a disponibilidade.<br>II. A alteração não autorizada da escala de serviço publicada compromete a integridade.<br>III. A leitura, por pessoa não autorizada, de um relatório reservado compromete a confidencialidade.<br>IV. O não repúdio garante que a informação esteja acessível sempre que o usuário autorizado precisar. Estão corretas",
+"alt": [
+"I e IV, apenas.",
+"II e III, apenas.",
+"I, II e III, apenas.",
+"I, III e IV, apenas.",
+"I, II, III e IV."
+],
+"c": 2,
+"com": "I, II e III estão corretas (DDoS → disponibilidade; alteração → integridade; leitura indevida → confidencialidade). IV está errada: estar acessível é disponibilidade; não repúdio impede o autor de negar a autoria. Por isso A, D e E (que incluem IV) e B (que exclui I) estão erradas."
+},
+{
+"m": "fim",
+"a": "segurança da informação",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Um oficial quer enviar a outro um arquivo de forma que somente o destinatário consiga lê-lo, usando criptografia assimétrica. Para isso, o arquivo deve ser cifrado com a",
+"alt": [
+"chave privada do remetente.",
+"chave pública do remetente.",
+"chave privada do destinatário.",
+"chave pública do destinatário.",
+"mesma chave secreta, compartilhada por ambos, pois a criptografia assimétrica usa chave única."
+],
+"c": 3,
+"com": "Para sigilo, cifra-se com a pública do destinatário; só a privada dele decifra. A) cifrar com a privada do remetente gera assinatura: qualquer um com a pública dele leria. B) a pública do remetente não serve para ele enviar sigilo. C) ninguém além do destinatário tem a privada dele. E) chave única é criptografia simétrica."
+},
+{
+"m": "fim",
+"a": "segurança da informação",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Correlacione cada código malicioso à sua característica. 1. Bot 2. Backdoor 3. Rootkit 4. Screenlogger ( ) Conjunto de programas e técnicas que permite esconder e assegurar a presença de um invasor. ( ) Armazena a posição do cursor e a tela apresentada no momento do clique. ( ) Permite que o atacante controle remotamente o equipamento, que pode integrar uma rede de zumbis. ( ) Permite o retorno do invasor a um computador comprometido. A sequência correta, de cima para baixo, é",
+"alt": [
+"3 – 4 – 1 – 2.",
+"2 – 4 – 1 – 3.",
+"3 – 1 – 4 – 2.",
+"1 – 4 – 3 – 2.",
+"3 – 4 – 2 – 1."
+],
+"c": 0,
+"com": "Esconder = rootkit (3); tela/clique = screenlogger (4); controle remoto e zumbi = bot (1); retorno do invasor = backdoor (2): 3-4-1-2. As outras sequências trocam bot/backdoor/rootkit."
+},
+{
+"m": "fim",
+"a": "segurança da informação",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Um setor da corporação teve todos os seus arquivos criptografados por um código malicioso que, além disso, espalhou-se sozinho para outras máquinas da rede explorando uma falha já corrigida pelo fabricante. Considerando as boas práticas, assinale a medida que mais diretamente teria evitado a propagação descrita e a que melhor permite recuperar os arquivos, respectivamente.",
+"alt": [
+"Usar navegação anônima; pagar o resgate exigido.",
+"Manter o sistema operacional atualizado; restaurar a partir de backup mantido desconectado.",
+"Desativar o firewall; formatar o disco e reinstalar os programas.",
+"Trocar as senhas por outras mais longas; desfragmentar o disco.",
+"Instalar um adware; reiniciar o computador em modo de segurança."
+],
+"c": 1,
+"com": "A falha já corrigida (patch) indica que atualizar o sistema evitaria a propagação (comportamento de worm, como no WannaCry); a recuperação vem do backup fora do alcance do malware. A) anonimato não corrige falha e pagar não é recomendado nem garante a devolução. C) desativar o firewall piora; formatar não recupera os dados. D) senha não corrige a falha explorada; desfragmentar não decifra. E) adware é malware; reiniciar não recupera arquivos cifrados."
+},
+{
+"m": "fim",
+"a": "segurança da informação",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Assinale a alternativa INCORRETA quanto às boas práticas de segurança recomendadas pela Cartilha de Segurança para Internet do CERT.br.",
+"alt": [
+"Evitar usar a mesma senha para serviços diferentes e preferir senhas longas.",
+"Ativar a verificação em duas etapas nos serviços que a oferecem.",
+"Ao usar computador de terceiros, utilizar a navegação privativa e encerrar a sessão das contas ao final.",
+"Usar a navegação anônima ao acessar o banco em Wi-Fi público, pois esse modo criptografa a comunicação e impede a interceptação dos dados.",
+"Manter os programas instalados com as versões mais recentes e as atualizações aplicadas."
+],
+"c": 3,
+"com": "D é a incorreta: a navegação anônima só deixa de gravar histórico e cookies no dispositivo; não criptografa nada nem impede a interceptação. Em Wi-Fi público, o recomendado é evitar operações sensíveis ou usar VPN. A, B, C e E são recomendações da Cartilha."
+},
+{
+"m": "fim",
+"a": "segurança da informação",
+"t": "as",
+"origem": "Instituto AOCP – Câmara de Rio Branco - AC - 2016 (ECPDF33E0DD0A; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "difícil",
+"enun": "Os atributos da segurança da informação, segundo os padrões internacionais (ISO/ IEC 17799:2005), norteiam práticas de segurança. Nesse contexto, são atributos da segurança da informação, EXCETO",
+"alt": [
+"irretratabilidade ou não repúdio.",
+"autenticidade.",
+"legitimidade.",
+"integridade.",
+"disponibilidade."
+],
+"c": 2,
+"com": "Legitimidade não está entre os atributos (C-I-D + autenticidade + irretratabilidade/não repúdio). A, B, D e E são atributos clássicos."
+},
+{
+"m": "fim",
+"a": "segurança da informação",
+"t": "as",
+"origem": "Instituto AOCP – IF-MA - 2023 (ECPDFA58177BF; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "difícil",
+"enun": "Utilizando-se dos conceitos de malwares, qual é o nome do programa malicioso capaz de se propagar automaticamente e explorar vulnerabilidades existentes ou falhas em softwares, dispondo de um mecanismo de comunicação com o invasor, permitindo que seu controle seja realizado remotamente?",
+"alt": [
+"Worm",
+"Storm",
+"Firewall",
+"Proxy",
+"Bot"
+],
+"c": 4,
+"com": "Propagação automática + exploração de vulnerabilidades + comunicação com o invasor para controle remoto = bot. A) o worm se propaga sozinho, mas não tem o canal de controle remoto. B) \"Storm\" não é categoria de malware. C) firewall é defesa. D) proxy é intermediário de acesso à web."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

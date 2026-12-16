@@ -1,0 +1,529 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Penal Militar 1</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Penal Militar 1: Aplicação da lei penal militar</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">20 questões da apostila Penal Militar 1. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Direito Penal Militar";
+const AS = "Aplicação da lei penal militar";
+const CONFIG = {"chave": "quiz_penal_militar_01_aplicacao_da_lei_v1", "nome": "Caderno – Penal Militar 1 (quiz da apostila)", "assuntos": ["Aplicação da lei penal militar"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Aplicação da lei penal militar", "subFinal": "20 questões da apostila (5 de provas reais e 15 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Aplicação da lei penal militar",
+"t": "as",
+"origem": "Instituto AOCP – 2025 – PM-PR – Cadete",
+"nivel": "médio",
+"enun": "Sobre a aplicação da lei penal militar, assinale a alternativa correta de acordo com o Código Penal Militar.",
+"alt": [
+"Um militar condenado pode ser favorecido por lei penal posterior que diminuir a pena aplicável ao crime cometido, desde que a sentença condenatória não tenha transitado em julgado.",
+"Ao crime praticado por militar brasileiro a bordo de aeronave brasileira deve ser aplicada a lei penal militar do Brasil.",
+"A lei temporária deve ser aplicada à ação ou omissão praticada durante a sua vigência, independentemente de decorrido o período de sua duração, quando a apuração do fato criminoso tiver iniciado no período de sua vigência.",
+"O militar da reserva ou reformado, quando empregado na administração militar, equipara-se ao militar da ativa, para o efeito da aplicação da lei penal militar.",
+"No caso de crime material, considera-se praticado o crime no momento do resultado, independentemente do tempo da ação ou omissão."
+],
+"c": 3,
+"com": "Letra do art. 12. A) a lei mais benéfica retroage ainda quando já houver sentença irrecorrível (art. 2º, § 1º). B) a aeronave só é extensão do território se estiver sob comando militar ou militarmente utilizada ou ocupada (art. 7º, § 1º); a alternativa generaliza. C) a lei temporária vale para o fato praticado na sua vigência, sem a condição de a apuração ter começado nela (art. 4º). E) o CPM adota a atividade para todos os crimes (art. 5º)."
+},
+{
+"m": "fim",
+"a": "Aplicação da lei penal militar",
+"t": "as",
+"origem": "IDECAN – 2026 – CBM-SC – Aluno-Soldado",
+"nivel": "difícil",
+"enun": "Com base no que regula e prevê o Código Penal Militar (Decreto-Lei Federal nº 1001/69), especificamente dos conceitos relativos à Aplicação da Lei Penal Militar, podemos assinalar como correto e exclusivo dos crimes militares apenas o que se afirma em:",
+"alt": [
+"Considera-se praticado o crime no momento do resultado, ainda que outro seja o da ação ou omissão.",
+"Ficam sujeitos à lei penal militar brasileira, embora cometidos no estrangeiro, os crimes contra a vida ou a liberdade do Presidente da República.",
+"A pena cumprida no estrangeiro atenua a pena imposta no Brasil pelo mesmo crime, quando diversas, ou nela é computada, quando idênticas.",
+"A lei excepcional ou temporária, embora decorrido o período de sua duração ou cessadas as circunstâncias que a determinaram, aplica-se ao fato praticado durante sua vigência.",
+"Nos crimes omissivos, o fato considera-se praticado no lugar em que deveria realizar-se a ação omitida."
+],
+"c": 4,
+"com": "O enunciado pede o que é correto e exclusivo do CPM. Só a regra do lugar do crime omissivo (art. 6º, parte final) não tem equivalente no CP. A) está errada (teoria da atividade). B) é regra do CP (art. 7º, I, a), não do CPM. C) e D) estão corretas, mas existem igualmente no CP (arts. 8º e 3º do CP), logo não são exclusivas."
+},
+{
+"m": "fim",
+"a": "Aplicação da lei penal militar",
+"t": "as",
+"origem": "FCC – 2025 – PM-AP – Oficial Combatente",
+"nivel": "médio",
+"enun": "Em relação ao lugar do crime, o Código Penal Militar aplica de forma expressa a teoria",
+"alt": [
+"do resultado para os crimes comissivos e omissivos.",
+"da ubiquidade para os crimes comissivos e a teoria da atividade para os crimes omissivos.",
+"da ubiquidade para os crimes omissivos e a teoria da atividade para os crimes comissivos.",
+"da ubiquidade para os crimes comissivos e omissivos.",
+"da atividade para os crimes comissivos e omissivos."
+],
+"c": 1,
+"com": "Art. 6º: nos comissivos, lugar da atividade ou do resultado (ubiquidade); nos omissivos, lugar em que deveria realizar-se a ação omitida (atividade). D) é a regra do CP, não do CPM. C) inverte as teorias."
+},
+{
+"m": "fim",
+"a": "Aplicação da lei penal militar",
+"t": "as",
+"origem": "FGV – 2025 – PM-TO – Aluno Praça",
+"nivel": "fácil",
+"enun": "No dia 01/01/2025, Demerval, Cabo da Polícia Militar do Estado Alfa, foi condenado pela prática de determinado crime militar, ocorrido em 01/01/2024. A pena imposta foi de 6 meses de detenção, iniciada a execução no dia 01/04/2025, após o trânsito em julgado da sentença condenatória. Ocorre que, no dia 01/05/2025, o Poder Legislativo Federal editou uma norma que deixou de considerar o fato como crime. Considerando os princípios que norteiam a legislação penal militar, é correto afirmar que",
+"alt": [
+"a nova lei não surte efeitos no caso, pois o militar foi devidamente processado e julgado conforme a lei penal vigente ao tempo em que os fatos ocorreram.",
+"a lei posterior deverá ser imediatamente aplicada, cessando em virtude dela a execução e os efeitos da sentença condenatória.",
+"a nova lei só poderia ser aplicada ao caso antes de iniciada a execução da pena imposta.",
+"a lei nova deverá ser imediatamente aplicada, cessando em virtude dela a execução, permanecendo, todavia, os efeitos da sentença condenatória.",
+"a lei posterior só será aplicada ao caso se o réu peticionar ao Juízo da Execução requerendo a cessação do cumprimento da pena e a consequente extinção da punibilidade."
+],
+"c": 1,
+"com": "Abolitio criminis (art. 2º): alcança o fato mesmo durante a execução, cessando a execução e os efeitos penais. A FGV escreveu \"efeitos da sentença\" de forma genérica; a melhor alternativa é a B. D) erra ao manter os efeitos (os penais desaparecem). A), C) e E) criam limites que a lei não prevê."
+},
+{
+"m": "fim",
+"a": "Aplicação da lei penal militar",
+"t": "as",
+"origem": "IDECAN – 2025 – CBM-DF – Aspirante (Direito)",
+"nivel": "fácil",
+"enun": "A Aplicação da Lei Penal Militar nos é apresentada nos 28 artigos iniciais do Decreto-Lei Federal nº 1001/69 – Código Penal Militar, de modo que está correto apenas o que se afirma em:",
+"alt": [
+"Diz-se crime praticado em presença do inimigo, quando o fato ocorre em zona de efetivas operações militares, na iminência ou em situação de hostilidade ou diante de público civil que se manifeste hostil à atuação militar.",
+"O Código Penal Militar compreende as infrações dos regulamentos disciplinares.",
+"Considera-se superior para fins de aplicação da lei penal militar o militar que, em virtude da função, exerce autoridade sobre outro de igual posto ou graduação.",
+"Os crimes militares em tempo de paz, assim definidos no Código Penal Militar, excluem os da mesma natureza definidos em outras leis, em qualquer circunstância."
+],
+"c": 2,
+"com": "Art. 24, II. A) o art. 25 não fala em \"público civil hostil\" (acréscimo inventado). B) o art. 19 diz o contrário: o CPM não compreende as infrações disciplinares. D) o art. 28 só se refere aos crimes contra a segurança externa e contra as instituições militares, não a todos os crimes militares \"em qualquer circunstância\"."
+},
+{
+"m": "fim",
+"a": "Aplicação da lei penal militar",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "O Sargento Ítalo foi condenado, por sentença transitada em julgado, por crime militar, e cumpria a pena quando entrou em vigor lei que deixou de considerar o fato crime. Na mesma sentença, ele havia sido condenado a reparar o dano causado à Fazenda Pública. Segundo o Código Penal Militar, com a redação da Lei nº 14.688/2023,",
+"alt": [
+"a lei nova não o alcança, pois já havia sentença condenatória irrecorrível.",
+"cessam a execução e os efeitos penais da condenação, mas a obrigação civil de reparar o dano não é afetada pela abolitio criminis.",
+"cessam a execução e todos os efeitos da condenação, inclusive a obrigação de reparar o dano.",
+"a execução prossegue até o fim, mas a condenação deixa de gerar reincidência.",
+"a lei nova só o alcança se ele ainda não tiver iniciado o cumprimento da pena."
+],
+"c": 1,
+"com": "Art. 2º, caput: cessam a execução e os efeitos penais. A reparação do dano é efeito civil e permanece. A) e E) criam limites que a lei não prevê. C) apaga também o efeito civil. D) a execução cessa."
+},
+{
+"m": "fim",
+"a": "Aplicação da lei penal militar",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Um crime militar foi praticado na vigência da lei X. Depois, entrou em vigor a lei Y, que aumentou a pena mínima, mas reduziu a fração de aumento de uma majorante presente no caso. A defesa pediu que o juiz aplicasse a pena mínima da lei X com a fração de aumento da lei Y. Segundo o Código Penal Militar, o juiz deve",
+"alt": [
+"deferir o pedido, pois a lei posterior que de qualquer modo favorece o agente retroage em todas as suas partes favoráveis.",
+"aplicar sempre a lei X, por ser a lei vigente ao tempo do fato.",
+"aplicar sempre a lei Y, por ser a lei vigente ao tempo da sentença.",
+"considerar separadamente cada lei, no conjunto de suas normas aplicáveis ao fato, e aplicar a que, como um todo, for mais favorável.",
+"deferir o pedido somente se o réu for primário e de bons antecedentes."
+],
+"c": 3,
+"com": "Art. 2º, § 2º: as leis são consideradas separadamente, cada qual no conjunto de suas normas. É a proibição expressa da combinação de leis (lex tertia). B) e C) ignoram a comparação: a escolha depende de qual lei, no todo, é melhor. E) inventa condição."
+},
+{
+"m": "fim",
+"a": "Aplicação da lei penal militar",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Quanto à lei aplicável às medidas de segurança, o Código Penal Militar estabelece que elas se regem pela lei vigente ao tempo",
+"alt": [
+"do fato, vedada a aplicação de lei posterior.",
+"da sentença, prevalecendo, entretanto, se diversa, a lei vigente ao tempo da execução.",
+"da execução, prevalecendo, entretanto, se mais benéfica, a lei vigente ao tempo do fato.",
+"da denúncia, prevalecendo a do tempo da sentença se mais benéfica.",
+"do fato ou da sentença, conforme for mais favorável ao agente."
+],
+"c": 1,
+"com": "Letra do art. 3º. É regra própria do CPM, sem equivalente no CP. Mnemônico: \"M-S-E\" (Medida, Sentença, Execução)."
+},
+{
+"m": "fim",
+"a": "Aplicação da lei penal militar",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Durante uma calamidade pública, entrou em vigor lei excepcional que agravou a pena de determinado crime militar \"enquanto durar o estado de calamidade\". O Soldado Rui praticou o crime nesse período. Encerrada a calamidade, a lei perdeu a vigência antes de ele ser julgado. Assinale a alternativa correta.",
+"alt": [
+"Aplica-se a lei excepcional, pois ela continua a reger os fatos praticados durante sua vigência.",
+"Aplica-se obrigatoriamente a lei anterior, por ser mais benéfica e pela retroatividade da lei mais favorável.",
+"O fato torna-se atípico, pois a lei que o agravava deixou de existir.",
+"Aplica-se a lei excepcional somente se o processo tiver sido instaurado durante a calamidade.",
+"O juiz deve combinar a pena da lei anterior com as causas de aumento da lei excepcional."
+],
+"c": 0,
+"com": "Art. 4º: a lei excepcional ou temporária é ultra-ativa, aplicando-se ao fato praticado durante sua vigência, ainda que cessadas as circunstâncias que a determinaram. B) e C) ignoram a ultra-atividade. D) inventa condição. E) a combinação de leis é proibida (art. 2º, § 2º)."
+},
+{
+"m": "fim",
+"a": "Aplicação da lei penal militar",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Em 20/10, o Cabo Leo, de serviço em Petrolina, deixou dolosamente de remeter ao quartel do Recife documento que tinha o dever legal de entregar ali naquela data. Já o Soldado Davi, em Caruaru, enviou por aplicativo, em 25/10, mensagem ofensiva a um superior que estava em Garanhuns e só a leu em 02/11. Segundo o CPM, consideram-se lugar e tempo dos fatos, respectivamente,",
+"alt": [
+"Petrolina para o Cabo Leo; e, para o Soldado Davi, apenas Garanhuns, em 02/11.",
+"Recife para o Cabo Leo; e, para o Soldado Davi, Caruaru ou Garanhuns, em 02/11.",
+"Recife para o Cabo Leo; e, para o Soldado Davi, Caruaru ou Garanhuns, em 25/10.",
+"Petrolina ou Recife para o Cabo Leo; e, para o Soldado Davi, apenas Caruaru, em 25/10.",
+"Petrolina para o Cabo Leo; e, para o Soldado Davi, Caruaru ou Garanhuns, em 25/10."
+],
+"c": 2,
+"com": "Crime omissivo: lugar = onde deveria realizar-se a ação omitida (Recife). Crime comissivo: ubiquidade (Caruaru, onde agiu, ou Garanhuns, onde se produziu o resultado). Tempo: atividade, momento da ação (25/10), ainda que o resultado seja depois (art. 5º)."
+},
+{
+"m": "fim",
+"a": "Aplicação da lei penal militar",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um militar brasileiro cometeu crime militar em território estrangeiro e foi processado e condenado pela justiça daquele país, onde cumpriu um ano de pena privativa de liberdade. De volta ao Brasil, foi condenado pelo mesmo fato a três anos de reclusão. Pelo Código Penal Militar,",
+"alt": [
+"não poderia ser processado no Brasil, pois já havia sido julgado no estrangeiro.",
+"só poderia ser processado no Brasil se houvesse requisição do Ministro da Defesa.",
+"a lei penal militar brasileira se aplica, e o ano cumprido no estrangeiro é computado na pena imposta no Brasil, por serem penas idênticas.",
+"a lei penal militar brasileira se aplica, e a pena cumprida no estrangeiro apenas atenua a pena imposta no Brasil, ainda que idênticas.",
+"a lei penal militar brasileira se aplica, mas a pena cumprida no estrangeiro não tem nenhum reflexo no Brasil."
+],
+"c": 2,
+"com": "Art. 7º: aplica-se a lei penal militar ao crime cometido fora do território, ainda que o agente tenha sido processado ou julgado no estrangeiro (extraterritorialidade incondicionada). Art. 8º: penas idênticas → computa; diversas → atenua. Restam 2 anos."
+},
+{
+"m": "fim",
+"a": "Aplicação da lei penal militar",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Sobre o território nacional por extensão e a aplicação da lei penal militar a bordo de navios e aeronaves, analise as assertivas.<br>I. Navio brasileiro de propriedade privada, militarmente ocupado por ordem legal de autoridade competente, considera-se extensão do território nacional, onde quer que se encontre.<br>II. Aplica-se a lei penal militar ao crime praticado a bordo de navio estrangeiro, bastando que ele esteja em lugar sujeito à administração militar.<br>III. Para a aplicação do CPM, considera-se navio toda embarcação sob comando militar.<br>IV. Aeronave brasileira sob comando militar só é extensão do território nacional se estiver no espaço aéreo brasileiro. Estão corretas apenas",
+"alt": [
+"I e II.",
+"II e IV.",
+"III e IV.",
+"I e III.",
+"I, II e III."
+],
+"c": 3,
+"com": "I – correta (art. 7º, § 1º: \"ainda que de propriedade privada\"). II – errada: além do lugar sujeito à administração militar, o crime precisa atentar contra as instituições militares (§ 2º; condições cumulativas). III – correta (§ 3º). IV – errada: \"onde quer que se encontrem\" (§ 1º)."
+},
+{
+"m": "fim",
+"a": "Aplicação da lei penal militar",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Considerando o art. 10 do Código Penal Militar, que define os crimes militares em tempo de guerra, assinale a alternativa INCORRETA.",
+"alt": [
+"São crimes militares em tempo de guerra os especialmente previstos no CPM para o tempo de guerra.",
+"Os crimes militares previstos para o tempo de paz também são crimes militares em tempo de guerra.",
+"Os crimes definidos na lei penal comum, embora não previstos no CPM, são crimes militares quando praticados em zona de efetivas operações militares.",
+"Os crimes definidos na lei penal comum, embora não previstos no CPM, são crimes militares quando praticados em território estrangeiro militarmente ocupado.",
+"Os crimes previstos para o tempo de paz deixam de ser crimes militares durante a guerra, pois passam a ser regidos exclusivamente pelos tipos do tempo de guerra."
+],
+"c": 4,
+"com": "O art. 10, II, inclui os crimes militares previstos para o tempo de paz. As demais reproduzem os incisos I e IV do art. 10."
+},
+{
+"m": "fim",
+"a": "Aplicação da lei penal militar",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Lucas foi aprovado no concurso e matriculado no Curso de Formação de Oficiais de um Corpo de Bombeiros Militar. Meses depois, durante exercício de campo, praticou crime contra colega de turma. Só após o fato descobriu-se um vício no ato de matrícula, que ninguém conhecia nem havia alegado. Pelo CPM, com a redação da Lei nº 14.688/2023,",
+"alt": [
+"Lucas não é considerado militar, pois a lei só considera militar a pessoa incorporada às Forças Armadas.",
+"Lucas é considerado militar, e o vício da matrícula afasta a aplicação da lei penal militar, por ter sido descoberto antes do julgamento.",
+"Lucas não é considerado militar, pois aluno de curso de formação é equiparado a civil até a conclusão do curso.",
+"Lucas é considerado militar, por estar matriculado em instituição militar, e o defeito do ato de matrícula não exclui a aplicação da lei penal militar, porque não foi alegado nem conhecido antes do crime.",
+"Lucas só será considerado militar se houver prestado compromisso na data da matrícula."
+],
+"c": 3,
+"com": "Art. 22 (redação da Lei 14.688/2023): é militar quem é incorporado a instituições militares ou nelas matriculado. Art. 14: o defeito do ato de incorporação ou de matrícula não exclui o CPM, salvo se alegado ou conhecido antes da prática do crime. B) inverte o marco temporal (antes do crime, não do julgamento). A) usa o texto antigo (\"forças armadas\")."
+},
+{
+"m": "fim",
+"a": "Aplicação da lei penal militar",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Dois capitães do mesmo Corpo de Bombeiros, com a mesma antiguidade de posto, servem na mesma companhia; um deles é o comandante da companhia. Um terceiro militar, primeiro-tenente, também serve ali. Para a aplicação da lei penal militar, é correto afirmar que",
+"alt": [
+"não há superior entre os dois capitães, pois têm o mesmo posto.",
+"o capitão comandante é superior do outro capitão, por exercer autoridade em virtude da função, e ambos os capitães são superiores do primeiro-tenente.",
+"o capitão comandante equipara-se a comandante apenas se a companhia for unidade autônoma.",
+"o primeiro-tenente só será inferior do capitão que comanda a companhia.",
+"a lei penal militar só reconhece como superior quem exerce autoridade em virtude da função, não bastando o posto mais elevado."
+],
+"c": 1,
+"com": "Art. 24: superior é (I) quem tem posto ou graduação superior e (II) quem, em virtude da função, exerce autoridade sobre outro de igual posto. O par. único define o inferior. E) reproduz o texto anterior à Lei 14.688/2023, que só trazia o critério da função. C) inventa condição (art. 23: toda autoridade com função de direção equipara-se a comandante)."
+},
+{
+"m": "fim",
+"a": "Aplicação da lei penal militar",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Considerando o texto do Código Penal Militar após a Lei nº 14.688/2023, analise as assertivas.<br>I. Para efeito da aplicação do Código, consideram-se servidores da Justiça Militar os juízes, os representantes do Ministério Público, os servidores públicos e os auxiliares da Justiça Militar.<br>II. O conceito de assemelhado foi revogado.<br>III. Para os efeitos da lei penal militar, são considerados estrangeiros os apátridas e os brasileiros que perderam a nacionalidade.<br>IV. O militar da reserva ou reformado conserva as responsabilidades e prerrogativas do posto ou graduação, para o efeito da aplicação da lei penal militar, quando pratica ou contra ele é praticado crime militar. Estão corretas",
+"alt": [
+"apenas I e II.",
+"apenas II, III e IV.",
+"apenas I, III e IV.",
+"apenas III e IV.",
+"I, II, III e IV."
+],
+"c": 1,
+"com": "I – errada: o art. 27 atual menciona juízes, servidores públicos e auxiliares; os representantes do MP constavam só da redação antiga. II – correta (art. 21 revogado). III – correta (art. 26, par. único). IV – correta (art. 13)."
+},
+{
+"m": "fim",
+"a": "Aplicação da lei penal militar",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre as regras gerais do Título I do Código Penal Militar, assinale a alternativa correta.",
+"alt": [
+"No cômputo dos prazos penais, exclui-se o dia do começo e inclui-se o do vencimento.",
+"Para os efeitos penais, salário mínimo é o vigente no local do fato, ao tempo do crime.",
+"Aos crimes praticados em tempo de guerra, salvo disposição especial, aplicam-se as penas cominadas para o tempo de paz, com o aumento de um terço.",
+"O tempo de guerra termina com a assinatura do tratado de paz, ainda que as hostilidades tenham cessado antes.",
+"As regras gerais do CPM não se aplicam aos fatos incriminados por lei penal militar especial."
+],
+"c": 2,
+"com": "Art. 20. A) art. 16: inclui-se o dia do começo. B) art. 17: o maior mensal vigente no país, ao tempo da sentença. D) art. 15: termina quando ordenada a cessação das hostilidades. E) art. 17: aplicam-se, se a lei especial não dispuser de modo diverso."
+},
+{
+"m": "fim",
+"a": "Aplicação da lei penal militar",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Analise as assertivas sobre o Código Penal Militar.<br>I. Os crimes contra a segurança externa do país ou contra as instituições militares, definidos no CPM, excluem os da mesma natureza definidos em outras leis.<br>II. O CPM não compreende as infrações dos regulamentos disciplinares.<br>III. Portaria do Comandante-Geral pode tipificar como crime militar conduta não prevista em lei, por força do poder hierárquico.<br>IV. A prevalência do CPM estende-se a todos os crimes militares, de qualquer natureza, em relação a qualquer outra lei. Estão corretas apenas",
+"alt": [
+"I e II.",
+"I e IV.",
+"II e III.",
+"III e IV.",
+"I, II e IV."
+],
+"c": 0,
+"com": "I – correta (art. 28). II – correta (art. 19). III – errada: só a lei define crime (art. 1º, reserva legal).<br>IV – errada: o art. 28 restringe a prevalência aos crimes contra a segurança externa e contra as instituições militares."
+},
+{
+"m": "fim",
+"a": "Aplicação da lei penal militar",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre a aplicação da lei penal militar, assinale a alternativa INCORRETA.",
+"alt": [
+"Os militares estrangeiros, quando em comissão ou em estágio em instituições militares, ficam sujeitos à lei penal militar brasileira, ressalvado o disposto em tratados ou em convenções internacionais.",
+"Ficam sujeitos ao CPM os crimes praticados em prejuízo de país em guerra contra país inimigo do Brasil, se praticados por brasileiro.",
+"Diz-se crime praticado em presença do inimigo quando o fato ocorre em zona de efetivas operações militares, ou na iminência ou em situação de hostilidade.",
+"Equipara-se ao comandante, para o efeito da aplicação da lei penal militar, toda autoridade com função de direção.",
+"Os crimes praticados em prejuízo de país aliado só ficam sujeitos ao CPM se praticados por brasileiro, qualquer que seja o local do fato."
+],
+"c": 4,
+"com": "Art. 18: além do crime praticado por brasileiro (inciso I), também fica sujeito ao CPM o praticado no território nacional ou em território estrangeiro militarmente ocupado por força brasileira, qualquer que seja o agente (inciso II). A) art. 11; B) art. 18, I; C) art. 25; D) art. 23."
+},
+{
+"m": "fim",
+"a": "Aplicação da lei penal militar",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Assinale a alternativa que apresenta, corretamente, uma diferença entre o Código Penal Militar e o Código Penal comum quanto à aplicação da lei penal.",
+"alt": [
+"O CPM adota a teoria do resultado para o tempo do crime; o CP adota a teoria da atividade.",
+"Somente o CP prevê a ultra-atividade da lei excepcional ou temporária.",
+"O CPM prevê expressamente que a lei anterior e a posterior devem ser consideradas separadamente, cada qual no conjunto de suas normas, para se reconhecer a mais favorável; o CP não traz regra escrita equivalente.",
+"O CP inclui o dia do começo na contagem dos prazos penais; o CPM o exclui.",
+"Somente o CP admite a retroatividade da lei penal mais benéfica após o trânsito em julgado."
+],
+"c": 2,
+"com": "Art. 2º, § 2º, do CPM. A) os dois adotam a atividade (CPM, art. 5º; CP, art. 4º). B) os dois preveem (CPM, art. 4º; CP, art. 3º). D) os dois incluem o dia do começo (CPM, art. 16; CP, art. 10). E) os dois admitem (CPM, art. 2º, § 1º; CP, art. 2º, par. único)."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

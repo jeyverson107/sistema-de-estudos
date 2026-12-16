@@ -1,0 +1,564 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Química 1</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Química 1: fogo, combustão, petróleo e combustíveis</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">22 questões da apostila Química 1. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Química";
+const AS = "fogo, combustão, petróleo e combustíveis";
+const CONFIG = {"chave": "quiz_quimica_01_fogo_combustao_combustiveis_v1", "nome": "Caderno – Química 1 (quiz da apostila)", "assuntos": ["fogo, combustão, petróleo e combustíveis"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – fogo, combustão, petróleo e combustíveis", "subFinal": "22 questões da apostila (2 de provas reais e 20 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "fogo, combustão, petróleo e combustíveis",
+"t": "as",
+"origem": "Banco de simulados – rótulo Instituto AOCP",
+"nivel": "médio",
+"enun": "Sobre o comportamento de líquidos combustíveis e inflamáveis, assinale a alternativa correta.",
+"alt": [
+"O ponto de fulgor é a temperatura em que o líquido passa a queimar de forma contínua, mesmo sem fonte externa de ignição.",
+"Quanto menor o ponto de fulgor de um líquido, menor é o risco de incêndio, pois menos vapores são liberados.",
+"A mistura de vapor e ar só se inflama se sua concentração estiver entre o limite inferior (LII) e o limite superior (LSI) de inflamabilidade: abaixo do LII é pobre demais, e acima do LSI é rica demais.",
+"O limite superior de inflamabilidade é a menor concentração de vapor no ar capaz de produzir a inflamação.",
+"Um líquido mantido abaixo de seu ponto de fulgor forma, acima da superfície, mistura dentro da faixa de inflamabilidade, pronta para se inflamar."
+],
+"c": 2,
+"com": "Só há inflamação entre o LII e o LSI. A) descreve o ponto de ignição/combustão, não o fulgor. B) menor fulgor = maior risco. D) a menor concentração é o LII. E) abaixo do fulgor não há vapor suficiente para atingir o LII."
+},
+{
+"m": "fim",
+"a": "fogo, combustão, petróleo e combustíveis",
+"t": "as",
+"origem": "Banco de simulados – rótulo Instituto AOCP",
+"nivel": "difícil",
+"enun": "Em um calorímetro a volume constante, foi possível medir o calor de combustão da glicose (C6H12O6), em termos da variação de energia (ΔU) transferida como calor a volume constante. Uma amostra de glicose de 2,5 g foi queimada completamente na bomba calorimétrica de capacidade calorífica padrão 7,0 kJ/K, e o calor liberado nessa combustão fez a temperatura do calorímetro aumentar de 25,5 °C para 30,5 °C. Considerando que todo o calor foi absorvido pelo calorímetro, o calor de combustão da glicose, em kJ/mol, é (C = 12; H = 1; O = 16):",
+"alt": [
+"−87,5.",
+"−97,0.",
+"−6.300.",
+"−1.400.",
+"−2.520."
+],
+"c": 4,
+"com": "Mesmo roteiro do exemplo do etanol (seção 6). Passo 1 – ΔT = 30,5 − 25,5 = 5,0 °C = 5,0 K. Passo 2 – calor absorvido pelo aparelho: Q = C × ΔT = 7,0 × 5,0 = 35 kJ (é o calor que a glicose liberou). Passo 3 – massa molar da glicose C6H12O6: C: 6 × 12 = 72; H: 12 × 1 = 12; O: 6 × 16 = 96 → 72 + 12 + 96 = 180 g/mol. Passo 4 – mol queimados: n = 2,5 ÷ 180 ≈ 0,0139 mol. Passo 5 – por mol: 0,0139 mol ——— 35 kJ; 1 mol ——— x → x = 35 ÷ 0,0139 ≈ 2.520 kJ. Passo 6 – a glicose perdeu calor (exotérmica): sinal negativo → −2.520 kJ/mol. Erros que levam às outras: A) multiplicou 35 por 2,5; C) usou 1 g em vez de 2,5 g; D) corresponde a usar 4,5 g de glicose."
+},
+{
+"m": "fim",
+"a": "fogo, combustão, petróleo e combustíveis",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre o tetraedro do fogo, analise as assertivas.<br>I. A reação em cadeia é mantida por radicais livres formados durante a combustão, que reagem com novas moléculas de combustível e de comburente.<br>II. Os agentes que atuam por extinção química agem retirando o calor do sistema, sem interferir nos radicais livres.<br>III. Em condições normais, o comburente é o oxigênio do ar, que corresponde a cerca de 21% do volume da atmosfera.<br>IV. Pelo modelo do triângulo do fogo, a retirada de apenas um dos seus elementos já é suficiente para impedir que a combustão continue. Estão corretas",
+"alt": [
+"apenas I e II.",
+"I, II, III e IV.",
+"apenas II e III.",
+"apenas III e IV.",
+"apenas I, III e IV."
+],
+"c": 4,
+"com": "II está errada: a extinção química age justamente sobre os radicais livres (reação em cadeia), não sobre o calor. I, III e IV estão corretas."
+},
+{
+"m": "fim",
+"a": "fogo, combustão, petróleo e combustíveis",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Na combustão completa do metano, representada por CH4 + 2 O2 → CO2 + 2 H2O, é correto afirmar que",
+"alt": [
+"o carbono sofre redução, passando de Nox +4 para −4.",
+"o oxigênio atua como agente redutor, pois perde elétrons.",
+"o carbono é oxidado, com variação de 8 unidades no Nox, e o metano é o agente redutor.",
+"o hidrogênio sofre oxidação, passando de Nox 0 para +1.",
+"não há transferência de elétrons, pois todas as ligações envolvidas são covalentes."
+],
+"c": 2,
+"com": "C vai de −4 (CH4) a +4 (CO2): oxidação, variação de 8. O metano é o redutor; o O2 é o oxidante (ganha elétrons). O H continua +1 (D errada). Há transferência de elétrons mesmo em compostos covalentes (E errada)."
+},
+{
+"m": "fim",
+"a": "fogo, combustão, petróleo e combustíveis",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "A gasolina pode ser representada, de forma simplificada, pelo octano (C8H18). Na equação da combustão completa do octano, balanceada com os menores coeficientes inteiros, a soma dos coeficientes é",
+"alt": [
+"30,5.",
+"43.",
+"59.",
+"61.",
+"70."
+],
+"c": 3,
+"com": "Roteiro C → H → O (seção 5). C: 8 C → 8 CO2. H: 18 H → 18 ÷ 2 = 9 H2O. O da direita: 8 × 2 + 9 × 1 = 16 + 9 = 25 O → 25 ÷ 2 = 25/2 O2. Equação: C8H18 + 25/2 O2 → 8 CO2 + 9 H2O. Tire a fração (× 2): 2 C8H18 + 25 O2 → 16 CO2 + 18 H2O. Some: 2 + 25 + 16 + 18 = 61. A) 30,5 é a soma com a fração (1 + 12,5 + 8 + 9), mas o enunciado pediu inteiros."
+},
+{
+"m": "fim",
+"a": "fogo, combustão, petróleo e combustíveis",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Em um treinamento, uma guarnição calcula o oxigênio necessário para a queima de GLP. Considere a combustão completa de 88 g de propano (C3H8; C = 12, H = 1) e o volume molar de 22,4 L/mol nas CNTP. O volume de O2 consumido, nas CNTP, é",
+"alt": [
+"112 L.",
+"156,8 L.",
+"67,2 L.",
+"224 L.",
+"1.120 L."
+],
+"c": 3,
+"com": "Passo 1 – equação: C3H8 + 5 O2 → 3 CO2 + 4 H2O (proporção 1 : 5). Passo 2 – M do propano = 3 × 12 + 8 × 1 = 44 g/mol. Passo 3 – n = 88 ÷ 44 = 2 mol. Passo 4 – 1 mol ——— 5 mol de O2; 2 mol ——— x → x = 10 mol de O2. Passo 5 – V = 10 × 22,4 = 224 L. A) usou só 1 mol de propano (5 × 22,4). C) usou o coeficiente do CO2 (3 mol)."
+},
+{
+"m": "fim",
+"a": "fogo, combustão, petróleo e combustíveis",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Considere as equações termoquímicas, a 25 °C: CH4(g) + 2 O2(g) → CO2(g) + 2 H2O(l) ΔH = −891 kJ/mol CH4(g) + 3/2 O2(g) → CO(g) + 2 H2O(l) ΔH = −608 kJ/mol O ΔH da reação CO(g) + ½ O2(g) → CO2(g) e a razão entre as quantidades de O2 consumidas na combustão completa e na incompleta (com formação de CO), para a mesma quantidade de metano, são, respectivamente,",
+"alt": [
+"−283 kJ/mol e 4 : 3.",
+"+283 kJ/mol e 4 : 3.",
+"−1.499 kJ/mol e 3 : 4.",
+"−283 kJ/mol e 3 : 2.",
+"−608 kJ/mol e 2 : 1."
+],
+"c": 0,
+"com": "ΔH (lei de Hess): queremos CO como reagente e CO2 como produto. Mantenha a 1ª equação (−891) e inverta a 2ª, trocando o sinal: CO + 2 H2O → CH4 + 3/2 O2 (+608). Somando, cortam-se CH4, 2 H2O e 3/2 de O2 (sobram 2 − 3/2 = ½ O2 à esquerda): CO + ½ O2 → CO2; ΔH = −891 + 608 = −283 kJ/mol. Razão de O2: completa usa 2 mol; incompleta usa 3/2 = 1,5 mol → 2 : 1,5. Multiplique os dois por 2: 4 : 3. B) errou o sinal; C) e D) erraram a razão; E) é o ΔH da combustão incompleta, não o da queima do CO."
+},
+{
+"m": "fim",
+"a": "fogo, combustão, petróleo e combustíveis",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Considere as entalpias-padrão de combustão (kJ/mol) e as massas molares (g/mol): H2 (−286; 2), CH4 (−891; 16), C4H10 (−2.878; 58), C2H5OH (−1.367; 46) e C grafite (−394; 12). A ordem decrescente de energia liberada por grama de combustível é",
+"alt": [
+"C4H10 &gt; C2H5OH &gt; CH4 &gt; C &gt; H2.",
+"H2 &gt; CH4 &gt; C2H5OH &gt; C4H10 &gt; C.",
+"H2 &gt; C4H10 &gt; CH4 &gt; C2H5OH &gt; C.",
+"CH4 &gt; H2 &gt; C4H10 &gt; C2H5OH &gt; C.",
+"H2 &gt; CH4 &gt; C4H10 &gt; C &gt; C2H5OH."
+],
+"c": 4,
+"com": "Para cada um, divida o ΔcH° (sem o sinal) pela massa molar (energia por grama = ΔcH° ÷ M): H2 286 ÷ 2 = 143; CH4 891 ÷ 16 ≈ 55,7; C4H10 2.878 ÷ 58 ≈ 49,6; C 394 ÷ 12 ≈ 32,8; etanol 1.367 ÷ 46 ≈ 29,7 kJ/g. Agora ordene do maior para o menor. A) é a ordem por mol (sem dividir pela massa molar), a pegadinha clássica."
+},
+{
+"m": "fim",
+"a": "fogo, combustão, petróleo e combustíveis",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Um botijão P13 contém 13 kg de GLP. Considerando, por simplificação, que todo o conteúdo seja butano (C4H10, M = 58 g/mol, ΔcH° = −2.878 kJ/mol), a energia liberada na combustão completa de todo o gás é, aproximadamente,",
+"alt": [
+"3,7 × 104 kJ.",
+"5,0 × 104 kJ.",
+"6,5 × 105 kJ.",
+"2,9 × 106 kJ.",
+"2,2 × 102 kJ."
+],
+"c": 2,
+"com": "Mesmo roteiro do exemplo do botijão de camping (seção 6). Passo 1 – 13 kg = 13.000 g. Passo 2 – M do butano = 4 × 12 + 10 × 1 = 58 g/mol. Passo 3 – n = 13.000 ÷ 58 ≈ 224 mol. Passo 4 – 1 mol ——— 2.878 kJ; 224 mol ——— x → x = 224 × 2.878 ≈ 645.000 kJ. Passo 5 – em notação científica: 6,45 × 105 ≈ 6,5 × 105 kJ. A) multiplicou 13 (kg) por 2.878, sem passar para mol. B) é a energia de só 1 kg."
+},
+{
+"m": "fim",
+"a": "fogo, combustão, petróleo e combustíveis",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Uma guarnição atende a dois chamados de vazamento: no primeiro, de GLP em uma cozinha residencial; no segundo, de gás natural em uma tubulação de um prédio. Considerando a massa molar média do ar igual a 29 g/mol, assinale a alternativa correta.",
+"alt": [
+"O GLP, formado principalmente por propano e butano, tende a se acumular junto ao piso, e o gás natural, formado principalmente por metano, tende a subir e se dispersar.",
+"Os dois gases tendem a se acumular junto ao piso, pois ambos são hidrocarbonetos.",
+"O gás natural é mais denso que o ar, pois sua massa molar é maior que 29 g/mol.",
+"O GLP tende a subir, pois está armazenado sob pressão e se expande ao vazar.",
+"Os dois gases se distribuem uniformemente no ambiente logo após o vazamento, independentemente da massa molar."
+],
+"c": 0,
+"com": "GLP: M = 44 (propano) e 58 (butano) &gt; 29 → acumula embaixo. Metano: 16 &lt; 29 → sobe. A pressão do botijão não muda a densidade do gás após o vazamento (D errada)."
+},
+{
+"m": "fim",
+"a": "fogo, combustão, petróleo e combustíveis",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Em um depósito a 30 °C, há tambores abertos de etanol (ponto de fulgor de 13 °C) e de óleo diesel (ponto de fulgor mínimo de 38 °C). Uma faísca ocorre próximo à boca dos tambores. Assinale a alternativa correta.",
+"alt": [
+"Os dois líquidos entram em autoignição, pois a temperatura ambiente supera os pontos de fulgor.",
+"Nenhum dos líquidos oferece risco, pois a temperatura do depósito está abaixo do ponto de ignição de ambos.",
+"Apenas o diesel oferece risco, pois tem ponto de fulgor mais alto e, portanto, libera mais energia.",
+"A faísca pode inflamar os vapores do etanol, pois o ambiente está acima do ponto de fulgor desse líquido; no diesel, a essa temperatura, a liberação de vapores é insuficiente para formar mistura inflamável.",
+"O etanol só poderia inflamar se a temperatura do depósito atingisse seu ponto de combustão, que é inferior ao ponto de fulgor."
+],
+"c": 3,
+"com": "30 °C está acima do fulgor do etanol (13 °C) e abaixo do do diesel (38 °C). A faísca é a fonte externa; não se trata de autoignição (A errada). E) o ponto de combustão é superior ao de fulgor."
+},
+{
+"m": "fim",
+"a": "fogo, combustão, petróleo e combustíveis",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Considere os limites de inflamabilidade no ar (% em volume): metano 5–15; propano 2,1–9,5; butano 1,8–8,4; hidrogênio 4–75; etanol 3,3–19. Em cinco ambientes, foram medidas as concentrações: I. metano a 3%; II. propano a 4%; III. butano a 10%; IV. hidrogênio a 50%; V. vapor de etanol a 2%. Estão na faixa de inflamabilidade apenas os ambientes",
+"alt": [
+"I e V.",
+"II, III e IV.",
+"II e IV.",
+"I, II e IV.",
+"III e IV."
+],
+"c": 2,
+"com": "Propano 4% (entre 2,1 e 9,5) e hidrogênio 50% (entre 4 e 75) estão na faixa. Metano 3% e etanol 2% estão abaixo do LII (pobres). Butano 10% está acima do LSI (rica)."
+},
+{
+"m": "fim",
+"a": "fogo, combustão, petróleo e combustíveis",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Associe cada situação à classe de incêndio (ABNT NBR 12693):<br>I. Fritadeira industrial com óleo em chamas.<br>II. Aparas de magnésio em uma oficina.<br>III. Arquivo de papel.<br>IV. Quadro elétrico energizado.<br>V. Tanque de gasolina. A sequência correta, de I a V, é",
+"alt": [
+"B, D, A, C, B.",
+"K, D, B, C, A.",
+"K, C, A, D, B.",
+"B, D, A, B, C.",
+"K, D, A, C, B."
+],
+"c": 4,
+"com": "Fritadeira = K; magnésio = D; papel = A; quadro energizado = C; gasolina = B."
+},
+{
+"m": "fim",
+"a": "fogo, combustão, petróleo e combustíveis",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Sobre os agentes extintores, assinale a alternativa INCORRETA.",
+"alt": [
+"A água é eficiente no resfriamento por ter calor específico e calor latente de vaporização elevados.",
+"O pó químico seco atua principalmente interrompendo a reação em cadeia, ao capturar radicais livres.",
+"O agente químico úmido usado em incêndios de classe K reage com a gordura quente, num processo de saponificação.",
+"O dióxido de carbono é indicado para incêndios em magnésio, pois abafa o fogo sem deixar resíduos.",
+"A espuma atua por abafamento, isolando o combustível do ar, e também resfria por conter água."
+],
+"c": 3,
+"com": "O magnésio em chamas reage com o CO2 (2 Mg + CO2 → 2 MgO + C): é classe D, que exige pó especial. As demais estão corretas."
+},
+{
+"m": "fim",
+"a": "fogo, combustão, petróleo e combustíveis",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "No calor do incêndio, o bicarbonato de sódio do pó químico se decompõe: 2 NaHCO3 → Na2CO3 + H2O + CO2. A massa de CO2 liberada pela decomposição completa de 84 g de bicarbonato de sódio é (Na = 23; H = 1; C = 12; O = 16)",
+"alt": [
+"22 g.",
+"11 g.",
+"44 g.",
+"88 g.",
+"168 g."
+],
+"c": 0,
+"com": "Passo 1 – proporção: 2 mol de NaHCO3 → 1 mol de CO2. Passo 2 – M do NaHCO3 = 23 + 1 + 12 + 48 = 84 g/mol → 84 g = 1 mol. Passo 3 – 2 mol ——— 1 mol de CO2; 1 mol ——— x → x = 0,5 mol de CO2. Passo 4 – M do CO2 = 12 + 32 = 44 g/mol → m = 0,5 × 44 = 22 g. C) esqueceu a proporção 2 : 1 e achou 1 mol (44 g)."
+},
+{
+"m": "fim",
+"a": "fogo, combustão, petróleo e combustíveis",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Associe cada ação ao método de extinção: 1. Fechar o registro do botijão que alimenta a chama. 2. Tampar a panela em chamas. 3. Lançar jato d'água sobre fardos de algodão em chamas. 4. Aplicar pó químico seco sobre a chama de um líquido inflamável. A sequência correta, de 1 a 4, é",
+"alt": [
+"abafamento, retirada do material, resfriamento, extinção química.",
+"retirada do material, resfriamento, abafamento, extinção química.",
+"retirada do material, abafamento, resfriamento, extinção química.",
+"extinção química, abafamento, resfriamento, retirada do material.",
+"retirada do material, abafamento, extinção química, resfriamento."
+],
+"c": 2,
+"com": "Fechar o registro retira o combustível; tampar a panela abafa; a água resfria; o PQS interrompe a reação em cadeia."
+},
+{
+"m": "fim",
+"a": "fogo, combustão, petróleo e combustíveis",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Considere o calor específico da água = 1 cal/g·°C e o calor latente de vaporização = 540 cal/g. A quantidade de calor que 1 kg de água, inicialmente a 25 °C, absorve do incêndio até vaporizar completamente a 100 °C é",
+"alt": [
+"75 kcal.",
+"465 kcal.",
+"540 kcal.",
+"615 kcal.",
+"640 kcal."
+],
+"c": 3,
+"com": "Mesmo roteiro do exemplo dos 500 g de água (seção 7). Passo 1 – 1 kg = 1.000 g. Passo 2 – aquecer de 25 °C a 100 °C: ΔT = 75 °C → Q₁ = 1.000 × 1 × 75 = 75.000 cal = 75 kcal. Passo 3 – vaporizar: Q₂ = 1.000 × 540 = 540.000 cal = 540 kcal. Passo 4 – total: 75 + 540 = 615 kcal. A) só o aquecimento; C) só a vaporização; B) subtraiu em vez de somar; E) aqueceu desde 0 °C (100 + 540)."
+},
+{
+"m": "fim",
+"a": "fogo, combustão, petróleo e combustíveis",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre o petróleo e seu refino, analise:<br>I. A destilação fracionada separa o petróleo em frações conforme a faixa de temperatura de ebulição.<br>II. As frações mais leves, como a do GLP, são retiradas na parte superior da coluna de fracionamento.<br>III. O craqueamento quebra moléculas grandes em menores, aumentando a produção de gasolina e GLP.<br>IV. O petróleo é uma substância composta, de fórmula molecular definida. Estão corretas",
+"alt": [
+"apenas I e II.",
+"I, II, III e IV.",
+"apenas II e IV.",
+"apenas III e IV.",
+"apenas I, II e III."
+],
+"c": 4,
+"com": "IV está errada: o petróleo é uma mistura, sem fórmula definida."
+},
+{
+"m": "fim",
+"a": "fogo, combustão, petróleo e combustíveis",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Sobre a octanagem da gasolina, assinale a alternativa INCORRETA.",
+"alt": [
+"Na escala de octanagem, o iso-octano (2,2,4-trimetilpentano) recebe valor 100, e o n-heptano, valor 0.",
+"Hidrocarbonetos de cadeia ramificada resistem mais à detonação do que os de cadeia normal com o mesmo número de carbonos.",
+"A adição de etanol anidro à gasolina contribui para elevar a octanagem da mistura.",
+"Quanto maior a octanagem de uma gasolina, maior a energia liberada na combustão de cada litro dela.",
+"Uma gasolina de octanagem 87 resiste à detonação como uma mistura de 87% de iso-octano e 13% de n-heptano."
+],
+"c": 3,
+"com": "Octanagem mede a resistência à detonação, não a energia liberada. As demais estão corretas."
+},
+{
+"m": "fim",
+"a": "fogo, combustão, petróleo e combustíveis",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre os produtos da combustão em incêndios urbanos, assinale a alternativa correta.",
+"alt": [
+"A principal causa de morte por intoxicação em incêndios é o CO2, gás que se liga de forma irreversível à hemoglobina.",
+"O cianeto de hidrogênio (HCN) é liberado principalmente na queima do PVC, por causa do cloro presente no polímero.",
+"A chama amarelada e a fuligem indicam combustão incompleta, que também pode gerar CO, gás que se liga à hemoglobina com afinidade muito maior que a do oxigênio.",
+"O monóxido de carbono é facilmente percebido pelo odor forte, o que facilita a fuga das vítimas.",
+"A combustão completa de hidrocarbonetos tem como produtos principais o CO e a fuligem."
+],
+"c": 2,
+"com": "A) o perigoso é o CO, não o CO2. B) PVC libera HCl; o HCN vem de materiais nitrogenados. D) o CO é inodoro. E) a combustão completa forma CO2 e água."
+},
+{
+"m": "fim",
+"a": "fogo, combustão, petróleo e combustíveis",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Uma guarnição chega a um galpão fechado, com fumaça escura saindo pelas frestas e sem chamas visíveis. O comandante proíbe a abertura imediata da porta, por risco de backdraft. Do ponto de vista químico, esse risco se explica porque",
+"alt": [
+"o ambiente está com mistura abaixo do LII, e a entrada de ar aumentaria ainda mais a concentração de combustível.",
+"a falta de oxigênio levou à combustão incompleta e ao acúmulo de CO e vapores quentes em concentração acima do LSI; a entrada de ar dilui a mistura para dentro da faixa de inflamabilidade, e ela se inflama de forma explosiva.",
+"o oxigênio acumulado no ambiente reage com a água da umidade do ar, liberando hidrogênio.",
+"a fumaça escura é formada só por CO2 e vapor d'água, que se tornam inflamáveis em contato com o ar.",
+"a abertura da porta resfria o ambiente abaixo do ponto de fulgor, o que provoca a ignição dos vapores."
+],
+"c": 1,
+"com": "No backdraft, a mistura rica (acima do LSI) entra na faixa de inflamabilidade quando o ar entra. A) se estivesse abaixo do LII, mais ar a deixaria ainda mais pobre."
+},
+{
+"m": "fim",
+"a": "fogo, combustão, petróleo e combustíveis",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Pela NR-20, considere três líquidos com os seguintes pontos de fulgor: X = 55 °C; Y = 75 °C; Z = 120 °C. A classificação correta é",
+"alt": [
+"X inflamável, Y combustível e Z não se enquadra como inflamável nem como combustível.",
+"X inflamável, Y inflamável e Z combustível.",
+"X combustível, Y combustível e Z inflamável.",
+"X inflamável, Y combustível e Z combustível.",
+"X, Y e Z inflamáveis, pois todos podem queimar."
+],
+"c": 0,
+"com": "NR-20: inflamável ≤ 60 °C (X); combustível &gt; 60 e ≤ 93 °C (Y); acima de 93 °C não se enquadra em nenhuma das duas (Z)."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

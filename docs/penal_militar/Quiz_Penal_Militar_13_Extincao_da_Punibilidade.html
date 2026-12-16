@@ -1,0 +1,394 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Penal Militar 13</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Penal Militar 13: Extinção da punibilidade</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">12 questões da apostila Penal Militar 13. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Direito Penal Militar";
+const AS = "Extinção da punibilidade";
+const CONFIG = {"chave": "quiz_penal_militar_13_extincao_da_punibilidade_v1", "nome": "Caderno – Penal Militar 13 (quiz da apostila)", "assuntos": ["Extinção da punibilidade"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Extinção da punibilidade", "subFinal": "12 questões da apostila (1 de provas reais e 11 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Extinção da punibilidade",
+"t": "as",
+"origem": "VUNESP – 2024 – EsFCEx",
+"nivel": "fácil",
+"enun": "Assinale a alternativa que apresenta uma causa de extinção da punibilidade prevista apenas no peculato culposo",
+"alt": [
+"Reparação do dano, se precede a sentença irrecorrível.",
+"Graça, se precede a sentença irrecorrível.",
+"Indulto.",
+"Perdão judicial, se precede a sentença irrecorrível.",
+"Anistia."
+],
+"c": 0,
+"com": "Art. 123, VI: o ressarcimento do dano extingue a punibilidade apenas no peculato culposo (art. 303, § 4º)."
+},
+{
+"m": "fim",
+"a": "Extinção da punibilidade",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Pela redação atual do art. 123 do CPM, extingue-se a punibilidade, entre outras causas,",
+"alt": [
+"pela reabilitação.",
+"pelo arrependimento posterior.",
+"pela confissão espontânea.",
+"pela anistia, graça ou indulto.",
+"pela reparação do dano em qualquer crime."
+],
+"c": 3,
+"com": "Art. 123, II (redação da Lei 14.688/2023). A) o inciso V (reabilitação) foi revogado. C) e B) não são causas extintivas. E) só no peculato culposo."
+},
+{
+"m": "fim",
+"a": "Extinção da punibilidade",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Analise as assertivas sobre as alterações da Lei nº 14.688/2023 no art. 123 do CPM.<br>I. Foi incluída a graça no inciso II.<br>II. Foi revogado o inciso que previa a reabilitação como causa de extinção da punibilidade.<br>III. Foi incluído o perdão judicial, nos casos previstos em lei.<br>IV. Foi revogada a morte do agente como causa extintiva. Estão corretas apenas",
+"alt": [
+"I e II.",
+"I, II e III.",
+"II e IV.",
+"III e IV.",
+"I e IV."
+],
+"c": 1,
+"com": "IV é falsa: a morte do agente continua no inciso I."
+},
+{
+"m": "fim",
+"a": "Extinção da punibilidade",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um Sargento BM, almoxarife, por descuido deixou o almoxarifado aberto, o que permitiu que terceiro subtraísse equipamentos da corporação (peculato culposo). Antes da sentença irrecorrível, ele ressarciu integralmente o prejuízo. Pelo CPM,",
+"alt": [
+"a pena é apenas atenuada.",
+"a pena é reduzida de metade.",
+"extingue-se a punibilidade.",
+"o ressarcimento é irrelevante.",
+"converte-se a pena em impedimento."
+],
+"c": 2,
+"com": "Art. 123, VI, e art. 303, § 4º: a reparação do dano, se precede a sentença irrecorrível, extingue a punibilidade; se é posterior, reduz de metade a pena imposta."
+},
+{
+"m": "fim",
+"a": "Extinção da punibilidade",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Sobre o parágrafo único do art. 123 do CPM, assinale a alternativa correta.",
+"alt": [
+"A extinção da punibilidade do crime pressuposto se estende ao crime dele dependente.",
+"O parágrafo único foi revogado pela Lei nº 14.688/2023.",
+"Nos crimes conexos, a extinção da punibilidade de um impede a agravação da pena dos outros.",
+"A extinção da punibilidade sempre beneficia todos os coautores.",
+"A extinção da punibilidade de crime que é pressuposto, elemento constitutivo ou circunstância agravante de outro não se estende a este."
+],
+"c": 4,
+"com": "Letra do parágrafo único. C) é o contrário: não impede a agravação resultante da conexão."
+},
+{
+"m": "fim",
+"a": "Extinção da punibilidade",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "A diferença entre anistia, graça e indulto pode ser resumida corretamente assim:",
+"alt": [
+"a anistia é concedida por lei e refere-se a fatos; a graça é individual e o indulto é coletivo, ambos concedidos pelo Presidente da República.",
+"anistia, graça e indulto são concedidos por lei do Congresso Nacional.",
+"a graça é coletiva e o indulto é individual.",
+"a anistia só pode ser concedida após o trânsito em julgado.",
+"a graça extingue os efeitos civis da condenação."
+],
+"c": 0,
+"com": "Anistia: lei (CF, art. 48, VIII), alcança fatos. Graça (individual) e indulto (coletivo): Presidente da República (CF, art. 84, XII)."
+},
+{
+"m": "fim",
+"a": "Extinção da punibilidade",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Segundo o art. 124 do CPM, com a redação da Lei nº 14.688/2023, a prescrição refere-se",
+"alt": [
+"à ação penal ou à execução da pena.",
+"apenas à pretensão punitiva.",
+"à pretensão punitiva ou à executória.",
+"à pena principal e à acessória.",
+"à infração disciplinar e ao crime."
+],
+"c": 2,
+"com": "Texto atual do art. 124. A) era o texto antigo."
+},
+{
+"m": "fim",
+"a": "Extinção da punibilidade",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O Cabo BM Ramalho morre durante o processo em que era acusado de peculato doloso, em coautoria com o Soldado BM Vasco. Pelo CPM,",
+"alt": [
+"extingue-se a punibilidade de ambos.",
+"o processo é arquivado para os dois, por falta de um dos autores.",
+"a ação penal passa para os herdeiros de Ramalho.",
+"extingue-se a punibilidade de Ramalho, mas o processo prossegue em relação a Vasco.",
+"Vasco tem a pena atenuada pela morte do coautor."
+],
+"c": 3,
+"com": "Art. 123, I (morte do agente) e art. 53, § 1º (a punibilidade de cada concorrente é independente). A pena não passa da pessoa do condenado (CF, art. 5º, XLV)."
+},
+{
+"m": "fim",
+"a": "Extinção da punibilidade",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Uma lei nova deixou de considerar crime determinado fato previsto no CPM. Um militar já condenado definitivamente por esse fato cumpre a pena. Pelo CPM,",
+"alt": [
+"a lei nova não o alcança, por haver coisa julgada.",
+"a punibilidade só se extingue se ele ainda não tiver iniciado o cumprimento.",
+"a pena é apenas reduzida.",
+"ele deve pedir indulto.",
+"extingue-se a punibilidade, pela retroatividade da lei que não mais considera o fato criminoso."
+],
+"c": 4,
+"com": "Art. 123, III, combinado com o art. 2º (abolitio criminis)."
+},
+{
+"m": "fim",
+"a": "Extinção da punibilidade",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Assinale a alternativa INCORRETA sobre a extinção da punibilidade no CPM.",
+"alt": [
+"A morte do agente extingue a punibilidade.",
+"A prescrição extingue a punibilidade.",
+"O perdão judicial extingue a punibilidade nos casos previstos em lei.",
+"No peculato doloso, a reparação do dano antes do julgamento extingue a punibilidade.",
+"A anistia extingue a punibilidade."
+],
+"c": 3,
+"com": "No peculato doloso, a reparação é só atenuante (art. 72, III, b). O ressarcimento só extingue a punibilidade no peculato culposo (art. 123, VI)."
+},
+{
+"m": "fim",
+"a": "Extinção da punibilidade",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre a reabilitação no CPM após a Lei nº 14.688/2023, assinale a correta.",
+"alt": [
+"Continua sendo causa de extinção da punibilidade no art. 123.",
+"Deixou de constar como causa de extinção da punibilidade no art. 123, mas continua regulada nos arts. 134 e 135, com efeito sobre os antecedentes.",
+"Foi totalmente extinta do CPM.",
+"Só pode ser requerida por oficiais.",
+"Impede a perda do posto e da patente."
+],
+"c": 1,
+"com": "O inciso V do art. 123 foi revogado; os arts. 134 e 135 continuam no texto (reabilitação alcança penas impostas e leva ao cancelamento dos registros)."
+},
+{
+"m": "fim",
+"a": "Extinção da punibilidade",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Dois militares, em concurso, praticam um crime de furto e, no mesmo contexto, um deles usa documento falso para ocultar o furto. A punibilidade do furto se extingue em relação a um dos agentes. Pelo parágrafo único do art. 123 do CPM, nos crimes conexos,",
+"alt": [
+"a extinção da punibilidade do furto extingue automaticamente a do uso de documento falso.",
+"a conexão desaparece e os crimes passam a ser julgados separadamente na Justiça comum.",
+"a extinção da punibilidade de um dos crimes não impede, quanto aos outros, a agravação da pena resultante da conexão.",
+"o agente beneficiado também se livra do outro crime.",
+"os crimes conexos se extinguem juntos, sempre."
+],
+"c": 2,
+"com": "Letra da segunda parte do parágrafo único do art. 123."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

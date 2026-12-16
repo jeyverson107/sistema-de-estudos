@@ -1,0 +1,479 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Administrativo 4</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Administrativo 4: Administração indireta</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">17 questões da apostila Administrativo 4. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Direito Administrativo";
+const AS = "Administração indireta";
+const CONFIG = {"chave": "quiz_administrativo_04_administracao_indireta_v1", "nome": "Caderno – Administrativo 4 (quiz da apostila)", "assuntos": ["Administração indireta"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Administração indireta", "subFinal": "17 questões da apostila (7 de provas reais e 10 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Administração indireta",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2026 – UNIRIO",
+"nivel": "fácil",
+"enun": "Um cidadão ingressou com reclamação formal após ter um pedido de licença ambiental negado por um instituto estadual responsável pela análise e concessão desse tipo de autorização. No documento, ele menciona que irá processar o Estado diretamente, pois entende que o órgão que negou a licença faz parte da estrutura da Secretaria de Meio Ambiente e não possui personalidade jurídica própria. Considerando a organização administrativa do Estado brasileiro, a natureza jurídica mais adequada desse instituto é",
+"alt": [
+"autarquia, por se tratar de entidade da administração indireta, criada por lei específica, com personalidade jurídica de direito público e patrimônio próprio.",
+"órgão da administração direta, por estar vinculado à Secretaria de Meio Ambiente e não possuir autonomia administrativa em relação ao Estado.",
+"fundação pública de direito privado, já que é voltado a atividades de interesse público com certa autonomia de gestão.",
+"empresa pública, pois exerce atividade típica de Estado com possibilidade de cobrança de taxas pelos serviços prestados.",
+"sociedade de economia mista, em razão da participação obrigatória do Estado em seu capital e da prestação de serviços de interesse coletivo."
+],
+"c": 0,
+"com": "Instituto que concede licenças ambientais (poder de polícia), com personalidade própria: autarquia, criada por lei, de direito público. B) órgão não tem personalidade; o enunciado afasta isso. C) fundação de direito privado não exerce poder de polícia típico. D) e E) estatais têm personalidade de direito privado e não se prestam a atividade típica de Estado com poder de império."
+},
+{
+"m": "fim",
+"a": "Administração indireta",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2025 – SANESUL",
+"nivel": "fácil",
+"enun": "A Empresa de Saneamento de Mato Grosso do Sul (Sanesul), instituída pelo Decreto Estadual nº 071, de 26 de janeiro de 1979, integra a administração pública indireta e possui autonomia administrativa e financeira. Sua missão é gerir serviços de abastecimento de água e esgotamento sanitário, contribuindo para a saúde pública, a preservação ambiental e o desenvolvimento social e econômico do estado. Com base nessas informações, a Sanesul é um exemplo de",
+"alt": [
+"empresa pública.",
+"autarquia.",
+"agência executiva.",
+"sociedade de economia mista.",
+"fundação pública."
+],
+"c": 3,
+"com": "Companhia estadual de saneamento organizada como S.A., com capital do Estado e de particulares: sociedade de economia mista. Empresa pública teria capital 100% público; autarquia e fundação têm natureza diversa; agência executiva é qualificação, não entidade."
+},
+{
+"m": "fim",
+"a": "Administração indireta",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2025 – SANESUL",
+"nivel": "médio",
+"enun": "A Lei das Agências Reguladoras (Lei nº 13.848/2019) foi editada em um contexto de busca por maior eficiência, transparência e autonomia das agências reguladoras no Brasil. Desde a década de 1990, com a abertura econômica e a privatização de diversos setores, houve a necessidade de criar um marco regulatório estável para garantir a regulação adequada de vários setores econômicos. A nova lei visou uniformizar as regras de administração, fortalecer a governança, evitar interferências político-partidárias indevidas, dentre outras mudanças. Com base nas disposições da referida lei, assinale a alternativa correta.",
+"alt": [
+"O membro do Conselho Diretor ou da Diretoria Colegiada somente perderá o mandato em caso de renúncia ou em caso de condenação judicial transitada em julgado.",
+"Ao membro do Conselho Diretor ou da Diretoria Colegiada é vedado exercer qualquer outra atividade profissional, inclusive a consultoria para qualquer tipo de empresa, ressalvado o exercício do magistério, havendo compatibilidade de horários.",
+"A Lei nº 13.848/2019, excepcionalmente, permite que as agências reguladoras celebrem contratos de gestão com entidades privadas para a execução de suas atividades-fim.",
+"O Diretor-Geral e os Diretores serão nomeados pelo Presidente da República, após aprovação do Senado Federal, para cumprir mandatos não coincidentes de 4 (quatro) anos, vedada a recondução.",
+"A natureza especial conferida à agência reguladora é caracterizada pela tutela ministerial, pela ausência de subordinação hierárquica, pela autonomia funcional, decisória, administrativa e financeira e pela investidura a termo de seus dirigentes e estabilidade durante os mandatos."
+],
+"c": 1,
+"com": "B: vedação de outra atividade profissional, ressalvado o magistério com compatibilidade de horários (Lei 9.986/2000). A) há outras hipóteses de perda do mandato (ex.: processo administrativo disciplinar). C) a lei não autoriza contrato de gestão para transferir atividades-fim a entidades privadas. D) o mandato é de 5 anos. E) a natureza especial se caracteriza pela ausência de tutela ou de subordinação hierárquica."
+},
+{
+"m": "fim",
+"a": "Administração indireta",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2024 – SANEPAR",
+"nivel": "médio",
+"enun": "A entidade privada YXZ realiza a prestação de serviços públicos essenciais, estando, portanto, sujeita à fiscalização especial das agências reguladoras. Em relação às agências reguladoras, assinale a alternativa correta.",
+"alt": [
+"Não é possível a criação de agências reguladoras estaduais ou municipais.",
+"Os atos decisórios da agência reguladora na atividade de regulamentação dependem de processo administrativo e devem ter caráter colegiado.",
+"A autonomia das agências reguladoras não importa na concessão de diárias e passagens para deslocamento nacional e internacional de seus servidores, devendo, nesse caso, haver autorização do órgão de controle.",
+"Não é possível a criação de agência reguladora visando controlar as atividades de fomento.",
+"Na classificação apresentada pela doutrina, a Agência Nacional de Águas e Saneamento (ANA) é uma agência que regulamenta serviços de utilidade pública."
+],
+"c": 1,
+"com": "B: o processo de decisão sobre regulação tem caráter colegiado e é formalizado em processo administrativo (Lei 13.848/2019). A) estados e municípios podem criar agências. C) a autonomia financeira inclui a gestão dessas despesas. D) não há essa vedação na lei. E) na classificação doutrinária (Di Pietro), a ANA é agência de regulação do uso de bem público (recursos hídricos), não de serviços de utilidade pública."
+},
+{
+"m": "fim",
+"a": "Administração indireta",
+"t": "as",
+"origem": "Instituto AOCP – 2024 – INSTITUTO AOCP / TRF - 2ª REGIÃO / 2024",
+"nivel": "médio",
+"enun": "Tizio é servidor público federal e, ao conversar com seu colega de trabalho sobre as dificuldades que a saúde pública enfrenta diuturnamente, pergunta-lhe sobre a possibilidade de esse serviço ser prestado por fundação pública. Diante da dúvida de Tizio, é correto afirmar que",
+"alt": [
+"somente uma autarquia poderia se dedicar à prestação de serviços públicos de saúde.",
+"caso a prestação de serviços públicos de saúde seja realizada por fundação pública de direito privado, a relação jurídica mantida com seus funcionários será estatutária.",
+"ainda que a Constituição da República Federativa do Brasil possibilite que a iniciativa privada participe de forma complementar do Sistema Único de Saúde, no âmbito da Administração Pública, a prestação de tal serviço somente é possível de forma direta, não se admitindo a descentralização.",
+"a fundação pública de direito privado pode se dedicar à prestação de serviços públicos de saúde.",
+"não é possível a instituição de fundação pública de direito privado pelo poder público, motivo pelo qual somente uma fundação pública de direito público poderia se dedicar à prestação de serviços públicos de saúde."
+],
+"c": 3,
+"com": "D: o STF admite fundação pública de direito privado para prestar serviço público de saúde (ADI 4197). A) autarquia não é a única opção. B) na fundação de direito privado o regime é celetista. C) e E) contrariam o entendimento do STF."
+},
+{
+"m": "fim",
+"a": "Administração indireta",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre a criação das entidades da Administração indireta, conforme a CF, assinale a alternativa correta.",
+"alt": [
+"A empresa pública é criada diretamente por lei específica, sem necessidade de registro.",
+"A fundação pública de direito privado é criada por lei complementar.",
+"A sociedade de economia mista é criada por decreto do Chefe do Executivo, dispensada lei.",
+"A criação de subsidiárias de estatais é vedada pela Constituição.",
+"A autarquia é criada por lei específica; a empresa pública e a sociedade de economia mista têm a instituição autorizada por lei específica."
+],
+"c": 4,
+"com": "Art. 37, XIX: lei cria autarquia e autoriza EP, SEM e fundação. A) a EP nasce com o registro. C) exige lei autorizativa. D) subsidiárias dependem de autorização legislativa (XX), não são vedadas. B) lei complementar define as áreas de atuação das fundações; a autorização é por lei ordinária específica."
+},
+{
+"m": "fim",
+"a": "Administração indireta",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Uma empresa do Estado, constituída como sociedade limitada, tem todo o seu capital pertencente ao Estado e a um município. Ela é",
+"alt": [
+"sociedade de economia mista, porque há mais de um ente no capital.",
+"autarquia, porque o capital é inteiramente público.",
+"fundação pública, por ter patrimônio público.",
+"empresa pública, porque o capital é 100% público e a EP admite qualquer forma societária.",
+"entidade irregular, pois empresa pública só pode ser S.A."
+],
+"c": 3,
+"com": "Capital integralmente público (ainda que de mais de um ente) e forma societária livre: empresa pública. A) SEM exige capital misto e forma de S.A. B) autarquia é pessoa de direito público, não sociedade. C) fundação não tem capital social nem sócios. E) quem precisa ser S.A. é a SEM."
+},
+{
+"m": "fim",
+"a": "Administração indireta",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Uma sociedade de economia mista federal é ré em ação de indenização proposta por um particular, sem participação da União. A competência para julgar a causa é da",
+"alt": [
+"Justiça Federal, por ser entidade federal.",
+"Justiça comum estadual.",
+"Justiça do Trabalho.",
+"Justiça Militar da União.",
+"Justiça Federal, se o valor da causa superar 60 salários mínimos."
+],
+"c": 1,
+"com": "Súmula 556 do STF: é competente a Justiça comum (estadual) para as causas em que é parte sociedade de economia mista. Só vai à Justiça Federal se a União intervier como assistente ou opoente (Súm. 517). C) a Justiça do Trabalho julga relações de emprego. A) e E) confundem com empresa pública federal (art. 109, I)."
+},
+{
+"m": "fim",
+"a": "Administração indireta",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre os conselhos de fiscalização profissional, assinale a alternativa correta.",
+"alt": [
+"Todos, inclusive a OAB, são autarquias federais integrantes da Administração indireta.",
+"Podem suspender o profissional por falta de pagamento da anuidade.",
+"São associações privadas sem poder de polícia.",
+"Têm natureza de autarquia e exercem poder de polícia sobre a profissão, mas a OAB não integra a Administração indireta.",
+"São empresas públicas, por cobrarem anuidade."
+],
+"c": 3,
+"com": "Conselhos profissionais são autarquias com poder de polícia; a OAB é serviço público independente, fora da Administração indireta (ADI 3026). A) e C) erram a natureza. B) o STF considera inconstitucional a suspensão por inadimplência (Tema 732). E) anuidade tem natureza tributária, não faz deles empresas."
+},
+{
+"m": "fim",
+"a": "Administração indireta",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Três municípios formam um consórcio público com personalidade de direito público (associação pública). Essa associação",
+"alt": [
+"é pessoa jurídica de direito privado sem vínculo com os entes.",
+"integra só a Administração do município mais populoso.",
+"integra a Administração indireta de todos os entes consorciados.",
+"é órgão da Administração direta dos três municípios.",
+"depende de autorização do Governador para existir."
+],
+"c": 2,
+"com": "Lei 11.107/2005: a associação pública integra a Administração indireta de todos os entes consorciados. B), D) e E) não têm base legal. A) o consórcio pode ter personalidade de direito privado, mas o enunciado fala em associação pública (direito público)."
+},
+{
+"m": "fim",
+"a": "Administração indireta",
+"t": "as",
+"origem": "AOCP – 2021 – CÂMARA MUNICIPAL DE TERESINA (PI)",
+"nivel": "difícil",
+"enun": "Em relação à organização administrativa, assinale a alternativa correta.",
+"alt": [
+"O Poder Legislativo Municipal detém legitimidade ativa para ajuizar ação contra a União requerendo que esta libere os repasses do Fundo de Participação do Município (FPM) que tenham sido retidos.",
+"Não é aplicável o regime dos precatórios às sociedades de economia mista prestadoras de serviço público próprio do Estado e de natureza não concorrencial.",
+"A alienação do controle acionário de empresas públicas e sociedades de economia mista exige autorização legislativa e licitação. Contudo a exigência de autorização legislativa não se aplica à alienação do controle de suas subsidiárias e controladas. Nesse caso, a operação pode ser realizada sem a necessidade de licitação, desde que siga procedimentos que observem os princípios da administração pública inscritos no art. 37 da CF/88, respeitada, sempre, a exigência de necessária competitividade.",
+"É inconstitucional lei estadual que condiciona a nomeação dos dirigentes de autarquias e fundações à prévia aprovação da Assembleia Legislativa.",
+"Compete à Justiça Estadual processar e julgar execução fiscal promovida por conselho de fiscalização profissional."
+],
+"c": 2,
+"com": "C: ADI 5624 – a alienação do controle da matriz exige lei e licitação; a de subsidiárias e controladas dispensa ambas, com procedimento competitivo. A) a Câmara Municipal não tem personalidade jurídica para ação patrimonial do Município (só defende prerrogativas institucionais). B) estatal prestadora de serviço público próprio do Estado e não concorrencial usa precatórios. D) a exigência de aprovação da Assembleia é constitucional para autarquias e fundações. E) execução fiscal de conselho profissional federal é da Justiça Federal."
+},
+{
+"m": "fim",
+"a": "Administração indireta",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2022 – Prefeitura de Novo Hamburgo - RS",
+"nivel": "difícil",
+"enun": "No que tange à Administração Pública Direta e Indireta, assinale a alternativa INCORRETA.",
+"alt": [
+"Órgãos independentes são aqueles originários da Constituição e representativos dos três Poderes do Estado, sem qualquer subordinação hierárquica ou funcional, e sujeitos apenas aos controles constitucionais de um sobre o outro.",
+"É dispensável a autorização legislativa para a criação de empresas subsidiárias, desde que haja previsão para esse fim na própria lei que instituiu a empresa de economia mista matriz, tendo em vista que a lei criadora é a própria medida autorizadora.",
+"É constitucional norma de Constituição Estadual que exija prévia arguição e aprovação da Assembleia Legislativa para que o Governador do Estado nomeie os dirigentes das autarquias e fundações públicas, bem como os presidentes das empresas de economia mista e assemelhados.",
+"É inconstitucional a suspensão realizada por conselho de fiscalização profissional do exercício laboral de seus inscritos por inadimplência de anuidades, pois a medida consiste em sanção política em matéria tributária.",
+"É aplicável o regime dos precatórios às sociedades de economia mista prestadoras de serviço público próprio do Estado e de natureza não concorrencial."
+],
+"c": 2,
+"com": "C é a incorreta: a aprovação prévia pela Assembleia é constitucional para dirigentes de autarquias e fundações, mas não para presidentes de empresas públicas e SEM. A) conceito de órgãos independentes. B) ADI 1649. D) Tema 732 do STF. E) precatórios para SEM prestadora de serviço público próprio e não concorrencial."
+},
+{
+"m": "fim",
+"a": "Administração indireta",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Uma autarquia federal, depois de cumprir requisitos, é qualificada como agência executiva. Assinale a alternativa correta.",
+"alt": [
+"Ela passa a ser uma nova entidade, criada por lei, com personalidade de direito privado.",
+"A qualificação transforma os servidores estatutários em empregados celetistas.",
+"A qualificação elimina a tutela ministerial, como ocorre nas agências reguladoras.",
+"A qualificação só pode ser dada a empresas públicas.",
+"A qualificação é feita por decreto e pressupõe plano estratégico e contrato de gestão com o ministério supervisor."
+],
+"c": 4,
+"com": "Agência executiva é qualificação (decreto) de autarquia ou fundação com plano estratégico e contrato de gestão (Lei 9.649/1998, art. 51). A) não surge nova entidade. C) continua havendo supervisão; ausência de tutela é traço das reguladoras. D) não se aplica a estatais. B) não muda o regime de pessoal."
+},
+{
+"m": "fim",
+"a": "Administração indireta",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Sobre as agências reguladoras (Lei 13.848/2019 e Lei 9.986/2000), assinale a alternativa INCORRETA.",
+"alt": [
+"Estão sujeitas a tutela ministerial e a subordinação hierárquica ao ministério.",
+"Seus dirigentes cumprem mandatos de 5 anos, não coincidentes, vedada a recondução.",
+"As decisões sobre regulação têm caráter colegiado.",
+"São autarquias de regime especial.",
+"Podem ser criadas por estados e municípios."
+],
+"c": 0,
+"com": "A é a incorreta: a natureza especial das agências é marcada justamente pela ausência de tutela ou de subordinação hierárquica. D), B), C) e E) estão de acordo com a lei e com a doutrina."
+},
+{
+"m": "fim",
+"a": "Administração indireta",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Sobre as empresas estatais, assinale a alternativa correta.",
+"alt": [
+"Estão sujeitas à falência, como qualquer empresa privada.",
+"Seus empregados podem ser admitidos sem concurso, por serem celetistas.",
+"As exploradoras de atividade econômica gozam de privilégios fiscais não extensivos ao setor privado.",
+"Todas se submetem ao teto remuneratório, independentemente de receberem recursos do ente.",
+"A dispensa do empregado concursado exige motivação, mas não justa causa nem processo administrativo."
+],
+"c": 4,
+"com": "Correta: STF, RE 688.267 (2024). A) não se aplica a Lei de Falências (art. 2º, I). B) concurso é obrigatório (art. 37, II). D) o teto só alcança as que recebem recursos para pessoal ou custeio (art. 37, § 9º). C) é vedado (art. 173, § 2º)."
+},
+{
+"m": "fim",
+"a": "Administração indireta",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Os Correios (empresa pública federal prestadora de serviço postal em regime de monopólio) foram condenados a pagar indenização. Segundo o STF,",
+"alt": [
+"o pagamento se faz por penhora de bens, como em qualquer empresa privada.",
+"os bens são impenhoráveis, a execução segue o regime de precatórios e a empresa tem imunidade tributária recíproca.",
+"a empresa não responde objetivamente, por ser pessoa de direito privado.",
+"a empresa pode falir se não tiver bens para pagar.",
+"a responsabilidade é sempre do ministério supervisor, nunca da empresa."
+],
+"c": 1,
+"com": "Estatal prestadora de serviço público próprio, em regime não concorrencial, recebe prerrogativas da Fazenda: impenhorabilidade, precatórios e imunidade recíproca (RE 220.906 e RE 407.099). C) prestadora de serviço público responde objetivamente (art. 37, § 6º). D) estatais não falem. E) a entidade responde com personalidade própria."
+},
+{
+"m": "fim",
+"a": "Administração indireta",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Analise as afirmativas.<br>I. A fundação pública de direito público é espécie de autarquia e é criada por lei.<br>II. A sociedade de economia mista só pode ser sociedade anônima.<br>III. A alienação do controle acionário da estatal matriz dispensa autorização legislativa.<br>IV. A autarquia goza de imunidade tributária recíproca quanto ao patrimônio, à renda e aos serviços vinculados às suas finalidades. Estão corretas",
+"alt": [
+"I, II, III e IV.",
+"I e III, apenas.",
+"II, III e IV, apenas.",
+"I, II e IV, apenas.",
+"II e IV, apenas."
+],
+"c": 3,
+"com": "I – fundação autárquica. II – SEM é S.A. IV – CF, art. 150, § 2º. III errada: a alienação do controle da matriz exige lei e licitação; a dispensa vale para subsidiárias (ADI 5624)."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

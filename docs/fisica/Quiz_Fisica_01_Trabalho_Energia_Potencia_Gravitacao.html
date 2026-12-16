@@ -1,0 +1,462 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Física 1</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Física 1: trabalho, energia, potência e gravitação</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">16 questões da apostila Física 1. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Física";
+const AS = "trabalho, energia, potência e gravitação";
+const CONFIG = {"chave": "quiz_fisica_01_trabalho_energia_potencia_gravitacao_v1", "nome": "Caderno – Física 1 (quiz da apostila)", "assuntos": ["trabalho, energia, potência e gravitação"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – trabalho, energia, potência e gravitação", "subFinal": "16 questões da apostila (4 de provas reais e 12 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "trabalho, energia, potência e gravitação",
+"t": "as",
+"origem": "Instituto AOCP – 2024 – Polícia Científica-PE – Perito Criminal (Física)",
+"nivel": "fácil",
+"enun": "Um corpo de massa 2 kg repousa em uma superfície plana perfeitamente lisa, a ponto de o atrito ser desprezível. Um agente externo passa a aplicar uma força inicial de 10 N paralela à superfície e, à medida que o corpo se desloca um total de 2 metros, essa força aumenta gradualmente o seu módulo até atingir 30 N. Determine o trabalho realizado pelo agente externo durante esse deslocamento.",
+"alt": [
+"10 joules.",
+"20 joules.",
+"30 joules.",
+"40 joules.",
+"50 joules."
+],
+"c": 3,
+"com": "Roteiro do exemplo \"força variável\" (seção 1). A força cresce de 10 N a 30 N ao longo de 2 m: o gráfico é um trapézio. τ = (10 + 30)·2/2 = 40 J (D). B) usa só a força inicial (10 N · 2 m = 20 J). Usar só a final daria 60 J, que nem está nas alternativas."
+},
+{
+"m": "fim",
+"a": "trabalho, energia, potência e gravitação",
+"t": "as",
+"origem": "Instituto AOCP – 2025 – CBM-PR – Oficial",
+"nivel": "difícil",
+"enun": "Durante um resgate, os bombeiros precisaram retirar um carro de 1000 kg que havia caído em uma ribanceira plana, porém inclinada a 30° em relação à horizontal. Para facilitar o resgate, foi utilizado um guincho que puxou o carro lentamente e com velocidade constante por 20 metros ao longo de toda extensão da ribanceira. O coeficiente de atrito cinético entre o carro e o solo era μ = 0,1, a aceleração da gravidade era g = 10 m/s². Qual foi o trabalho realizado pela força de tração do guincho ao puxar o carro até o topo da ribanceira? Considere cos30° = 0,86.",
+"alt": [
+"Zero.",
+"17200 J.",
+"82800 J.",
+"100000 J.",
+"117200 J."
+],
+"c": 4,
+"com": "Velocidade constante → resultante nula. A tração equilibra a componente do peso ao longo da rampa e o atrito: T = m·g·sen 30° + μ·m·g·cos 30° = 10.000·0,5 + 0,1·10.000·0,86 = 5.000 + 860 = 5.860 N. τ = T·d = 5.860·20 = 117.200 J (E). A) é o trabalho total (resultante nula), não o da tração. B) é só o atrito (860·20). D) é m·g·d sem decompor. C) faz 100.000 − 17.200."
+},
+{
+"m": "fim",
+"a": "trabalho, energia, potência e gravitação",
+"t": "as",
+"origem": "Instituto AOCP – 2024 – CBM-PE – 2º Tenente (prova do seu concurso)",
+"nivel": "médio",
+"enun": "Sobre as Leis de Kepler e a Lei da Gravitação Universal de Newton, assinale a alternativa correta.",
+"alt": [
+"Existe um ponto entre a Terra e a Lua em que a força resultante das forças gravitacionais produzidas por elas é zero.",
+"A velocidade de translação de um planeta é variável, sendo maior no seu afélio e menor no seu periélio.",
+"A órbita percorrida pelos planetas é uma circunferência.",
+"Ao duplicar a distância entre dois planetas, a força gravitacional entre eles diminui pela metade.",
+"Quanto maior o raio da órbita de um planeta, menor será seu período de translação."
+],
+"c": 0,
+"com": "A) correta: há um ponto entre a Terra e a Lua em que as atrações se anulam (mais perto da Lua). B) é o contrário: mais rápido no periélio (2ª lei). C) as órbitas são elípticas (1ª lei). D) dobrar a distância reduz a força a 1/4. E) quanto maior o raio, maior o período (3ª lei)."
+},
+{
+"m": "fim",
+"a": "trabalho, energia, potência e gravitação",
+"t": "as",
+"origem": "Instituto AOCP – 2025 – Seduc-RS – Professor de Física",
+"nivel": "difícil",
+"enun": "Buracos negros são astros que possuem uma densidade de tal modo que a velocidade de escape dos corpos submetidos à sua gravidade ultrapassa a velocidade da luz (c = 3.10⁸ m/s) na região interna ao chamado horizonte de eventos. Apesar de não se aplicar de todo a esses astros, a teoria gravitacional de Newton fornece uma estimativa correta para o raio do horizonte de eventos, basta assumir um limite superior da velocidade de escape como sendo c. Considerando, portanto, o nosso Sol, cuja massa é 2,0.10³⁰ kg, para que ele se configurasse em um buraco negro, toda sua massa deveria estar restrita a uma região do espaço cujo raio seria, aproximadamente: (Assuma a constante da gravitação universal G = 6,7.10⁻¹¹ Nm²/kg².)",
+"alt": [
+"9 km.",
+"18 km.",
+"3 km.",
+"27 km.",
+"0,1 km."
+],
+"c": 2,
+"com": "Velocidade de escape: v = √(2GM/R). Com v = c: R = 2GM/c² = 2·6,7·10⁻¹¹·2,0·10³⁰ / (3·10⁸)² = 26,8·10¹⁹ / 9·10¹⁶ ≈ 2,98·10³ m ≈ 3 km (C). Erros: esquecer o 2 (≈ 1,5 km, não listado) ou usar c em vez de c² (resultado absurdo)."
+},
+{
+"m": "fim",
+"a": "trabalho, energia, potência e gravitação",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Durante um teste de aptidão, um bombeiro de 80 kg, carregando 20 kg de equipamento, sobe uma escada até 12 m de altura em 40 s. Adotando g = 10 m/s², a potência média útil desenvolvida para elevar o conjunto foi de",
+"alt": [
+"30 W.",
+"120 W.",
+"1.200 W.",
+"480 W.",
+"300 W."
+],
+"c": 4,
+"com": "Roteiro do exemplo \"bomba d'água\" (seção 3). τ = m·g·h = 100·10·12 = 12.000 J; P = 12.000/40 = 300 W (E). B) divide o trabalho pela massa (100) em vez do tempo. C) divide por 10 s. Esquecer o equipamento daria 240 W, que não está nas alternativas."
+},
+{
+"m": "fim",
+"a": "trabalho, energia, potência e gravitação",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Uma motobomba retira 600 litros de água por minuto de um reservatório e os eleva a 20 m de altura. Sabendo que o rendimento da bomba é de 80%, que 1 L de água tem 1 kg e que g = 10 m/s², a potência consumida pela bomba é de",
+"alt": [
+"1.600 W.",
+"2.000 W.",
+"2.400 W.",
+"2.500 W.",
+"3.000 W."
+],
+"c": 3,
+"com": "Mesmo roteiro do exemplo \"bomba d'água\" (seção 3). Pútil = 600·10·20/60 = 2.000 W. Ptotal = 2.000/0,8 = 2.500 W (D). A) multiplica pelo rendimento (2.000·0,8). B) é a potência útil. C) soma 20%."
+},
+{
+"m": "fim",
+"a": "trabalho, energia, potência e gravitação",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Uma vítima de 50 kg desce, a partir do repouso, por um tubo de evacuação de 5 m de altura e chega à base com velocidade de 8 m/s. Com g = 10 m/s², a energia mecânica dissipada durante a descida foi de",
+"alt": [
+"900 J.",
+"400 J.",
+"1.600 J.",
+"2.500 J.",
+"4.100 J."
+],
+"c": 0,
+"com": "Ep inicial = 50·10·5 = 2.500 J. Ec final = 50·8²/2 = 1.600 J. Dissipada = 2.500 − 1.600 = 900 J (A). C) é a energia cinética final. D) é a potencial inicial. E) soma as duas."
+},
+{
+"m": "fim",
+"a": "trabalho, energia, potência e gravitação",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Uma viatura de 3.000 kg trafega a 72 km/h quando o motorista freia, e uma força de atrito constante de 12.000 N atua até a parada. A distância percorrida durante a frenagem é de",
+"alt": [
+"25 m.",
+"33 m.",
+"50 m.",
+"100 m.",
+"120 m."
+],
+"c": 2,
+"com": "Mesmo roteiro do exemplo \"frenagem\" (seção 2). 72 km/h = 20 m/s. Ec = 3.000·400/2 = 600.000 J. d = 600.000/12.000 = 50 m (C). D) esquece o 1/2 da energia cinética. A) erra a conversão."
+},
+{
+"m": "fim",
+"a": "trabalho, energia, potência e gravitação",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Uma mola de constante elástica 1.250 N/m é comprimida 20 cm e, ao ser liberada, lança um bloco de 2 kg sobre uma superfície horizontal sem atrito. A velocidade do bloco ao perder contato com a mola é de",
+"alt": [
+"2,5 m/s.",
+"12,5 m/s.",
+"10 m/s.",
+"5,0 m/s.",
+"25 m/s."
+],
+"c": 3,
+"com": "Mesmo roteiro do exemplo \"mola\" (seção 2). Eel = 1.250·0,2²/2 = 25 J. 25 = 2·v²/2 → v² = 25 → v = 5 m/s (D). E) para em v² = 25 sem tirar a raiz. B) não eleva x ao quadrado. A) erra a conversão de 20 cm."
+},
+{
+"m": "fim",
+"a": "trabalho, energia, potência e gravitação",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Dois corpos se atraem gravitacionalmente com força F. Se a massa de um deles for triplicada e a distância entre seus centros for dobrada, a nova força de atração será",
+"alt": [
+"F/4.",
+"3F/4.",
+"3F/2.",
+"6F.",
+"12F."
+],
+"c": 1,
+"com": "F' = G·(3M)·m/(2d)² = 3/4 · G·M·m/d² = 3F/4 (B). C) divide pela distância, não pelo quadrado. D) multiplica pela distância."
+},
+{
+"m": "fim",
+"a": "trabalho, energia, potência e gravitação",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Considerando g = 10 m/s² na superfície da Terra, o valor da aceleração da gravidade a uma altura, acima da superfície, igual ao raio terrestre é de",
+"alt": [
+"zero.",
+"10 m/s².",
+"5,0 m/s².",
+"7,5 m/s².",
+"2,5 m/s²."
+],
+"c": 4,
+"com": "Na altura h = R, a distância ao centro é 2R. Como g ∝ 1/d², g' = g/2² = 10/4 = 2,5 m/s² (E). C) divide por 2 (esquece o quadrado). A) confunde com imponderabilidade."
+},
+{
+"m": "fim",
+"a": "trabalho, energia, potência e gravitação",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Um planeta hipotético orbita o Sol com raio médio de órbita 4 vezes maior que o da Terra. Pela terceira Lei de Kepler, o seu período de translação é de",
+"alt": [
+"2 anos.",
+"4 anos.",
+"16 anos.",
+"8 anos.",
+"64 anos."
+],
+"c": 3,
+"com": "Mesmo roteiro do exemplo \"3ª Lei de Kepler\" (seção 4). T² = 4³ = 64 → T = 8 anos (D). B) supõe T ∝ R. C) supõe T ∝ R². E) esquece a raiz."
+},
+{
+"m": "fim",
+"a": "trabalho, energia, potência e gravitação",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Analise as afirmativas. I. Os planetas descrevem órbitas elípticas em torno do Sol, que ocupa um dos focos. II. A velocidade de um planeta é maior quando ele passa mais próximo do Sol. III. A razão T²/R³ depende da massa de cada planeta. IV. Um astronauta flutua na estação espacial porque, naquela altitude, a gravidade terrestre é nula. Estão corretas",
+"alt": [
+"I e II, apenas.",
+"I, II e III, apenas.",
+"II e IV, apenas.",
+"I, III e IV, apenas.",
+"I, II, III e IV."
+],
+"c": 0,
+"com": "I) correta (1ª lei). II) correta (2ª lei: mais rápido no periélio). III) errada: a constante depende da massa do Sol (corpo central), não do planeta. IV) errada: a gravidade ali é cerca de 90% da superficial; o astronauta flutua porque está em queda livre com a estação. Resposta: I e II (A)."
+},
+{
+"m": "fim",
+"a": "trabalho, energia, potência e gravitação",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre as marés e as concepções sobre o universo, assinale a alternativa correta.",
+"alt": [
+"As marés de sizígia, de maior amplitude, ocorrem nas luas nova e cheia, quando Sol, Terra e Lua estão aproximadamente alinhados.",
+"As marés são causadas exclusivamente pela atração gravitacional do Sol sobre os oceanos.",
+"As marés de maior amplitude ocorrem nas fases de quarto crescente e quarto minguante.",
+"O modelo heliocêntrico de Copérnico colocava a Terra parada no centro do universo.",
+"Segundo o modelo do Big Bang, o universo é estático e não sofre expansão."
+],
+"c": 0,
+"com": "A) correta. C) quartos crescente e minguante geram as marés de quadratura, de menor amplitude. B) a Lua é a principal causa; o Sol contribui. D) geocentrismo é de Ptolomeu; Copérnico pôs o Sol no centro. E) o Big Bang descreve um universo em expansão."
+},
+{
+"m": "fim",
+"a": "trabalho, energia, potência e gravitação",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um guincho de resgate ergue uma vítima puxando o cabo com força constante de 5.000 N, à velocidade constante de 0,4 m/s. A potência desenvolvida pelo guincho é de",
+"alt": [
+"1.250 W.",
+"2.000 W.",
+"5.000 W.",
+"12.500 W.",
+"20.000 W."
+],
+"c": 1,
+"com": "P = F·v = 5.000·0,4 = 2.000 W (B). D) divide F por v. A) divide por 4. C) é só a força."
+},
+{
+"m": "fim",
+"a": "trabalho, energia, potência e gravitação",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Sobre o trabalho de uma força, assinale a alternativa correta.",
+"alt": [
+"A força normal exercida por um piso horizontal sobre um carro que se desloca nele realiza trabalho positivo.",
+"No movimento circular uniforme, a força centrípeta não realiza trabalho, pois é perpendicular à velocidade em cada instante.",
+"O trabalho realizado pelo peso de um corpo depende da trajetória entre os pontos inicial e final.",
+"Se um corpo se move com velocidade constante, nenhuma das forças que atuam sobre ele realiza trabalho.",
+"A força de atrito cinético sempre realiza trabalho positivo, pois atua no mesmo sentido do movimento."
+],
+"c": 1,
+"com": "B) correta: força perpendicular ao deslocamento não realiza trabalho; por isso a energia cinética no MCU não muda. A) a normal é perpendicular (trabalho nulo). C) o trabalho do peso depende só do desnível. D) o trabalho total é nulo, mas cada força pode realizar trabalho (ex.: tração positiva, atrito negativo). E) o atrito cinético se opõe ao movimento: trabalho negativo."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

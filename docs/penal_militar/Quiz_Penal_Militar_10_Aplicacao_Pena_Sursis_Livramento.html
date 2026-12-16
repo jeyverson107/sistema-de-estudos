@@ -1,0 +1,479 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Penal Militar 10</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Penal Militar 10: Aplicação da pena e suspensão condicional</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">17 questões da apostila Penal Militar 10. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Direito Penal Militar";
+const AS = "Aplicação da pena e suspensão condicional";
+const CONFIG = {"chave": "quiz_penal_militar_10_aplicacao_pena_sursis_livramento_v1", "nome": "Caderno – Penal Militar 10 (quiz da apostila)", "assuntos": ["Aplicação da pena e suspensão condicional"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Aplicação da pena e suspensão condicional", "subFinal": "17 questões da apostila (4 de provas reais e 13 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Aplicação da pena e suspensão condicional",
+"t": "as",
+"origem": "Instituto AOCP – 2025 – PM-PR – Cadete",
+"nivel": "médio",
+"enun": "Conforme está previsto no Código Penal Militar, no momento de aplicar a pena, o juiz deve",
+"alt": [
+"agravá-la entre 1/5 (um quinto) e 1/3 (um terço) se o agente for menor de 21 (vinte e um) anos de idade.",
+"somar as penas privativas de liberdade aplicáveis quando reconhecer que o sentenciado praticou dois ou mais crimes mediante uma só ação ou omissão ou múltiplas ações ou omissões.",
+"fixá-la entre o mínimo e o máximo legal, por ser vedada a fixação de pena aquém do mínimo e acima do máximo previsto em abstrato para o crime.",
+"agravá-la em metade se o agente cometeu o crime depois de embriagar-se.",
+"observar o procedimento trifásico, fixando inicialmente a pena-base e, em seguida, considerando as circunstâncias atenuantes e agravantes e, por último, as causas de diminuição e de aumento de pena."
+],
+"c": 4,
+"com": "Art. 77 (redação da Lei 14.688/2023). A) ser menor de 21 é atenuante (art. 72, I). B) a soma vale no concurso material; no concurso formal, aplica-se a mais grave aumentada (art. 79-A). C) a vedação não vale para as causas de aumento e de diminuição (art. 77, par. único). D) sem quantum fixado em lei, a agravação é de 1/5 a 1/3 (art. 73)."
+},
+{
+"m": "fim",
+"a": "Aplicação da pena e suspensão condicional",
+"t": "as",
+"origem": "FUNDATEC – 2026 – PM-RS",
+"nivel": "médio",
+"enun": "Em relação à suspensão condicional da pena, conforme disposto pelo Código Penal Militar, analise as assertivas abaixo:<br>I. Atendidos os requisitos legais, a execução da pena privativa de liberdade não superior a 2 anos pode ser suspensa por 3 a 5 anos, no caso de pena de reclusão, e por 2 a 4 anos, no caso de pena de detenção.<br>II. A suspensão da pena será revogada obrigatoriamente se, no curso do prazo da suspensão, o beneficiário for condenado por crime doloso, na Justiça Militar ou na Justiça Comum, por sentença irrecorrível.<br>III. A suspensão da pena poderá ser revogada se o condenado militar for punido por infração disciplinar considerada grave.<br>IV. A suspensão condicional da pena não se aplica ao condenado por crime cometido em tempo de guerra. Quais estão corretas?",
+"alt": [
+"Apenas I e II.",
+"Apenas II e IV.",
+"Apenas III e IV.",
+"Apenas I, II e III.",
+"I, II, III e IV."
+],
+"c": 4,
+"com": "I – art. 84 (Lei 14.688/2023). II – art. 86, I. III – art. 86, § 1º (revogação facultativa). IV – art. 88, I."
+},
+{
+"m": "fim",
+"a": "Aplicação da pena e suspensão condicional",
+"t": "as",
+"origem": "CEV-UECE – 2025 – PM-CE",
+"nivel": "médio",
+"enun": "O condenado a pena de reclusão ou de detenção por tempo igual ou superior a dois anos pode ser liberado condicionalmente, desde que",
+"alt": [
+"comprovado bom desempenho no trabalho que lhe foi atribuído.",
+"comprovado não cometimento de falta grave nos últimos doze meses.",
+"tenha cumprido, no mínimo, metade da pena, se reincidente.",
+"tenha cumprido, pelo menos, dois terços, se réu primário.",
+"tenha reparado, salvo impossibilidade de fazê-lo, o dano causado pelo crime."
+],
+"c": 4,
+"com": "Art. 89, II. C) e D) invertem: metade se primário, dois terços se reincidente. A) e B) não são requisitos do CPM."
+},
+{
+"m": "fim",
+"a": "Aplicação da pena e suspensão condicional",
+"t": "as",
+"origem": "FUNDATEC – 2026 – BM-RS",
+"nivel": "fácil",
+"enun": "Conforme disposto no Código Penal Militar, na análise do livramento condicional, se o condenado é primário e menor de 21 ou maior de 70 anos, o tempo de cumprimento da pena para a concessão da benesse pode ser reduzido",
+"alt": [
+"pela metade.",
+"a um sexto.",
+"a um quinto.",
+"a dois terços.",
+"a um terço."
+],
+"c": 4,
+"com": "Art. 89, § 2º."
+},
+{
+"m": "fim",
+"a": "Aplicação da pena e suspensão condicional",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Na segunda fase da dosimetria, o juiz reconhece duas agravantes e nenhuma atenuante, mas a pena-base já foi fixada no máximo legal. Pelo CPM,",
+"alt": [
+"a pena pode ultrapassar o máximo, pois as agravantes são obrigatórias.",
+"o juiz deve aplicar 1/3 para cada agravante, sem limite.",
+"o juiz deve dobrar a pena.",
+"a pena não pode ser fixada acima do máximo previsto em abstrato, salvo na aplicação das causas de aumento.",
+"as agravantes ficam convertidas em causas de aumento."
+],
+"c": 3,
+"com": "Art. 77, parágrafo único (incluído pela Lei 14.688/2023). Só as majorantes e minorantes da 3ª fase permitem sair dos limites, respeitada a espécie de pena (art. 76)."
+},
+{
+"m": "fim",
+"a": "Aplicação da pena e suspensão condicional",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Quando a lei determina a agravação ou atenuação da pena sem mencionar o quantum, o juiz deve fixá-lo, segundo o CPM,",
+"alt": [
+"entre 1/5 e 1/3, guardados os limites da pena cominada ao crime.",
+"entre 1/6 e 1/2.",
+"em 1/3, obrigatoriamente.",
+"entre 1/3 e 2/3.",
+"livremente, sem limites."
+],
+"c": 0,
+"com": "Letra do art. 73."
+},
+{
+"m": "fim",
+"a": "Aplicação da pena e suspensão condicional",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Assinale a alternativa que traz circunstância que, pelo art. 70, parágrafo único, do CPM, só agrava a pena quando o crime é praticado por militar.",
+"alt": [
+"Motivo fútil ou torpe.",
+"Crime contra ascendente.",
+"Crime cometido estando de serviço.",
+"Crime cometido com emprego de veneno.",
+"Reincidência."
+],
+"c": 2,
+"com": "Só agravam quando praticado por militar as letras c (embriaguez, salvo a preordenada), l (estando de serviço), m (arma ou material de serviço) e o (país estrangeiro)."
+},
+{
+"m": "fim",
+"a": "Aplicação da pena e suspensão condicional",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre a reincidência no CPM, assinale a alternativa correta.",
+"alt": [
+"Só há reincidência se a condenação anterior for por crime militar.",
+"Verifica-se a partir da denúncia pelo crime anterior.",
+"A condenação anterior por crime anistiado gera reincidência.",
+"Verifica-se quando o agente comete novo crime depois de transitar em julgado a sentença que, no país ou no estrangeiro, o tenha condenado por crime anterior; não prevalece se, entre o cumprimento ou a extinção da pena e o novo crime, decorreram mais de cinco anos.",
+"O prazo depurador é de dez anos."
+],
+"c": 3,
+"com": "Art. 71, caput e § 1º; § 2º: crimes anistiados não contam."
+},
+{
+"m": "fim",
+"a": "Aplicação da pena e suspensão condicional",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Com uma só ação dolosa, um militar dispara contra dois colegas que estavam lado a lado, querendo matar os dois, e consegue. Pelo CPM, com a redação da Lei nº 14.688/2023,",
+"alt": [
+"aplica-se a pena de um só homicídio, aumentada de 1/6 até a metade, por se tratar de concurso formal próprio.",
+"as penas aplicam-se cumulativamente, pois a ação é dolosa e os crimes resultam de desígnios autônomos (concurso formal impróprio).",
+"aplica-se a pena de um só crime, pois houve uma só ação.",
+"trata-se de crime continuado, com aumento de 1/6 a 2/3.",
+"trata-se de crime único."
+],
+"c": 1,
+"com": "Art. 79-A, § 1º: ação dolosa com desígnios autônomos → soma das penas (como no art. 79). O concurso formal próprio (exasperação) é para os casos sem desígnios autônomos, como o crime culposo com dois resultados."
+},
+{
+"m": "fim",
+"a": "Aplicação da pena e suspensão condicional",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre o crime continuado no CPM, com a redação da Lei nº 14.688/2023, assinale a alternativa correta.",
+"alt": [
+"Aplica-se a pena de um só dos crimes, se idênticas, ou a mais grave, se diversas, aumentada de 1/6 a 2/3.",
+"Aplica-se a soma de todas as penas.",
+"Não é admitido no direito penal militar.",
+"Aplica-se a pena mais grave aumentada até a metade.",
+"Só se admite em crimes culposos."
+],
+"c": 0,
+"com": "Art. 80, caput. No crime continuado específico (dolosos, com violência ou grave ameaça, contra vítimas diferentes), o aumento pode ir até o triplo (parágrafo único)."
+},
+{
+"m": "fim",
+"a": "Aplicação da pena e suspensão condicional",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Um Soldado BM, com 30 anos e sem condenação anterior, é condenado a 1 ano e 10 meses de reclusão por crime militar que admite o benefício. Outro, com 72 anos (militar da reserva), é condenado a 3 anos e 6 meses de reclusão. Sobre o sursis no CPM,",
+"alt": [
+"o primeiro pode ter a pena suspensa por 2 a 4 anos; o segundo não tem direito ao benefício.",
+"os dois podem ter a pena suspensa por 2 a 6 anos.",
+"o primeiro pode ter a pena suspensa por 3 a 5 anos; o segundo pode ter a pena suspensa por 4 a 6 anos, em razão da idade.",
+"nenhum dos dois tem direito ao sursis.",
+"o primeiro pode ter a pena suspensa por 3 a 5 anos; o segundo, por 2 a 4 anos."
+],
+"c": 2,
+"com": "Art. 84, caput (reclusão até 2 anos → 3 a 5 anos) e § 2º (maior de 70, pena até 4 anos → 4 a 6 anos). A) o prazo de 2 a 4 anos é para a detenção."
+},
+{
+"m": "fim",
+"a": "Aplicação da pena e suspensão condicional",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Durante o período de prova do sursis, um Cabo BM é punido disciplinarmente por transgressão grave. Pelo CPM, com a redação da Lei nº 14.688/2023,",
+"alt": [
+"a suspensão pode ser revogada, a critério do juiz, que pode, em vez disso, prorrogar o período de prova até o máximo.",
+"a suspensão é revogada obrigatoriamente.",
+"a punição disciplinar não tem nenhum efeito sobre o sursis.",
+"a pena é extinta.",
+"a suspensão é convertida em livramento condicional."
+],
+"c": 0,
+"com": "Art. 86, § 1º (revogação facultativa) e § 2º (prorrogação). O antigo inciso III (revogação obrigatória) foi revogado."
+},
+{
+"m": "fim",
+"a": "Aplicação da pena e suspensão condicional",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Assinale a alternativa em que, em tempo de paz, não se aplica a suspensão condicional da pena, segundo o art. 88 do CPM.",
+"alt": [
+"Furto simples praticado por militar.",
+"Deserção.",
+"Lesão corporal leve contra civil.",
+"Peculato culposo.",
+"Dano culposo."
+],
+"c": 1,
+"com": "Art. 88, II, a: não cabe sursis, em tempo de paz, na deserção, insubordinação, desrespeito a superior, violência contra superior ou sentinela, aliciação e incitamento e crimes contra a segurança nacional, além dos crimes dos arts. 160, 161, 162, 235 e 291."
+},
+{
+"m": "fim",
+"a": "Aplicação da pena e suspensão condicional",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre a suspensão condicional da pena no CPM, assinale a alternativa INCORRETA.",
+"alt": [
+"A suspensão não se estende à pena acessória.",
+"Se o prazo expira sem revogação, fica extinta a pena privativa de liberdade.",
+"Se o beneficiário responde a processo que possa acarretar a revogação, considera-se prorrogado o prazo até o julgamento definitivo.",
+"A condenação irrecorrível por crime culposo é causa de revogação obrigatória.",
+"A sentença deve especificar as condições a que fica subordinada a suspensão."
+],
+"c": 3,
+"com": "Pela redação atual do art. 86, I, só a condenação por crime doloso gera revogação obrigatória. As demais: arts. 84, § 1º, 87, 86, § 3º, e 85."
+},
+{
+"m": "fim",
+"a": "Aplicação da pena e suspensão condicional",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Um Sargento BM, primário, foi condenado em tempo de paz a 9 anos de reclusão por violência contra superior. Para obter o livramento condicional, deve ter cumprido, no mínimo,",
+"alt": [
+"3 anos (um terço).",
+"6 anos (dois terços), por se tratar de crime listado no art. 97.",
+"4 anos e 6 meses (metade).",
+"nada: o livramento é vedado em qualquer crime militar.",
+"7 anos e 6 meses."
+],
+"c": 1,
+"com": "Art. 97: em tempo de paz, nos crimes contra a segurança externa, revolta, motim, aliciação e incitamento, violência contra superior ou militar de serviço, o livramento só após 2/3 da pena, mesmo para o primário (2/3 de 9 = 6 anos)."
+},
+{
+"m": "fim",
+"a": "Aplicação da pena e suspensão condicional",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre o livramento condicional no CPM, assinale a alternativa correta.",
+"alt": [
+"Aplica-se ao condenado por crime cometido em tempo de guerra.",
+"Revogado o livramento, pode ser novamente concedido após um ano.",
+"É concedido mediante parecer do Conselho Penitenciário, ouvidos o diretor do estabelecimento e o representante do Ministério Público da Justiça Militar.",
+"Exige pena superior a quatro anos.",
+"Dispensa a reparação do dano em qualquer caso."
+],
+"c": 2,
+"com": "Art. 91. A) art. 96 veda. B) art. 94: não pode ser novamente concedido. D) igual ou superior a 2 anos. E) exige a reparação, salvo impossibilidade."
+},
+{
+"m": "fim",
+"a": "Aplicação da pena e suspensão condicional",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Analise as assertivas sobre concurso de crimes no CPM.<br>I. No concurso material, aplicam-se cumulativamente as penas, executando-se primeiro a reclusão e depois a detenção.<br>II. No concurso formal, a pena não pode exceder a que seria cabível pela soma das penas.<br>III. A pena unificada não pode ultrapassar 30 anos, se de reclusão, ou 15 anos, se de detenção.<br>IV. No crime continuado, aplica-se sempre a soma das penas. Estão corretas apenas",
+"alt": [
+"I, II e III.",
+"I e IV.",
+"II e IV.",
+"III e IV.",
+"I e III."
+],
+"c": 0,
+"com": "IV é falsa: no crime continuado, aplica-se a pena de um só (ou a mais grave) aumentada de 1/6 a 2/3 (art. 80). I: art. 79 e par. único; II: art. 79-A, § 2º; III: art. 81."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

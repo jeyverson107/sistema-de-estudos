@@ -1,0 +1,496 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Matemática 2</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Matemática 2: juros, PA e PG</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">18 questões da apostila Matemática 2. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Matemática";
+const AS = "juros, PA e PG";
+const CONFIG = {"chave": "quiz_matematica_02_juros_pa_pg_v1", "nome": "Caderno – Matemática 2 (quiz da apostila)", "assuntos": ["juros, PA e PG"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – juros, PA e PG", "subFinal": "18 questões da apostila (10 de provas reais e 8 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "juros, PA e PG",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2025 – PARANÁ PREVIDÊNCIA",
+"nivel": "fácil",
+"enun": "Uma ordem de pagamento de R$ 5.000 foi emitida prevendo a cobrança de juros por atraso com uma taxa equivalente a 2% ao dia. Naturalmente, após uma breve análise, foi possível perceber um equívoco, e a taxa foi corrigida para 0,2% ao dia. Qual é a diferença entre os valores cobrados (antes e depois da correção da taxa) caso a ordem de pagamento seja executada com um dia de atraso?",
+"alt": [
+"R$ 90.",
+"R$ 100.",
+"R$ 50.",
+"R$ 80.",
+"R$ 60."
+],
+"c": 0,
+"com": "Juros de 1 dia: antes 5.000 × 0,02 = R$ 100; depois 5.000 × 0,002 = R$ 10. Diferença = R$ 90. Atalho: 5.000 × (0,02 − 0,002) = 5.000 × 0,018 = 90. Erro comum: R$ 100 (só a primeira taxa)."
+},
+{
+"m": "fim",
+"a": "juros, PA e PG",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2025 – CORPO DE BOMBEIROS MILITAR DO ESTADO DO PARANÁ",
+"nivel": "fácil",
+"enun": "Considere que se deseja construir uma escada de madeira composta por 10 degraus, em que o primeiro degrau tem 65 cm de comprimento, o décimo (último) degrau tem 35 cm, e os comprimentos dos degraus variam de acordo com uma progressão aritmética. Sabendo que cada degrau será confeccionado a partir de uma única peça de madeira e considerando que não haverá desperdício, qual deve ser o comprimento mínimo, em metros, da peça de madeira necessária para a construção de todos os degraus dessa escada?",
+"alt": [
+"2 metros.",
+"3,5 metros.",
+"5 metros.",
+"6,5 metros.",
+"8 metros."
+],
+"c": 2,
+"com": "Degraus em PA: a1 = 65 cm, a10 = 35 cm, n = 10. S = (65 + 35) × 10 / 2 = 500 cm = 5 m (mesmo roteiro do exemplo do treino). Erro comum: multiplicar a média por 9."
+},
+{
+"m": "fim",
+"a": "juros, PA e PG",
+"t": "as",
+"origem": "Instituto AOCP – 2022 – AOCP/PREF. PINHAIS/2022",
+"nivel": "médio",
+"enun": "Os números das casas do lado esquerdo de determinada rua da cidade de Pinhais estão em progressão aritmética. Se a primeira casa tem o número 10 e a décima segunda tem o número 142, qual é o número da trigésima casa do lado esquerdo dessa rua?",
+"alt": [
+"356.",
+"358.",
+"354.",
+"352.",
+"350."
+],
+"c": 1,
+"com": "a1 = 10; a12 = 142 → 142 = 10 + 11r → r = 12. a30 = 10 + 29 × 12 = 10 + 348 = 358. Erro comum: usar 30 × 12 (daria 370) ou 11 em vez de 29."
+},
+{
+"m": "fim",
+"a": "juros, PA e PG",
+"t": "as",
+"origem": "FGV – 2025 – FGV / CAGE RS - 2025",
+"nivel": "médio",
+"enun": "Um empresário contraiu um empréstimo de R$50.000,00 para expandir sua operação. O contrato exige que o pagamento seja feito em uma única parcela no final de três anos, incluindo o principal e os juros. A taxa de juros contratada é de 10% ao ano, com capitalização anual. O valor da parcela única que o empresário deverá pagar ao final do período é de",
+"alt": [
+"R$ 66.550,00.",
+"R$ 66.000,00.",
+"R$ 66.150,00.",
+"R$ 65.500,00.",
+"R$ 65.000,00."
+],
+"c": 0,
+"com": "M = 50.000 × 1,13 = 50.000 × 1,331 = R$ 66.550,00. E) R$ 65.000 é o montante em juros simples. As demais são contas intermediárias erradas."
+},
+{
+"m": "fim",
+"a": "juros, PA e PG",
+"t": "as",
+"origem": "FGV – 2025 – FGV / TCE RR – 2025",
+"nivel": "médio",
+"enun": "Uma pessoa investiu R$ 5.000,00 em duas modalidades de aplicação por um período de 2 anos: • • Aplicação 1: Juros simples com taxa de 8% ao ano. Aplicação 2: Juros compostos com taxa de 6% ao ano. A diferença entre os montantes da Aplicação 1 em relação à Aplicação 2 ao final do período será igual a",
+"alt": [
+"R$ 175,00.",
+"R$ 180,00.",
+"R$ 182,00.",
+"R$ 204,00.",
+"R$ 240,00."
+],
+"c": 2,
+"com": "Aplicação 1 (simples): 5.000 × (1 + 0,08 × 2) = 5.800. Aplicação 2 (compostos): 5.000 × 1,062 = 5.000 × 1,1236 = 5.618. Diferença: R$ 182,00."
+},
+{
+"m": "fim",
+"a": "juros, PA e PG",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2025 – SECRETARIA DE ESTADO DE EDUCAÇÃO DO RIO GRANDE DO SUL",
+"nivel": "médio",
+"enun": "Considere uma progressão geométrica (PG) em que o primeiro termo é a₁ = 3 e a razão é q = 2. Se a soma dos primeiros termos dessa PG é 381, qual é o valor do n-ésimo termo?",
+"alt": [
+"1536.",
+"768.",
+"384.",
+"192.",
+"256."
+],
+"c": 3,
+"com": "Sn = 3(2n − 1)/(2 − 1) = 381 → 2n − 1 = 127 → 2n = 128 → n = 7. a7 = 3 × 26 = 3 × 64 = 192. Erro comum: usar 27 no termo geral (daria 384)."
+},
+{
+"m": "fim",
+"a": "juros, PA e PG",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um capital de R$ 2.400,00 é aplicado a juros simples de 1,5% ao mês durante 8 meses. O montante ao final do período é",
+"alt": [
+"R$ 2.640,00.",
+"R$ 2.436,00.",
+"R$ 2.700,00.",
+"R$ 2.688,00.",
+"R$ 2.928,00."
+],
+"c": 3,
+"com": "J = 2.400 × 0,015 × 8 = 288 → M = 2.400 + 288 = R$ 2.688,00. B) só 1 mês de juros. C) e A) contas com taxa ou tempo errados. E) usou 2,75% ao mês."
+},
+{
+"m": "fim",
+"a": "juros, PA e PG",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "R$ 10.000,00 aplicados por 2 anos a 10% ao ano. A diferença entre o montante em juros compostos e o montante em juros simples é",
+"alt": [
+"R$ 0,00.",
+"R$ 10,00.",
+"R$ 2.100,00.",
+"R$ 1.000,00.",
+"R$ 100,00."
+],
+"c": 4,
+"com": "Simples: 10.000 × 1,20 = 12.000. Compostos: 10.000 × 1,1² = 12.100. Diferença: R$ 100 (juros de 10% sobre os juros do 1º ano). A) só valeria para 1 período. C) é o total de juros compostos."
+},
+{
+"m": "fim",
+"a": "juros, PA e PG",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Inserindo-se 4 meios aritméticos entre 5 e 35, obtém-se uma PA de razão",
+"alt": [
+"5.",
+"30.",
+"7,5.",
+"8.",
+"6."
+],
+"c": 4,
+"com": "A PA terá 4 + 2 = 6 termos: a1 = 5 e a6 = 35 → 35 = 5 + 5r → r = 6. C) dividiu por 4. A) dividiu 30 por 6."
+},
+{
+"m": "fim",
+"a": "juros, PA e PG",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Qual capital, aplicado a juros simples de 2% ao mês, produz R$ 450,00 de juros em 9 meses?",
+"alt": [
+"R$ 2.500,00.",
+"R$ 2.250,00.",
+"R$ 2.000,00.",
+"R$ 4.050,00.",
+"R$ 5.000,00."
+],
+"c": 0,
+"com": "J = C · i · t → 450 = C × 0,02 × 9 = C × 0,18 → C = 450/0,18 = R$ 2.500,00. E) usou 1% ao mês. B) dividiu 450 por 0,2."
+},
+{
+"m": "fim",
+"a": "juros, PA e PG",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Os números (x − 1), (x + 3) e (3x + 1) formam, nessa ordem, uma PA. O valor de x é",
+"alt": [
+"2.",
+"5.",
+"4.",
+"3.",
+"6."
+],
+"c": 3,
+"com": "2(x + 3) = (x − 1) + (3x + 1) → 2x + 6 = 4x → x = 3. Conferência: (2, 6, 10), razão 4."
+},
+{
+"m": "fim",
+"a": "juros, PA e PG",
+"t": "as",
+"origem": "Instituto AOCP – 2022 – AOCP / IPPE PREV - 2022",
+"nivel": "difícil",
+"enun": "Em relação à taxa linear de juros, é correto afirmar que",
+"alt": [
+"2,44% a.m. é proporcional à taxa de 33,50% a.a.",
+"3,54% a.b. é proporcional à taxa de 6,31% a.t.",
+"4,64% a.q. é proporcional à taxa de 3,32% a.b.",
+"5,74% a.t. é proporcional à taxa de 23,96% a.a.",
+"6,84% a.s. é proporcional à taxa de 2,28% a.b."
+],
+"c": 4,
+"com": "Taxas proporcionais (simples): 6,84% ao semestre ÷ 6 = 1,14% a.m.; 2,28% ao bimestre ÷ 2 = 1,14% a.m. → proporcionais. Confira as outras: 2,44 × 12 = 29,28% (não 33,50%); 3,54% a.b. = 1,77% a.m. e 6,31% a.t. ≈ 2,10% a.m.; 4,64% a.q. = 1,16% a.m. e 3,32% a.b. = 1,66% a.m.; 5,74% a.t. × 4 = 22,96% (não 23,96%)."
+},
+{
+"m": "fim",
+"a": "juros, PA e PG",
+"t": "as",
+"origem": "Instituto AOCP – 2022 – AOCP/CM BAURU/2022",
+"nivel": "difícil",
+"enun": "Assinale a alternativa que apresenta o valor de x para que (x + 2, 5x, 4x²) forme uma progressão aritmética decrescente.",
+"alt": [
+"1",
+"1/4",
+"4",
+"1/2",
+"2"
+],
+"c": 1,
+"com": "Na PA, 2 × 5x = (x + 2) + 4x² → 4x² − 9x + 2 = 0 → x = 2 ou x = 1/4. Com x = 2: (4, 10, 16), crescente. Com x = 1/4: (2,25; 1,25; 0,25), decrescente → x = 1/4. Erro comum: parar na primeira raiz."
+},
+{
+"m": "fim",
+"a": "juros, PA e PG",
+"t": "as",
+"origem": "Instituto AOCP – 2022 – INST. AOCP/CBM-PA/2022",
+"nivel": "difícil",
+"enun": "Considere que a seguinte sequência numérica (x; x − 2; x + 8; . . . ) representa uma progressão geométrica. Dessa forma, pode-se afirmar que",
+"alt": [
+"sua razão será igual a 1/3.",
+"a sequência contém números inteiros.",
+"o quarto termo da sequência é −125/3.",
+"a progressão geométrica é crescente.",
+"seu primeiro termo é negativo."
+],
+"c": 2,
+"com": "Na PG, (x − 2)² = x(x + 8) → x² − 4x + 4 = x² + 8x → x = 1/3. Termos: 1/3, −5/3, 25/3 → q = −5 (alternante). a4 = (1/3)(−5)3 = −125/3. A) q = −5. B) há frações. E) o 1º termo é positivo. D) é alternante, não crescente."
+},
+{
+"m": "fim",
+"a": "juros, PA e PG",
+"t": "as",
+"origem": "AOCP – 2009 – INSTITUTO NACIONAL DE EDUCAÇÃO DE SURDOS",
+"nivel": "difícil",
+"enun": "Uma progressão aritmética é tal que a soma dos seus 15 primeiros termos é 1095. Sabendo que o quinto termo dessa progressão é 46, temos que a razão é",
+"alt": [
+"um número maior que 15.",
+"um número par.",
+"um número menor que 5.",
+"um número primo.",
+"um quadrado perfeito."
+],
+"c": 4,
+"com": "S15 = 15 × a8 (em PA de número ímpar de termos, a soma é n vezes o termo do meio) → a8 = 1.095/15 = 73. a8 − a5 = 3r → 73 − 46 = 27 → r = 9, um quadrado perfeito. 9 não é par, nem primo, nem maior que 15, nem menor que 5."
+},
+{
+"m": "fim",
+"a": "juros, PA e PG",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Em juros compostos, uma taxa de 10% ao semestre é equivalente a uma taxa anual de",
+"alt": [
+"20%.",
+"19%.",
+"21%.",
+"10%.",
+"22%."
+],
+"c": 2,
+"com": "(1 + 0,10)² − 1 = 1,21 − 1 = 0,21 = 21%. A) 20% é a taxa proporcional (juros simples). As demais não têm base."
+},
+{
+"m": "fim",
+"a": "juros, PA e PG",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Em uma simulação, o número de focos de um incêndio florestal triplica a cada hora, começando com 2 focos. A soma dos focos registrados nas 5 primeiras contagens (incluindo a inicial) é",
+"alt": [
+"162.",
+"80.",
+"486.",
+"242.",
+"122."
+],
+"c": 3,
+"com": "PG com a1 = 2 e q = 3: S5 = 2(3⁵ − 1)/(3 − 1) = 2 × 242/2 = 242. A) 162 é o 5º termo (2 × 3⁴). C) 486 = 2 × 3⁵. Roteiro igual ao do exemplo do boato."
+},
+{
+"m": "fim",
+"a": "juros, PA e PG",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Uma bola é solta de 12 m de altura e, a cada quique, sobe metade da altura anterior. A distância vertical total que a bola percorre até parar é",
+"alt": [
+"24 m.",
+"36 m.",
+"18 m.",
+"48 m.",
+"30 m."
+],
+"c": 1,
+"com": "Descida inicial: 12 m. Subidas: 6 + 3 + 1,5 + … = 6/(1 − 1/2) = 12 m; descidas depois dos quiques: mais 12 m. Total: 12 + 12 + 12 = 36 m. A) esqueceu as descidas (ou as subidas). Mesmo roteiro do exemplo da soma infinita."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

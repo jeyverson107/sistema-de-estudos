@@ -1,0 +1,512 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Penal Militar 3</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Penal Militar 3: Crime militar próprio e impróprio + questões</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">19 questões da apostila Penal Militar 3. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Direito Penal Militar";
+const AS = "Crime militar próprio e impróprio + questões";
+const CONFIG = {"chave": "quiz_penal_militar_03_proprio_improprio_sumulas_v1", "nome": "Caderno – Penal Militar 3 (quiz da apostila)", "assuntos": ["Crime militar próprio e impróprio + questões"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Crime militar próprio e impróprio + questões", "subFinal": "19 questões da apostila (4 de provas reais e 15 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Crime militar próprio e impróprio + questões",
+"t": "as",
+"origem": "CEV-UECE – 2025 – PM-CE",
+"nivel": "difícil",
+"enun": "Se um militar mata outro militar nas instalações de um quartel, o ilícito penal será classificado como crime",
+"alt": [
+"comum ou não militar.",
+"impropriamente militar.",
+"militar equiparado a civil.",
+"militar por extensão.",
+"propriamente militar."
+],
+"c": 1,
+"com": "O homicídio está previsto no CP e no CPM: é crime impropriamente militar. Torna-se militar pelo art. 9º, II, a (militar da ativa contra militar da ativa), mas isso não o torna \"próprio\". D) \"por extensão\" é o crime previsto só na legislação comum."
+},
+{
+"m": "fim",
+"a": "Crime militar próprio e impróprio + questões",
+"t": "as",
+"origem": "IDECAN – 2025 – CBM-DF – Aspirante",
+"nivel": "médio",
+"enun": "Conforme previsto no Código Penal Militar, são considerados crimes propriamente militares os reunidos apenas em:",
+"alt": [
+"Uso indevido de uniforme, distintivo ou insígnia militar por qualquer pessoa; Injúria contra Superior; Extorsão Indireta; Genocídio; dentre outros.",
+"Chantagem; Desafio para Duelo; Violência contra Militar de Serviço; Oposição à Ordem da Sentinela; dentre outros.",
+"Retenção Indevida; Violência contra inferior hierárquico; Violação de Recato; Corrupção de Menores; dentre outros.",
+"Hostilidade contra País Estrangeiro; Revolta; Assunção de Comando sem Ordem ou Autorização; Descumprimento de Missão; dentre outros."
+],
+"c": 3,
+"com": "Hostilidade contra país estrangeiro, revolta, assunção de comando sem ordem e descumprimento de missão só existem no CPM e são praticados por militares. As demais alternativas misturam crimes que qualquer pessoa pode praticar ou que existem na lei comum (uso indevido de uniforme por qualquer pessoa, extorsão indireta, genocídio, chantagem, violação de recato, corrupção de menores)."
+},
+{
+"m": "fim",
+"a": "Crime militar próprio e impróprio + questões",
+"t": "as",
+"origem": "Marinha – 2026 – Quadro Técnico",
+"nivel": "médio",
+"enun": "A respeito de crimes militares em tempo de paz, assinale a opção correta.",
+"alt": [
+"Ausentar-se o militar, mediante licença, da unidade em que serve, ou do lugar em que deve permanecer, por mais de oito dias, configura crime militar de deserção.",
+"Deixar de apresentar-se o convocado à incorporação, dentro do prazo que lhe foi marcado, ou, apresentando-se, ausentar-se antes do ato oficial de incorporação configura crime militar de insubordinação.",
+"Se um militar, a bordo do seu navio, subtrai coisa alheia móvel de outro militar para o fim de uso momentâneo e, a seguir, a restitui imediatamente no lugar onde se achava, não comete crime militar.",
+"Aquele que penetra em navio da Marinha do Brasil iludindo a vigilância da sentinela ou de vigia comete crime militar de ingresso clandestino.",
+"Comerciar a praça da ativa, ou tomar parte na administração ou gerência de sociedade comercial, ou dela ser sócio ou participar, exceto como acionista ou cotista em sociedade anônima, ou por cotas de responsabilidade limitada é caracterizado como crime militar."
+],
+"c": 3,
+"com": "Ingresso clandestino: penetrar em navio, fortaleza, quartel etc. iludindo a vigilância da sentinela ou de vigia (CPM, art. 302). A) com licença não há deserção. B) é insubmissão (art. 183), não insubordinação. C) é furto de uso (art. 241): é crime militar. E) a parte final ressalva a participação como acionista ou cotista em sociedade anônima ou por cotas, mas o comércio por praça (art. 204) é crime de oficial (\"comerciar o oficial da ativa\")."
+},
+{
+"m": "fim",
+"a": "Crime militar próprio e impróprio + questões",
+"t": "as",
+"origem": "IDECAN – 2026 – CBM-SC",
+"nivel": "médio",
+"enun": "Sabemos que o Código Penal Militar (Decreto-Lei Federal nº 1.001/69) divide os crimes militares em títulos específicos que reúnem os crimes em torno dos bens jurídicos tutelados. A partir desse raciocínio, configuram crimes contra o serviço e o dever militar (arts. 183 a 204, CPM) os enumerados apenas em:",
+"alt": [
+"Omissão de Oficial; Descumprimento de Missão; e Retenção Indevida; dentre outros previstos no CPM.",
+"Evasão de Preso ou Internado; Resistência Mediante Ameaça ou Violência; e Desrespeito a Superior; dentre outros previstos no CPM.",
+"Uso Indevido por Militar de Uniforme, Distintivo ou Insígnia; Rigor Excessivo; e Genocídio; dentre outros previstos no CPM.",
+"Violência contra Inferior Hierárquico; Publicação ou Crítica Indevida; e Deserção Especial; dentre outros previstos no CPM.",
+"Revolta; Organização de Grupo para Prática de Violência; e Despojamento Desprezível; dentre outros previstos no CPM."
+],
+"c": 0,
+"com": "Omissão de oficial (art. 194), descumprimento de missão (art. 196) e retenção indevida (art. 197) estão no capítulo dos crimes contra o serviço militar e o dever militar. B) desrespeito a superior está entre os crimes contra a autoridade e a disciplina. C), D) e E) também misturam outros títulos."
+},
+{
+"m": "fim",
+"a": "Crime militar próprio e impróprio + questões",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre a classificação dos crimes militares em próprios e impróprios, assinale a alternativa correta.",
+"alt": [
+"Crime propriamente militar é todo aquele previsto no CPM, ainda que também tipificado no Código Penal comum.",
+"Crime impropriamente militar é aquele que só pode ser praticado por militar em serviço.",
+"O furto praticado por militar da ativa contra o patrimônio sob administração militar é crime propriamente militar.",
+"A classificação em próprio e impróprio está expressamente definida no art. 9º do CPM.",
+"A deserção é exemplo de crime propriamente militar, por só poder ser praticada por militar e ofender diretamente o serviço e o dever militar."
+],
+"c": 4,
+"com": "A deserção (art. 187) é o exemplo clássico de crime propriamente militar. A) confunde: estar no CPM não basta. B) descreve o próprio. C) o furto existe no CP: é impróprio. D) a classificação é doutrinária; o art. 9º não usa esses nomes."
+},
+{
+"m": "fim",
+"a": "Crime militar próprio e impróprio + questões",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Joaquim, ex-soldado, foi condenado definitivamente pelo crime de deserção. Dois anos depois de cumprida a pena, já civil, praticou furto comum. Pedro, também ex-soldado, foi condenado definitivamente por furto de material do quartel e, depois, praticou furto comum. Para o Código Penal, em relação ao crime comum posterior,",
+"alt": [
+"ambos são reincidentes, pois toda condenação por crime militar gera reincidência.",
+"nenhum deles é reincidente, pois crimes militares nunca geram reincidência para o Código Penal.",
+"Joaquim não é reincidente, pois a deserção é crime militar próprio; Pedro pode ser considerado reincidente, pois o furto militar é crime impropriamente militar.",
+"Joaquim é reincidente e Pedro não, pois o furto militar é julgado pela Justiça Militar.",
+"a reincidência dependerá de o juiz da Justiça comum reconhecer a gravidade do crime militar anterior."
+],
+"c": 2,
+"com": "CP, art. 64, II: \"não se consideram os crimes militares próprios e políticos\". O furto militar é impróprio e conta. B) generaliza: só os próprios ficam de fora."
+},
+{
+"m": "fim",
+"a": "Crime militar próprio e impróprio + questões",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "A Constituição Federal (art. 5º, LXI) admite prisão sem flagrante e sem ordem escrita e fundamentada de autoridade judiciária nos casos de",
+"alt": [
+"qualquer crime militar, próprio ou impróprio.",
+"transgressão militar ou crime propriamente militar, definidos em lei.",
+"crimes hediondos praticados por militares.",
+"crime militar praticado por civil contra as instituições militares.",
+"crimes militares cometidos em tempo de guerra, exclusivamente."
+],
+"c": 1,
+"com": "Letra do art. 5º, LXI, da CF. A) o crime impropriamente militar segue a regra geral. As demais não estão no dispositivo."
+},
+{
+"m": "fim",
+"a": "Crime militar próprio e impróprio + questões",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Assinale a alternativa que contém apenas crimes impropriamente militares, segundo a teoria clássica (que considera próprio o crime que só o militar pode praticar).",
+"alt": [
+"Homicídio, peculato e ingresso clandestino.",
+"Violência contra superior, recusa de obediência e motim.",
+"Deserção, abandono de posto e dormir em serviço.",
+"Descumprimento de missão, omissão de oficial e retenção indevida.",
+"Abandono de posto, homicídio e deserção."
+],
+"c": 0,
+"com": "Homicídio e peculato existem também na lei comum, e o ingresso clandestino (art. 302) pode ser praticado por qualquer pessoa: todos impróprios. As alternativas A, B e D trazem só crimes próprios; a E mistura."
+},
+{
+"m": "fim",
+"a": "Crime militar próprio e impróprio + questões",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Durante uma operação de apoio a outro Estado, um Cabo do CBMPE comete, contra um colega de corporação também da ativa, crime militar em território da Paraíba. De acordo com a súmula do STJ sobre o tema, a competência para processá-lo e julgá-lo é",
+"alt": [
+"da Justiça comum da Paraíba, lugar do crime.",
+"da Justiça Militar da União, por envolver dois estados.",
+"da Justiça Militar do Estado da Paraíba, lugar do crime.",
+"da Justiça Militar do Estado de Pernambuco, corporação a que pertence o militar.",
+"do Superior Tribunal de Justiça, por se tratar de conflito interestadual."
+],
+"c": 3,
+"com": "Súmula 78/STJ: compete à Justiça Militar processar e julgar policial de corporação estadual, ainda que o delito tenha sido praticado em outra unidade federativa. O critério é a corporação do militar, não o lugar."
+},
+{
+"m": "fim",
+"a": "Crime militar próprio e impróprio + questões",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Associe cada súmula do STJ ao seu conteúdo. 1. Súmula 6 2. Súmula 53 3. Súmula 75 4. Súmula 90 ( ) Civil acusado de crime contra instituições militares estaduais → Justiça comum estadual. ( ) Acidente de trânsito com viatura de polícia militar → Justiça comum estadual, salvo se autor e vítima forem policiais militares da ativa. ( ) Crime militar na Justiça Militar e crime comum simultâneo na Justiça comum. ( ) Policial militar que promove ou facilita fuga de preso de estabelecimento penal → Justiça comum estadual. A sequência correta, de cima para baixo, é",
+"alt": [
+"2, 1, 4, 3.",
+"1, 2, 4, 3.",
+"2, 1, 3, 4.",
+"3, 1, 4, 2.",
+"2, 4, 1, 3."
+],
+"c": 0,
+"com": "53 = civil; 6 = trânsito; 90 = crimes simultâneos; 75 = fuga de preso de estabelecimento penal."
+},
+{
+"m": "fim",
+"a": "Crime militar próprio e impróprio + questões",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Em serviço, dirigindo a viatura de socorro do CBMPE, o Soldado BM Íris colide com a viatura dirigida pelo Cabo BM Sena, também da ativa e em serviço, que sofre lesões. Em outra ocasião, também em serviço, o Soldado BM Íris colide com o carro de um civil, que sofre lesões. Considerando apenas o texto da Súmula 6 do STJ, a competência é, respectivamente,",
+"alt": [
+"da Justiça comum estadual nos dois casos.",
+"da Justiça Militar estadual nos dois casos.",
+"da Justiça comum estadual no primeiro e da Justiça Militar estadual no segundo.",
+"do Tribunal do Júri nos dois casos.",
+"da Justiça Militar estadual no primeiro e da Justiça comum estadual no segundo."
+],
+"c": 4,
+"com": "A Súmula 6 manda o acidente de trânsito com viatura para a Justiça comum, salvo se autor e vítima forem militares da ativa (primeiro caso → Justiça Militar). Com vítima civil → Justiça comum. O Júri só julga crime doloso contra a vida. Lembre: a doutrina discute a Súmula 6 após a Lei 13.491, mas a questão pede o texto da súmula."
+},
+{
+"m": "fim",
+"a": "Crime militar próprio e impróprio + questões",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre o crime militar por extensão, assinale a alternativa correta.",
+"alt": [
+"É o crime previsto apenas no CPM, praticado por civil contra as instituições militares.",
+"É sinônimo de crime propriamente militar.",
+"É o crime militar praticado fora do território nacional.",
+"É o crime previsto na legislação penal comum ou especial, sem correspondente no CPM, que se torna militar por ser praticado numa das situações do art. 9º, II, do CPM.",
+"Surgiu com a Lei nº 14.688/2023, que revogou o inciso I do art. 9º."
+],
+"c": 3,
+"com": "Conceito trazido pela Lei 13.491/2017, que incluiu \"os previstos na legislação penal\" no inciso II. C) mistura com extraterritorialidade. E) a lei é a 13.491/2017, e o inciso I continua em vigor."
+},
+{
+"m": "fim",
+"a": "Crime militar próprio e impróprio + questões",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Analise as assertivas sobre súmulas do STJ e a Lei nº 13.491/2017.<br>I. A Súmula 172 do STJ, que atribuía à Justiça comum o julgamento do militar por abuso de autoridade praticado em serviço, é apontada pela doutrina como superada, pois o abuso de autoridade em serviço pode configurar crime militar por extensão.<br>II. A Súmula 53 do STJ perdeu a validade com a Lei nº 13.491/2017, pois a Justiça Militar estadual passou a julgar civis.<br>III. A Súmula 78 do STJ decorre do fato de a competência da Justiça Militar estadual ser fixada pela corporação a que pertence o militar.<br>IV. A Súmula 47 do STJ, sobre militar de folga que usa armamento da corporação, perdeu a base legal com a revogação da alínea f do art. 9º, II, pela Lei nº 9.299/1996. Estão corretas apenas",
+"alt": [
+"I e II.",
+"II e III.",
+"I, III e IV.",
+"II e IV.",
+"I, II e IV."
+],
+"c": 2,
+"com": "II é falsa: a Justiça Militar estadual continua sem competência para julgar civis (CF, art. 125, § 4º); a Lei 13.491 não mudou a Constituição. As demais estão corretas."
+},
+{
+"m": "fim",
+"a": "Crime militar próprio e impróprio + questões",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um policial militar, de serviço na guarda externa de uma penitenciária estadual, facilita a fuga de um preso. Em outra situação, um Cabo BM de serviço na guarda do quartel facilita a fuga de um militar que cumpria prisão no xadrez da unidade. Pela jurisprudência sumulada do STJ e pelo CPM, é correto afirmar que",
+"alt": [
+"o primeiro caso é da Justiça comum estadual (Súmula 75), e o segundo configura crime militar de fuga de preso, da Justiça Militar estadual.",
+"os dois casos são de competência da Justiça comum estadual.",
+"os dois casos são de competência da Justiça Militar estadual.",
+"o primeiro caso é da Justiça Militar estadual e o segundo, da Justiça comum.",
+"nenhum dos casos configura crime, por se tratar de infração disciplinar."
+],
+"c": 0,
+"com": "A Súmula 75 trata de fuga de preso de estabelecimento penal. A fuga de preso sob guarda militar, no quartel, é crime do CPM (art. 178), praticado por militar em lugar sujeito à administração militar: crime militar."
+},
+{
+"m": "fim",
+"a": "Crime militar próprio e impróprio + questões",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Assinale a alternativa INCORRETA sobre a classificação dos crimes militares.",
+"alt": [
+"Crime militar impróprio pode tornar-se militar em razão das circunstâncias previstas no art. 9º do CPM, como o lugar ou a condição da vítima.",
+"A lesão corporal praticada por sargento da ativa contra soldado da ativa é crime impropriamente militar.",
+"O dormir em serviço é crime propriamente militar.",
+"Todo crime previsto apenas no CPM é, necessariamente, crime propriamente militar, ainda que possa ser praticado por civil.",
+"A classificação em próprio e impróprio é doutrinária, mas produz efeitos previstos na Constituição e no Código Penal."
+],
+"c": 3,
+"com": "Há crimes que só estão no CPM mas podem ser praticados por civil (ex.: ingresso clandestino, art. 302): pela teoria clássica são impróprios. As demais estão corretas."
+},
+{
+"m": "fim",
+"a": "Crime militar próprio e impróprio + questões",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "No mesmo contexto, um Soldado PM em serviço pratica um crime militar e, em seguida, um crime comum que não se enquadra em nenhuma hipótese do art. 9º do CPM. Segundo a Súmula 90 do STJ,",
+"alt": [
+"os dois crimes serão julgados pela Justiça Militar estadual, por conexão.",
+"os dois crimes serão julgados pela Justiça comum, por ser ela a de competência mais ampla.",
+"o Tribunal do Júri julgará os dois crimes.",
+"o crime comum absorve o crime militar.",
+"o crime militar será julgado pela Justiça Militar estadual e o crime comum, pela Justiça comum."
+],
+"c": 4,
+"com": "Súmula 90: cada crime na sua justiça. A Justiça Militar não julga crime comum, e não há união de processos por conexão entre as duas justiças."
+},
+{
+"m": "fim",
+"a": "Crime militar próprio e impróprio + questões",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Considere as afirmativas sobre o crime de insubmissão (CPM, art. 183) e assinale a correta.",
+"alt": [
+"É praticado por militar da ativa que deixa de se apresentar após as férias.",
+"É praticado pelo convocado que deixa de se apresentar à incorporação no prazo marcado ou que, apresentando-se, se ausenta antes do ato oficial de incorporação, ou seja, por quem ainda não é militar.",
+"Por só poder ser praticado por civil, nenhum autor o considera crime propriamente militar.",
+"Configura o crime de deserção, pois o agente se ausenta do serviço militar.",
+"É sinônimo de insubordinação."
+],
+"c": 1,
+"com": "Letra do art. 183. C) boa parte da doutrina o classifica como propriamente militar, por existir só no CPM e ofender diretamente o serviço militar, embora o autor seja civil. A) e D) descrevem situações de ausência de quem já é militar (deserção). E) insubordinação é outra coisa (desobediência à autoridade)."
+},
+{
+"m": "fim",
+"a": "Crime militar próprio e impróprio + questões",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um civil subtrai mangueiras e esguichos de um quartel do Corpo de Bombeiros Militar de Pernambuco. Outro civil subtrai material de um quartel do Exército em Recife. As competências são, respectivamente,",
+"alt": [
+"Justiça Militar estadual e Justiça Militar da União.",
+"Justiça comum estadual e Justiça Militar da União.",
+"Justiça comum estadual nos dois casos.",
+"Justiça Militar da União nos dois casos.",
+"Justiça Federal comum e Justiça Militar da União."
+],
+"c": 1,
+"com": "Civil contra instituição militar estadual → Justiça comum estadual (Súmula 53; CF, art. 125, § 4º). Civil contra patrimônio sob administração militar federal → crime militar (art. 9º, III, a) da competência da JMU (CF, art. 124), que pode julgar civis."
+},
+{
+"m": "fim",
+"a": "Crime militar próprio e impróprio + questões",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre crime propriamente militar, assinale a alternativa correta.",
+"alt": [
+"O abandono de posto (art. 195) pode ser praticado por qualquer pessoa que esteja no quartel.",
+"A violência contra superior (art. 157) é crime impropriamente militar, pois a lesão corporal também existe no CP.",
+"O peculato praticado por militar é crime propriamente militar, por envolver bem da administração militar.",
+"A recusa de obediência (art. 163) é crime propriamente militar, pois pressupõe a relação hierárquica entre militares.",
+"O furto de uso (art. 241) é crime propriamente militar, pois o CP não prevê o furto de uso."
+],
+"c": 3,
+"com": "A recusa de obediência só pode ser praticada por militar diante de ordem de superior: próprio. B) a violência contra superior pressupõe a hierarquia militar e só existe no CPM: é tratada como própria. C) peculato existe no CP: impróprio. E) o furto de uso, embora não seja crime no CP, pode ser praticado por civil nas situações do art. 9º, III: a doutrina o trata como impróprio. A) só o militar de serviço tem posto a abandonar."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Constitucional 4</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Constitucional 4: Direitos políticos e partidos</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">18 questões da apostila Constitucional 4. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Direito Constitucional";
+const AS = "Direitos políticos e partidos";
+const CONFIG = {"chave": "quiz_constitucional_04_direitos_politicos_partidos_v1", "nome": "Caderno – Constitucional 4 (quiz da apostila)", "assuntos": ["Direitos políticos e partidos"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Direitos políticos e partidos", "subFinal": "18 questões da apostila (10 de provas reais e 8 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Direitos políticos e partidos",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2025 – PREFEITURA DE SÃO PAULO (SP)",
+"nivel": "fácil",
+"enun": "De acordo com o que dispõe a Constituição Federal, os partidos políticos, após adquirirem personalidade jurídica, na forma da lei civil, registrarão seus estatutos no",
+"alt": [
+"Tribunal Superior Eleitoral, órgão competente para o registro nacional dos partidos políticos.",
+"Tribunal de Contas da União, em razão da fiscalização dos recursos partidários.",
+"Tribunal Regional Eleitoral do Estado onde o partido tiver sua sede principal.",
+"Ministério da Justiça e Segurança Pública, que supervisiona o registro civil das entidades políticas e sociais.",
+"Supremo Tribunal Federal, por se tratar de matéria constitucional relativa ao regime democrático."
+],
+"c": 0,
+"com": "Art. 17, § 2º: o partido adquire personalidade jurídica na forma da lei civil e registra o estatuto no TSE. As demais trocam o órgão."
+},
+{
+"m": "fim",
+"a": "Direitos políticos e partidos",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2025 – TRIBUNAL REGIONAL ELEITORAL DO TOCANTINS",
+"nivel": "médio",
+"enun": "Preencha as lacunas e assinale a alternativa correta. Em relação a sua capacidade eleitoral, é possível dividir os militares em três categorias: os conscritos são ___________, razão pela qual não podem concorrer a cargo eletivo ou votar; os militares na ativa não podem se filiar a partido político, mas podem ser candidatos. Entre esses, aqueles com menos de dez anos de serviço devem deixar a corporação, ou ser licenciados, ____________, enquanto aqueles com dez anos ou mais de atuação serão mandados para reserva se ____________.",
+"alt": [
+"impedidos de se candidatar / se eleitos / candidatos",
+"impedidos de se candidatar / se candidatos / eleitos",
+"inalistáveis / se eleitos / candidatos",
+"inalistáveis / se candidatos / eleitos",
+"impedidos de votar / se candidatos / eleitos"
+],
+"c": 3,
+"com": "Conscritos são inalistáveis (art. 14, § 2º). Militar com menos de 10 anos afasta-se se candidato; com mais de 10 anos, vai para a inatividade se eleito, na diplomação (art. 14, § 8º). As demais trocam \"candidato\" e \"eleito\" ou dizem que o conscrito vota."
+},
+{
+"m": "fim",
+"a": "Direitos políticos e partidos",
+"t": "as",
+"origem": "Instituto AOCP – 2024 – INSTITUTO AOCP/DPE-MS/Analista de Defensoria – Direito/2024",
+"nivel": "médio",
+"enun": "Ramon, 21 anos, é um argentino que recém chegou ao Brasil e já ajuda os moradores do bairro com ações sociais. Como o período eleitoral se aproxima, Pedro, líder comunitário, indagou Ramon se ele não teria interesse em se candidatar ao cargo de prefeito. Com base nessas informações, assinale a alternativa correta.",
+"alt": [
+"Mesmo sendo estrangeiro residente no Brasil, Ramon pode se candidatar ao cargo de prefeito, pois a idade mínima é de 21 anos.",
+"Embora possa se alistar como eleitor, Ramon não pode ser eleito ao cargo de prefeito por ser estrangeiro.",
+"Como não podem alistar-se como eleitores os estrangeiros e são inelegíveis os inalistáveis, Ramon não pode ser eleito para o cargo de prefeito.",
+"Ramon pode se alistar como eleitor e, como todo alistável, é elegível, podendo ser eleito para o cargo de prefeito mesmo sendo estrangeiro.",
+"A nacionalidade brasileira não é condição de elegibilidade e, como Ramon pode se alistar como eleitor, também pode ser eleito para o cargo de prefeito."
+],
+"c": 2,
+"com": "Estrangeiro é inalistável (art. 14, § 2º), e inalistáveis são inelegíveis (§ 4º); além disso, nacionalidade brasileira é condição de elegibilidade (§ 3º, I). As demais permitem o alistamento ou a candidatura do estrangeiro."
+},
+{
+"m": "fim",
+"a": "Direitos políticos e partidos",
+"t": "as",
+"origem": "INSTITUTO AVANÇA SP/Prefeitura de Paraty-SP/Analista de Procuradoria/2024 – 2024 – INSTITUTO AVANÇA SP/Prefeitura de Paraty-SP/Analista de Procuradoria/2024",
+"nivel": "médio",
+"enun": "De acordo com a Constituição Federal, qual das alternativas abaixo está correta em relação à elegibilidade do militar alistável?",
+"alt": [
+"O militar alistável, se contar menos de dez anos de serviço, deverá ser agregado pela autoridade superior e, se eleito, passará automaticamente, no ato da diplomação, para a inatividade.",
+"O militar alistável, se contar menos de dez anos de serviço, deverá ser agregado pela autoridade superior e, se eleito, passará automaticamente, no ato da posse, para a inatividade.",
+"O militar alistável, se contar mais de dez anos de serviço, deverá afastar-se da atividade, e se eleito, passará automaticamente, no ato da posse, para a inatividade.",
+"O militar alistável, se contar menos de dez anos de serviço, não possui condições de elegibilidade.",
+"O militar alistável, se contar mais de dez anos de serviço, será agregado pela autoridade superior e, se eleito, passará automaticamente, no ato da diplomação, para a inatividade."
+],
+"c": 4,
+"com": "Letra do art. 14, § 8º, II: mais de dez anos → agregado; se eleito, inatividade na diplomação. As demais trocam \"menos\"/\"mais\" ou \"posse\"/\"diplomação\", ou negam a elegibilidade de quem tem menos de 10 anos."
+},
+{
+"m": "fim",
+"a": "Direitos políticos e partidos",
+"t": "as",
+"origem": "FGV – 2024 – FGV/TRF 1ª Região/Técnica Judiciário – Área Administrativa/2024",
+"nivel": "médio",
+"enun": "Alan, com dezenove anos de idade, iniciou o serviço militar obrigatório e almejava concorrer ao cargo eletivo de vereador do município Alfa na eleição a ser realizada no fim daquele mesmo ano, antes, portanto, do término do serviço militar. Ao analisar a Constituição da República, Alan concluiu corretamente que:",
+"alt": [
+"ainda não alcançou a idade mínima para concorrer ao cargo eletivo de vereador;",
+"como não pode estar alistado, não tem direitos políticos, o que o impede de votar ou de concorrer na eleição.",
+"apesar da atividade que desempenha, pode votar e ser votado;",
+"se houver autorização do comandante da unidade militar em que está servindo, pode concorrer na eleição;",
+"em razão da atividade que desempenha, pode votar, mas não pode concorrer ao cargo eletivo almejado;"
+],
+"c": 1,
+"com": "Durante o serviço militar obrigatório, o conscrito não pode se alistar (art. 14, § 2º): não vota nem é votado. A) 19 anos supera os 18 exigidos para vereador. E) e C) ele não vota. D) não há autorização que supere a Constituição."
+},
+{
+"m": "fim",
+"a": "Direitos políticos e partidos",
+"t": "as",
+"origem": "FCC – 2025 – FCC/TRT 6ª Região PE/Técnico Judiciário - Área Administrativa/2025",
+"nivel": "médio",
+"enun": "Thais, brasileira, é estudante de direito e tem 19 anos de idade. Seu pai, Arnaldo, brasileiro, é analfabeto, tem 50 anos de idade e trabalha como auxiliar de obra. Sua avó, Cacilda, brasileira, é professora aposentada e tem 65 anos de idade. Considerando apenas as informações fornecidas, sabendo-se que todos gostariam de entrar para a vida política: para Thais, o alistamento e o voto são",
+"alt": [
+"obrigatórios e ela pode ser eleita Vereadora nas eleições municipais; para Arnaldo, o alistamento e o voto são facultativos e ele não pode ser eleito para nenhum cargo eletivo; e para Cacilda, o alistamento e o voto são obrigatórios e ela pode ser eleita, dentre outros cargos, Presidente da República nas eleições gerais.",
+"facultativos e ela pode ser eleita Vereadora nas eleições municipais; para Arnaldo, o alistamento e o voto são proibidos e ele não pode ser eleito para nenhum cargo eletivo; e para Cacilda, o alistamento e o voto são obrigatórios e ela pode ser eleita, dentre outros cargos, Presidente da República nas eleições gerais.",
+"obrigatórios e ela não pode ser eleita para nenhum cargo eletivo; para Arnaldo, o alistamento e o voto são facultativos e ele pode ser eleito, dentre outros cargos, Governador de Estado nas eleições gerais; e para Cacilda, o alistamento e o voto são facultativos e ela não pode ser eleita para nenhum cargo eletivo.",
+"facultativos e ela não pode ser eleita para nenhum cargo eletivo; para Arnaldo, o alistamento e o voto são facultativos e ele pode ser eleito, dentre outros cargos, Governador de Estado nas eleições gerais; e para Cacilda, o alistamento e o voto são facultativos e ela pode ser eleita, dentre outros cargos, Presidente da República nas eleições gerais.",
+"obrigatórios e ela pode ser eleita Vereadora nas eleições municipais; para Arnaldo, o alistamento e o voto são proibidos e ele não pode ser eleito para nenhum cargo eletivo; e para Cacilda, o alistamento e o voto são facultativos e ela pode ser eleita, dentre outros cargos, Presidente da República nas eleições gerais."
+],
+"c": 0,
+"com": "Thais (19): voto obrigatório; pode ser vereadora (18 anos). Arnaldo, analfabeto: alistamento e voto facultativos, mas é inelegível (§ 4º). As demais erram o caráter do voto ou a elegibilidade."
+},
+{
+"m": "fim",
+"a": "Direitos políticos e partidos",
+"t": "as",
+"origem": "FUNDATEC/ALE-RS/2024 – 2024 – FUNDATEC/ALE-RS/2024",
+"nivel": "médio",
+"enun": "Os direitos políticos são direitos fundamentais segundo a CRFB/88. Sobre o tema, assinale a alternativa correta.",
+"alt": [
+"Os inalistáveis, os analfabetos e os naturalizados não podem concorrer a nenhum pleito eleitoral no Brasil.",
+"Os parentes consanguíneos ou afins do Prefeito, até o terceiro grau ou por adoção, são elegíveis.",
+"O militar alistável é elegível, e, se contar menos de dez anos de serviço, não precisará afastar-se da atividade.",
+"A desincompatibilização é a necessidade de renúncia do cargo do Executivo para quem pretende se candidatar a outro cargo eletivo, pelo menos 6 (seis) meses antes do pleito eleitoral.",
+"A nacionalidade brasileira, o pleno exercício dos direitos políticos, o alistamento eleitoral, a filiação partidária e a idade mínima de 21 anos são condições de elegibilidade para Vereador."
+],
+"c": 3,
+"com": "Desincompatibilização: Presidente, Governadores e Prefeitos renunciam até 6 meses antes para concorrer a outros cargos (§ 6º). A) naturalizados podem concorrer, salvo aos cargos privativos de nato. C) com menos de 10 anos deve afastar-se. B) o limite é o 2º grau, e os parentes são inelegíveis. E) 21 anos não é idade geral."
+},
+{
+"m": "fim",
+"a": "Direitos políticos e partidos",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Uma lei que altera o processo eleitoral foi publicada em 10 de março de um ano em que haverá eleições em 4 de outubro. De acordo com a Constituição Federal, essa lei",
+"alt": [
+"entra em vigor e se aplica normalmente às eleições de outubro desse ano.",
+"só entra em vigor um ano após a publicação.",
+"entra em vigor na data da publicação, mas não se aplica às eleições de outubro desse ano.",
+"é inconstitucional, pois leis eleitorais não podem ser editadas em ano de eleição.",
+"entra em vigor 90 dias após a publicação e se aplica às eleições de outubro."
+],
+"c": 2,
+"com": "Art. 16: vigência imediata, mas não se aplica à eleição que ocorra até um ano da vigência. B) confunde vigência com aplicação. A) a eleição ocorre em menos de um ano. D) a CF não proíbe a edição. E) inventa noventena."
+},
+{
+"m": "fim",
+"a": "Direitos políticos e partidos",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "O Governador de um Estado, no exercício do primeiro mandato, pretende candidatar-se ao Senado Federal nas próximas eleições. Nos termos da Constituição, ele",
+"alt": [
+"pode concorrer sem deixar o cargo, como ocorre na reeleição.",
+"deve renunciar até um ano antes do pleito.",
+"deve apenas licenciar-se do cargo três meses antes do pleito.",
+"não pode concorrer, pois está no primeiro mandato.",
+"deve renunciar ao mandato até seis meses antes do pleito."
+],
+"c": 4,
+"com": "Para concorrer a outro cargo, o chefe do Executivo deve renunciar até 6 meses antes (art. 14, § 6º). A) só para a reeleição dispensa-se a renúncia. C) não basta licença. D) e B) não há essa vedação nem esse prazo."
+},
+{
+"m": "fim",
+"a": "Direitos políticos e partidos",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre os instrumentos de democracia direta previstos no art. 14 da Constituição Federal, é correto afirmar que",
+"alt": [
+"o referendo é convocado antes da edição do ato, para que o povo autorize sua elaboração.",
+"a iniciativa popular de lei federal exige projeto subscrito por, no mínimo, 1% do eleitorado nacional, distribuído por pelo menos cinco Estados, com não menos de 0,3% dos eleitores de cada um deles.",
+"o plebiscito é posterior ao ato, que só produz efeitos se for ratificado pelo povo.",
+"a iniciativa popular exige assinaturas de 5% do eleitorado de cada Estado.",
+"plebiscito e referendo foram previstos apenas na Constituição do Estado, não na Constituição Federal."
+],
+"c": 1,
+"com": "Art. 61, § 2º: 1% do eleitorado nacional, em pelo menos 5 Estados, com 0,3% em cada. A) e C) trocam plebiscito (prévio) e referendo (posterior). D) números errados. E) estão no art. 14, I e II."
+},
+{
+"m": "fim",
+"a": "Direitos políticos e partidos",
+"t": "as",
+"origem": "FGV – 2025 – FGV/MPU/Técnico do MPU-Administração/2025",
+"nivel": "difícil",
+"enun": "Pedro, servidor do Ministério Público da União cujo pai é governador do estado Alfa, almeja concorrer ao cargo eletivo de prefeito do município Beta, situado no território de Alfa. No entanto, tinha dúvidas em relação à existência de alguma causa de inelegibilidade de natureza constitucional ou mesmo quanto à possibilidade de acumular remuneração das funções de servidor e prefeito de Beta, caso pudesse concorrer na eleição e viesse a ser eleito. Ao fim de suas reflexões, Pedro concluiu, corretamente, que, preenchidos os requisitos estabelecidos pela legislação infraconstitucional, está:",
+"alt": [
+"elegível e, ao ser investido no mandato eletivo de prefeito, deve ser afastado do seu cargo, mas pode optar pela remuneração deste último;",
+"inelegível, ressaltando-se que o servidor público, investido no mandato eletivo de prefeito, pode permanecer no seu cargo, se houver compatibilidade de horários, e receber ambas as remunerações, observado o teto constitucional.",
+"elegível e, investido no mandato eletivo de prefeito, pode permanecer no seu cargo, se houver compatibilidade de horários, e receber o valor total de ambas as remunerações;",
+"inelegível, ressaltando-se que o servidor público investido no mandato eletivo de prefeito pode permanecer no seu cargo, se houver compatibilidade de horários, e receber o valor total de ambas as remunerações;",
+"inelegível, ressaltando-se que o servidor público investido no mandato eletivo de prefeito deve ser afastado do seu cargo, mas pode optar pela remuneração deste último;"
+],
+"c": 4,
+"com": "Pedro é filho (1º grau) do Governador e quer ser Prefeito em município do mesmo Estado: inelegível (§ 7º). Se fosse eleito prefeito, o servidor seria afastado do cargo, podendo optar pela remuneração (art. 38, II). As demais declaram a elegibilidade ou permitem acumular as remunerações."
+},
+{
+"m": "fim",
+"a": "Direitos políticos e partidos",
+"t": "as",
+"origem": "FUNDATEC/ALE-RS/2024 – 2024 – FUNDATEC/ALE-RS/2024",
+"nivel": "difícil",
+"enun": "Sobre as consultas populares em eleições, previstas nos Direitos Políticos da Constituição Federal de 1988, assinale a alternativa INCORRETA.",
+"alt": [
+"Será garantido espaço na propaganda gratuita no rádio e na televisão para a divulgação de manifestações favoráveis e contrárias às questões submetidas às consultas populares.",
+"As manifestações favoráveis e contrárias às questões submetidas às consultas populares ocorrerão durante as campanhas eleitorais.",
+"As consultas populares tratarão de questões locais.",
+"As consultas populares deverão ser encaminhadas à Justiça Eleitoral até 90 dias antes da data das eleições.",
+"É de competência das Câmaras Municipais aprovar a realização de consultas populares."
+],
+"c": 0,
+"com": "A INCORRETA é a que garante espaço na propaganda gratuita: o § 13 diz que as manifestações ocorrem durante as campanhas, sem a utilização de propaganda gratuita no rádio e na televisão. As demais repetem os §§ 12 e 13 (questões locais, Câmaras Municipais, 90 dias)."
+},
+{
+"m": "fim",
+"a": "Direitos políticos e partidos",
+"t": "as",
+"origem": "FUNDATEC/Prefeitura de Londrina-PR/Gestor de Engenharia/2024 – 2024 – FUNDATEC/Prefeitura de Londrina-PR/Gestor de Engenharia/2024",
+"nivel": "difícil",
+"enun": "Nos termos dispostos na Constituição Federal de 1988, analise as assertivas abaixo sobre os direitos políticos:<br>I. Os analfabetos são inelegíveis.<br>II. O mandato eletivo poderá ser impugnado perante a Justiça Eleitoral no prazo de 15 dias contados da diplomação, instruída a ação com provas de abuso do poder econômico, corrupção ou fraude.<br>III. A lei que alterar o processo eleitoral entrará em vigor na data de sua publicação, não se aplicando à eleição que ocorra até um ano da data de sua vigência.<br>IV. A soberania popular será exercida pelo sufrágio universal e pelo voto direto e secreto, com valor igual para todos.<br>V. O voto é obrigatório para os maiores de 18 anos e facultativo para os maiores de 60 anos. Quais estão corretas?",
+"alt": [
+"Apenas I e II.",
+"Apenas I, II e III.",
+"Apenas I, III e V.",
+"Apenas I, II, III e IV.",
+"Apenas III, IV e V."
+],
+"c": 3,
+"com": "I (§ 4º), II (§ 10), III (art. 16) e IV (caput) estão corretas. V está errada: o voto é facultativo para os maiores de 70 anos, não de 60."
+},
+{
+"m": "fim",
+"a": "Direitos políticos e partidos",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Considere a seguinte situação hipotética: o cunhado do Governador de Pernambuco, sem mandato eletivo, pretende candidatar-se a Deputado Estadual por Pernambuco; o primo do mesmo Governador quer concorrer a Vereador no Recife; e a filha do Governador, que já é Deputada Federal por Pernambuco, quer disputar a reeleição. Assinale a alternativa correta.",
+"alt": [
+"Os três são inelegíveis, por força do § 7º do art. 14.",
+"Apenas o cunhado é inelegível.",
+"O cunhado e o primo são inelegíveis; a filha é elegível.",
+"Apenas a filha é inelegível, porque é parente de 1º grau.",
+"Todos são elegíveis, pois a inelegibilidade reflexa só alcança o cônjuge."
+],
+"c": 1,
+"com": "Cunhado = afim de 2º grau → inelegível no território do titular. Primo = 4º grau → elegível. Filha = já é titular de mandato e candidata à reeleição → elegível (ressalva do § 7º). (Roteiro do exemplo da inelegibilidade reflexa.)"
+},
+{
+"m": "fim",
+"a": "Direitos políticos e partidos",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Um sargento do Corpo de Bombeiros Militar de Pernambuco, com 12 anos de serviço, deseja concorrer a Deputado Estadual. Sobre a situação, assinale a alternativa correta.",
+"alt": [
+"Ele deve filiar-se a partido político seis meses antes do pleito, como qualquer candidato.",
+"Por contar mais de dez anos de serviço, deve afastar-se definitivamente da atividade ao registrar a candidatura.",
+"Será agregado pela autoridade superior e, se eleito, passará automaticamente para a inatividade no ato da diplomação.",
+"Não pode concorrer, pois militares estaduais da ativa são inelegíveis.",
+"Se eleito, passará para a inatividade apenas no ato da posse."
+],
+"c": 2,
+"com": "Art. 14, § 8º, II: mais de 10 anos → agregado; eleito → inatividade na diplomação. A) o militar da ativa não pode ser filiado (art. 142, § 3º, V); o TSE dispensa a filiação prévia. B) afastamento é para quem tem menos de 10 anos. D) o militar alistável é elegível. E) é na diplomação."
+},
+{
+"m": "fim",
+"a": "Direitos políticos e partidos",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Sobre os partidos políticos na Constituição Federal, assinale a alternativa correta.",
+"alt": [
+"Os partidos podem celebrar coligações tanto nas eleições majoritárias quanto nas proporcionais.",
+"O partido político registra seu estatuto no Tribunal Regional Eleitoral do Estado em que tiver sede.",
+"É permitido aos partidos manter organização paramilitar para a segurança de seus filiados.",
+"Os partidos podem receber recursos de governos estrangeiros, desde que declarados à Justiça Eleitoral.",
+"O Deputado Estadual que se desligar do partido pelo qual foi eleito perde o mandato, salvo anuência do partido ou outra justa causa prevista em lei."
+],
+"c": 4,
+"com": "Art. 17, § 6º (EC 111/2021). A) coligações são vedadas nas proporcionais (§ 1º). B) o registro é no TSE (§ 2º). D) é vedado (inciso II). C) é vedado (§ 4º)."
+},
+{
+"m": "fim",
+"a": "Direitos políticos e partidos",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Nos termos do art. 15 da Constituição Federal, assinale a alternativa que NÃO constitui hipótese de perda ou suspensão dos direitos políticos.",
+"alt": [
+"Decisão administrativa do Presidente da República que casse os direitos políticos por motivo de segurança nacional.",
+"Incapacidade civil absoluta.",
+"Improbidade administrativa, nos termos do art. 37, § 4º.",
+"Condenação criminal transitada em julgado, enquanto durarem seus efeitos.",
+"Cancelamento da naturalização por sentença transitada em julgado."
+],
+"c": 0,
+"com": "A Constituição veda a cassação de direitos políticos (art. 15, caput). As demais estão nos incisos I, II, III e V (falta apenas a recusa de obrigação a todos imposta, inciso IV)."
+},
+{
+"m": "fim",
+"a": "Direitos políticos e partidos",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Durante o mandato de Prefeito de seu marido, Joana divorciou-se dele e, no fim do mandato, candidatou-se a Prefeita do mesmo Município. Segundo a Súmula Vinculante 18 do STF,",
+"alt": [
+"Joana é elegível, pois o divórcio rompeu o vínculo conjugal antes do pleito.",
+"Joana só seria inelegível se fosse parente consanguínea do Prefeito.",
+"Joana é elegível, desde que o ex-marido renuncie até três meses antes do pleito.",
+"Joana é inelegível, pois a dissolução do vínculo conjugal no curso do mandato não afasta a inelegibilidade reflexa.",
+"Joana é elegível para Prefeita, mas inelegível para Vereadora."
+],
+"c": 3,
+"com": "SV 18: a dissolução da sociedade ou do vínculo conjugal no curso do mandato não afasta a inelegibilidade do § 7º. A) é justamente o que a súmula impede. C) prazo inventado. B) cônjuge também é alcançado. E) a inelegibilidade alcança qualquer cargo no território. Complemento da versão 2 (15/12/2026) Constitucional 4 – Direitos políticos e partidos – revisão feita com o Manual de Direito Constitucional de Nathalia Masson (livro de aprofundamento, ed. 2020) e com o edital. Pontos do livro que podiam estar desatualizados foram conferidos na CF/88 vigente, nas leis e na jurisprudência atual do STF; quando o livro e a regra atual divergem, vale o que está aqui. As páginas anteriores continuam valendo; aqui está só o que foi acrescentado. • A apostila já traz o texto atualizado (EC 97/2017, EC 111/2021, EC 117/2022). O livro (2020) é anterior às federações partidárias, que entram aqui, junto com a fidelidade partidária ligada à cláusula de desempenho e um quadro da jurisprudência de inelegibilidade reflexa que o livro detalha. • 4 questões extras: 2 reais (FGV e FUNCERN, do banco) e 2 elaboradas. 1. Federações partidárias (Lei 14.208/2021) • Dois ou mais partidos podem se reunir em federação, que atua como se fosse um único partido, nas eleições e no funcionamento parlamentar. • Diferenças para a antiga coligação: a federação tem abrangência nacional, dura no mínimo 4 anos e precisa de registro no TSE. A coligação era só eleitoral e terminou com a eleição. • Coligação em eleição proporcional está proibida desde a EC 97/2017 (art. 17, § 1º); continua permitida nas majoritárias. • O STF validou as federações (ADI 7021, 2022). 2. Cláusula de desempenho e fidelidade partidária • Fundo partidário e tempo de rádio e TV (art. 17, § 3º, regra final): partido com ao menos 3% dos votos válidos para a Câmara, distribuídos em 1/3 das UFs, com no mínimo 2% em cada, ou que eleger ao menos 15 Deputados Federais em 1/3 das UFs. • Art. 17, § 5º: quem foi eleito por partido que não atingiu a cláusula pode migrar para outro partido sem perder o mandato; mas essa filiação não conta para o fundo partidário nem para o tempo de rádio e TV. • Fora disso, o mandato proporcional pertence ao partido: desfiliação sem justa causa leva à perda do mandato. A EC 111/2021 (art. 17, § 6º) admite a saída sem perda com anuência do partido ou nas hipóteses de justa causa da lei. Nos cargos majoritários não há perda por infidelidade (STF, ADI 5081). 3. Inelegibilidade reflexa (§ 7º): o que o STF decidiu Situação Resposta Divórcio no curso do mandato Não afasta a inelegibilidade (SV 18). Morte do titular no curso do mandato Afasta a SV 18: o cônjuge sobrevivente pode concorrer (STF, RE 758.461). Parente do titular que já tem mandato Pode concorrer à reeleição ao mesmo cargo (ressalva do § 7º). Situação Resposta Titular que renuncia 6 meses antes Se o titular está no 1º mandato, o parente pode concorrer a qualquer cargo, inclusive ao do titular; se está no 2º mandato, não pode concorrer ao mesmo cargo (seria o 3º mandato seguido da família). ✎ COMO MEMORIZAR \"Divórcio não salva, morte salva\" – SV 18 × RE 758.461. Constitucional 4 – Direitos políticos e partidos · Complemento v2 Questões extras (4) – gabarito comentado no final do complemento A origem aparece no início de cada questão (prova real ou elaborada no estilo AOCP). Nas reais, o gabarito vem do site/curso e foi conferido pelo Claude na letra da lei vigente; os comentários são próprios. C1. [D] (FGV – 2024 – FGV/ALE-SC/Analista Legislativo – Direito/2024) João, filiado ao Partido Político Beta, foi eleito Deputado Federal. Em razão dos esforços de Beta e da importante camada da população cujos anseios busca expressar, esse Partido Político logrou êxito em eleger 14 (quatorze) Deputados Federais, distribuídos em 10 (dez) Estados da Federação. Apesar disso, poucos dias após a posse no cargo, João decidiu que teria maior realização no Partido Político Sigma, que elegera 30 (trinta) Deputados Federais, também distribuídos em 10 (dez) Estados. Ao consultar um especialista, foi corretamente informado a João que A) ele somente pode se filiar a Sigma, sem a perda do mandato, caso haja aquiescência de Beta. B) como ele foi eleito pelo sistema proporcional, o mandato pertence a Beta, logo, caso ele se filie a Sigma, perderá o mandato. C) é possível a filiação a Sigma, sem a perda do mandato, e essa filiação será considerada para fins de acesso gratuito ao tempo de rádio e de televisão. D) é possível a filiação a Sigma, sem a perda do mandato, mas essa filiação não será considerada para fins de distribuição dos recursos do fundo partidário. E) somente será possível a filiação a Sigma, sem perda do mandato, no último ano da legislatura, no período mínimo de filiação partidária exigido para fins de registro de candidatura. C2. [M] (FUNCERN – 2024 – FUNCERN/Prefeitura de Guamaré-RN/Auditor Fiscal de Tributos/2024) Somente terão direito a recursos do fundo partidário e acesso gratuito ao rádio e à televisão, na forma da lei, os partidos políticos que, alternativamente, A) tiverem elegido pelo menos quinze Deputados Federais distribuídos em, pelo menos, um terço das unidades da Federação. B) tiverem elegido, pelo menos, dez Deputados Federais e cinco senadores distribuídos, em pelo menos, um terço das unidades da Federação. C) obtiverem, nas eleições para a Câmara dos Deputados, no mínimo, 5% dos votos válidos, distribuídos, em pelo menos, um terço das unidades da Federação. D) obtiverem, nas eleições para a Câmara dos Deputados, no mínimo, 10% dos votos válidos, distribuídos em, pelo menos, um terço das unidades da Federação. C3. [D] (Elaborada – estilo AOCP) Sobre as federações partidárias, assinale a alternativa correta. A) São iguais às coligações, extinguindo-se logo após a eleição. B) Os partidos reunidos atuam como se fossem uma única agremiação e devem permanecer federados por, no mínimo, quatro anos. C) Podem ser formadas apenas para eleições municipais. D) Estão proibidas desde a EC 97/2017, que vedou coligações nas eleições proporcionais. E) Dispensam registro no Tribunal Superior Eleitoral. Constitucional 4 – Direitos políticos e partidos · Complemento v2 C4. [D] (Elaborada – estilo AOCP) O Governador de um Estado morreu no 3º ano do primeiro mandato. Sua viúva, que nunca exerceu mandato, quer concorrer ao governo na eleição seguinte. Em outro Estado, o Governador divorciou-se no 2º ano do mandato e a ex-esposa quer concorrer a Deputada Estadual. Segundo o STF, A) as duas são inelegíveis, pela Súmula Vinculante 18. B) as duas são elegíveis, pois o vínculo se desfez antes da eleição. C) ambas só poderiam concorrer se o titular tivesse renunciado 6 meses antes. D) a viúva é inelegível e a ex-esposa é elegível. E) a viúva é elegível, porque a morte afasta a SV 18; a ex-esposa é inelegível, porque o divórcio no curso do mandato não afasta a inelegibilidade. Constitucional 4 – Direitos políticos e partidos · Complemento v2 Gabarito comentado do complemento Gabarito rápido: C1-D C2-A C3-B C4-E C1 – D. Beta elegeu 14 Deputados (abaixo de 15) e não há dado de 3% dos votos: não atingiu a cláusula do art. 17, § 3º. Pelo § 5º, o eleito por partido que não atingiu a cláusula pode filiar-se a outro que a tenha atingido sem perder o mandato, mas essa filiação não é considerada para o fundo partidário nem para o tempo de rádio e TV. A) e B) ignoram o § 5º. C) a filiação não conta para rádio e TV. E) não há essa janela no texto constitucional. C2 – A. Art. 17, § 3º (regra definitiva da EC 97/2017): 3% dos votos válidos para a Câmara, em 1/3 das UFs, com 2% em cada, ou 15 Deputados Federais eleitos em pelo menos 1/3 das UFs. As demais trocam os números. C3 – B. Lei 14.208/2021: abrangência nacional, atuação como partido único, permanência mínima de 4 anos e registro no TSE. A) a coligação é que acaba com a eleição. D) a EC 97 vedou coligações proporcionais, não federações (validadas na ADI 7021). C4 – E. SV 18: a dissolução da sociedade ou do vínculo conjugal no curso do mandato não afasta a inelegibilidade do § 7º. O STF (RE 758.461) excluiu dessa regra a morte do titular, que não é manobra para driblar a lei. Constitucional 4 – Direitos políticos e partidos · Complemento v2"
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

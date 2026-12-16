@@ -1,0 +1,598 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Informática 3</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Informática 3: Excel e Calc</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">24 questões da apostila Informática 3. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Informática";
+const AS = "Excel e Calc";
+const CONFIG = {"chave": "quiz_informatica_03_excel_e_calc_v1", "nome": "Caderno – Informática 3 (quiz da apostila)", "assuntos": ["Excel e Calc"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Excel e Calc", "subFinal": "24 questões da apostila (8 de provas reais e 16 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "Instituto AOCP – ITEP-RN - 2021 (ECPDF6611EC7B; gabarito do professor do Estratégia, conferido pelo Claude; mesma questão do banco de simulados CB04-11)",
+"nivel": "médio",
+"enun": "Um colega de trabalho necessita utilizar uma fórmula no LibreOffice Calc que arredonda um número para cima para o múltiplo de significância mais próximo. Assim, assinale a alternativa que apresenta o nome correto da fórmula que você deve indicar.",
+"alt": [
+"TETO",
+"ARRED",
+"FLOOR",
+"UP",
+"CORRIGIR"
+],
+"c": 0,
+"com": "TETO(número; significância) arredonda para cima até o múltiplo indicado. B) ARRED arredonda pela regra comum, por casas decimais. C) FLOOR é nome em inglês (e arredonda para baixo). D) e E) não são funções de arredondamento do Calc em português."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "Instituto AOCP – 2023 (reconstituída a partir de amostra pública; gabarito conferido pelo Claude)",
+"nivel": "médio",
+"enun": "Qual é a função da ferramenta Pincel (Pincel de Formatação), presente no Microsoft Word e no Microsoft Excel?",
+"alt": [
+"Alterar as margens de uma página.",
+"Criar uma caixa de texto com fundo personalizado.",
+"Copiar a formatação de um trecho ou célula e aplicá-la a outro trecho ou célula.",
+"Criar uma forma abstrata a ser preenchida com cor.",
+"Inserir um objeto como fórmula, figura, animação ou WordArt."
+],
+"c": 2,
+"com": "O Pincel copia formatação (não o conteúdo). A) margens ficam em Layout. B) caixa de texto fica em Inserir. D) formas ficam em Inserir &gt; Formas. E) objetos e WordArt ficam em Inserir. No Calc/Writer, o equivalente é Clonar formatação."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Na planilha das questões, qual é o resultado da fórmula =SOMASE(B2:B6;\"COBOM\";C2:C6)?",
+"alt": [
+"2.",
+"12.",
+"20.",
+"44.",
+"68."
+],
+"c": 2,
+"com": "Linhas com COBOM: 2 e 4 → C2 + C4 = 12 + 8 = 20. A) 2 é a contagem (CONT.SE). B) 12 é só a primeira ocorrência. D) 44 = 20 + 24 (somou uma linha a mais). E) 68 é a soma de toda a coluna."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "=PROCV(\"Lima\";A2:C6;3;FALSO) retorna Na planilha das questões, a fórmula Na planilha das questões, a fórmula",
+"alt": [
+"COBOM.",
+"Lima.",
+"3.",
+"8.",
+"#N/D."
+],
+"c": 3,
+"com": "Procura \"Lima\" na 1ª coluna da matriz (linha 4) e devolve a 3ª coluna da matriz (C) → 8. A) seria a coluna 2. B) seria a coluna 1. C) 3 é o índice, não o resultado. E) #N/D só apareceria se \"Lima\" não existisse."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "=CONT.SE(C2:C6;\"&gt;=12\") retorna",
+"alt": [
+"2.",
+"#VALOR!",
+"4.",
+"60.",
+"3."
+],
+"c": 4,
+"com": "Valores &gt;= 12: 12, 24 e 24 → 3 (8 não entra; \"folga\" é texto). A) esqueceu que 12 entra por causa do \"igual\". C) incluiu 8 ou o texto. D) 60 é a soma desses valores. B) o texto no intervalo não gera erro."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Considere, no Excel 2019, a fórmula =2+3*2^2−8/4. O resultado é",
+"alt": [
+"98.",
+"14.",
+"16.",
+"18.",
+"12."
+],
+"c": 4,
+"com": "2^2 = 4; 3*4 = 12; 8/4 = 2; 2 + 12 − 2 = 12. B) esqueceu de subtrair 8/4. C) somou 8/4 em vez de subtrair (2+12+2). D) somou antes de multiplicar: (2+3)*4 − 2 = 18. A) calculou da esquerda para a direita, ignorando a precedência: (2+3)*2 = 10; 10^2 = 100; 100 − 2 = 98. A potência vem antes da multiplicação, e esta antes da soma."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Assinale a alternativa correta quanto às diferenças entre o Microsoft Excel 2019 e o LibreOffice Calc 7, em português.",
+"alt": [
+"No Calc, a referência à célula A1 da planilha Planilha2 é escrita =Planilha2!A1.",
+"Com um único número na célula, arrastar a alça de preenchimento copia o valor no Excel e incrementa de 1 em 1 no Calc.",
+"O formato nativo do Calc é .xlsx, e o Excel não consegue abrir arquivos .ods.",
+"No Calc, as fórmulas devem começar obrigatoriamente com o sinal @.",
+"No Excel, o separador de argumentos das funções é o ponto final."
+],
+"c": 1,
+"com": "B correta: diferença clássica da alça de preenchimento. A) no Calc é =Planilha2.A1 (o ! é do Excel). C) o nativo do Calc é .ods, e o Excel abre .ods. D) fórmulas começam com = (aceitam + e −). E) em português, o separador é o ponto e vírgula."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "Instituto AOCP – SUSIPE - 2018 (ECPDF2B0D51A9; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "médio",
+"enun": "Considerando o aplicativo de Escritório Microsoft Excel (Versão 2013, com instalação padrão em português), qual será o resultado da resolução da expressão a seguir? =MÍNIMO(3^2; 3*3-1).",
+"alt": [
+"2",
+"3",
+"4",
+"8",
+"9"
+],
+"c": 3,
+"com": "3^2 = 9; 3*3−1 = 8; MÍNIMO(9;8) = 8. E) 9 seria o MÁXIMO. A), B) e C) vêm de erro na ordem das operações."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "Instituto AOCP – TRE AC - 2015 (ECPDFBE77DE8B; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "médio",
+"enun": "Um usuário do MS-Excel 2010 ou superior, português Brasil, necessita referenciar a célula B5 da planilha 2, “Plan2”, na célula A3 da planilha 1, “Plan1”. O comando correto a ser digitado pelo usuário para a criação dessa referência é:",
+"alt": [
+"=Plan2!B5Plan1!A3",
+"=Plan2IB5 + A3",
+"=Plan1!A3",
+"=Plan2!B5",
+"=Plan1!A3IB5"
+],
+"c": 3,
+"com": "Referência a outra planilha no Excel: nome da planilha + ! + célula: =Plan2!B5 (nas versões atuais, as abas se chamam Planilha1, Planilha2...). A) e E) juntam duas referências sem sentido. B) usa I no lugar de !. C) aponta para a própria célula de destino."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "Instituto AOCP – UFS - 2024 (ECPDF3E22AB36; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "médio",
+"enun": "Dentro do LibreOffice Calc versão 7, em português, existem várias fórmulas e funções que facilitam os cálculos e análises de dados. Em determinadas situações, você pode precisar subtrair a soma dos valores de um intervalo de células específico de um valor em outra célula. A fórmula apropriada para realizar essa operação, subtraindo a soma dos valores no intervalo das células B10 a B14 do valor na célula B8, é",
+"alt": [
+"=B8:SOMA(B10-B14)",
+"=B8-DIV(B10:B14)",
+"=B8-SOMA(B10|B14)",
+"=B8-SOMA(B10:B14)",
+"=B10-B14SOMA(B8)"
+],
+"c": 3,
+"com": "=B8−SOMA(B10:B14): o intervalo usa dois-pontos e a soma é subtraída de B8. A) e E) invertem a estrutura. B) DIV não é função de soma. C) a barra vertical não indica intervalo."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Na planilha das questões, qual é o resultado de =MÉDIA(C2:C6)?",
+"alt": [
+"13,6.",
+"17.",
+"22,67.",
+"#VALOR!",
+"68."
+],
+"c": 1,
+"com": "MÉDIA ignora o texto \"folga\": (12+24+8+24)/4 = 68/4 = 17. A) dividiu por 5, contando o texto como zero. C) dividiu por 3. D) a função não dá erro com texto no intervalo (daria #VALOR! numa soma direta como =C2+C6). E) é a soma, não a média."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Na planilha =CONT.VALORES(C2:C6)−CONT.NÚM(C2:C6) retorna das questões, a fórmula",
+"alt": [
+"0.",
+"5.",
+"4.",
+"1.",
+"9."
+],
+"c": 3,
+"com": "CONT.VALORES conta as 5 células não vazias; CONT.NÚM conta só as 4 numéricas; 5 − 4 = 1 (a célula com texto). A) supõe que as duas contam o mesmo. C) e B) são cada contagem isolada. E) somou em vez de subtrair."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Na planilha das questões, qual o resultado de =MAIOR(C2:C6;2)+MENOR(C2:C6;2)?",
+"alt": [
+"24.",
+"32.",
+"36.",
+"44.",
+"48."
+],
+"c": 2,
+"com": "Números: 24, 24, 12, 8 (o texto é ignorado). MAIOR(...;2) = 24 (os repetidos contam separadamente); MENOR(...;2) = 12. 24 + 12 = 36. A) considerou só MAIOR. B) usou o menor 8 (MENOR k=1). D) somou 24 + 12 + 8. E) somou os dois 24."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Na planilha das questões, a célula D3 contém =SE(E(C3&gt;20;B3=\"Salvamento\");\"extra\";SE(C3&gt;10;\"normal\";\"reduzida\")). Copiada para D4, D5 e mantida em D3, os resultados em D3, D4 e D5 serão, respectivamente,",
+"alt": [
+"extra, reduzida e normal.",
+"extra, normal e extra.",
+"extra, reduzida e extra.",
+"normal, reduzida e normal.",
+"extra, normal e normal."
+],
+"c": 0,
+"com": "D3: 24&gt;20 E Salvamento → extra. D4: 8&gt;20 é falso → testa 8&gt;10, falso → reduzida. D5: 24&gt;20, mas o setor é Incêndio → E falso → 24&gt;10 → normal. B) e C) erram D4 ou D5 (D5 não é extra porque o E exige as duas condições). D) erra D3. E) erra D4."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Na planilha das questões, o usuário digita em D2 a fórmula =C2+C6. O resultado e a explicação corretos são:",
+"alt": [
+"12, pois o texto é ignorado nas operações aritméticas diretas.",
+"#VALOR!, pois há operação aritmética com uma célula que contém texto.",
+"#NOME?, pois \"folga\" não é nome de função válido.",
+"#REF!, pois a célula C6 não contém número.",
+"0, pois o texto é convertido em zero."
+],
+"c": 1,
+"com": "Na soma direta com o operador +, texto gera #VALOR! (funções como SOMA e MÉDIA é que ignoram texto). A) e E) confundem com o comportamento de SOMA. C) #NOME? é para nome de função inválido na fórmula. D) #REF! é para referência inválida (célula excluída)."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Em uma planilha, a célula E2 contém a fórmula =C2*$H$1+D$1. Essa célula é copiada e colada em G6. A fórmula em G6 será",
+"alt": [
+"=C2*$H$1+D$1",
+"=E6*$H$1+F$1",
+"=E6*$J$5+F$5",
+"=E6*$H$1+F$5",
+"=C6*$H$1+D$1"
+],
+"c": 1,
+"com": "Deslocamento: E→G = +2 colunas; 2→6 = +4 linhas. C2 → E6; $H$1 fica; D$1 → coluna F, linha travada → F$1. A) não ajustou nada. C) moveu a absoluta. D) moveu a linha travada. E) moveu só as linhas."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Analise as arredondamento, válidas para Excel e Calc.<br>I. =INT(−7,2) retorna −8.<br>II. =TRUNCAR(−7,2) retorna −7.<br>III. =ARRED(7,25;1) retorna 7,3.<br>IV. =ARREDONDAR.PARA.BAIXO(7,29;1) retorna 7,3. Estão corretas afirmativas sobre funções de",
+"alt": [
+"I e II, apenas.",
+"III e IV, apenas.",
+"I, II e III, apenas.",
+"II, III e IV, apenas.",
+"I, II, III e IV."
+],
+"c": 2,
+"com": "I correta: INT vai para baixo (−8). II correta: TRUNCAR corta (−7). III correta: 7,25 com 1 casa arredonda para 7,3. IV errada: para baixo dá 7,2. Por isso só a combinação I, II e III serve."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Um militar digita o número 5 na célula A1 e arrasta a alça de preenchimento até A4, sem pressionar nenhuma tecla. Os valores de A2:A4 serão",
+"alt": [
+"6, 7 e 8 no Excel e 5, 5 e 5 no Calc.",
+"10, 15 e 20 nos dois programas.",
+"5, 5 e 5 no Excel e 6, 7 e 8 no Calc.",
+"6, 7 e 8 nos dois programas.",
+"5, 5 e 5 nos dois programas."
+],
+"c": 2,
+"com": "Com um único número, o Excel copia (Ctrl faz incrementar) e o Calc incrementa (Ctrl faz copiar). A) está invertido. E) e D) ignoram a diferença. B) uma série de 5 em 5 exigiria selecionar 5 e 10 antes de arrastar."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Correlacione cada mensagem de erro do Excel à sua causa. 1. #DIV/0! 2. #NOME? 3. #REF! 4. #N/D ( ) A fórmula =SOM(A1:A5) foi digitada. ( ) A linha referenciada pela fórmula foi excluída. ( ) O PROCV não encontrou o valor procurado. ( ) A fórmula divide um valor por uma célula vazia. A sequência correta, de cima para baixo, é",
+"alt": [
+"2 – 3 – 4 – 1.",
+"3 – 2 – 4 – 1.",
+"2 – 4 – 3 – 1.",
+"1 – 3 – 4 – 2.",
+"2 – 3 – 1 – 4."
+],
+"c": 0,
+"com": "Função escrita errado (SOM) → #NOME? (2); referência excluída → #REF! (3); PROCV sem resultado → #N/D (4); divisão por vazia (vale zero) → #DIV/0! (1): 2-3-4-1. As demais trocam #REF!, #N/D e #DIV/0!."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Considere a fórmula =PROCV(A10;A2:D50;4) em uma planilha do Excel 2019 em que a coluna A não está em ordem. Sobre ela, é correto afirmar que",
+"alt": [
+"fará correspondência exata, pois a correspondência exata é o padrão quando o 4º argumento é omitido.",
+"procura o valor de A10 na 4ª coluna da matriz e devolve o valor da 1ª coluna.",
+"retornará sempre #REF!, pois o índice 4 corresponde à coluna D da planilha, e não da matriz.",
+"pode retornar resultado incorreto, pois a omissão do último argumento equivale a VERDADEIRO (correspondência aproximada), que exige a 1ª coluna classificada em ordem crescente.",
+"só funciona no Calc, pois o Excel 2019 exige a função PROCX."
+],
+"c": 3,
+"com": "Omitido o 4º argumento, vale a busca aproximada, que pressupõe a 1ª coluna em ordem crescente; com a coluna fora de ordem, o resultado pode sair errado. A) o padrão é aproximado. C) o índice 4 é a 4ª coluna da matriz A:D, que coincide com D; não há #REF!. B) está invertido. E) PROCX nem existe no Excel 2019."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Na planilha das questões, considere em D2 a fórmula =SOMASES(C2:C6;B2:B6;\"Salvamento\";C2:C6;\"&gt;20\")+CONT.SE(B2:B6;\"COBOM\"). O resultado é",
+"alt": [
+"24.",
+"26.",
+"48.",
+"50.",
+"2."
+],
+"c": 1,
+"com": "SOMASES: soma C onde B = Salvamento e C &gt; 20 → só Souza (24); Melo tem texto. CONT.SE de COBOM = 2. 24 + 2 = 26. A) esqueceu o CONT.SE. C) somou os dois 24 (Rocha é Incêndio). D) idem + 2. E) é só o CONT.SE."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "Instituto AOCP – MPE-RS - 2021 (ECPDF2134098C; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "difícil",
+"enun": "Você está diante de uma planilha do MS-Excel do Office 365 e necessita realizar uma operação lógica em uma célula qualquer, sendo que, se o valor da célula A2 estiver entre os números inteiros 3 e 8, a célula em que você está operando o cálculo deve retornar VERDADEIRO, caso contrário, ela deve retornar FALSO. Sabendo disso, assinale a alternativa que apresenta corretamente o uso da função do MS-Excel que resolva o cenário aqui apresentado.",
+"alt": [
+"=SE(A2&gt;=3 E A2&lt;=8; “VERDADEIRO”; “FALSO”)",
+"=SE(A2&gt;=3 E(SE(A2&lt;=8; “VERDADEIRO”); “FALSO”))",
+"=E(A2&gt;=3;”VERDADEIRO”; E(A2&lt;=8; “FALSO”))",
+"=E(A2; ENTRE (3;8); “VERDADEIRO”; ”FALSO”",
+"=E(A2&gt;=3;A2&lt;=8)"
+],
+"c": 4,
+"com": "A função E já devolve VERDADEIRO ou FALSO: =E(A2&gt;=3;A2&lt;=8). A) \"E\" não é operador escrito entre condições. B) mesma falha, com SE aninhado sem sentido. C) mistura textos como argumentos lógicos. D) a função ENTRE não existe e faltam parênteses."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "Instituto AOCP – CODEM - 2017 (ECPDFFB690EEF; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "difícil",
+"enun": "No Microsoft Excel 2013, o resultado da fórmula =SE(2&gt;3;\"A\";B) é:",
+"alt": [
+"#NOME?",
+"2",
+"3",
+"A",
+"B"
+],
+"c": 0,
+"com": "O teste 2&gt;3 é falso, então o Excel tenta devolver B; sem aspas, B é lido como um nome definido, que não existe: #NOME?. D) \"A\" seria o resultado se o teste fosse verdadeiro. E) para aparecer a letra B, ela teria de estar entre aspas. B) e C) não são resultados possíveis."
+},
+{
+"m": "fim",
+"a": "Excel e Calc",
+"t": "as",
+"origem": "Instituto AOCP – TCE-PA - 2012 (ECPDF4562640B; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "difícil",
+"enun": "Analise a seguinte fórmula: =SOMAQUAD (2;3). O resultado da aplicação da fórmula do MS-Excel em português é:",
+"alt": [
+"5.",
+"7.",
+"8.",
+"11.",
+"13."
+],
+"c": 4,
+"com": "SOMAQUAD soma os quadrados: 2² + 3² = 4 + 9 = 13. A) somou sem elevar (5). B) e C) misturam operações. D) 11 não corresponde a nenhuma regra da função."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

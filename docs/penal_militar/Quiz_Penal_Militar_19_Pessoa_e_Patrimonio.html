@@ -1,0 +1,478 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Penal Militar 19</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Penal Militar 19: Crimes contra a pessoa e o patrimônio</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">17 questões da apostila Penal Militar 19. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Direito Penal Militar";
+const AS = "Crimes contra a pessoa e o patrimônio";
+const CONFIG = {"chave": "quiz_penal_militar_19_pessoa_e_patrimonio_v1", "nome": "Caderno – Penal Militar 19 (quiz da apostila)", "assuntos": ["Crimes contra a pessoa e o patrimônio"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Crimes contra a pessoa e o patrimônio", "subFinal": "17 questões da apostila (7 de provas reais e 10 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Crimes contra a pessoa e o patrimônio",
+"t": "as",
+"origem": "CEV-UECE – 2025 – PM-CE",
+"nivel": "fácil",
+"enun": "Obter, para si ou para outrem, vantagem ilícita, em prejuízo alheio, induzindo ou mantendo alguém em erro, mediante artifício, ardil ou qualquer outro meio fraudulento, configura o crime de",
+"alt": [
+"apropriação indébita.",
+"chantagem.",
+"estelionato.",
+"extorsão indireta.",
+"usurpação."
+],
+"c": 2,
+"com": "Letra do art. 251 (estelionato). Apropriação indébita é o art. 248; chantagem, o 245; extorsão indireta, o 246."
+},
+{
+"m": "fim",
+"a": "Crimes contra a pessoa e o patrimônio",
+"t": "as",
+"origem": "UNEB – 2025 – PM-BA",
+"nivel": "médio",
+"enun": "O Soldado Roberto, durante uma discussão com um cidadão que questionava uma abordagem, afirmou que \"quebraria todos os dentes\" do indivíduo se ele continuasse a reclamar. O cidadão, temendo pela sua integridade física, cessou imediatamente qualquer questionamento. Qual crime foi cometido pelo Soldado Roberto?",
+"alt": [
+"Ameaça.",
+"Injúria.",
+"Difamação.",
+"Calúnia.",
+"Constrangimento ilegal."
+],
+"c": 0,
+"com": "Prometer mal injusto e grave (\"quebraria todos os dentes\") é ameaça (art. 223). Gabarito da banca: A. Injúria, difamação e calúnia são crimes contra a honra; a banca não viu constrangimento ilegal porque o soldado só prometeu o mal, sem empregar violência para forçar a vítima."
+},
+{
+"m": "fim",
+"a": "Crimes contra a pessoa e o patrimônio",
+"t": "as",
+"origem": "DIRENS Aeronáutica – 2026 – CIAAR",
+"nivel": "médio",
+"enun": "Os crimes contra o patrimônio, no Código Penal Militar, são condutas que causam prejuízo a bens patrimoniais, sejam eles de propriedade particular, pública, ou pertencentes às Forças Armadas, e cuja prática envolva militares ou ocorra em situações relacionadas ao ambiente militar. Considerando o conceito acima, qual crime abaixo está elencado no rol dos crimes contra o patrimônio, nos termos do Decreto-Lei nº 1.001/1969?",
+"alt": [
+"Deserção.",
+"Chantagem.",
+"Corrupção de menores.",
+"Ofensa às Forças Armadas."
+],
+"c": 1,
+"com": "A chantagem (art. 245) está no Título V (patrimônio). Deserção é crime contra o serviço militar; corrupção de menores, crime sexual (Título IV); ofensa às Forças Armadas, crime contra a honra (art. 219)."
+},
+{
+"m": "fim",
+"a": "Crimes contra a pessoa e o patrimônio",
+"t": "as",
+"origem": "FGV – 2025 – PM-TO",
+"nivel": "médio",
+"enun": "Josimar, Cabo PM, retirou da intendência um colete balístico, sem autorização, para uso momentâneo, mas restituiu o objeto imediatamente ao lugar onde se achava. O Capitão PM Ariosvaldo tomou conhecimento dos fatos e relatou ao Comandante do Batalhão da Polícia Militar. Levando em consideração o previsto no Código Penal Militar, a conduta de Josimar.",
+"alt": [
+"é considerada fato atípico no ordenamento jurídico brasileiro.",
+"configura o crime de apropriação indébita.",
+"trata-se do crime de furto de uso.",
+"é prevista apenas como infração disciplinar.",
+"configura o crime de furto simples."
+],
+"c": 2,
+"com": "Retirar o colete para uso momentâneo e restituí-lo imediatamente ao lugar: furto de uso (art. 241), crime no CPM (diferente do CP comum)."
+},
+{
+"m": "fim",
+"a": "Crimes contra a pessoa e o patrimônio",
+"t": "as",
+"origem": "VUNESP – 2026 – EsFCEx",
+"nivel": "médio",
+"enun": "Cadete Silva, militar da ativa, subtraiu, do interior da sala de aula da academia militar onde estuda, um computador portátil notebook, propriedade de seu colega Cadete Santos, sem pedir ao proprietário, para uso momentâneo. Ocorre que Silva precisou usar o aparelho para preparar um trabalho escolar em sua residência. Assim que terminou a preparação do trabalho escolar, imediatamente (no dia seguinte) restituiu o computador subtraído no lugar onde se encontrava. Nesse ínterim, Santos, que percebeu o sumiço de seu notebook, comunicou o fato ao Oficial de Dia, o qual adotou as providências regulamentares, considerando que o bem, então desaparecido, tem o preço de mercado estimado em R$ 5.000,00 (cinco mil reais). Diante do exposto, é correto afirmar que",
+"alt": [
+"Silva praticou o crime de Furto de Uso.",
+"Silva praticou o crime de Retenção Indevida.",
+"Silva praticou a contravenção penal de Retenção Indevida.",
+"a conduta de Silva é atípica, à luz da Lei Penal Militar.",
+"Silva praticou o crime de Furto Atenuado."
+],
+"c": 0,
+"com": "Subtração para uso momentâneo e restituição imediata no lugar onde a coisa estava: furto de uso (art. 241). O valor do notebook não muda a tipificação; \"retenção indevida\" não é o tipo aplicável."
+},
+{
+"m": "fim",
+"a": "Crimes contra a pessoa e o patrimônio",
+"t": "as",
+"origem": "FUNDATEC – 2026 – PM-RS",
+"nivel": "médio",
+"enun": "Conforme disposto no Código Penal Militar, analise a sentença abaixo: Considera-se crime de genocídio matar membros de um grupo nacional, étnico, religioso ou pertencente a determinada raça, com o fim de sua destruição total ou parcial (1ª parte). Considera-se crime de maus tratos expor a perigo a vida ou saúde, em lugar sujeito à administração militar ou no exercício de função militar, de pessoa sob sua autoridade, guarda ou vigilância, para o fim de educação, instrução, tratamento ou custódia, quer privando-a de alimentação ou cuidados indispensáveis, quer sujeitando-a a trabalhos excessivos ou inadequados, quer abusando de meios de correção ou disciplina (2ª parte). Considera-se crime de injúria a imputação falsa de fato definido como crime (3ª parte). Quais partes estão corretas?",
+"alt": [
+"Apenas a 1ª parte.",
+"Apenas a 2ª parte.",
+"Apenas a 3ª parte.",
+"Apenas a 1ª e a 2ª partes.",
+"Todas as partes."
+],
+"c": 3,
+"com": "1ª parte: art. 208 (genocídio) – correta. 2ª parte: art. 213 (maus-tratos) – correta. 3ª parte: imputar falsamente fato definido como crime é calúnia (art. 214), não injúria."
+},
+{
+"m": "fim",
+"a": "Crimes contra a pessoa e o patrimônio",
+"t": "as",
+"origem": "FGV – 2024 – TJ-SC (Juiz)",
+"nivel": "difícil",
+"enun": "Durante patrulhamento motorizado de rotina, por volta das 22 horas e 30 minutos, a guarnição comandada pelo sargento Athos e composta pelos soldados Porthos, Aramis e D’Artagnan logrou identificar residência que, segundo Porthos se recordava, havia sido mencionada por um informante como suposto ponto de armazenamento de material entorpecente destinado ao tráfico de drogas. Diante dessa informação, Aramis sugeriu, com a entusiasmada aprovação de Porthos e D’Artagnan, que ingressassem na residência pulando o muro e procedessem a uma revista na área externa da casa. O sargento Athos, no entanto, declarou expressamente seu desacordo, afirmando que sequer sairia da viatura e que não contassem com ele para nada. Mesmo assim, após desembarcarem do veículo, Porthos e Aramis pularam o muro da residência, enquanto D’Artagnan permaneceu no portão, vigiando para o caso de alguém chegar. Após nada ser encontrado na referida revista, os três soldados retornaram à viatura onde o sargento Athos, ainda bastante aborrecido, afirmou que, se não fossem amigos e não trabalhassem juntos há tanto tempo, os prenderia todos em flagrante. Diante do acima exposto, é correto afirmar, em relação às condutas dos policiais militares referidos, que:",
+"alt": [
+"os soldados Porthos, Aramis e D’Artagnan irão responder em coautoria pelo crime militar de violação de domicílio qualificada e com a causa de aumento de pena por estarem de serviço, enquanto o sargento Athos responderá pelo mesmo crime, mas, com fundamento na omissão penalmente relevante, uma vez que tinha o dever legal de agir para evitar o resultado e podia fazê-lo;",
+"os soldados Porthos, Aramis e D’Artagnan irão responder pelo crime militar de violação de domicílio qualificada e com a causa de aumento de pena por estarem de serviço, sendo Porthos e Aramis coautores do delito e D’Artagnan partícipe, enquanto o sargento Athos responderá pelo crime militar de prevaricação, ao deixar de prender em flagrante os policiais militares acima referidos, visando a satisfazer o sentimento pessoal de amizade para com eles;",
+"os soldados Porthos e Aramis irão responder em coautoria pelo crime militar de violação de domicílio qualificada e com a causa de aumento de pena por estarem de serviço, enquanto o sargento Athos e o soldado D’Artagnan responderão pelo crime militar de prevaricação, ao deixarem de prender em flagrante os policiais militares acima referidos, visando a satisfazer o sentimento pessoal de amizade para com eles;",
+"os soldados Porthos e Aramis irão responder em coautoria pelo crime militar de violação de domicílio qualificada e com a causa de aumento de pena por estarem de serviço, enquanto o sargento Athos e o soldado D’Artagnan responderão pelo mesmo crime, mas com fundamento na omissão penalmente relevante, uma vez que tinham o dever legal de agir para evitar o resultado e podiam fazê-lo;",
+"os soldados Porthos, Aramis e D’Artagnan irão responder pelo crime militar de violação de domicílio qualificada e com a causa de aumento de pena por estarem de serviço, sendo Porthos e Aramis coautores do delito e D’Artagnan partícipe, enquanto o sargento Athos responderá pelo mesmo crime, mas com fundamento na omissão penalmente relevante, uma vez que tinha o dever legal de agir para evitar o resultado e podia fazê-lo."
+],
+"c": 4,
+"com": "Porthos e Aramis entraram (coautores); D’Artagnan vigiou o portão (partícipe). A entrada à noite qualifica o crime (art. 226, § 1º) e, por estarem de serviço fora dos casos legais, há aumento de 1/3 (§ 2º). O Sargento Athos, comandante da guarnição, tinha o dever de agir e podia impedir a conduta: responde pelo mesmo crime por omissão penalmente relevante (art. 29, § 2º)."
+},
+{
+"m": "fim",
+"a": "Crimes contra a pessoa e o patrimônio",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Pela redação atual do art. 205, § 2º, do CPM, é homicídio qualificado (reclusão de 12 a 30 anos) aquele cometido",
+"alt": [
+"apenas por motivo fútil ou torpe.",
+"por relevante valor moral.",
+"sob o domínio de violenta emoção, logo em seguida a injusta provocação da vítima.",
+"prevalecendo-se o agente da situação de serviço, ou contra agente dos arts. 142 e 144 da CF no exercício da função ou em razão dela.",
+"sempre que a vítima for militar."
+],
+"c": 3,
+"com": "Incisos VI e VII do § 2º (o VII foi incluído pela Lei 14.688/2023). C e D são hipóteses de minoração (§ 1º). E) a qualificadora exige a condição de agente de segurança/Forças Armadas e o nexo com a função."
+},
+{
+"m": "fim",
+"a": "Crimes contra a pessoa e o patrimônio",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Durante um treinamento de salvamento em altura, no quartel, um Sargento BM deixa de observar a regra técnica de ancoragem da corda; o filho dele, também bombeiro, cai e morre, e outro soldado sofre lesão grave. Pelo CPM, com a redação da Lei nº 14.688/2023, é correto afirmar que",
+"alt": [
+"a pena do homicídio culposo pode apenas ser \"agravada\" a critério do juiz.",
+"a pena é de reclusão de 1 a 4 anos.",
+"o perdão judicial não existe no CPM.",
+"o crime é de lesão corporal seguida de morte.",
+"há aumento de 1/3 pela inobservância da regra técnica, aumento de 1/6 até a metade pela multiplicidade de vítimas, e o juízo pode deixar de aplicar a pena se as consequências atingirem o próprio agente de forma tão grave que a sanção se torne desnecessária."
+],
+"c": 4,
+"com": "Art. 206, §§ 1º, I, 2º e 3º (redação e inclusões da Lei 14.688/2023). A pena é de detenção de 1 a 4 anos."
+},
+{
+"m": "fim",
+"a": "Crimes contra a pessoa e o patrimônio",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Em uma discussão no alojamento, o Soldado BM Caio dá um tapa no colega, causando-lhe um leve vermelhão que some em minutos. Em outra situação, o Cabo BM Lino agride um civil no quartel e, sem querer o resultado nem assumir o risco, causa-lhe a morte. Pelo CPM,",
+"alt": [
+"ambos respondem por homicídio.",
+"o juiz pode considerar a conduta de Caio infração disciplinar (lesão levíssima), e Lino responde por lesão seguida de morte, com pena de reclusão de 4 a 12 anos.",
+"Caio responde por lesão grave e Lino por homicídio culposo.",
+"a lesão levíssima foi revogada pela Lei 14.688/2023.",
+"Lino responde por homicídio qualificado."
+],
+"c": 1,
+"com": "Art. 209, § 6º (levíssima → disciplinar, a critério do juiz) e § 3º-A (incluído pela Lei 14.688/2023)."
+},
+{
+"m": "fim",
+"a": "Crimes contra a pessoa e o patrimônio",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Pelo art. 240 do CPM, com a redação da Lei nº 14.688/2023, a subtração de munição de uso restrito militar",
+"alt": [
+"é furto simples, sempre convertível em infração disciplinar.",
+"é furto de uso.",
+"é punida com a pena do furto qualificado (reclusão de 3 a 10 anos), aplicando-se apenas a atenuação do § 2º (restituição ou reparação antes da ação penal, se primário).",
+"só é crime se a munição pertencer à Fazenda Pública.",
+"admite todas as atenuações do § 1º, inclusive a do pequeno valor."
+],
+"c": 2,
+"com": "Art. 240, §§ 6º-A e 7º (Lei 14.688/2023). Atenção: se quem subtrai tem a guarda da munição em razão do cargo, o crime pode ser peculato (art. 303)."
+},
+{
+"m": "fim",
+"a": "Crimes contra a pessoa e o patrimônio",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre os crimes contra a honra no CPM, assinale a correta.",
+"alt": [
+"A injúria que utiliza elementos de raça, cor, etnia, religião ou origem é punida com reclusão de 1 a 3 anos.",
+"Na difamação, a exceção da verdade é sempre admitida.",
+"A calúnia consiste em ofender a dignidade ou o decoro de alguém.",
+"As penas não aumentam quando o crime é praticado contra superior.",
+"A ofensa às Forças Armadas exige o uso da imprensa."
+],
+"c": 0,
+"com": "Art. 216, § 2º (Lei 14.688/2023). B) só se a ofensa é relativa ao exercício da função pública. C) é injúria. D) aumenta de 1/3 (art. 218, II). E) a imprensa só aumenta a pena (art. 219, par. único)."
+},
+{
+"m": "fim",
+"a": "Crimes contra a pessoa e o patrimônio",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Às 23 h, uma guarnição do CBMPE, sem mandado judicial, arromba a porta de uma casa da qual sai fumaça e retira uma criança desacordada. Pelo CPM, a conduta",
+"alt": [
+"configura violação arrombamento. de domicílio qualificada pelo repouso noturno e pelo",
+"configura violação de domicílio com aumento de 1/3, por serem militares em serviço.",
+"só seria lícita durante o dia.",
+"não constitui crime, pois a entrada a qualquer hora para acudir vítima de desastre está excluída.",
+"configura dano qualificado."
+],
+"c": 3,
+"com": "Art. 226, § 3º, II (e CF, art. 5º, XI). O inciso I (diligência só durante o dia, com formalidades) é outra hipótese."
+},
+{
+"m": "fim",
+"a": "Crimes contra a pessoa e o patrimônio",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Três criminosos sequestram o filho de um comerciante e exigem resgate. Um deles, arrependido, denuncia o grupo à autoridade, o que facilita a libertação da vítima, mantida por 30 horas. Considerando que o fato seja crime militar, pelo CPM",
+"alt": [
+"não há previsão de redução de pena para o concorrente que denuncia.",
+"o denunciante fica isento de pena.",
+"o crime é de chantagem.",
+"o crime é de sequestro simples.",
+"a extorsão mediante sequestro é qualificada (mais de 24 horas e mais de duas pessoas) e o denunciante terá a pena reduzida de 1/3 a 2/3."
+],
+"c": 4,
+"com": "Art. 244, §§ 1º e 4º (o § 4º foi incluído pela Lei 14.688/2023)."
+},
+{
+"m": "fim",
+"a": "Crimes contra a pessoa e o patrimônio",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um militar ameaça um colega de revelar à família dele uma traição conjugal, caso não lhe pague R$ 3.000,00. Pelo CPM, a conduta é",
+"alt": [
+"extorsão simples.",
+"chantagem, com pena de reclusão de 3 a 10 anos.",
+"estelionato.",
+"ameaça.",
+"constrangimento ilegal."
+],
+"c": 1,
+"com": "Art. 245: obter vantagem econômica mediante ameaça de revelar fato que pode lesar a reputação. A extorsão (243) usa violência ou grave ameaça de mal."
+},
+{
+"m": "fim",
+"a": "Crimes contra a pessoa e o patrimônio",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Assinale a alternativa INCORRETA, de acordo com o CPM com a redação da Lei nº 14.688/2023.",
+"alt": [
+"A receptação de arma ou munição de uso militar é qualificada, com reclusão de 3 a 10 anos.",
+"A receptação é punível ainda que desconhecido ou isento de pena o autor do crime de que proveio a coisa.",
+"O dano em bem público tem pena de detenção de 6 meses a 3 anos.",
+"O atentado violento ao pudor continua tipificado no art. 233, com pena de 2 a 6 anos.",
+"No furto de uso de veículo motorizado, a pena é aumentada de metade."
+],
+"c": 3,
+"com": "O art. 233 foi revogado; a conduta está no estupro (art. 232, 6 a 10 anos). A) art. 254, § 2º; B) art. 256; C) art. 259, par. único; E) art. 241, par. único."
+},
+{
+"m": "fim",
+"a": "Crimes contra a pessoa e o patrimônio",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Considere: I. O furto atenuado permite que o juiz considere a infração como disciplinar. II. Pequeno valor, no furto, é o que não excede 1/10 do mais alto salário mínimo do país. III. Ao furto qualificado do § 6º aplicam-se todas as atenuações dos §§ 1º e 2º. IV. O furto de coisa da Fazenda Pública tem pena de reclusão de 2 a 6 anos. Estão corretos",
+"alt": [
+"II e III, apenas.",
+"I e III, apenas.",
+"I, II e IV, apenas.",
+"I, II, III e IV.",
+"III e IV, apenas."
+],
+"c": 2,
+"com": "III é falsa: aos §§ 6º e 6º-A aplica-se apenas a atenuação do § 2º (art. 240, § 7º). I e II: § 1º; IV: § 5º."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

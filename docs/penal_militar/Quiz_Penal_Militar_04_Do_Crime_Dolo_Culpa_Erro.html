@@ -1,0 +1,512 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Penal Militar 4</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Penal Militar 4: Tempo e lugar do crime; dolo e culpa</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">19 questões da apostila Penal Militar 4. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Direito Penal Militar";
+const AS = "Tempo e lugar do crime; dolo e culpa";
+const CONFIG = {"chave": "quiz_penal_militar_04_do_crime_dolo_culpa_erro_v1", "nome": "Caderno – Penal Militar 4 (quiz da apostila)", "assuntos": ["Tempo e lugar do crime; dolo e culpa"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Tempo e lugar do crime; dolo e culpa", "subFinal": "19 questões da apostila (5 de provas reais e 14 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Tempo e lugar do crime; dolo e culpa",
+"t": "as",
+"origem": "Marinha – 2026 – Quadro Técnico – Primeiro-Tenente (Direito)",
+"nivel": "difícil",
+"enun": "Com relação aos crimes militares, analise as afirmativas abaixo.<br>I - O agente que, voluntariamente, desiste de prosseguir na execução ou impede que o resultado se produza, não responde pelos atos praticados.<br>II - Quando, por ineficácia absoluta do meio empregado ou por absoluta impropriedade do objeto, é impossível consumar-se o crime, a pena aplicável ao crime é reduzida de um terço.<br>III - A superveniência de causa relativamente independente exclui a imputação quando, por si só, produziu o resultado. Os fatos anteriores imputam-se, entretanto, a quem os praticou.<br>IV - A pena pode ser atenuada ou substituída por outra menos grave quando o agente, ao praticar o crime, supõe, por erro plenamente escusável, a inexistência de circunstância de fato que o constitui ou a existência de situação de fato que tornaria a ação legítima. Assinale a opção correta.",
+"alt": [
+"Apenas as afirmativas I, II e III são verdadeiras.",
+"Apenas a afirmativa IV é verdadeira.",
+"Apenas a afirmativa III é verdadeira.",
+"Apenas as afirmativas I e IV são verdadeiras.",
+"Apenas as afirmativas II e III são verdadeiras."
+],
+"c": 2,
+"com": "I – falsa: responde pelos atos já praticados (art. 31). II – falsa: no crime impossível, nenhuma pena é aplicável (art. 32). III – verdadeira (art. 29, § 1º). IV – falsa: mistura o art. 35 (consequência: atenuar ou substituir) com o art. 36 (erro de fato, cuja consequência é a isenção de pena)."
+},
+{
+"m": "fim",
+"a": "Tempo e lugar do crime; dolo e culpa",
+"t": "as",
+"origem": "DIRENS Aeronáutica – 2026 – CIAAR",
+"nivel": "médio",
+"enun": "Sobre o disposto no Código Penal Militar, referente à relação de causalidade do crime, informe verdadeiro (V) ou falso (F) para as assertivas abaixo e, em seguida, marque a opção que apresenta a sequência correta. ( ) A ação ou omissão sem a qual o resultado não teria ocorrido não é considerada causa. ( ) A omissão é relevante como causa quando o omitente devia e podia agir para evitar o resultado. ( ) O resultado de que depende a existência do crime somente é imputável a quem lhe deu causa. ( ) A superveniência de causa relativamente dependente exclui a imputação quando, por si só, produziu o resultado.",
+"alt": [
+"(F); (F); (V); (V).",
+"(F); (V); (V); (F).",
+"(V); (F); (V); (F).",
+"(V); (V); (F); (F)."
+],
+"c": 1,
+"com": "1ª – falsa: essa ação ou omissão é causa (art. 29, caput). 2ª – verdadeira (§ 2º). 3ª – verdadeira (caput). 4ª – falsa: o § 1º fala em causa relativamente independente, não \"dependente\"."
+},
+{
+"m": "fim",
+"a": "Tempo e lugar do crime; dolo e culpa",
+"t": "as",
+"origem": "FCC – 2025 – PM-AP – Oficial Combatente",
+"nivel": "fácil",
+"enun": "José, militar, movido pelo desejo de vingar-se de Pedro, seu rival, confunde um colega de aparência semelhante, Paulo, com seu inimigo Pedro, em um ambiente com pouca iluminação. Convencido de que está atacando Pedro, José efetua disparo de arma de fogo, mas acaba matando Paulo por engano. Trata-se, na hipótese, de erro",
+"alt": [
+"de direito.",
+"de fato.",
+"quanto ao bem jurídico.",
+"provocado.",
+"sobrea pessoa."
+],
+"c": 4,
+"com": "Confundiu uma pessoa com outra: erro sobre a pessoa (art. 37). José responde como se tivesse matado Pedro, considerando as qualidades de Pedro."
+},
+{
+"m": "fim",
+"a": "Tempo e lugar do crime; dolo e culpa",
+"t": "as",
+"origem": "FCC – 2025 – PM-AP – Oficial Combatente",
+"nivel": "fácil",
+"enun": "De acordo com o Código Penal Militar, a pena pode ser atenuada ou substituída por outra menos grave quando o agente supõe lícito o fato, por ignorância ou erro de interpretação da lei, se escusáveis, salvo em se tratando de crime que atente contra",
+"alt": [
+"o dever militar.",
+"o patrimônio.",
+"a pessoa.",
+"a liberdade.",
+"a honra."
+],
+"c": 0,
+"com": "Letra do art. 35: a ressalva é o crime que atente contra o dever militar."
+},
+{
+"m": "fim",
+"a": "Tempo e lugar do crime; dolo e culpa",
+"t": "as",
+"origem": "IDECAN – 2025 – PM-BA – Oficiais Auxiliares",
+"nivel": "difícil",
+"enun": "O conceito analítico de crime fragmenta os elementos do crime em tipicidade, antijuridicidade e culpabilidade para que suas características sejam estudadas separadamente e de forma sucessiva, seguindo etapas de avaliação lógica e fixa. Zaffaroni e Pierangeli (2011, p. 368),figurativamente, comparam este conceito a uma rocha que para ser mais bem estudada, os geólogos precisarão cortá-la em estratos, sem que com isso fique descaracterizada. Assim, surge também a nomenclatura de conceito estratificado de crime. No tocante ao Direito Penal Militar, para que ocorra o crime militar, além dos três fragmentos citados acima (tipicidade, ilicitude e culpabilidade) é imprescindível ainda que essa conduta se amolde ao artigo 9º do CPM. A isso chamamos corretamente de:",
+"alt": [
+"Punibilidade específica.",
+"Tipicidade indireta.",
+"Elemento castrense.",
+"Propriedade de caserna.",
+"Teoria da baioneta cega."
+],
+"c": 1,
+"com": "A doutrina chama de tipicidade indireta o encaixe do fato numa das hipóteses do art. 9º do CPM, que funciona como norma de extensão. As demais expressões não são categorias doutrinárias (\"baioneta cega\" é outra coisa: a obediência cega a ordens)."
+},
+{
+"m": "fim",
+"a": "Tempo e lugar do crime; dolo e culpa",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre a tentativa no Código Penal Militar, assinale a alternativa correta.",
+"alt": [
+"Pune-se a tentativa com a pena do crime consumado, reduzida obrigatoriamente de um terço.",
+"Há tentativa quando o agente, iniciada a execução, desiste voluntariamente de prosseguir.",
+"A tentativa não é punível nos crimes militares próprios.",
+"Pune-se a tentativa com a pena correspondente ao crime, diminuída de um a dois terços, podendo o juiz, no caso de excepcional gravidade, aplicar a pena do crime consumado.",
+"A tentativa só é punível se o crime for cometido em tempo de guerra."
+],
+"c": 3,
+"com": "Letra do art. 30, parágrafo único. B) descreve a desistência voluntária (art. 31): na tentativa, a não consumação é por circunstâncias alheias à vontade do agente."
+},
+{
+"m": "fim",
+"a": "Tempo e lugar do crime; dolo e culpa",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O Soldado BM Davi, querendo matar o colega Ivo, dispara uma vez e erra. Ainda com munição e sem nenhum obstáculo, decide não atirar de novo e vai embora. Em outra situação, o Cabo BM Tito coloca veneno no café do colega Nei; quando Nei passa mal, Tito, arrependido, leva-o ao hospital e ele sobrevive sem lesões. Pelo CPM,",
+"alt": [
+"Davi responde pelos atos já praticados (desistência voluntária); Tito também responde só pelos atos já praticados (arrependimento eficaz).",
+"Davi e Tito ficam isentos de qualquer pena.",
+"Davi responde por tentativa de homicídio; Tito, por tentativa de homicídio.",
+"Davi responde por homicídio consumado com redução; Tito, por lesão corporal grave.",
+"Os dois casos configuram crime impossível."
+],
+"c": 0,
+"com": "Art. 31: desistência voluntária (Davi podia continuar e parou) e arrependimento eficaz (Tito terminou a execução e impediu o resultado). Nos dois, o agente só responde pelos atos já praticados. Não é tentativa (C), pois a não consumação foi por vontade dos agentes."
+},
+{
+"m": "fim",
+"a": "Tempo e lugar do crime; dolo e culpa",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um militar, querendo matar um colega, aponta-lhe uma arma de brinquedo, acreditando que fosse verdadeira, e \"dispara\" várias vezes. Pelo CPM,",
+"alt": [
+"responde por tentativa de homicídio, com a pena reduzida de dois terços.",
+"responde por tentativa de homicídio, podendo o juiz aplicar a pena do consumado.",
+"responde por homicídio culposo.",
+"responde por ameaça consumada, obrigatoriamente.",
+"não se aplica nenhuma pena, por ineficácia absoluta do meio (crime impossível)."
+],
+"c": 4,
+"com": "Art. 32: meio absolutamente ineficaz → nenhuma pena é aplicável. Se a arma fosse verdadeira e falhasse (ineficácia relativa), haveria tentativa."
+},
+{
+"m": "fim",
+"a": "Tempo e lugar do crime; dolo e culpa",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Durante uma instrução de tiro, o Sargento BM Lúcio, instrutor, deixa de verificar as armas recebidas, como manda o procedimento. Um aluno é atingido por um disparo de uma arma que deveria estar descarregada e morre. Considerando o art. 29, § 2º, do CPM, a omissão do Sargento",
+"alt": [
+"é penalmente irrelevante, pois ele não efetuou o disparo.",
+"só seria relevante se ele tivesse assumido a responsabilidade por escrito.",
+"é relevante como causa, pois ele tinha o dever de cuidado e vigilância e podia agir para evitar o resultado.",
+"só seria relevante se ele tivesse criado o risco com comportamento anterior doloso.",
+"é relevante como causa ainda que ele não pudesse agir, bastando o dever de agir."
+],
+"c": 2,
+"com": "O dever de agir incumbe a quem tem obrigação de cuidado, proteção ou vigilância (por lei ou regulamento) e a quem assumiu a responsabilidade de impedir o resultado; o instrutor tinha esse dever e podia agir. E) exige os dois: devia e podia."
+},
+{
+"m": "fim",
+"a": "Tempo e lugar do crime; dolo e culpa",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Assinale a alternativa que traz, corretamente, as fontes do dever de agir previstas no art. 29, § 2º, do CPM.",
+"alt": [
+"Lei, contrato escrito e ordem verbal de superior.",
+"Obrigação legal de cuidado, proteção ou vigilância; assunção da responsabilidade de impedir o resultado; criação do risco por comportamento anterior.",
+"Apenas a obrigação legal de cuidado, proteção ou vigilância.",
+"Parentesco, amizade e relação hierárquica.",
+"Ordem de superior, regulamento disciplinar e costume militar."
+],
+"c": 1,
+"com": "Lei (obrigação de cuidado, proteção ou vigilância), assunção (\"de outra forma, assumiu a responsabilidade\") e ingerência (\"com seu comportamento anterior, criou o risco\"). Mnemônico L-A-I."
+},
+{
+"m": "fim",
+"a": "Tempo e lugar do crime; dolo e culpa",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Ao conduzir a viatura em alta velocidade numa via movimentada, o Cabo BM Jonas percebe que pode atropelar alguém, mas, confiando na sua habilidade ao volante, acredita sinceramente que conseguirá desviar. Atropela e fere um pedestre. Sobre a classificação da conduta, à luz do art. 33 do CPM, é correto afirmar que houve",
+"alt": [
+"dolo direto, pois ele previu o resultado.",
+"dolo eventual, pois ele assumiu o risco de produzir o resultado.",
+"culpa inconsciente, pois ele não previu o resultado.",
+"caso fortuito, que exclui o crime.",
+"culpa consciente, pois, prevendo o resultado, supôs levianamente que poderia evitá-lo."
+],
+"c": 4,
+"com": "O art. 33, II, descreve a culpa consciente: \"prevendo-o, supõe levianamente que não se realizaria ou que poderia evitá-lo\". No dolo eventual (B), o agente aceita o resultado (\"tanto faz\"), o que não ocorreu."
+},
+{
+"m": "fim",
+"a": "Tempo e lugar do crime; dolo e culpa",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre o crime culposo no CPM, analise as assertivas.<br>I. Salvo os casos expressos em lei, ninguém pode ser punido por fato previsto como crime, senão quando o pratica dolosamente.<br>II. O CPM define a culpa pela falta da cautela, atenção ou diligência ordinária ou especial a que o agente estava obrigado em face das circunstâncias.<br>III. O texto do art. 33, II, abrange tanto a culpa em que o agente não prevê o resultado previsível quanto aquela em que o prevê, mas supõe levianamente que não se realizará.<br>IV. Pelos resultados que agravam especialmente as penas, o agente responde ainda que não os tenha causado nem por culpa. Estão corretas apenas",
+"alt": [
+"I e II.",
+"I, II e III.",
+"II e IV.",
+"III e IV.",
+"I, III e IV."
+],
+"c": 1,
+"com": "IV é falsa: art. 34 exige que o agente tenha causado o resultado agravador pelo menos culposamente. I (art. 33, par. único), II e III (art. 33, II) estão corretas."
+},
+{
+"m": "fim",
+"a": "Tempo e lugar do crime; dolo e culpa",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O Soldado BM Neri, de folga e em ambiente com pouca luz, quer matar seu desafeto, o Capitão BM Abreu, superior hierárquico. Atira em quem pensa ser o Capitão, mas atinge e mata o civil Elias, que tinha a mesma estatura e roupa parecida. Pelo CPM, para configuração e qualificação do crime, devem ser consideradas",
+"alt": [
+"as condições e qualidades do Capitão Abreu, a pessoa que Neri pretendia atingir.",
+"as condições e qualidades de Elias, a vítima efetivamente atingida.",
+"as condições de ambos, aplicando-se a mais grave.",
+"as condições de ambos, aplicando-se a mais favorável ao agente.",
+"apenas as condições pessoais de Neri."
+],
+"c": 0,
+"com": "Art. 37, caput: \"devem ter-se em conta não as condições e qualidades da vítima, mas as da outra pessoa\" (a visada)."
+},
+{
+"m": "fim",
+"a": "Tempo e lugar do crime; dolo e culpa",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Para danificar a viatura de um desafeto, um Cabo BM atira uma pedra contra o para-brisa, mas a pedra atinge e fere um colega que passava; o vidro não se quebra. Pelo CPM, quanto à lesão, o Cabo",
+"alt": [
+"responde por lesão corporal dolosa, pois agiu com dolo.",
+"responde por tentativa de dano e lesão dolosa, em concurso.",
+"não responde por nada, pois o dano não se consumou.",
+"responde por lesão corporal culposa, se prevista essa forma, por erro quanto ao bem jurídico.",
+"é isento de pena, por erro de fato."
+],
+"c": 3,
+"com": "Art. 37, § 1º: atingido bem jurídico diverso do visado por erro na execução, responde por culpa, se o fato é previsto como crime culposo. O dolo era de dano, não de lesão (A)."
+},
+{
+"m": "fim",
+"a": "Tempo e lugar do crime; dolo e culpa",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Sobre o erro no CPM, assinale a alternativa correta.",
+"alt": [
+"O erro de direito escusável isenta o agente de pena, inclusive nos crimes contra o dever militar.",
+"Se o erro de fato deriva de culpa, o agente responde por dolo, com pena reduzida.",
+"O erro de fato plenamente escusável sobre situação que tornaria a ação legítima isenta de pena.",
+"Se o erro é provocado por terceiro, o agente induzido responde pelo crime doloso.",
+"O CPM adota as expressões erro de tipo e erro de proibição, como o Código Penal comum."
+],
+"c": 2,
+"com": "Art. 36, caput, parte final (descriminante putativa). A) o erro de direito só atenua ou substitui a pena e não vale para crimes contra o dever militar. B) responde por culpa, se houver forma culposa (§ 1º). D) responde o terceiro que provocou o erro (§ 2º). E) o CPM usa erro de direito e erro de fato."
+},
+{
+"m": "fim",
+"a": "Tempo e lugar do crime; dolo e culpa",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um soldado, incorporado há poucos dias e sem acesso a informação, acredita, por erro de interpretação da lei que se mostrou escusável, que o fato que pratica é lícito. O fato não atenta contra o dever militar. Pelo CPM, o juiz",
+"alt": [
+"deve absolvê-lo, pois o erro foi escusável.",
+"pode atenuar a pena ou substituí-la por outra menos grave.",
+"deve aplicar a pena do crime em dobro, pois o desconhecimento da lei é inescusável.",
+"deve considerar o fato atípico.",
+"deve convertê-lo em infração disciplinar."
+],
+"c": 1,
+"com": "Art. 35: ignorância ou erro de interpretação da lei, se escusáveis, permitem atenuar ou substituir a pena, salvo nos crimes contra o dever militar. Não há absolvição (A)."
+},
+{
+"m": "fim",
+"a": "Tempo e lugar do crime; dolo e culpa",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Assinale a alternativa que aponta uma diferença entre o CPM e o Código Penal comum na parte geral do crime.",
+"alt": [
+"O CPM não pune a tentativa.",
+"O CPM pune o crime impossível com a pena da tentativa.",
+"O CPM não prevê a desistência voluntária.",
+"O CPM adota a teoria do resultado para a relação de causalidade.",
+"O CPM não prevê o arrependimento posterior como causa de diminuição de pena; a reparação do dano antes do julgamento é circunstância atenuante."
+],
+"c": 4,
+"com": "Art. 72, III, b, do CPM × art. 16 do CP. A) e C) o CPM prevê a tentativa (art. 30) e a desistência (art. 31). D) adota a equivalência dos antecedentes (art. 29). B) art. 32: nenhuma pena."
+},
+{
+"m": "fim",
+"a": "Tempo e lugar do crime; dolo e culpa",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O Sargento BM Otávio entrega ao Soldado BM Caio um revólver, afirmando falsamente que está descarregado, e o incentiva a \"assustar\" o colega Bruno apertando o gatilho. Caio, sem ter como desconfiar, obedece; a arma dispara e Bruno morre. Pelo CPM,",
+"alt": [
+"Caio responde por homicídio doloso e Otávio, por participação.",
+"Caio e Otávio respondem por homicídio culposo.",
+"Caio responde por homicídio culposo e Otávio é isento, pois não disparou.",
+"Otávio, que provocou o erro, responde pelo crime, a título de dolo ou culpa, conforme o caso; Caio, em erro de fato plenamente escusável, é isento de pena.",
+"nenhum dos dois responde, por se tratar de caso fortuito."
+],
+"c": 3,
+"com": "Art. 36, caput (erro de fato plenamente escusável → isenção) e § 2º (erro provocado por terceiro → responde este, a título de dolo ou culpa, conforme o caso)."
+},
+{
+"m": "fim",
+"a": "Tempo e lugar do crime; dolo e culpa",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre a relação de causalidade, considere: o Cabo BM Leal fere levemente um colega numa briga; levado ao hospital, o colega morre num incêndio que destrói a enfermaria. Pelo art. 29, § 1º, do CPM, Leal",
+"alt": [
+"responde por homicídio consumado, pois sem a lesão a vítima não estaria no hospital.",
+"responde pela lesão corporal, pois o incêndio é causa superveniente relativamente independente que, por si só, produziu o resultado.",
+"não responde por nada, pois o incêndio exclui toda a imputação.",
+"responde por homicídio culposo.",
+"responde por lesão corporal seguida de morte."
+],
+"c": 1,
+"com": "A causa superveniente relativamente independente que, por si só, produz o resultado exclui a imputação do resultado, mas os fatos anteriores (a lesão) continuam imputados ao agente."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

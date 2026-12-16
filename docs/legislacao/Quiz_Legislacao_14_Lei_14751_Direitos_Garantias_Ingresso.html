@@ -1,0 +1,462 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Legislação 14</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Legislação 14: Lei 14.751/2023: direitos, garantias, ingresso</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">16 questões da apostila Legislação 14. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Legislação dos Militares de PE";
+const AS = "Lei 14.751/2023: direitos, garantias, ingresso";
+const CONFIG = {"chave": "quiz_legislacao_14_lei_14751_direitos_garantias_ingresso_v1", "nome": "Caderno – Legislação 14 (quiz da apostila)", "assuntos": ["Lei 14.751/2023: direitos, garantias, ingresso"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Lei 14.751/2023: direitos, garantias, ingresso", "subFinal": "16 questões da apostila (0 de provas reais e 16 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Lei 14.751/2023: direitos, garantias, ingresso",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Nos termos do art. 18 da Lei nº 14.751/2023, o militar de carreira adquire estabilidade após",
+"alt": [
+"2 anos de efetivo serviço.",
+"a conclusão do curso de formação, independentemente de prazo.",
+"5 anos de efetivo serviço.",
+"3 anos de efetivo serviço nas corporações militares.",
+"10 anos de serviço."
+],
+"c": 3,
+"com": "Art. 18, XXVI."
+},
+{
+"m": "fim",
+"a": "Lei 14.751/2023: direitos, garantias, ingresso",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Constituem garantias previstas no art. 18 da Lei nº 14.751/2023, EXCETO",
+"alt": [
+"voluntariedade nas hipóteses de convocação ao serviço ativo do militar da reserva remunerada.",
+"precedência em audiências judiciais na qualidade de testemunha, em serviço ou em razão dele.",
+"voluntariedade nas hipóteses de reversão ao serviço ativo do militar da reserva remunerada.",
+"tempo mínimo de 1 ano de permanência na unidade militar, ressalvada a transferência a pedido ou compulsória justificada.",
+"seguro de vida e de acidentes ou indenização, quando vitimado no exercício da função ou em razão dela."
+],
+"c": 0,
+"com": "A convocação é marcada pela compulsoriedade (XXXVII). Voluntária é a reversão (XXXVI). E: inciso XII promulgado após veto."
+},
+{
+"m": "fim",
+"a": "Lei 14.751/2023: direitos, garantias, ingresso",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Salvo as prisões disciplinares militares, o militar estadual, conforme o parágrafo único do art. 18,",
+"alt": [
+"pode ser preso por ordem verbal de qualquer autoridade policial.",
+"só pode ser preso com autorização do governador.",
+"só pode ser preso após o trânsito em julgado.",
+"não pode ser preso em flagrante.",
+"só pode ser preso por ordem escrita da autoridade judiciária competente ou em flagrante delito, com imediata comunicação ao chefe do órgão de direção superior da instituição."
+],
+"c": 4,
+"com": "Art. 18, parágrafo único."
+},
+{
+"m": "fim",
+"a": "Lei 14.751/2023: direitos, garantias, ingresso",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "A perda do posto e da patente do oficial, em tempo de paz, conforme o art. 18, XVI, ocorre somente se ele for julgado indigno do oficialato ou com ele incompatível por decisão",
+"alt": [
+"do comandante-geral.",
+"do governador do Estado.",
+"do Tribunal de Justiça Militar, onde houver, ou do Tribunal de Justiça da unidade federada, mediante representação da autoridade competente.",
+"do Conselho de Disciplina.",
+"do Superior Tribunal Militar."
+],
+"c": 2,
+"com": "Art. 18, XVI."
+},
+{
+"m": "fim",
+"a": "Lei 14.751/2023: direitos, garantias, ingresso",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Sobre as vedações do art. 19 da Lei nº 14.751/2023, assinale a correta.",
+"alt": [
+"É vedado ao militar em atividade ser acionista de sociedade comercial.",
+"É vedado ao militar em atividade participar de sociedade comercial, salvo como cotista, acionista e comanditário, e exercer atividade gerencial ou administrativa nessas empresas, salvo em licença para tratar de interesse particular.",
+"O militar pode exercer a gerência de empresa a qualquer tempo, desde que fora do horário de serviço.",
+"O militar pode divulgar livremente imagens de pessoas sob sua custódia.",
+"Não há vedações na lei, apenas na legislação estadual."
+],
+"c": 1,
+"com": "Art. 19, I e VI."
+},
+{
+"m": "fim",
+"a": "Lei 14.751/2023: direitos, garantias, ingresso",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Um cabo BM com 7 anos de serviço registra candidatura a deputado estadual. Pelo art. 22 da Lei nº 14.751/2023, ele",
+"alt": [
+"será agregado com remuneração durante o pleito.",
+"passará imediatamente para a reserva remunerada.",
+"continuará no serviço ativo normalmente até a eleição.",
+"não é elegível.",
+"será afastado do serviço ativo no dia posterior ao pedido de registro da candidatura."
+],
+"c": 4,
+"com": "Art. 22, I (menos de 10 anos). A agregação com remuneração é para quem tem mais de 10 anos (II)."
+},
+{
+"m": "fim",
+"a": "Lei 14.751/2023: direitos, garantias, ingresso",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "O militar com mais de 10 anos de serviço que for eleito, nos termos do art. 22, II,",
+"alt": [
+"volta ao serviço ativo após a posse.",
+"é reformado com proventos integrais.",
+"é demitido ex officio.",
+"passa para a reserva remunerada no ato da diplomação, com remuneração proporcional ao tempo de serviço.",
+"fica agregado sem remuneração durante todo o mandato."
+],
+"c": 3,
+"com": "Art. 22, II."
+},
+{
+"m": "fim",
+"a": "Lei 14.751/2023: direitos, garantias, ingresso",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Considere sobre a convocação e mobilização (arts. 24 a 26): I. Na decretação de intervenção federal, estado de defesa ou estado de sítio, PM e CBM podem ser convocados, precedendo o emprego das Forças Armadas. II. O apoio a órgãos federais depende de convênio ou da anuência do governador. III. O militar convocado que responder a processo por sua atuação no período será representado pela Defensoria Pública da União. IV. O crime militar praticado pelo convocado em outra unidade da Federação será julgado pela Justiça Militar do ente a que ele pertencer. Estão corretas",
+"alt": [
+"I, II e IV, apenas.",
+"I e III, apenas.",
+"II, III e IV, apenas.",
+"I, II, III e IV.",
+"III e IV, apenas."
+],
+"c": 0,
+"com": "III é falsa: a representação é pela Advocacia-Geral da União (art. 26, II)."
+},
+{
+"m": "fim",
+"a": "Lei 14.751/2023: direitos, garantias, ingresso",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "No caso de guerra, as polícias militares e os corpos de bombeiros militares, segundo o art. 25,",
+"alt": [
+"ficam subordinados ao Ministério da Justiça.",
+"são extintos temporariamente.",
+"poderão ser mobilizados pela União e integrarão a força terrestre designada, que delimitará os aspectos operacionais e táticos de seu emprego.",
+"passam ao comando da Marinha.",
+"só podem atuar com autorização da Assembleia Legislativa."
+],
+"c": 2,
+"com": "Art. 25."
+},
+{
+"m": "fim",
+"a": "Lei 14.751/2023: direitos, garantias, ingresso",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "A Inspetoria-Geral das Polícias Militares e dos Corpos de Bombeiros Militares (IGPM/BM)",
+"alt": [
+"integra o Ministério da Justiça e Segurança Pública.",
+"é chefiada por coronel PM indicado pelo CNCGPM.",
+"julga os recursos disciplinares dos militares estaduais.",
+"é órgão estadual de correição.",
+"integra o Comando do Exército e tem como inspetor-geral um oficial-general da ativa."
+],
+"c": 4,
+"com": "Art. 28 e § 2º."
+},
+{
+"m": "fim",
+"a": "Lei 14.751/2023: direitos, garantias, ingresso",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Sobre o comandante-geral, nos termos do art. 29 da Lei nº 14.751/2023, assinale a correta.",
+"alt": [
+"É nomeado pelo Secretário de Segurança entre os coronéis de qualquer quadro.",
+"A escolha deve recair em oficial possuidor do CCEM, e compete a ele realizar a promoção das praças e apresentar ao governador a lista de promoção dos oficiais.",
+"Deve apresentar, em até 90 dias da posse, o plano de comando.",
+"Promove diretamente os oficiais até o posto de coronel.",
+"Tem as prerrogativas de general de divisão."
+],
+"c": 1,
+"com": "Art. 29, §§ 1º e 3º. O plano de comando é em até 60 dias (§ 2º); as prerrogativas são de general de brigada (§ 6º, promulgado)."
+},
+{
+"m": "fim",
+"a": "Lei 14.751/2023: direitos, garantias, ingresso",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Integra o relatório anual que o comandante-geral deve divulgar publicamente (art. 29, § 5º):",
+"alt": [
+"a relação nominal dos militares punidos.",
+"os dados pessoais dos denunciantes.",
+"as escalas de serviço de todas as unidades.",
+"a letalidade e vitimização de policiais e de civis.",
+"o plano de inteligência sigiloso."
+],
+"c": 3,
+"com": "Art. 29, § 5º, III e IV."
+},
+{
+"m": "fim",
+"a": "Lei 14.751/2023: direitos, garantias, ingresso",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "A Lei nº 14.751/2023 instituiu como data comemorativa nacional dos corpos de bombeiros militares o dia",
+"alt": [
+"2 de julho.",
+"21 de abril.",
+"7 de setembro.",
+"25 de agosto.",
+"15 de novembro."
+],
+"c": 0,
+"com": "Art. 35, § 1º (21 de abril é a das polícias militares)."
+},
+{
+"m": "fim",
+"a": "Lei 14.751/2023: direitos, garantias, ingresso",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Sobre as disposições finais da Lei nº 14.751/2023, assinale a INCORRETA.",
+"alt": [
+"A adoção do requisito de escolaridade para ingresso será processada em até 6 anos da publicação da lei.",
+"Oficiais oriundos da carreira de praça têm 180 dias para optar entre permanecer no seu quadro ou ingressar no QOE.",
+"Os militares podem exercer funções em outro ente federado mediante permuta ou cessão, com autorização expressa dos comandantes-gerais.",
+"A lei entrou em vigor na data de sua publicação.",
+"O decreto federal de padronização fixará prazo obrigatório para a troca das fardas e das cores históricas das viaturas."
+],
+"c": 4,
+"com": "Art. 34, parágrafo único: o decreto não estabelecerá prazo e deverá preservar fardas e cores históricas. A: art. 39; B: art. 40, I (promulgado); C: art. 41 (promulgado); E: art. 44."
+},
+{
+"m": "fim",
+"a": "Lei 14.751/2023: direitos, garantias, ingresso",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Nos termos do art. 17 da Lei nº 14.751/2023, o material de segurança pública das instituições militares",
+"alt": [
+"não tem as prerrogativas do material bélico.",
+"é adquirido exclusivamente no mercado nacional, sem licitação.",
+"tem as mesmas prerrogativas legais de material bélico, e as armas de fogo institucionais devem ser cadastradas no Sigma.",
+"tem dotação de uso restrito fixada pelo Exército, sem planejamento da corporação.",
+"não inclui armas menos letais."
+],
+"c": 2,
+"com": "Art. 17, caput, I a VI e § 3º."
+},
+{
+"m": "fim",
+"a": "Lei 14.751/2023: direitos, garantias, ingresso",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Conforme o art. 24, PM e CBM são titulares, respectivamente,",
+"alt": [
+"da defesa civil e da polícia ostensiva.",
+"da polícia ostensiva e da preservação da ordem pública, bem como da defesa civil.",
+"da polícia judiciária comum e da perícia criminal.",
+"da segurança viária federal e do salvamento.",
+"da inteligência federal e da defesa nacional."
+],
+"c": 1,
+"com": "Art. 24, caput: PM – polícia ostensiva e preservação da ordem pública; CBM – defesa civil; ambos subordinados aos governadores."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

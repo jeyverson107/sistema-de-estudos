@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Legislação 7</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Legislação 7: Cód. Disciplinar: penas e medidas administrativas</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">15 questões da apostila Legislação 7. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Legislação dos Militares de PE";
+const AS = "Cód. Disciplinar: penas e medidas administrativas";
+const CONFIG = {"chave": "quiz_legislacao_07_cod_disciplinar_penas_medidas_v1", "nome": "Caderno – Legislação 7 (quiz da apostila)", "assuntos": ["Cód. Disciplinar: penas e medidas administrativas"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Cód. Disciplinar: penas e medidas administrativas", "subFinal": "15 questões da apostila (2 de provas reais e 13 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Cód. Disciplinar: penas e medidas administrativas",
+"t": "as",
+"origem": "Simulado do banco (CB02-63) – estilo AOCP",
+"nivel": "médio",
+"enun": "Assinale a alternativa que apresenta pena disciplinar efetivamente prevista no rol do art. 28 da Lei nº 11.817/2000-PE:",
+"alt": [
+"multa pecuniária proporcional aos vencimentos.",
+"licenciamento a bem da disciplina.",
+"advertência verbal registrada em ata.",
+"permanência disciplinar em unidade prisional.",
+"rebaixamento de posto ou graduação."
+],
+"c": 1,
+"com": "Art. 28, IV. Multa, advertência registrada, \"permanência disciplinar\" e rebaixamento não constam do rol."
+},
+{
+"m": "fim",
+"a": "Cód. Disciplinar: penas e medidas administrativas",
+"t": "as",
+"origem": "Simulado do banco (CB01-59) – estilo AOCP",
+"nivel": "fácil",
+"enun": "De acordo com o art. 28, § 4º, da Lei nº 11.817/2000- PE, as penas disciplinares de prisão e de detenção não poderão ultrapassar:",
+"alt": [
+"10 (dez) dias.",
+"15 (quinze) dias.",
+"20 (vinte) dias.",
+"30 (trinta) dias.",
+"45 (quarenta e cinco) dias."
+],
+"c": 3,
+"com": "Art. 28, § 4º (e Estatuto, art. 46, § 1º)."
+},
+{
+"m": "fim",
+"a": "Cód. Disciplinar: penas e medidas administrativas",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre a advertência no Código Disciplinar, assinale a correta.",
+"alt": [
+"É a pena mais leve do art. 28 e fica registrada na ficha.",
+"Substitui obrigatoriamente a repreensão.",
+"Só pode ser aplicada pelo Comandante-Geral.",
+"É orientação verbal, sem registro na ficha, que pode anteceder qualquer pena ou medida e pode ser a única providência quando se tratar da primeira penalidade ou quando os antecedentes recomendarem.",
+"Equivale a meia detenção para fins de comportamento."
+],
+"c": 3,
+"com": "Art. 28, § 3º."
+},
+{
+"m": "fim",
+"a": "Cód. Disciplinar: penas e medidas administrativas",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Às 23 h, um Sargento BM presencia um Soldado em grave indisciplina e o prende em nome da autoridade competente, sem que haja publicação em boletim. Pelo art. 29 do Código Disciplinar,",
+"alt": [
+"a prisão sem boletim pode durar até 30 dias.",
+"a prisão sem boletim é vedada em qualquer caso.",
+"a prisão sem publicação não pode exceder 72 horas e garante ao preso a identificação dos responsáveis, a comunicação imediata do local à família e a assistência da família.",
+"só o Governador pode ordenar a prisão sem boletim.",
+"o preso não tem direito de comunicar a família."
+],
+"c": 2,
+"com": "Art. 29 e parágrafo único (hipótese do art. 11, § 2º)."
+},
+{
+"m": "fim",
+"a": "Cód. Disciplinar: penas e medidas administrativas",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O Soldado BM Igor, sem estabilidade, está no comportamento MAU há 14 meses e continua com conduta irregular. Pelo art. 30, § 1º,",
+"alt": [
+"ele deve ser submetido a Conselho de Disciplina.",
+"ele será transferido para a reserva.",
+"ele será excluído automaticamente, sem processo.",
+"só o TJPE pode licenciá-lo.",
+"ele pode ser licenciado a bem da disciplina, como solução de processo administrativo disciplinar sumário, com ampla defesa e contraditório."
+],
+"c": 4,
+"com": "Art. 30, § 1º, II (MAU há no mínimo 1 ano e conduta irregular). Conselho de Disciplina é para praças estáveis."
+},
+{
+"m": "fim",
+"a": "Cód. Disciplinar: penas e medidas administrativas",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um Cabo BM com comportamento BOM, sem reincidência, comete uma transgressão leve. Um Soldado BM, reincidente específico e no comportamento INSUFICIENTE, comete transgressão grave. Pelo art. 38, as medidas administrativas podem ser aplicadas",
+"alt": [
+"alternativamente ao Cabo (substituindo a pena) e cumulativamente ao Soldado (complementando a pena).",
+"cumulativamente ao Cabo e alternativamente ao Soldado.",
+"somente ao Soldado.",
+"a nenhum dos dois.",
+"alternativamente aos dois."
+],
+"c": 0,
+"com": "Art. 38, I e II (e Decreto 50.014/2020, art. 6º)."
+},
+{
+"m": "fim",
+"a": "Cód. Disciplinar: penas e medidas administrativas",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Assinale a INCORRETA sobre a aplicação das penas (arts. 32 a 37).",
+"alt": [
+"Pela prática de uma única transgressão não pode ser aplicada mais de uma pena disciplinar.",
+"Havendo conexão entre transgressões, as de menor gravidade são consideradas agravantes da principal.",
+"O recurso administrativo suspende o início do cumprimento da pena até o julgamento final.",
+"Quando duas autoridades com ação disciplinar sobre o transgressor conhecem a falta, aplica a pena a de nível hierárquico mais elevado.",
+"As penas impostas a oficiais e Aspirantes devem ser publicadas sempre em boletim ostensivo."
+],
+"c": 4,
+"com": "Art. 32, § 3º: em princípio, em boletim reservado; ostensivo só quando a natureza e as circunstâncias recomendarem."
+},
+{
+"m": "fim",
+"a": "Cód. Disciplinar: penas e medidas administrativas",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um Soldado BM é levado ao quartel visivelmente embriagado após uma transgressão. Pelo art. 35,",
+"alt": [
+"deve ser interrogado imediatamente, para não perder a prova.",
+"deve ser encarcerado em estabelecimento prisional até o dia seguinte.",
+"deve ser liberado e só responder depois.",
+"não deve ser interrogado nem encarcerado nesse estado, ficando detido até ter plena capacidade para ser ouvido.",
+"deve ser entregue à Polícia Civil."
+],
+"c": 3,
+"com": "Art. 35."
+},
+{
+"m": "fim",
+"a": "Cód. Disciplinar: penas e medidas administrativas",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O Comandante de uma OME aplicou, por ilegalidade, uma pena de detenção publicada em boletim da própria OME e, 75 dias depois, percebeu o erro. Pelo art. 40,",
+"alt": [
+"ele ainda pode anulá-la, pois a anulação é possível a qualquer tempo por qualquer autoridade.",
+"só a Comissão Recursal pode anular.",
+"a anulação é impossível depois de publicada a pena.",
+"ele pode relevar a pena, com o mesmo efeito da anulação.",
+"ele já não pode anulá-la, pois as autoridades que não são as dos incisos I e II do art. 10 têm 60 dias; a anulação a qualquer tempo cabe ao Governador, ao Secretário de Defesa Social e aos Comandantes-Gerais."
+],
+"c": 4,
+"com": "Art. 40, § 2º. (Ele deve propor a anulação à autoridade competente – art. 39, § 2º.) Relevação apenas suspende o cumprimento; não apaga a pena."
+},
+{
+"m": "fim",
+"a": "Cód. Disciplinar: penas e medidas administrativas",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Associe a modificação da pena ao seu conceito. 1. Anulação 2. Relevação 3. Atenuação 4. Agravação ( ) suspensão do cumprimento da pena ( ) transformação em pena mais rigorosa ( ) tornar sem efeito a publicação da pena ( ) transformação em pena menos rigorosa A sequência correta é",
+"alt": [
+"2 – 3 – 1 – 4.",
+"1 – 4 – 2 – 3.",
+"2 – 4 – 1 – 3.",
+"3 – 4 – 1 – 2.",
+"2 – 1 – 4 – 3."
+],
+"c": 2,
+"com": "Arts. 40 a 44."
+},
+{
+"m": "fim",
+"a": "Cód. Disciplinar: penas e medidas administrativas",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O 3º Sargento BM Juca, nos últimos 2 anos de efetivo serviço, sofreu 4 detenções e nenhuma prisão. Considerando os arts. 46 e 49 do Código Disciplinar, ele está no comportamento",
+"alt": [
+"Ótimo.",
+"Bom.",
+"Insuficiente.",
+"Mau.",
+"Excepcional."
+],
+"c": 2,
+"com": "4 detenções = 2 prisões (art. 49) em 2 anos → Insuficiente (até duas prisões ou quatro sanções menores em 2 anos)."
+},
+{
+"m": "fim",
+"a": "Cód. Disciplinar: penas e medidas administrativas",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre o comportamento das praças, assinale a correta.",
+"alt": [
+"A praça ingressa no comportamento Bom, e a reclassificação é automática pela escala móvel de prazos.",
+"A condenação por contravenção penal, transitada em julgado, equivale a uma prisão para fins de comportamento.",
+"A contagem de tempo para melhoria do comportamento começa na data da publicação da pena.",
+"A praça ingressa na Corporação no comportamento Ótimo.",
+"A classificação do comportamento é privativa do Governador."
+],
+"c": 0,
+"com": "Arts. 45, § 2º, e 47. A contravenção equivale à detenção e o crime à prisão (art. 47, par. único); a contagem começa ao fim do cumprimento (art. 48); classificam o Comandante-Geral e os Comandantes de OME."
+},
+{
+"m": "fim",
+"a": "Cód. Disciplinar: penas e medidas administrativas",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Assinale a alternativa que contém apenas medidas administrativas do art. 28, § 1º.",
+"alt": [
+"Repreensão, movimentação da OME e detenção.",
+"Cancelamento de matrícula em curso, afastamento do cargo e suspensão da folga para serviço compulsório.",
+"Prisão, licenciamento a bem da disciplina e exclusão.",
+"Multa, rebaixamento e advertência.",
+"Afastamento do cargo, repreensão e exclusão."
+],
+"c": 1,
+"com": "Art. 28, § 1º, I, II e IV. Repreensão, detenção, prisão, licenciamento e exclusão são penas (caput)."
+},
+{
+"m": "fim",
+"a": "Cód. Disciplinar: penas e medidas administrativas",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Considere: I. Em casos especiais, a autoridade pode autorizar o Oficial, o Aspirante-a-Oficial e a praça graduada a cumprirem prisão na própria residência. II. Militares de círculos diferentes podem ficar recolhidos na mesma dependência, se não houver outra. III. O detido pode, a critério da autoridade, comparecer aos atos de instrução e serviço. IV. O militar em licença cumpre a detenção ou prisão em regra após o retorno à OME. Estão corretas",
+"alt": [
+"III e IV, apenas.",
+"I e II, apenas.",
+"II e III, apenas.",
+"I, II, III e IV.",
+"I, III e IV, apenas."
+],
+"c": 4,
+"com": "II é falsa (art. 28, § 7º: não podem ficar na mesma dependência). I: § 6º; III: § 5º; IV: art. 36, § 4º."
+},
+{
+"m": "fim",
+"a": "Cód. Disciplinar: penas e medidas administrativas",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre a reabilitação do militar licenciado ou excluído a bem da disciplina (art. 31), é correto afirmar que",
+"alt": [
+"é concedida pelo Comandante da OME.",
+"só é possível após 5 anos.",
+"depende de decisão do TJPE.",
+"pode ser concedida pelo Governador, pelo Secretário de Defesa Social ou pelos Comandantes-Gerais, a requerimento ou de ofício, se comprovada em recurso a ilegalidade ou injustiça, e gera a reinclusão, salvo ação judicial em curso com o mesmo fim.",
+"não gera reinclusão."
+],
+"c": 3,
+"com": "Art. 31 e parágrafo único."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

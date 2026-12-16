@@ -1,0 +1,496 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Biologia 2</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Biologia 2: ecologia</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">18 questões da apostila Biologia 2. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Biologia";
+const AS = "ecologia";
+const CONFIG = {"chave": "quiz_biologia_02_ecologia_v1", "nome": "Caderno – Biologia 2 (quiz da apostila)", "assuntos": ["ecologia"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – ecologia", "subFinal": "18 questões da apostila (9 de provas reais e 9 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "ecologia",
+"t": "as",
+"origem": "Instituto AOCP – – AOCP",
+"nivel": "fácil",
+"enun": "Dentro de um ecossistema, os seres vivos se relacionam com o ambiente físico e também entre si, formando relações ecológicas. Assinale a alternativa que apresenta um exemplo de relação harmônica e um de desarmônica, respectivamente.",
+"alt": [
+"Colônia e Sociedade.",
+"Predatismo e Mutualismo.",
+"Mutualismo e Parasitismo.",
+"Parasitismo e Canibalismo.",
+"Sociedade e Mutualismo."
+],
+"c": 2,
+"com": "Mutualismo é harmônico (as duas espécies ganham) e parasitismo é desarmônico (o hospedeiro perde). A) e E) colônia, sociedade e mutualismo são todas harmônicas. B) inverte a ordem. D) as duas são desarmônicas."
+},
+{
+"m": "fim",
+"a": "ecologia",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2026 – INSTITUTO FEDERAL DO CEARÁ",
+"nivel": "médio",
+"enun": "Assinale a alternativa que define corretamente o conceito de nicho ecológico realizado.",
+"alt": [
+"Conjunto de diferentes populações que vivem na mesma área geográfica, interagem entre si e compartilham os mesmos recursos ambientais disponíveis.",
+"Grupo de indivíduos da mesma espécie que ocupa determinada área e desempenha exatamente o mesmo papel ecológico, sem sofrer influência de outras espécies.",
+"Processo pelo qual ocorre o enriquecimento natural do solo por matéria orgânica, ampliando o espaço ecológico disponível para todas as espécies.",
+"Associação ecológica obrigatória entre fungos e raízes de plantas, aumentando e determinando o espaço físico que a espécie pode ocupar no ambiente.",
+"Conjunto de condições, recursos e espaço que a espécie efetivamente ocupa no ambiente natural, sendo limitado por interações bióticas como competição e predação."
+],
+"c": 4,
+"com": "Nicho realizado = o que a espécie efetivamente ocupa, menor que o fundamental por causa de competição e predação. A) é comunidade. B) é população, e ignora as interações. C) descreve enriquecimento do solo. D) é a micorriza."
+},
+{
+"m": "fim",
+"a": "ecologia",
+"t": "as",
+"origem": "Instituto AOCP – – AOCP",
+"nivel": "médio",
+"enun": "Sobre as relações ecológicas existentes entre os indivíduos que compõem uma comunidade biológica, é correto afirmar que",
+"alt": [
+"os indivíduos de uma sociedade têm independência física uns dos outros, mas preferem viver na coletividade, cooperando.",
+"a protocooperação é uma relação interespecífica com benefício recíproco e dependência obrigatória.",
+"no parasitismo, um organismo deve viver obrigatoriamente no interior do hospedeiro para ser considerado parasita.",
+"o mutualismo é uma relação intraespecífica na qual as duas espécies envolvidas são beneficiadas.",
+"a competição é a disputa pelos mesmos recursos ambientais, como alimento, espaço ou parceiro sexual e acontece exclusivamente entre indivíduos da mesma espécie."
+],
+"c": 0,
+"com": "Sociedade: indivíduos fisicamente separados que cooperam. B) protocooperação é facultativa. C) há ectoparasitas. D) mutualismo é interespecífico. E) competição também ocorre entre espécies diferentes."
+},
+{
+"m": "fim",
+"a": "ecologia",
+"t": "as",
+"origem": "VUNESP – – VUNESP",
+"nivel": "médio",
+"enun": "Durante a decomposição do corpo humano é comum a presença de organismos detritívoros, como besouros e moscas, sobre o cadáver. Os besouros podem consumir as larvas das moscas depositadas no cadáver. Da mesma forma, as larvas de besouros podem se alimentar das larvas das moscas. A relação ecológica interespecífica entre os besouros e as larvas das moscas e a relação ecológica intraespecífica entre os besouros são classificadas, correta e respectivamente, como:",
+"alt": [
+"cooperação e sociedade.",
+"parasitismo e inquilinismo.",
+"comensalismo e forésia.",
+"predação e competição.",
+"amensalismo e mutualismo."
+],
+"c": 3,
+"com": "Besouros comendo larvas de moscas = predação (interespecífica); besouros disputando o mesmo alimento = competição intraespecífica. As demais trazem relações harmônicas ou que não se encaixam."
+},
+{
+"m": "fim",
+"a": "ecologia",
+"t": "as",
+"origem": "VUNESP – – VUNESP",
+"nivel": "médio",
+"enun": "Sr. José Horácio, um morador de Ipatinga, MG, flagrou uma cena curiosa, filmou-a e mandou-a para um telejornal. Da ponte de um lago no parque da cidade, pessoas atiravam migalhas de pão aos peixes. Um socozinho (Butorides striata), ave que se alimenta de peixes, recolhia com seu bico algumas migalhas de pão e as levava para um lugar mais calmo, à beira do lago e longe das pessoas. Atirava essas migalhas “roubadas” no lago e, quando os peixes vinham para comê-las, capturava e engolia esses peixes. Sobre os organismos presentes na cena, pode-se afirmar que",
+"alt": [
+"O socozinho é um parasita, os homens e os peixes são os organismos parasitados.",
+"O socozinho é um predador, que pode ocupar o terceiro nível trófico dessa cadeia alimentar.",
+"O homem é produtor, os peixes são consumidores primários e o socozinho é consumidor secundário.",
+"Os peixes e o socozinho são consumidores secundários, enquanto o homem ocupa o último nível trófico dessa cadeia alimentar.",
+"Os peixes são detritívoros e o socozinho é consumidor primário."
+],
+"c": 1,
+"com": "Pão (vem de planta, produtor) → peixe (consumidor primário) → socozinho (consumidor secundário, 3º nível trófico), que mata e come os peixes: predador. A) não há parasitismo. C) o homem só fornece o pão. D) e E) erram os níveis."
+},
+{
+"m": "fim",
+"a": "ecologia",
+"t": "as",
+"origem": "UFPB – – UFPB",
+"nivel": "médio",
+"enun": "As afirmativas, a seguir, sobre os ciclos biogeoquímicos apresentam lacunas que devem ser corretamente preenchidas. O processo de conversão de amônia em nitrato, denominado _____________, é o resultado da ação de dois grupos de bactérias do solo e é parte do ciclo do nitrogênio. O ciclo do _____________ é o único a ocorrer apenas através da via: solo - água – organismo – organismo - solo. A via de entrada do carbono no ciclo do carbono é a _____________. As lacunas são preenchidas, respectivamente, por:",
+"alt": [
+"Nitrificação / fósforo / fotossíntese",
+"Desnitrificação / nitrogênio / alimentação",
+"Fosforilação / carbono / respiração",
+"Nitrificação / nitrogênio / fixação",
+"Fosforilação / carbono / alimentação"
+],
+"c": 0,
+"com": "Amônia → nitrato é nitrificação (Nitrosomonas e Nitrobacter). O fósforo não tem fase atmosférica, ciclo solo–água–organismos. O carbono entra nos seres vivos pela fotossíntese. As demais trocam os nomes (desnitrificação devolve N₂; fosforilação não é etapa de ciclo)."
+},
+{
+"m": "fim",
+"a": "ecologia",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Em uma cadeia alimentar, os produtores fixam 80.000 kcal de energia. Admitindo-se que cerca de 10% da energia passe de um nível trófico para o seguinte, a energia disponível para o consumidor secundário é de, aproximadamente,",
+"alt": [
+"8.000 kcal.",
+"72.000 kcal.",
+"80 kcal.",
+"8 kcal.",
+"800 kcal."
+],
+"c": 4,
+"com": "Produtor (1º) → primário (2º): 8.000; → secundário (3º): 800 kcal. A) é o primário. C) é o terciário. B) é o que se perde na primeira passagem. (Roteiro do exemplo da regra dos 10%.)"
+},
+{
+"m": "fim",
+"a": "ecologia",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre as pirâmides ecológicas, assinale a alternativa correta.",
+"alt": [
+"A pirâmide de energia pode apresentar-se invertida em ecossistemas aquáticos.",
+"A pirâmide de números nunca se apresenta invertida.",
+"A pirâmide de energia sempre tem a base mais larga, porque há perda de energia a cada nível trófico.",
+"A pirâmide de biomassa representa a energia que flui entre os níveis ao longo do tempo.",
+"Os decompositores ocupam sempre o topo das pirâmides."
+],
+"c": 2,
+"com": "A energia diminui a cada nível, então a pirâmide de energia nunca inverte. A) a inversão aquática é da biomassa. B) a de números inverte (árvore e insetos). D) biomassa é massa num instante, não fluxo. E) decompositores atuam em todos os níveis e não são representados no topo."
+},
+{
+"m": "fim",
+"a": "ecologia",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "No ciclo do nitrogênio, o processo realizado por bactérias que devolve o nitrogênio à atmosfera na forma de N₂ é denominado",
+"alt": [
+"fixação.",
+"nitrificação.",
+"amonificação.",
+"desnitrificação.",
+"nitrosação."
+],
+"c": 3,
+"com": "Desnitrificação: nitrato → N₂, que volta ao ar. A) fixação faz o caminho oposto (N₂ → amônia). B) nitrificação: amônia → nitrato. C) amonificação: matéria orgânica → amônia. E) nitrosação é só a 1ª etapa da nitrificação (amônia → nitrito)."
+},
+{
+"m": "fim",
+"a": "ecologia",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "A orquídea que vive sobre o tronco de uma árvore, sem retirar dela nutrientes, e a rêmora que acompanha o tubarão aproveitando restos de suas refeições exemplificam, respectivamente,",
+"alt": [
+"parasitismo e predação.",
+"inquilinismo e comensalismo.",
+"mutualismo e protocooperação.",
+"comensalismo e inquilinismo.",
+"amensalismo e comensalismo."
+],
+"c": 1,
+"com": "Orquídea: ganha suporte/abrigo → inquilinismo. Rêmora: ganha alimento → comensalismo. D) inverte. A), C) e E) não correspondem às situações (a árvore e o tubarão não perdem nem ganham)."
+},
+{
+"m": "fim",
+"a": "ecologia",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "O ser humano que almoça arroz, feijão e um bife ocupa, nessa refeição,",
+"alt": [
+"os níveis de consumidor primário e secundário.",
+"apenas o nível de consumidor secundário.",
+"apenas o nível de consumidor primário.",
+"o nível de produtor e o de consumidor primário.",
+"o nível de decompositor."
+],
+"c": 0,
+"com": "Ao comer vegetais (arroz e feijão), é consumidor primário; ao comer carne de boi (herbívoro), é secundário. Por isso, em uma teia alimentar, um animal pode ocupar mais de um nível trófico."
+},
+{
+"m": "fim",
+"a": "ecologia",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2026 – UNIVERSIDADE FEDERAL DO ESTADO DO RIO DE JANEIRO",
+"nivel": "difícil",
+"enun": "Ciclos biogeoquímicos são os caminhos pelos quais os elementos químicos e as substâncias essenciais para a vida se movem entre seres vivos e os componentes abióticos. Sendo o fósforo um elemento abundante e muito importante tanto para a vida quanto para os processos geoquímicos, assinale a alternativa correta a respeito do ciclo biogeoquímico desse elemento.",
+"alt": [
+"O fósforo circula rapidamente entre a atmosfera e os seres vivos, sendo liberado principalmente por processos de combustão e em erupções vulcânicas, que podem posteriormente provocar chuva ácida.",
+"O fósforo é constantemente reciclado pela decomposição de matéria orgânica, mas sua disponibilidade é ilimitada nos solos, já que a conversão de fosfato em formas insolúveis não ocorre de forma relevante.",
+"O fósforo não apresenta fase gasosa significativa e circula pela litosfera, hidrosfera e biosfera, sendo absorvido pelas plantas para ser incorporado na biomassa, onde forma proteínas e nucleotídeos.",
+"O uso de adubos químicos do tipo NPK nos processos agrícolas auxilia no equilíbrio do ciclo biogeoquímico do fósforo, evitando que este se acumule no solo, nos rios e nos lagos, uma vez que são rapidamente convertidos por microrganismos em fosfina (PH₃).",
+"Os íons fosfato (PO₄⁻³) presentes no solo são naturalmente convertidos em íons fosfito (PO₃⁻³) por microrganismos quimiolitotróficos e bactérias oxidantes de fósforo, sendo essa a maior etapa de conversão de todo o ciclo, em volume relativo desse elemento."
+],
+"c": 2,
+"com": "Fósforo: ciclo sedimentar, sem fase gasosa relevante; as plantas absorvem fosfato e o incorporam a nucleotídeos (DNA, ATP) e outras moléculas. A) inventa fase atmosférica. B) o fosfato fica insolúvel e é limitante. D) adubo em excesso causa acúmulo e eutrofização. E) a conversão para fosfito não é a etapa principal."
+},
+{
+"m": "fim",
+"a": "ecologia",
+"t": "as",
+"origem": "VUNESP – – VUNESP",
+"nivel": "difícil",
+"enun": "Uma das características dos ecossistemas naturais é a circulação da matéria entre os níveis tróficos de uma cadeia alimentar. Os organismos estão constantemente retirando da natureza os elementos químicos de que necessitam e retornando de uma forma ou outra ao ambiente, formando um ciclo. Analisando essas trocas, conclui-se o seguinte:",
+"alt": [
+"Ocorre no ciclo da água; ela deve entrar obrigatoriamente nos seres vivos e depois voltar à atmosfera por evapotranspiração e excreção.",
+"A decomposição e a fotossíntese consomem gás carbônico, e a combustão e a respiração celular liberam-no para a atmosfera.",
+"O gás oxigênio é sintetizado por seres heterótrofos e, depois, tanto os heterótrofos quanto os autótrofos o utilizam na respiração celular.",
+"Ocorre no ciclo do carbono; o fitoplâncton realiza a fixação para a produção de matéria orgânica, transformando quimicamente o gás carbônico em gás oxigênio.",
+"O gás carbônico é liberado por seres autótrofos e heterótrofos e somente os autótrofos o reutilizam na fotossíntese."
+],
+"c": 4,
+"com": "Todos respiram e liberam CO₂, mas só os autótrofos o usam na fotossíntese. A) a água pode circular sem passar pelos seres vivos. C) o O₂ é produzido pelos autótrofos. D) o CO₂ não vira O₂ (o O₂ vem da água). B) decomposição libera CO₂."
+},
+{
+"m": "fim",
+"a": "ecologia",
+"t": "as",
+"origem": "FGV – – FGV",
+"nivel": "difícil",
+"enun": "Considere uma população de vertebrados ocorrendo em determinada área. Esta população já atingiu seu ponto de equilíbrio, onde o potencial biótico (tendência ao crescimento populacional) equivale à resistência ambiental. Porém, a distribuição de indivíduos ao longo da área não é a mesma: quanto mais próximo dos limites da área de distribuição, menos frequentemente são encontrados indivíduos dessa espécie. Pode-se afirmar corretamente que a densidade populacional decresce em direção às áreas periféricas devido à",
+"alt": [
+"Diminuição progressiva dos fatores reguladores da densidade populacional.",
+"Crescente descaracterização das condições ambientais requeridas pela espécie.",
+"Ausência de resistência ambiental.",
+"Crescente imigração de indivíduos para as áreas periféricas.",
+"Competição intraespecífica."
+],
+"c": 1,
+"com": "Na periferia da área, as condições ambientais exigidas pela espécie vão piorando (limite da tolerância), e a densidade cai. A) e C) não há ausência de resistência ambiental. D) imigração aumentaria a densidade. E) competição intraespecífica seria maior no centro, mais cheio."
+},
+{
+"m": "fim",
+"a": "ecologia",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Uma área de vegetação nativa às margens de uma rodovia foi atingida por incêndio. Cinco anos depois, observam-se gramíneas e arbustos heliófilos de crescimento rápido. Sobre essa situação, é correto afirmar que",
+"alt": [
+"trata-se de sucessão primária, pois toda a vida foi eliminada pelo fogo.",
+"as primeiras plantas são espécies clímax, adaptadas à sombra.",
+"a produtividade líquida da comunidade será maior no clímax do que agora.",
+"trata-se de sucessão secundária, mais rápida que a primária porque o solo já estava formado.",
+"a biodiversidade tende a diminuir à medida que a sucessão avança."
+],
+"c": 3,
+"com": "Havia comunidade e o solo permaneceu → sucessão secundária, mais rápida. A) primária exige área sem solo e sem vida anterior. B) as primeiras são pioneiras, de sol. C) a produtividade líquida cai e tende a zero no clímax. E) a biodiversidade aumenta. (Roteiro do exemplo do incêndio.)"
+},
+{
+"m": "fim",
+"a": "ecologia",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Em laboratório, duas espécies de protozoários que se alimentam do mesmo tipo de bactéria foram cultivadas juntas no mesmo meio. Depois de alguns dias, apenas uma das espécies permaneceu. Esse resultado ilustra",
+"alt": [
+"o princípio da exclusão competitiva (Lei de Gause).",
+"o mutualismo entre as duas espécies.",
+"a sucessão ecológica primária.",
+"o comensalismo, pois uma espécie aproveitou restos da outra.",
+"o aumento do potencial biótico das duas espécies."
+],
+"c": 0,
+"com": "Duas espécies com o mesmo nicho não coexistem indefinidamente: a melhor competidora exclui a outra (Gause). B) e D) são relações harmônicas. C) não há colonização de área nova. E) houve resistência ambiental, não aumento do potencial biótico."
+},
+{
+"m": "fim",
+"a": "ecologia",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Uma população de capivaras introduzida em uma área sem predadores cresceu rapidamente e, após alguns anos, estabilizou-se em torno de um número máximo de indivíduos. Sobre esse crescimento, é correto afirmar que",
+"alt": [
+"seguiu uma curva em J durante todo o período, por ausência de predadores.",
+"a estabilização indica que a natalidade passou a ser zero.",
+"o número em que a população se estabilizou corresponde à capacidade de suporte do ambiente, resultado da resistência ambiental.",
+"a resistência ambiental se reduz conforme a população aumenta.",
+"fatores dependentes da densidade, como a competição, perdem importância quando a população é grande."
+],
+"c": 2,
+"com": "Crescimento logístico (curva em S): a resistência ambiental (alimento, espaço, doenças, competição) limita a população na capacidade de suporte (K). A) a curva em J não se estabiliza. B) natalidade e mortalidade se igualam, sem zerar. D) e E) a resistência e os fatores dependentes da densidade aumentam com a população."
+},
+{
+"m": "fim",
+"a": "ecologia",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Segundo a teoria da biogeografia de ilhas, aplicada também a fragmentos de mata, espera-se maior número de espécies em fragmentos",
+"alt": [
+"pequenos e distantes de áreas contínuas de floresta.",
+"pequenos e próximos de áreas contínuas de floresta.",
+"grandes e distantes de áreas contínuas de floresta.",
+"de qualquer tamanho, pois a distância é o único fator que importa.",
+"grandes e próximos de áreas contínuas de floresta."
+],
+"c": 4,
+"com": "Áreas maiores têm menos extinção; áreas mais próximas recebem mais imigrantes. As duas condições juntas dão o maior número de espécies. D) o tamanho também importa."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

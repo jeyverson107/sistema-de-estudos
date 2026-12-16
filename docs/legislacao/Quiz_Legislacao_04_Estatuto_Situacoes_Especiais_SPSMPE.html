@@ -1,0 +1,428 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Legislação 4</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Legislação 4: Estatuto: situações especiais e proteção social</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">14 questões da apostila Legislação 4. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Legislação dos Militares de PE";
+const AS = "Estatuto: situações especiais e proteção social";
+const CONFIG = {"chave": "quiz_legislacao_04_estatuto_situacoes_especiais_spsmpe_v1", "nome": "Caderno – Legislação 4 (quiz da apostila)", "assuntos": ["Estatuto: situações especiais e proteção social"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Estatuto: situações especiais e proteção social", "subFinal": "14 questões da apostila (0 de provas reais e 14 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Estatuto: situações especiais e proteção social",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre a agregação, assinale a correta.",
+"alt": [
+"O agregado fica sem número na escala, a agregação não abre vaga e ele só concorre à promoção por antiguidade.",
+"A agregação abre vaga para promoção.",
+"O agregado permanece com número na escala hierárquica.",
+"O agregado concorre à promoção por antiguidade e merecimento.",
+"A agregação é ato exclusivo do Comandante-Geral."
+],
+"c": 0,
+"com": "Arts. 75, caput, 76, § 1º, e 77 (Governador ou autoridade delegada)."
+},
+{
+"m": "fim",
+"a": "Estatuto: situações especiais e proteção social",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Considere os militares: I. Sargento em licença para tratamento de saúde própria há 8 meses contínuos. II. Cabo em licença para tratar de interesse particular há 7 meses contínuos. III. Capitão respondendo a processo no foro militar há 7 meses contínuos. IV. Soldado em licença para tratamento de saúde de pessoa da família há 4 meses contínuos. Devem ser agregados",
+"alt": [
+"II e III, apenas.",
+"I, II e III, apenas.",
+"I e IV, apenas.",
+"II, III e IV, apenas.",
+"I, II, III e IV."
+],
+"c": 0,
+"com": "I: saúde própria exige mais de 1 ano (III do § 1º, c); II e III: mais de 6 meses (IV e X); IV: saúde de pessoa da família exige mais de 6 meses (V)."
+},
+{
+"m": "fim",
+"a": "Estatuto: situações especiais e proteção social",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "A Tenente BM Karla é nomeada para cargo de natureza militar, não previsto nos Quadros de Organização do CBMPE. Pelo art. 75, ela",
+"alt": [
+"é excluída do serviço ativo.",
+"é agregada e passa à inatividade.",
+"é transferida para a reserva.",
+"é agregada e continua considerada, para todos os efeitos, em serviço ativo, contando-se a agregação a partir da posse no novo cargo.",
+"não é agregada, pois o cargo é de natureza militar."
+],
+"c": 3,
+"com": "Art. 75, § 1º, a, § 2º e § 3º."
+},
+{
+"m": "fim",
+"a": "Estatuto: situações especiais e proteção social",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "A Major BM Lúcia, oficial médica do QOM, é nomeada pela terceira vez para cargo em comissão de direção no SUS, sob gestão estadual. Pelo art. 75, § 8º, ela",
+"alt": [
+"deve ser agregada, como qualquer militar à disposição.",
+"é transferida para a reserva.",
+"não é agregada, pois a exceção vale até o limite de 3 nomeações ou designações.",
+"só não seria agregada na primeira nomeação.",
+"é considerada excedente."
+],
+"c": 2,
+"com": "Art. 75, § 8º (LC 395/2018): exceção à agregação para oficiais do QOM no SUS estadual, até 3 nomeações ou designações."
+},
+{
+"m": "fim",
+"a": "Estatuto: situações especiais e proteção social",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre a reversão, é correto afirmar que",
+"alt": [
+"é o retorno do militar da reserva ao serviço ativo.",
+"é feita pelo Comandante-Geral, sem possibilidade de delegação.",
+"é automática e independe de ato.",
+"só pode ocorrer após 2 anos de agregação.",
+"é o ato pelo qual o agregado retorna ao seu Quadro assim que cessa o motivo da agregação, e pode ser determinada a qualquer tempo, salvo nas hipóteses que a lei excetua (como a do desertor e a do extraviado)."
+],
+"c": 4,
+"com": "Arts. 78 e 79 (ato do Governador ou de autoridade delegada)."
+},
+{
+"m": "fim",
+"a": "Estatuto: situações especiais e proteção social",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Assinale a alternativa que contém apenas hipóteses de excedente previstas no art. 80 em vigor.",
+"alt": [
+"Promovido por bravura sem vaga; o mais moderno que ultrapassa o efetivo por promoção de outro em ressarcimento de preterição; retorno da reforma por incapacidade com Quadro completo.",
+"Promovido por bravura sem vaga; promovido indevidamente; candidato a cargo eletivo.",
+"Desertor capturado; extraviado; desaparecido.",
+"Nomeado para cargo civil temporário; à disposição de outro órgão.",
+"Licença especial; licença para interesse particular."
+],
+"c": 0,
+"com": "Art. 80, I, III e IV (e V). O inciso II (promovido indevidamente) foi revogado pela Lei 12.441/2003. As demais são hipóteses de agregação ou licenças."
+},
+{
+"m": "fim",
+"a": "Estatuto: situações especiais e proteção social",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O Soldado BM Mauro faltou ao serviço e não deu notícia por 3 dias. O Cabo BM Nei sumiu durante um resgate em calamidade pública há 12 dias, sem indício de deserção. O Sargento BM Otto está desaparecido em operação há 35 dias. Pelo Estatuto, eles são, respectivamente,",
+"alt": [
+"desertor, desaparecido e extraviado.",
+"desaparecido, ausente e extraviado.",
+"ausente, extraviado e falecido.",
+"ausente, desaparecido e extraviado.",
+"ausente, ausente e desaparecido."
+],
+"c": 3,
+"com": "Arts. 81 (mais de 24 h), 83 (mais de 8 dias, sem indício de deserção) e 84 (mais de 30 dias). A deserção depende do prazo do CPM (mais de 8 dias de ausência)."
+},
+{
+"m": "fim",
+"a": "Estatuto: situações especiais e proteção social",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "O Capitão BM Pedro foi promovido por bravura, sem haver vaga. Pelo Estatuto,",
+"alt": [
+"ele fica agregado até surgir a vaga.",
+"a promoção só se efetiva quando houver vaga.",
+"ele passa à situação de excedente e ocupará a primeira vaga aberta, deslocando o critério de promoção para a vaga seguinte.",
+"ele perde a antiguidade até surgir a vaga.",
+"ele não concorre a novas promoções enquanto for excedente."
+],
+"c": 2,
+"com": "Art. 80, I, e §§ 1º a 3º (o excedente concorre à promoção sem restrição)."
+},
+{
+"m": "fim",
+"a": "Estatuto: situações especiais e proteção social",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre o Sistema de Proteção Social dos Militares do Estado de Pernambuco (SPSMPE), assinale a correta.",
+"alt": [
+"É gerido integralmente pelo Comando-Geral de cada Corporação.",
+"A remuneração na inatividade pode ser inferior ao salário mínimo.",
+"Os inativos não contribuem.",
+"A pensão militar é calculada com base no posto que o militar teria após 5 anos.",
+"A alíquota de contribuição é de 10,5% e incide sobre a remuneração de ativos, inativos e pensionistas, salvo verbas de custeio e indenizatórias."
+],
+"c": 4,
+"com": "Arts. 74-C, 74-D e 74-E. A gestão da inatividade e das pensões é da FUNAPE (74-A, § 1º, I)."
+},
+{
+"m": "fim",
+"a": "Estatuto: situações especiais e proteção social",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O Sargento BM Quirino faleceu em 02/03. A viúva requereu a pensão em 20/04. Pelo art. 74-H, a pensão é devida",
+"alt": [
+"da data do requerimento, pois foi pedida depois de 30 dias do óbito.",
+"do dia seguinte ao óbito.",
+"da data do óbito.",
+"de 30 dias após o óbito.",
+"da publicação do ato pela FUNAPE."
+],
+"c": 0,
+"com": "Art. 74-H, I e parágrafo único: só é devida desde o dia seguinte ao óbito se requerida em até 30 dias."
+},
+{
+"m": "fim",
+"a": "Estatuto: situações especiais e proteção social",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O Cabo BM Rui, falecido, deixou esposa, um filho de 19 anos e a mãe, que dependia economicamente dele. Não há ex-cônjuge credor de alimentos. Pelo art. 74-N,",
+"alt": [
+"a pensão é dividida em três partes iguais entre esposa, filho e mãe.",
+"a mãe recebe a metade, por ser dependente econômica.",
+"a esposa recebe a pensão integral, e o filho, nada.",
+"a mãe não recebe, pois está na 2ª ordem; metade da pensão vai para a esposa e a outra metade para o filho.",
+"o filho não recebe, por ser maior de 18 anos."
+],
+"c": 3,
+"com": "Cônjuge e filho são da 1ª ordem, o que exclui a 2ª (mãe). § 5º: metade ao cônjuge e metade dividida entre os filhos (o filho até 21 anos é beneficiário)."
+},
+{
+"m": "fim",
+"a": "Estatuto: situações especiais e proteção social",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "O militar inativo demitido ou excluído da Corporação por fatos posteriores à inatividade, pelo art. 74-AD,",
+"alt": [
+"perde todo o direito à remuneração.",
+"passa a receber metade dos proventos.",
+"continua a perceber a remuneração de inatividade do posto ou graduação que ocupava, mas deixa de ter direito à paridade.",
+"mantém a paridade, mas perde a integralidade.",
+"é reintegrado à ativa."
+],
+"c": 2,
+"com": "Art. 74-AD."
+},
+{
+"m": "fim",
+"a": "Estatuto: situações especiais e proteção social",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Assinale a INCORRETA sobre o Fundo de Proteção Social dos Militares (FPSM-PE).",
+"alt": [
+"Tem natureza contábil e é gerido pela FUNAPE.",
+"Seus recursos destinam-se ao custeio da inatividade e das pensões militares.",
+"É vedado usar seus recursos para pagar soldos e gratificações dos militares da ativa.",
+"Da decisão do Diretor-Presidente da FUNAPE que indeferir pensão cabe recurso no prazo de 90 dias.",
+"A decisão final sobre o recurso cabe ao Comandante-Geral da Corporação."
+],
+"c": 4,
+"com": "Art. 74-Z, § 15: a decisão final cabe ao Secretário de Administração."
+},
+{
+"m": "fim",
+"a": "Estatuto: situações especiais e proteção social",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O Soldado BM Sérgio foi condenado definitivamente, pela Justiça Militar, a 8 meses de detenção, sem sursis. Durante a execução da pena, pelo Estatuto, ele",
+"alt": [
+"é agregado, contando-se a agregação a partir da data indicada no ato que torna público o evento, enquanto durar a execução ou até ser declarado indigno ou incompatível.",
+"permanece normalmente no Quadro, com número na escala.",
+"é excedente.",
+"é automaticamente excluído a bem da disciplina.",
+"é transferido para a reserva."
+],
+"c": 0,
+"com": "Art. 75, § 1º, c, XI (pena superior a 6 meses, transitada em julgado) e § 5º."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

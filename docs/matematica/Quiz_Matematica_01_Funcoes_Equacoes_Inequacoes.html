@@ -1,0 +1,461 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Matemática 1</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Matemática 1: funções (inclusive exponencial e logarítmica), equações e inequações</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">16 questões da apostila Matemática 1. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Matemática";
+const AS = "funções (inclusive exponencial e logarítmica), equações e inequações";
+const CONFIG = {"chave": "quiz_matematica_01_funcoes_equacoes_inequacoes_v1", "nome": "Caderno – Matemática 1 (quiz da apostila)", "assuntos": ["funções (inclusive exponencial e logarítmica), equações e inequações"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – funções (inclusive exponencial e logarítmica), equações e inequações", "subFinal": "16 questões da apostila (10 de provas reais e 6 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "funções (inclusive exponencial e logarítmica), equações e inequações",
+"t": "as",
+"origem": "Instituto AOCP – 2025 – Seduc-RS – Professor de Matemática",
+"nivel": "médio",
+"enun": "A população de uma colônia de bactérias cresce exponencialmente de acordo com a função P(t) = 500⋅2ᵗ, em que P(t) é o número de bactérias e t é o tempo em horas. Após quantas horas a população de bactérias atingirá 4000 indivíduos?",
+"alt": [
+"1 hora.",
+"1,5 horas.",
+"2 horas.",
+"3 horas.",
+"3,5 horas."
+],
+"c": 3,
+"com": "Mesmo roteiro do exemplo \"crescimento\" (seção 4). Passo 1: 500·2t = 4.000 → 2t = 8. Passo 2: 8 = 2³ → t = 3 h (D). Erro que leva a outras letras: dividir 4.000 por 2 ou usar 4.000/500 = 8 como se fosse t."
+},
+{
+"m": "fim",
+"a": "funções (inclusive exponencial e logarítmica), equações e inequações",
+"t": "as",
+"origem": "Instituto AOCP – 2025 – Seduc-RS – Professor de Matemática",
+"nivel": "médio",
+"enun": "Um agricultor possui 60 metros de cerca e deseja utilizá-la para delimitar um canteiro de hortaliças retangular com a maior área possível. Quais devem ser as dimensões (comprimento e largura) desse canteiro para que a área cercada seja máxima?",
+"alt": [
+"15 metros por 15 metros.",
+"20 metros por 20 metros.",
+"5 metros por 25 metros.",
+"12 metros por 18 metros.",
+"8 metros por 22 metros."
+],
+"c": 0,
+"com": "Mesmo roteiro do exemplo \"área máxima\" (seção 3). 2x + 2y = 60 → y = 30 − x; A = x(30 − x) = −x² + 30x; xv = −30/(−2) = 15 → y = 15. Resposta: 15 m × 15 m (A). B) usaria x + y = 40. C), D) e E) têm perímetro 60, mas área menor (125, 216 e 176 m² contra 225 m²)."
+},
+{
+"m": "fim",
+"a": "funções (inclusive exponencial e logarítmica), equações e inequações",
+"t": "as",
+"origem": "Instituto AOCP – 2025 – PM-PR – Cadete",
+"nivel": "médio",
+"enun": "Com o objetivo de controlar o uso de munição durante os treinamentos, o comando estabeleceu que a quantidade de munições disponíveis por cadete deveria seguir a função f(t) = 250 – 10t, em que t é o número de dias de treinamento (t &lt; 26). Seguindo rigorosamente a função, a partir de qual dia de treinamento o estoque de munição será menor que 100 unidades?",
+"alt": [
+"14º.",
+"15º.",
+"16º.",
+"17º.",
+"18º."
+],
+"c": 2,
+"com": "Mesmo roteiro do exemplo \"tanque da viatura\" (seção 2). 250 − 10t &lt; 100 → −10t &lt; −150 → t &gt; 15 (inverte o sinal). No 15º dia ainda há exatamente 100 (não é menor). Logo, a partir do 16º dia (C). A) e B) vêm de não inverter o sinal ou de aceitar o 15º."
+},
+{
+"m": "fim",
+"a": "funções (inclusive exponencial e logarítmica), equações e inequações",
+"t": "as",
+"origem": "Instituto AOCP – 2025 – Seduc-RS – Professor de Matemática",
+"nivel": "médio",
+"enun": "Considerando as funções f(x) = x+3 e g(x) = x−5, assinale a alternativa que apresenta a expressão da função inversa de (g∘f)(x).",
+"alt": [
+"x-2",
+"x+2",
+"2x-1",
+"(x-3)/2",
+"x-8"
+],
+"c": 1,
+"com": "Roteiro do exemplo \"composta e inversa\" (seção 1). (g∘f)(x) = g(f(x)) = (x + 3) − 5 = x − 2. Inversa: x = y − 2 → y = x + 2 (B). A) é a própria composta, não a inversa. E) soma as constantes de forma errada."
+},
+{
+"m": "fim",
+"a": "funções (inclusive exponencial e logarítmica), equações e inequações",
+"t": "as",
+"origem": "Instituto AOCP – 2025 – CBM-PR – Oficial",
+"nivel": "difícil",
+"enun": "A área da região delimitada pelos gráficos das funções y = x, y = −3x + 16 e y = 5x é igual a",
+"alt": [
+"2,5.",
+"7.",
+"16.",
+"25.",
+"64."
+],
+"c": 2,
+"com": "Passo 1 (vértices = interseções das retas): y = x e y = 5x → (0, 0); y = x e y = −3x + 16 → x = 4 → (4, 4); y = 5x e y = −3x + 16 → 8x = 16 → x = 2 → (2, 10). Passo 2 (área pelo determinante): A = ½·|0·(4 − 10) + 4·(10 − 0) + 2·(0 − 4)| = ½·|40 − 8| = 16 (C). Erro comum: esquecer o ½ (daria 32) ou errar uma interseção."
+},
+{
+"m": "fim",
+"a": "funções (inclusive exponencial e logarítmica), equações e inequações",
+"t": "as",
+"origem": "Instituto AOCP – 2025 – Seduc-RS – Professor de Matemática",
+"nivel": "médio",
+"enun": "Considerando a função modular f(x) = ∣2x−6∣, o conjunto solução da equação f(x) = 4 é",
+"alt": [
+"{1}",
+"{5}",
+"{−1,5}",
+"{−1,−5}",
+"{1,5}"
+],
+"c": 4,
+"com": "|2x − 6| = 4 → 2x − 6 = 4 (x = 5) ou 2x − 6 = −4 (x = 1). S = {1, 5} (E). A) e B) esquecem um dos casos. C) e D) erram o sinal ao resolver."
+},
+{
+"m": "fim",
+"a": "funções (inclusive exponencial e logarítmica), equações e inequações",
+"t": "as",
+"origem": "Instituto AOCP – 2023 – Prefeitura de Vitória da Conquista-BA – Professor",
+"nivel": "médio",
+"enun": "Considerando as propriedades de potência e seus radicais, ao resolver a igualdade 92x − 1 = 36x, encontramos um valor para x tal que",
+"alt": [
+"x é par menor que 10.",
+"x é decimal positivo.",
+"x é primo maior que 5.",
+"x é divisor de 17.",
+"x é múltiplo de 3."
+],
+"c": 3,
+"com": "Roteiro do exemplo \"equação exponencial\" (seção 4). 9 = 3² → 32(2x − 1) = 36x → 4x − 2 = 6x → x = −1. −1 divide 17 (17 ÷ (−1) = −17, inteiro): resposta D. A), C) e E) supõem x positivo. B) erra a conta."
+},
+{
+"m": "fim",
+"a": "funções (inclusive exponencial e logarítmica), equações e inequações",
+"t": "as",
+"origem": "Instituto AOCP – 2026 – Polícia Penal-SP (SAP) – Policial Penal",
+"nivel": "médio",
+"enun": "A quantidade Q de itens proibidos apreendidos mensalmente em uma unidade segue a função polinomial Q(x) = x³ − 6x² + 11x − K, em que x representa o índice de rigidez da revista (x ≥ 1). Sabendo que, para o nível de rigidez x = 1, a função se anula, o valor da apreensão para um índice de rigidez x = 4 seria",
+"alt": [
+"6.",
+"7.",
+"8.",
+"9."
+],
+"c": 0,
+"com": "Passo 1: Q(1) = 0 → 1 − 6 + 11 − K = 0 → K = 6. Passo 2: Q(4) = 64 − 96 + 44 − 6 = 6 (A). Erros comuns: esquecer de achar K (daria 12) ou errar o sinal de −6x² (4² = 16; 6·16 = 96)."
+},
+{
+"m": "fim",
+"a": "funções (inclusive exponencial e logarítmica), equações e inequações",
+"t": "as",
+"origem": "Instituto AOCP – 2026 – Unirio – Técnico-Administrativo",
+"nivel": "difícil",
+"enun": "Em um almoxarifado de limpeza, há dois tipos de solução desinfetante. A Solução A tem 20% de álcool puro e a Solução B tem 50% de álcool puro. Deseja-se obter 12 litros de uma mistura com concentração final de 30% de álcool. Respeitadas essas condições, a diferença entre as quantidades (em litros) da Solução A e da Solução B que serão utilizadas é",
+"alt": [
+"2 litros.",
+"3 litros.",
+"4 litros.",
+"6 litros.",
+"8 litros."
+],
+"c": 2,
+"com": "Sistema: a + b = 12 (litros) e 0,2a + 0,5b = 0,3·12 = 3,6 (álcool puro). Substituindo a = 12 − b: 2,4 − 0,2b + 0,5b = 3,6 → 0,3b = 1,2 → b = 4 e a = 8. Diferença: 8 − 4 = 4 L (C). E) é a quantidade de A, não a diferença."
+},
+{
+"m": "fim",
+"a": "funções (inclusive exponencial e logarítmica), equações e inequações",
+"t": "as",
+"origem": "Instituto AOCP – 2025 – Uenf – Técnico de Nível Superior",
+"nivel": "difícil",
+"enun": "Um armário possui várias gavetas, nas quais, inicialmente, seria feita a distribuição igualitária de 312 objetos. No entanto, após uma conferência, foi constatado que 13 gavetas já estavam ocupadas com outros materiais e, por isso, não poderiam ser utilizadas. Assim, os 312 objetos foram distribuídos igualmente entre as gavetas restantes. Ao final, verificou-se que cada uma dessas gavetas recebeu 2 objetos a mais do que receberia no plano original, em que todas as gavetas estariam disponíveis. Dessa forma, o número total de gavetas utilizadas na distribuição final dos 312 objetos é igual a",
+"alt": [
+"39.",
+"56.",
+"17.",
+"28.",
+"45."
+],
+"c": 0,
+"com": "Mesmo roteiro do exemplo \"problema com equação do 2º grau\" (seção 6). Com n gavetas: 312/(n − 13) = 312/n + 2 → 312·13 = 2n(n − 13) → n² − 13n − 2.028 = 0 → Δ = 169 + 8.112 = 8.281 = 91² → n = (13 + 91)/2 = 52. Gavetas utilizadas: 52 − 13 = 39 (A). Erro comum: responder 52 (total de gavetas), que nem está nas alternativas – ou confundir com 13·3."
+},
+{
+"m": "fim",
+"a": "funções (inclusive exponencial e logarítmica), equações e inequações",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Considerando log 2 = 0,30 e log 3 = 0,48, o valor de log 72 é",
+"alt": [
+"1,56.",
+"1,74.",
+"2,04.",
+"1,86.",
+"2,16."
+],
+"c": 3,
+"com": "Roteiro do exemplo \"propriedades\" (seção 5). 72 = 2³·3² → log 72 = 3·log 2 + 2·log 3 = 0,90 + 0,96 = 1,86 (D). A) usa 2·log 2 + 2·log 3 (fatoração errada de 72). C) troca os valores: 3·0,48 + 2·0,30 = 2,04."
+},
+{
+"m": "fim",
+"a": "funções (inclusive exponencial e logarítmica), equações e inequações",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O conjunto solução da equação log2(x + 3) + log2(x − 3) = 4, no conjunto dos reais, é",
+"alt": [
+"{5}.",
+"{−5, 5}.",
+"{−5}.",
+"{4}.",
+"∅."
+],
+"c": 0,
+"com": "Roteiro do exemplo \"equação logarítmica\" (seção 5). Condição: x &gt; 3. Produto: (x + 3)(x − 3) = 24 = 16 → x² − 9 = 16 → x² = 25 → x = ±5. Só x = 5 atende à condição (A). B) não testa a condição de existência."
+},
+{
+"m": "fim",
+"a": "funções (inclusive exponencial e logarítmica), equações e inequações",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O conjunto solução da inequação (x − 2)/(x + 3) ≥ 0 é",
+"alt": [
+"{x ∈ ℝ | x ≤ −3 ou x ≥ 2}.",
+"{x ∈ ℝ | x &gt; −3}.",
+"{x ∈ ℝ | −3 &lt; x ≤ 2}.",
+"{x ∈ ℝ | x ≥ 2}.",
+"{x ∈ ℝ | x &lt; −3 ou x ≥ 2}."
+],
+"c": 4,
+"com": "Quadro de sinais: o numerador zera em 2; o denominador zera em −3. O quociente é positivo para x &lt; −3 e para x &gt; 2, e vale zero em x = 2. O ponto −3 nunca entra (divisão por zero). Resposta: x &lt; −3 ou x ≥ 2 (E). A) inclui −3, erro clássico. C) é onde o quociente é negativo."
+},
+{
+"m": "fim",
+"a": "funções (inclusive exponencial e logarítmica), equações e inequações",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Durante um treinamento, a altura h (em metros) do jato de água de uma mangueira é dada por h(x) = −0,2x² + 2,4x + 1, em que x é a distância horizontal (em metros) a partir do esguicho. A altura máxima atingida pelo jato é",
+"alt": [
+"6,0 m.",
+"8,2 m.",
+"7,2 m.",
+"9,4 m.",
+"14,4 m."
+],
+"c": 1,
+"com": "Mesmo roteiro do exemplo \"jato d'água\" (seção 3). xv = −2,4/(2·(−0,2)) = 6 m. h(6) = −0,2·36 + 2,4·6 + 1 = −7,2 + 14,4 + 1 = 8,2 m (B). A) é xv (onde ocorre o máximo), não a altura. C) esquece o +1 e o termo 14,4. E) é só 2,4·6."
+},
+{
+"m": "fim",
+"a": "funções (inclusive exponencial e logarítmica), equações e inequações",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Uma amostra de 800 g de um material radioativo reduz sua massa à metade a cada 3 horas, segundo M(t) = 800·(1/2)t/3, com t em horas. Considerando log 2 = 0,30, o tempo necessário para que a massa se reduza a 10% da inicial é de, aproximadamente,",
+"alt": [
+"3,3 h.",
+"6,0 h.",
+"10,0 h.",
+"13,3 h.",
+"30,0 h."
+],
+"c": 2,
+"com": "Mesmo roteiro do exemplo \"meia-vida\" (seção 5). (1/2)t/3 = 0,1 → (t/3)·(−0,30) = −1 → t/3 = 1/0,30 ≈ 3,33 → t ≈ 10 h (C). A) é t/3, sem multiplicar por 3. E) usa 3/0,1. D) e B) erram a divisão."
+},
+{
+"m": "fim",
+"a": "funções (inclusive exponencial e logarítmica), equações e inequações",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Analise as afirmativas. I. A função f(x) = −3x + 6 é decrescente e tem raiz x = 2. II. A função g(x) = x² − 4x + 3 tem valor mínimo igual a −1, atingido em x = 2. III. A função h(x) = log0,5 x é crescente em todo o seu domínio. IV. Para todo x real, 2x &gt; 0. Está correto o que se afirma em",
+"alt": [
+"I e III, apenas.",
+"II e IV, apenas.",
+"I, III e IV, apenas.",
+"I, II e IV, apenas.",
+"I, II, III e IV."
+],
+"c": 3,
+"com": "I) correta: a = −3 &lt; 0 (decrescente); raiz −b/a = −6/(−3) = 2. II) correta: xv = 4/2 = 2; yv = −Δ/4a = −(16 − 12)/4 = −1. III) errada: base entre 0 e 1 → decrescente. IV) correta. Resposta: I, II e IV (D)."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

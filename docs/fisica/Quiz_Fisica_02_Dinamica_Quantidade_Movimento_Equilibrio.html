@@ -1,0 +1,496 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Física 2</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Física 2: dinâmica (Leis de Newton), quantidade de movimento e equilíbrio</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">18 questões da apostila Física 2. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Física";
+const AS = "dinâmica (Leis de Newton), quantidade de movimento e equilíbrio";
+const CONFIG = {"chave": "quiz_fisica_02_dinamica_quantidade_movimento_equilibrio_v1", "nome": "Caderno – Física 2 (quiz da apostila)", "assuntos": ["dinâmica (Leis de Newton), quantidade de movimento e equilíbrio"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – dinâmica (Leis de Newton), quantidade de movimento e equilíbrio", "subFinal": "18 questões da apostila (9 de provas reais e 9 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "dinâmica (Leis de Newton), quantidade de movimento e equilíbrio",
+"t": "as",
+"origem": "CESGRANRIO - Petrobras - Técnico de Operação Júnior/2015 – 2015 – CESGRANRIO - Petrobras - Técnico de Operação Júnior/2015",
+"nivel": "fácil",
+"enun": "Com base na segunda lei de Newton, se a um corpo de 50 kg de massa é aplicada uma força de 1,0 kN, esse corpo é acelerado de",
+"alt": [
+"20 m/s2",
+"20 cm/s2",
+"10 m/s2",
+"10 cm/s2",
+"50 cm/s2"
+],
+"c": 0,
+"com": "a = F/m = 1.000 N / 50 kg = 20 m/s². Erro comum: esquecer que 1,0 kN = 1.000 N (daria 0,02)."
+},
+{
+"m": "fim",
+"a": "dinâmica (Leis de Newton), quantidade de movimento e equilíbrio",
+"t": "as",
+"origem": "IF-CE - Técnico de Laboratório - Ciência da Natureza/2017 – 2017 – IF-CE - Técnico de Laboratório - Ciência da Natureza/2017",
+"nivel": "fácil",
+"enun": "Sobre as três leis de Newton, é correto afirmar-se que",
+"alt": [
+"se a Terra atrai um pacote de feijão com uma força de 50 N, o pacote de feijão é atraído pela Terra com uma força 9,8 vezes menor por causa da gravidade.",
+"a resultante das forças que atuam sobre uma partícula em movimento circular uniforme é nula.",
+"a lei da Ação e Reação explica por que sentimos que somos jogados para fora, quando um carro faz uma curva.",
+"se a força resultante sobre um corpo for nula, o seu vetor velocidade permanecerá constante.",
+"a velocidade de um corpo tem sempre a mesma direção e o mesmo sentido que a força resultante que nele atua."
+],
+"c": 3,
+"com": "Correta: 1ª Lei – resultante nula → velocidade vetorial constante. A) ação e reação têm a mesma intensidade. B) no MCU a resultante é centrípeta. C) a sensação na curva é inércia (1ª Lei). E) a aceleração tem a direção da resultante, não a velocidade."
+},
+{
+"m": "fim",
+"a": "dinâmica (Leis de Newton), quantidade de movimento e equilíbrio",
+"t": "as",
+"origem": "PC –PI – – PC –PI",
+"nivel": "fácil",
+"enun": "Com relação às colisões de corpos, é correto afirmar:",
+"alt": [
+"Na colisão elástica os corpos permanecem em separado após a colisão, e o momento linear não é conservado.",
+"Na colisão elástica os corpos permanecem grudados após a colisão, e o momento linear é conservado.",
+"Na colisão inelástica não existe conservação da energia, mas o momento linear é conservado.",
+"Na colisão inelástica os corpos permanecem em separado após a colisão.",
+"Na colisão inelástica não é conservada a energia e nem o momento linear."
+],
+"c": 2,
+"com": "Na colisão inelástica, a quantidade de movimento se conserva e a energia cinética não. A) na elástica o momento se conserva. B) e D) trocam o comportamento: na elástica os corpos se separam; na perfeitamente inelástica ficam juntos. E) o momento se conserva em toda colisão."
+},
+{
+"m": "fim",
+"a": "dinâmica (Leis de Newton), quantidade de movimento e equilíbrio",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2024 – POLÍCIA CIENTÍFICA DO ESTADO DE PERNAMBUCO",
+"nivel": "médio",
+"enun": "Um pesquisador utilizou uma rampa móvel e um bloco de massa 2,0 kg para analisar a força de atrito estático entre as superfícies em contato. Ele colocou o bloco na rampa e aumentou gradativamente a inclinação até a iminência do movimento do bloco. Com auxílio de um transferidor, determinou o ângulo de inclinação da rampa em relação à direção horizontal, obtendo 45°. Considerando a aceleração gravitacional 9,8 m/s², qual foi o valor do coeficiente de atrito estático entre o bloco e a rampa obtido pelo pesquisador?",
+"alt": [
+"1/2",
+"√2 /2",
+"√3 /2",
+"1/3",
+"1"
+],
+"c": 4,
+"com": "Na iminência do movimento, μ = tg θ = tg 45° = 1 (mesmo roteiro do exemplo do plano inclinado). Massa e g não interferem."
+},
+{
+"m": "fim",
+"a": "dinâmica (Leis de Newton), quantidade de movimento e equilíbrio",
+"t": "as",
+"origem": "IF-CE - Técnico de Laboratório - Ciência da Natureza/2017 – 2017 – IF-CE - Técnico de Laboratório - Ciência da Natureza/2017",
+"nivel": "médio",
+"enun": "Um bloco de massa M se encontra em repouso sobre uma plataforma P que pode ser articulada no ponto A. Observa-se que, para um ângulo θ = 30°, o bloco fica na iminência de deslizar sobre a plataforma. O coeficiente de atrito, entre o bloco e a plataforma móvel, vale",
+"alt": [
+"0,50.",
+"0,57.",
+"0,56.",
+"1,00.",
+"0,55."
+],
+"c": 1,
+"com": "μ = tg 30° = √3/3 ≈ 0,57. Erro comum: usar sen 30° = 0,50."
+},
+{
+"m": "fim",
+"a": "dinâmica (Leis de Newton), quantidade de movimento e equilíbrio",
+"t": "as",
+"origem": "FCC – – FCC – SEED – SP – PROFESSOR FÍSICA",
+"nivel": "médio",
+"enun": "Um jogador de futebol cobra uma penalidade máxima. A bola tem massa de 400 gramas e, imediatamente após o chute, parte com velocidade de 90 km/h. O tempo de contato do pé do jogador com a bola durante o chute é de 0,04 s. Nessa situação, é correto afirmar que a",
+"alt": [
+"quantidade de movimento adquirida pela bola tem intensidade de 36 kg.m/s.",
+"variação da quantidade de movimento da bola até ser detida pelo goleiro tem intensidade de 100 kg.m/s.",
+"força média exercida pelo goleiro ao deter a bola tem intensidade de 2500 N.",
+"força média aplicada pelo pé do jogador ao chutar a bola tem intensidade de 250 N.",
+"quantidade de movimento transferida pela bola ao goleiro que detém a bola é de 360 kg.m/s."
+],
+"c": 3,
+"com": "v = 90 km/h = 25 m/s; Q = 0,4 × 25 = 10 kg·m/s; F = ΔQ/Δt = 10/0,04 = 250 N. A) 36 kg·m/s usou 90 sem converter. B) a variação até parar é 10 kg·m/s. C) não há tempo do goleiro para calcular essa força."
+},
+{
+"m": "fim",
+"a": "dinâmica (Leis de Newton), quantidade de movimento e equilíbrio",
+"t": "as",
+"origem": "FCC – – FCC – PREFEITURA DE SÃO PAULO – ESPECIALISTA EM MEIO AMBIENTE",
+"nivel": "médio",
+"enun": "Um carrinho de areia, cuja massa total é de 500 kg, chocou-se contra um paredão, tendo sido levado rapidamente ao repouso. Se sua velocidade no instante do impacto era de 36 km/h, o impulso sofrido pelo carrinho de areia nessa colisão teve módulo, em N.s,",
+"alt": [
+"5,0. 103",
+"5,4. 102",
+"1,8. 103",
+"4,6. 102",
+"7,2. 103"
+],
+"c": 0,
+"com": "v = 36 km/h = 10 m/s; I = ΔQ = 500 × 10 = 5,0 × 10³ N·s. Erro comum: usar 36 sem converter (1,8 × 10⁴)."
+},
+{
+"m": "fim",
+"a": "dinâmica (Leis de Newton), quantidade de movimento e equilíbrio",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Uma força horizontal de 120 N puxa uma caixa de 20 kg sobre um piso com coeficiente de atrito cinético 0,2 (g = 10 m/s²). A aceleração da caixa é",
+"alt": [
+"6 m/s².",
+"2 m/s².",
+"4 m/s².",
+"5 m/s².",
+"8 m/s²."
+],
+"c": 2,
+"com": "N = 200 N; atrito = 0,2 × 200 = 40 N; FR = 120 − 40 = 80 N; a = 80/20 = 4 m/s². A) esqueceu o atrito. (Roteiro do exemplo do fardo.)"
+},
+{
+"m": "fim",
+"a": "dinâmica (Leis de Newton), quantidade de movimento e equilíbrio",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre a 3ª Lei de Newton, ao usar uma mangueira de incêndio de alta vazão, o bombeiro sente o esguicho ser empurrado para trás porque",
+"alt": [
+"o peso da água é maior que a força do bombeiro.",
+"a inércia do bombeiro o faz andar para trás sem força alguma.",
+"a força de atrito da mangueira com o chão empurra o bombeiro.",
+"a pressão do ar empurra o esguicho contra o jato.",
+"a água recebe uma força para a frente e exerce no esguicho uma força de mesma intensidade para trás."
+],
+"c": 4,
+"com": "Ação e reação: o esguicho empurra a água para a frente e a água empurra o esguicho para trás, com forças de mesmo módulo em corpos diferentes. As demais atribuem o recuo a causas erradas."
+},
+{
+"m": "fim",
+"a": "dinâmica (Leis de Newton), quantidade de movimento e equilíbrio",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um carro de 1.200 kg a 15 m/s colide com outro de 800 kg parado, e os dois seguem juntos. A velocidade do conjunto logo após a colisão é",
+"alt": [
+"6 m/s.",
+"9 m/s.",
+"7,5 m/s.",
+"10 m/s.",
+"15 m/s."
+],
+"c": 1,
+"com": "Q antes = 1.200 × 15 = 18.000; Q depois = 2.000 · v → v = 9 m/s. (Roteiro do exemplo da viatura.) C) dividiu 15 por 2."
+},
+{
+"m": "fim",
+"a": "dinâmica (Leis de Newton), quantidade de movimento e equilíbrio",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "O airbag reduz lesões em colisões porque",
+"alt": [
+"diminui a variação da quantidade de movimento do ocupante.",
+"aumenta a velocidade final do ocupante.",
+"anula a 1ª Lei de Newton.",
+"aumenta o tempo de interação e, com o mesmo impulso, reduz a força média sobre o ocupante.",
+"transforma a colisão em perfeitamente elástica."
+],
+"c": 3,
+"com": "I = F · Δt = ΔQ. A variação da quantidade de movimento (de v até zero) é a mesma; aumentando Δt, a força média diminui. A) a ΔQ não muda. As demais não têm sentido físico."
+},
+{
+"m": "fim",
+"a": "dinâmica (Leis de Newton), quantidade de movimento e equilíbrio",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um corpo está em equilíbrio estável quando,",
+"alt": [
+"afastado ligeiramente, tende a voltar à posição inicial.",
+"afastado ligeiramente, permanece na nova posição.",
+"afastado ligeiramente da posição de equilíbrio, tende a se afastar ainda mais.",
+"sua velocidade é constante e diferente de zero.",
+"a soma dos momentos é diferente de zero."
+],
+"c": 0,
+"com": "Estável: volta à posição (ex.: joão-bobo, centro de gravidade abaixo do centro da base curva). C) instável. B) indiferente. D) é equilíbrio dinâmico (MRU), não o conceito pedido. E) contraria a condição de equilíbrio."
+},
+{
+"m": "fim",
+"a": "dinâmica (Leis de Newton), quantidade de movimento e equilíbrio",
+"t": "as",
+"origem": "IF-CE - Técnico de Laboratório - Ciência da Natureza/2017 – 2017 – IF-CE Técnico de Laboratório - Ciência da Natureza/2017",
+"nivel": "difícil",
+"enun": "Uma partícula encontra-se em equilíbrio sob a ação de um sistema constituído de apenas três forças, sendo o peso uma delas. A respeito das outras duas forças, é certo afirmar-se que",
+"alt": [
+"elas não podem ser verticais.",
+"elas são necessariamente verticais.",
+"apenas uma pode ser vertical.",
+"elas são necessariamente horizontais.",
+"ambas não podem ser horizontais."
+],
+"c": 4,
+"com": "Para equilibrar o peso (vertical), alguma das outras forças precisa ter componente vertical: as duas não podem ser ambas horizontais. A) podem ser verticais (ex.: duas cordas verticais). B) e D) não são obrigatórias. C) as duas podem ser verticais."
+},
+{
+"m": "fim",
+"a": "dinâmica (Leis de Newton), quantidade de movimento e equilíbrio",
+"t": "as",
+"origem": "FGV – – FGV – POLÍCIA CIVIL – PERITO CRIMINAL",
+"nivel": "difícil",
+"enun": "O pêndulo balístico é um dispositivo utilizado para medir a velocidade de balas de armas de fogo. Considere o caso em que uma bala de massa 16g é disparada contra um bloco de 4984g suspenso por fios ideais. Em uma colisão considerada instantânea e totalmente inelástica, a bala aloja-se no bloco e o centro de massa do conjunto formado pelo bloco e a bala sobe a uma altura máxima de 3,2cm (com relação à posição inicial, antes da colisão). Considerando g = 10m/s2, o módulo da velocidade da bala, imediatamente antes de atingir o bloco é:",
+"alt": [
+"120m/s.",
+"180m/s.",
+"250m/s.",
+"210m/s.",
+"200m/s."
+],
+"c": 2,
+"com": "Passo 1 – depois do choque (energia): v' = √(2gh) = √(2 × 10 × 0,032) = 0,8 m/s. Passo 2 – no choque (quantidade de movimento): 0,016 · v = (0,016 + 4,984) × 0,8 = 5 × 0,8 = 4 → v = 4/0,016 = 250 m/s."
+},
+{
+"m": "fim",
+"a": "dinâmica (Leis de Newton), quantidade de movimento e equilíbrio",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Uma mola de constante elástica 400 N/m sustenta, em equilíbrio, um corpo de 2 kg (g = 10 m/s²). A deformação da mola é",
+"alt": [
+"2 cm.",
+"5 cm.",
+"10 cm.",
+"20 cm.",
+"50 cm."
+],
+"c": 1,
+"com": "Equilíbrio: k · x = m · g → 400 · x = 20 → x = 0,05 m = 5 cm. C) esqueceu de dividir certo; D) e E) erros de conversão."
+},
+{
+"m": "fim",
+"a": "dinâmica (Leis de Newton), quantidade de movimento e equilíbrio",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Em uma colisão perfeitamente inelástica entre dois corpos isolados, é correto afirmar que",
+"alt": [
+"a energia cinética total se conserva e a quantidade de movimento não.",
+"os corpos se separam com a mesma velocidade relativa de antes.",
+"nenhuma grandeza se conserva.",
+"a quantidade de movimento total se conserva e a perda de energia cinética é a máxima possível.",
+"o coeficiente de restituição é igual a 1."
+],
+"c": 3,
+"com": "Perfeitamente inelástica: corpos ficam juntos (e = 0), conserva a quantidade de movimento e perde o máximo de energia cinética. A) inverte. B) e E) descrevem a colisão elástica."
+},
+{
+"m": "fim",
+"a": "dinâmica (Leis de Newton), quantidade de movimento e equilíbrio",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Uma gangorra tem uma criança de 300 N sentada a 2 m do apoio. Para equilibrá-la, um adulto de 800 N deve sentar-se, do outro lado, a",
+"alt": [
+"0,50 m do apoio.",
+"2,67 m do apoio.",
+"1,00 m do apoio.",
+"1,25 m do apoio.",
+"0,75 m do apoio."
+],
+"c": 4,
+"com": "ΣM = 0: 300 × 2 = 800 × d → d = 600/800 = 0,75 m. B) inverteu a razão (800 × 2 / 600)."
+},
+{
+"m": "fim",
+"a": "dinâmica (Leis de Newton), quantidade de movimento e equilíbrio",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Um bloco de 10 kg desce uma rampa de 30° sem atrito (g = 10 m/s²; sen 30° = 0,5; cos 30° ≈ 0,87). A aceleração do bloco e a força normal valem, respectivamente,",
+"alt": [
+"8,7 m/s² e 50 N.",
+"10 m/s² e 100 N.",
+"5 m/s² e 87 N.",
+"5 m/s² e 50 N.",
+"0 e 100 N."
+],
+"c": 2,
+"com": "a = g · sen θ = 10 × 0,5 = 5 m/s²; N = P · cos θ = 100 × 0,87 = 87 N. A) trocou seno e cosseno. D) usou seno na normal."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

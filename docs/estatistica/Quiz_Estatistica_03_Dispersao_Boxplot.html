@@ -1,0 +1,513 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Estatística 3</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Estatística 3: variância, desvio, CV, boxplot</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">19 questões da apostila Estatística 3. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Estatística";
+const AS = "variância, desvio, CV, boxplot";
+const CONFIG = {"chave": "quiz_estatistica_03_dispersao_boxplot_v1", "nome": "Caderno – Estatística 3 (quiz da apostila)", "assuntos": ["variância, desvio, CV, boxplot"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – variância, desvio, CV, boxplot", "subFinal": "19 questões da apostila (15 de provas reais e 4 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "variância, desvio, CV, boxplot",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2021 – POLÍCIA CIVIL DO ESTADO DO PARÁ",
+"nivel": "fácil",
+"enun": "O coeficiente do variação é uma medida relativa do dispersão usada para comparar a variabilidade de amostras de dados que têm",
+"alt": [
+"variâncias amostrais diferentes.",
+"percentis amostrais iguais.",
+"quartis amostrais iguais.",
+"médias amostrais diferentes.",
+"modas amostrais diferentes."
+],
+"c": 3,
+"com": "O CV divide o desvio-padrão pela média, eliminando o efeito do tamanho da média (e da unidade). Por isso serve para comparar a variabilidade de amostras com médias diferentes. As demais trocam o motivo: variâncias, quartis, percentis ou modas não são o que justifica o uso do CV."
+},
+{
+"m": "fim",
+"a": "variância, desvio, CV, boxplot",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2024 – POLÍCIA CIENTÍFICA DO ESTADO DE PERNAMBUCO",
+"nivel": "fácil",
+"enun": "Assinale a alternativa correta.",
+"alt": [
+"A média de uma população é obtida através da soma de todos os valores observados da variável dividida pelo número total de observações menos 1.",
+"Dado um conjunto de dados, a variância é uma medida de dispersão que mostra o quão distante o desvio-padrão está da média.",
+"O desvio-padrão é obtido a partir da raiz quadrada positiva da variância dividida pelo número da amostra.",
+"O coeficiente de variação de dispersão é uma medida expressa em porcentagem utilizada para relacionar o desvio-padrão e a média aritmética.",
+"A moda é o valor que apresenta a maior frequência da variável entre os valores observados e seu uso mais indicado quando se deseja obter, rapidamente, uma medida de dispersão."
+],
+"c": 3,
+"com": "O CV relaciona desvio-padrão e média, em porcentagem. As erradas: a variância mede o afastamento dos dados em relação à média (não do desvio-padrão); o desvio-padrão é a raiz da variância (não \"dividida pelo número da amostra\"); a média populacional divide por N, não por N − 1; e a moda é medida de posição, não de dispersão."
+},
+{
+"m": "fim",
+"a": "variância, desvio, CV, boxplot",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2025 – CORPO DE BOMBEIROS MILITAR DO ESTADO DO PARANÁ",
+"nivel": "médio",
+"enun": "A tabela a seguir apresenta os valores das pressões médias da água (em psi) e os seus respectivos desvios-padrão para cinco diferentes tipos de mangueiras utilizadas no combate a incêndios: Tipo de mangueira: 1 | 2 | 3 | 4 | 5 Pressão média (psi): 120 | 145 | 110 | 135 | 125 Desvio-padrão (psi): 5,2 | 7,1 | 4,5 | 6,8 | 5,9 Com base nos dados apresentados e considerando o coeficiente de variação como medida de dispersão relativa, o tipo de mangueira que apresenta a maior dispersão em torno da sua respectiva pressão média é a mangueira do tipo",
+"alt": [
+"1.",
+"4.",
+"3.",
+"2.",
+"5."
+],
+"c": 1,
+"com": "Calcule o CV de cada uma (desvio ÷ média): 1) 5,2/120 ≈ 4,33%; 2) 7,1/145 ≈ 4,90%; 3) 4,5/110 ≈ 4,09%; 4) 6,8/135 ≈ 5,04%; 5) 5,9/125 = 4,72%. A maior dispersão relativa é a da mangueira 4. Erro comum: escolher a 2, que tem o maior desvio-padrão absoluto, mas também a maior média."
+},
+{
+"m": "fim",
+"a": "variância, desvio, CV, boxplot",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2024 – MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ",
+"nivel": "médio",
+"enun": "Sobre o diagrama boxplot, seus componentes e funções, assinale a alternativa correta.",
+"alt": [
+"As “caixas” do boxplot mostram a distribuição dos dados dentro do intervalo interquartil (IQR), que corresponde aos 50% dos dados centrais.",
+"A linha central do boxplot representa a média dos dados, proporcionando uma medida da tendência central.",
+"Os “bigodes” do boxplot se estendem até os valores mínimo e máximo dos dados, incluindo todos os outliers.",
+"O intervalo interquartil (IQR) é calculado como a diferença entre o primeiro quartil (Q1) e a mediana.",
+"Outliers são identificados no boxplot como pontos fora das “caixas” que representam o intervalo interquartil (IQR)."
+],
+"c": 0,
+"com": "A caixa representa o intervalo interquartil (de Q1 a Q3, os 50% centrais). As erradas: a linha central é a mediana; na versão com outliers os bigodes param em 1,5·DIQ e os outliers ficam fora; DIQ = Q3 − Q1 (não Q1 − mediana); outliers ficam além dos limites de 1,5·DIQ, não apenas \"fora da caixa\"."
+},
+{
+"m": "fim",
+"a": "variância, desvio, CV, boxplot",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2024 – MINISTÉRIO DA GESTÃO E DA INOVAÇÃO EM SERVIÇOS PÚBLICOS",
+"nivel": "médio",
+"enun": "Ao realizar um estudo para identificar a frequência de acessos de um determinado grupo ao site do Capacita.gov, durante 7 dias, o cientista de dados identificou a seguinte frequência: 6, 16, 17, 19, 21, 22, 29 O responsável pelo Capacita.gov solicitou que o cientista de dados deveria apresentar os dados em um gráfico boxplot. Assinale a alternativa que apresenta a análise correta.",
+"alt": [
+"O intervalo interquartílico dos dados apresentados é igual a 6.",
+"O limite superior dos dados é 30.",
+"O 3º quartil dos dados apresentados é 24.",
+"O limite inferior dos dados é 6.",
+"O 1º quartil dos dados apresentados é 13."
+],
+"c": 0,
+"com": "Rol: 6, 16, 17, 19, 21, 22, 29 (n = 7, mediana 19). Q1 = mediana de 6, 16, 17 = 16; Q3 = mediana de 21, 22, 29 = 22; DIQ = 22 − 16 = 6. Limites: 16 − 9 = 7 e 22 + 9 = 31 → o 6 é outlier, então o limite inferior do gráfico não é 6; o superior também não é 30. (Roteiro do exemplo dos chamados.)"
+},
+{
+"m": "fim",
+"a": "variância, desvio, CV, boxplot",
+"t": "as",
+"origem": "AOCP – 2016 – INSTITUTO FEDERAL DA BAHIA",
+"nivel": "médio",
+"enun": "No Gráfico de Caixa e Bigodes (Box-and-Whisker Plot ) horizontal, a barra vertical dentro da caixa e as duas barras verticais menores localizadas nas extremidades dos bigodes correspondem à",
+"alt": [
+"média e aos quartis: inferior e superior.",
+"mediana, ao valor mínimo e ao valor máximo.",
+"média e aos valores discrepantes: anterior e superior.",
+"mediana e aos valores discrepantes: anterior e superior.",
+"média, ao valor mínimo e ao valor máximo."
+],
+"c": 1,
+"com": "No box plot horizontal simples, a barra dentro da caixa é a mediana, e as barras nas pontas dos bigodes marcam o mínimo e o máximo. As alternativas com \"média\" erram a medida central; \"valores discrepantes\" seriam pontos isolados, não as pontas dos bigodes."
+},
+{
+"m": "fim",
+"a": "variância, desvio, CV, boxplot",
+"t": "as",
+"origem": "AOCP – 2010 – BANCO DE DESENVOLVIMENTO DO ESTADO DO RIO GRANDE DO SUL",
+"nivel": "médio",
+"enun": "Conhecendo-se o desvio padrão S de um conjunto de números, o que acontecerá com este desvio padrão se for adicionado um número constante N a cada um dos números deste conjunto e dividido cada número do conjunto por um outro número constante D?",
+"alt": [
+"O desvio padrão não se altera com as operações de soma e divisão realizadas nos números do conjunto.",
+"O desvio padrão S terá adicionado o número constante N e será dividido pelo número constante D da mesma forma com o que ocorre com os números do conjunto.",
+"O desvio padrão S não se altera com a adição do número constante N nos números do conjunto, mas será dividido pelo número constante D que divide cada um dos números do conjunto.",
+"O desvio padrão S permanece inalterado somente quando houver a diminuição e a divisão dos números do conjunto por um mesmo número constante.",
+"O desvio padrão S não se altera com a adição do número constante N, mas será diminuído pelo número constante D."
+],
+"c": 2,
+"com": "Somar a constante N desloca todos os dados igualmente e não altera o desvio-padrão; dividir por D divide o desvio-padrão por D. Resultado: S/D. (Ver o quadro de transformações.)"
+},
+{
+"m": "fim",
+"a": "variância, desvio, CV, boxplot",
+"t": "as",
+"origem": "AOCP – 2015 – HOSPITAL ESCOLA DA UNIVERSIDADE FEDERAL DE SÃO CARLOS (SP)",
+"nivel": "médio",
+"enun": "Foram analisados dois grupos de pacientes com câncer para avaliar seu ganho de peso durante o tratamento de quimioterapia. Grupo “A” peso médio 159,3 com desvio padrão de 3,97, Grupo “B” peso médio 155,5 com desvio 3,97. Utilizando o coeficiente de variação, assinale a alternativa que apresenta o grupo mais homogêneo.",
+"alt": [
+"O grupo “B” é mais homogêneo.",
+"O grupo “A” é homogêneo e o Grupo “B” não.",
+"O grupo “A” é mais homogêneo.",
+"Os grupos têm a mesma homogeneidade.",
+"Ao grupos são heterogêneos."
+],
+"c": 2,
+"com": "Desvios iguais (3,97); o grupo de maior média tem o menor CV: A = 3,97/159,3 ≈ 2,49%; B = 3,97/155,5 ≈ 2,55%. Logo, A é o mais homogêneo. Erro comum: dizer que têm a mesma homogeneidade porque os desvios são iguais."
+},
+{
+"m": "fim",
+"a": "variância, desvio, CV, boxplot",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2021 – POLÍCIA CIVIL DO ESTADO DO PARÁ",
+"nivel": "médio",
+"enun": "Uma amostra aleatória de n = 5 Inquéritos arquivados em uma delegacia é composta pelas seguintes idades completas, em anos, de indivíduos que cometeram roubo à mão armada; 21,22,22,21 e 24. Então, a média e o desvio padrão amostral são, respectivamente,",
+"alt": [
+"22 e 1,225.",
+"22 e 1,500.",
+"23 e 1,100.",
+"21 e 1,200.",
+"21 e 0,950."
+],
+"c": 0,
+"com": "Média = (21 + 22 + 22 + 21 + 24) ÷ 5 = 110 ÷ 5 = 22. Desvios: −1, 0, 0, −1, 2 → quadrados 1, 0, 0, 1, 4 = 6. Amostra: s² = 6 ÷ 4 = 1,5 → s = √1,5 ≈ 1,225. Erro comum: 1,5 (esquecer a raiz) ou 1,095 (dividir por 5)."
+},
+{
+"m": "fim",
+"a": "variância, desvio, CV, boxplot",
+"t": "as",
+"origem": "AOCP – 2017 – POLÍCIA PENAL DO ESTADO DO PARÁ",
+"nivel": "médio",
+"enun": "Quartis são valores que dividem os dados de uma amostra em quatro grupos, cada um deles contendo 1/4 do tamanho total da amostra. Em relação ao assunto, informe se é verdadeiro (V) ou falso (F) o que se afirma a seguir e assinale a alternativa com a sequência correta. ( ) O primeiro quartil Q1 tem 1/4 dos dados acima dele e 3/4 dos dados abaixo dele. ( ) O terceiro quartil Q3 tem 3/4 dos dados abaixo dele e 1/4 dos dados acima dele. ( ) O quartil Q3 é a própria mediana. ( ) A distância interquartílica é dada por DIQ = Q3 – Q1.",
+"alt": [
+"V – F – F – V.",
+"F – V – F – V.",
+"F – V – V – V.",
+"V – V – F – V.",
+"F – V – F – F."
+],
+"c": 1,
+"com": "1ª falsa: Q1 tem 1/4 dos dados abaixo e 3/4 acima. 2ª verdadeira. 3ª falsa: a mediana é Q2. 4ª verdadeira: DIQ = Q3 − Q1. Sequência F – V – F – V."
+},
+{
+"m": "fim",
+"a": "variância, desvio, CV, boxplot",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2024 – MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ",
+"nivel": "médio",
+"enun": "Você é um analista de tecnologia da informação do Ministério Público do Estado do Paraná e está analisando um conjunto de dados de desempenho de servidores (computadores). Após a coleta dos dados, você percebeu que alguns valores estão muito distantes dos demais. Para garantir a integridade da análise, você decide avaliar esses outliers. Para avaliar e tratar outliers, qual abordagem é mais adequada nesse contexto?",
+"alt": [
+"Excluir todos os valores que são maiores ou menores do que duas vezes a média do conjunto de dados.",
+"Utilizar o diagrama de dispersão para visualizar a relação entre duas variáveis e calcular visualmente a distância entre os pontos que se afastam significativamente do padrão.",
+"Aplicar a técnica de normalização para transformar todos os dados em uma escala comum, eliminando os outliers.",
+"Usar a fórmula do desvio interquartil (Interquartile Range – IQR) para identificar outliers, considerando como outliers os valores abaixo de Q1 - 1.5IQR e acima de Q3 + 1.5IQR.",
+"Ajustar os outliers manualmente para que fiquem dentro do intervalo esperado, garantindo que todos os dados se alinhem ao padrão."
+],
+"c": 3,
+"com": "Critério clássico do box plot: são outliers os valores abaixo de Q1 − 1,5·IQR ou acima de Q3 + 1,5·IQR. As demais: excluir pelo dobro da média não é critério estatístico; diagrama de dispersão serve para duas variáveis; normalizar não elimina outliers; ajustar dados manualmente compromete a análise."
+},
+{
+"m": "fim",
+"a": "variância, desvio, CV, boxplot",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2024 – MINISTÉRIO PÚBLICO DO ESTADO DO PARANÁ",
+"nivel": "médio",
+"enun": "Você é um analista de tecnologia da informação do Ministério Público do Estado do Paraná e está analisando o desempenho de diferentes servidores (computadores) em termos de tempo de resposta. Os tempos de resposta (em milissegundos) dos servidores A e B foram registrados em uma amostra de 10 medições. Os dados são os seguintes: Servidor A: 30, 35, 40, 45, 50, 55, 60, 65, 70, 75. Servidor B: 20, 25, 30, 35, 40, 45, 50, 55, 60, 65. Com base nesses dados, você deve escolher a medida de dispersão mais adequada para comparar a consistência dos tempos de resposta dos dois servidores. Diante disso, você deve",
+"alt": [
+"utilizar o coeficiente de variação, já que ele permite comparar a dispersão relativa dos tempos de resposta dos dois servidores, independentemente das suas médias.",
+"calcular a variância dos tempos de resposta para determinar a consistência, uma vez que a variância mede a dispersão dos dados em torno da média.",
+"aplicar o desvio-padrão, pois ele fornece uma medida de dispersão que não é intuitiva em relação à média dos dados e, assim, torna-se mais precisa.",
+"utilizar a média dos tempos de resposta para comparar a consistência dos servidores.",
+"calcular a correlação entre os tempos de resposta dos dois servidores para entender a relação entre as variabilidades dos dois conjuntos de dados."
+],
+"c": 0,
+"com": "Os dois servidores têm o mesmo espalhamento absoluto (B é A deslocado de 10 ms), mas médias diferentes (52,5 e 42,5). Para comparar a consistência relativa, o CV é o adequado. A média não mede dispersão; variância e desvio-padrão são absolutos; correlação mede associação, não dispersão."
+},
+{
+"m": "fim",
+"a": "variância, desvio, CV, boxplot",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2024 – UNIVERSIDADE FEDERAL DE SERGIPE",
+"nivel": "médio",
+"enun": "Paulo é economista em uma instituição de ensino superior (IES) e é responsável por traçar um perfil de um grupo de estudantes inscritos em um programa de preceptoria. Considerando o quesito da idade, ele observou a seguinte situação relativa à idade de cada estudante: 18 - 20 - 20 - 21 - 21 - 22 - 25 - 29 Qual das alternativas a seguir apresenta, respectivamente, a amplitude e a variância dessa amostra? (Nota: a variância é determinada pela média dos quadrados das diferenças entre cada uma das observações e a média aritmética da amostra, relativamente ao tamanho da amostra).",
+"alt": [
+"11 e 4,54",
+"29 e 3,81",
+"29 e 2,68",
+"11 e 10,5",
+"21 e 2,51"
+],
+"c": 3,
+"com": "Amplitude = 29 − 18 = 11. Média = 176 ÷ 8 = 22. Desvios: −4, −2, −2, −1, −1, 0, 3, 7 → quadrados 16, 4, 4, 1, 1, 0, 9, 49 = 84. A nota manda dividir pelo tamanho da amostra (n = 8): 84 ÷ 8 = 10,5. Erro comum: dividir por 7 (12) ou confundir amplitude com o valor máximo (29)."
+},
+{
+"m": "fim",
+"a": "variância, desvio, CV, boxplot",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2024 – CORPO DE BOMBEIROS MILITAR DO ESTADO DE PERNAMBUCO",
+"nivel": "difícil",
+"enun": "A descrição da amostra aleatória dos registros dos tempos de atendimento, em minutos, às ocorrências por uma equipe de bombeiros da cidade C forneceu as seguintes estatísticas: Coeficiente de Variação CV = 27,0817%, Mediana Me = 5, Variância Amostral ² = 2,3 e Erro Padrão da Média EP = 0,678233. Diante desses dados, é correto afirmar que",
+"alt": [
+"a média amostral é x̅ = 5,0; o desvio-padrão amostral é s = 1,5; e o tamanho da amostra é n = 4.",
+"a média amostral x̅ é igual a Mediana, x̅ = Me = 5; o desvio-padrão amostral é s = 1,2; e o tamanho da amostra é n = 7.",
+"a média amostral é x̅ = 5,0; o desvio-padrão amostral é s = 1,5; e o tamanho da amostra é n = 10.",
+"a média amostral é x̅ = 4,5; o desvio-padrão amostral é s = 1,0; e o tamanho da amostra é n = 6.",
+"a média amostral é x̅ = 5,6; o desvio-padrão amostral é s = 1,51657; e o tamanho da amostra é n = 5."
+],
+"c": 4,
+"com": "Passo 1 – s = √2,3 ≈ 1,51657. Passo 2 – CV = s ÷ x̄ → x̄ = 1,51657 ÷ 0,270817 ≈ 5,6. Passo 3 – erro padrão EP = s ÷ √n → √n = 1,51657 ÷ 0,678233 ≈ 2,236 → n = 5. A mediana 5 não é a média: quem a usa como média cai nas alternativas erradas."
+},
+{
+"m": "fim",
+"a": "variância, desvio, CV, boxplot",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2024 – SECRETARIA DE ESTADO DA ADMINISTRAÇÃO E DA PREVIDÊNCIA DO PARANÁ",
+"nivel": "difícil",
+"enun": "Seja a amostra aleatória de tamanho n = 4, [5, 8, 2, 1]. A descrição numérica dessa amostra forneceu as seguintes estatísticas amostrais para estimar os parâmetros média, mediana, desvio-padrão, coeficiente de variação e erro padrão da média da distribuição de origem da amostra. Essas estatísticas são, respectivamente,",
+"alt": [
+"4,0 3,0 2,19321 60,4533% e 0,79581.",
+"4,0 3,2 1,92351 50,2134% e 2,21437.",
+"4,0 3,5 3,92561 69,0436% e 1,75672.",
+"4,0 2,8 3,67230 80,4267% e 1,40592.",
+"4,0 3,5 3,16227 79,0569% e 1,58113."
+],
+"c": 4,
+"com": "Média = 16 ÷ 4 = 4. Rol 1, 2, 5, 8 → mediana (2 + 5) ÷ 2 = 3,5. Desvios: 1, 4, −2, −3 → quadrados 1, 16, 4, 9 = 30; s² = 30 ÷ 3 = 10; s = √10 ≈ 3,16227. CV = 3,16227 ÷ 4 ≈ 79,06%. Erro padrão = s ÷ √n = 3,16227 ÷ 2 ≈ 1,58113."
+},
+{
+"m": "fim",
+"a": "variância, desvio, CV, boxplot",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O número de atendimentos diários de uma unidade do Corpo de Bombeiros, em 9 dias, foi: 2, 4, 5, 7, 8, 9, 10, 12, 25. Usando o critério do box plot (Q1 − 1,5·DIQ e Q3 + 1,5·DIQ), com os quartis obtidos como medianas das metades inferior e superior, é correto afirmar que",
+"alt": [
+"não há valores discrepantes.",
+"apenas o valor 25 é discrepante.",
+"os valores 2 e 25 são discrepantes.",
+"os valores 12 e 25 são discrepantes.",
+"apenas o valor 2 é discrepante."
+],
+"c": 1,
+"com": "Mediana = 8 (5º termo). Q1 = mediana de 2, 4, 5, 7 = 4,5; Q3 = mediana de 9, 10, 12, 25 = 11. DIQ = 6,5 → 1,5 × 6,5 = 9,75. Limites: 4,5 − 9,75 = −5,25 e 11 + 9,75 = 20,75. Só o 25 passa do limite. (Roteiro do exemplo dos chamados.)"
+},
+{
+"m": "fim",
+"a": "variância, desvio, CV, boxplot",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Para o conjunto de dados 2, 4, 6, 8, os valores da variância, considerando-o, respectivamente, como uma população e como uma amostra, são",
+"alt": [
+"2,24 e 2,58.",
+"6,67 e 5.",
+"5 e 5.",
+"20 e 5.",
+"5 e aproximadamente 6,67."
+],
+"c": 4,
+"com": "Média 5; desvios −3, −1, 1, 3 → quadrados 9, 1, 1, 9 = 20. População: 20 ÷ 4 = 5. Amostra: 20 ÷ 3 ≈ 6,67. 20 é só a soma dos quadrados; 2,24 e 2,58 são os desvios-padrão (raízes)."
+},
+{
+"m": "fim",
+"a": "variância, desvio, CV, boxplot",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Um conjunto de dados tem média 30 e desvio-padrão 4. Cada valor foi multiplicado por 2 e, em seguida, somado a 5. Para o novo conjunto, é correto afirmar que",
+"alt": [
+"a média é 60, o desvio-padrão é 8 e a variância é 32.",
+"a média é 65, o desvio-padrão é 13 e a variância é 169.",
+"a média é 65, o desvio-padrão é 8 e a variância é 64.",
+"a média é 65, o desvio-padrão é 8 e o coeficiente de variação permanece igual.",
+"a média é 35, o desvio-padrão é 9 e a variância é 81."
+],
+"c": 2,
+"com": "Média: 2 × 30 + 5 = 65. Desvio: só a multiplicação afeta → 2 × 4 = 8; variância 8² = 64. O CV muda: antes 4/30 ≈ 13,3%; depois 8/65 ≈ 12,3% (a soma de 5 alterou a média). (Ver o quadro de transformações.)"
+},
+{
+"m": "fim",
+"a": "variância, desvio, CV, boxplot",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O box plot do tempo de resposta (min) de uma equipe, sem valores discrepantes, apresenta: mínimo 4, primeiro quartil 10, mediana 12, terceiro quartil 20 e máximo 26. Com base nessas informações, é correto afirmar que",
+"alt": [
+"a distância interquartílica é 22 minutos.",
+"a média dos tempos é 12 minutos.",
+"cerca de metade dos tempos está entre 10 e 20 minutos, e a distribuição é assimétrica à direita (positiva).",
+"cerca de 75% dos tempos são superiores a 20 minutos.",
+"a distribuição é simétrica, porque os bigodes têm o mesmo comprimento."
+],
+"c": 2,
+"com": "A caixa (Q1 = 10 a Q3 = 20) guarda cerca de 50% dos dados. A mediana (12) está bem mais perto de Q1 que de Q3: a metade de cima é mais espalhada → assimetria positiva. As erradas: 12 é a mediana, não a média; DIQ = 20 − 10 = 10 (22 é a amplitude total); acima de Q3 estão cerca de 25%; os bigodes têm 6 (4 a 10) e 6 (20 a 26), mas a caixa é assimétrica."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

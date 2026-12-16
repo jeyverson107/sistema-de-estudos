@@ -1,0 +1,597 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Informática 4</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Informática 4: internet, nuvem e editores (Word/Writer e PowerPoint/Impress)</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">24 questões da apostila Informática 4. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Informática";
+const AS = "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)";
+const CONFIG = {"chave": "quiz_informatica_04_internet_nuvem_editores_v1", "nome": "Caderno – Informática 4 (quiz da apostila)", "assuntos": ["internet, nuvem e editores (Word/Writer e PowerPoint/Impress)"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – internet, nuvem e editores (Word/Writer e PowerPoint/Impress)", "subFinal": "24 questões da apostila (13 de provas reais e 11 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "Instituto AOCP – 2023 (reconstituída a partir de amostra pública; gabarito conferido pelo Claude)",
+"nivel": "fácil",
+"enun": "Qual é o nome da guia do Microsoft Word 2016 (em português) que reúne as opções para alterar a aparência do texto, como fonte, tamanho e cor?",
+"alt": [
+"Preferências.",
+"Exibir.",
+"Revisão.",
+"Página Inicial.",
+"Design."
+],
+"c": 3,
+"com": "O grupo Fonte fica na guia Página Inicial. A) não existe guia Preferências. C) Revisão traz ortografia, comentários e alterações. B) Exibir traz modos de exibição e zoom. E) Design traz temas, marca d'água e bordas de página (não a fonte de um trecho)."
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "Instituto AOCP – 2024 (reconstituída a partir de amostra pública; gabarito conferido pelo Claude)",
+"nivel": "médio",
+"enun": "No Microsoft Word 2016 (em português), os ícones Dicionário de Sinônimos, Contagem de Palavras e Pesquisa Inteligente ficam na guia",
+"alt": [
+"Exibir.",
+"Revisão.",
+"Layout.",
+"Design."
+],
+"c": 1,
+"com": "Os três ficam em Revisão (grupos Revisão de Texto e Insights). A) Exibir cuida da visualização. C) Layout traz margens, orientação e colunas. D) Design traz temas e marca d'água. (Questão com quatro alternativas na amostra.)"
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "Instituto AOCP – 2026 (reconstituída a partir de amostra pública; gabarito conferido pelo Claude)",
+"nivel": "médio",
+"enun": "No Windows 11 (em português), com o Painel de Controle exibido por Categoria, a opção para alterar a página inicial (home page) do navegador encontra-se, dentro de \"Rede e Internet\", em",
+"alt": [
+"Gerenciador de Dispositivos de Rede.",
+"Central de Rede e Compartilhamento.",
+"Conexões de Rede.",
+"Firewall do Windows Defender.",
+"Opções da Internet."
+],
+"c": 4,
+"com": "Opções da Internet guarda página inicial, histórico, segurança e conexões. B) e C) tratam de redes e adaptadores. D) o firewall fica em Sistema e Segurança. A) não existe esse item (o Gerenciador de Dispositivos é outro)."
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "Instituto AOCP – 2024 (reconstituída a partir de amostra pública; gabarito conferido pelo Claude)",
+"nivel": "médio",
+"enun": "Assinale o conceito relacionado ao princípio de que um computador deve ser capaz de executar diferentes tipos de programas, inclusive outros sistemas operacionais, base da computação em nuvem.",
+"alt": [
+"Cifragem.",
+"Compilação.",
+"Fragmentação.",
+"Virtualização.",
+"Indexação."
+],
+"c": 3,
+"com": "Virtualização: um hardware físico executa várias máquinas virtuais com outros sistemas. B) compilação traduz código-fonte. C) fragmentação é a dispersão de arquivos no disco. A) cifragem é criptografia. E) indexação organiza dados para busca."
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre internet, intranet e extranet, assinale a alternativa correta.",
+"alt": [
+"A intranet utiliza protocolos exclusivos, incompatíveis com o TCP/IP, o que a torna imune a ataques externos.",
+"A intranet dispensa o uso de navegadores, pois suas páginas só são abertas por programas proprietários.",
+"A extranet é a parte pública da internet, acessível a qualquer pessoa sem autenticação.",
+"Para funcionar, a intranet precisa estar permanentemente conectada à internet.",
+"A intranet é uma rede privada que utiliza as mesmas tecnologias da internet e pode ser acessada remotamente por usuários autorizados, por exemplo por VPN."
+],
+"c": 4,
+"com": "E correta. A) a intranet usa TCP/IP e não é imune a ataques. C) a extranet é a extensão da intranet a parceiros autorizados. D) a intranet funciona sem internet. B) as páginas da intranet abrem no navegador comum."
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "O comandante envia um e-mail colocando o major no campo Para, o capitão no Cc e o tenente no Cco. Considerando o funcionamento padrão dos clientes de e-mail, é correto afirmar que",
+"alt": [
+"o major não sabe que o capitão recebeu a mensagem.",
+"se o major clicar em Responder a todos, o tenente receberá a resposta.",
+"o tenente vê os endereços do major e do capitão, mas estes não veem o do tenente.",
+"o capitão vê o endereço do tenente, porque o Cc tem acesso ao Cco.",
+"o tenente não consegue ver quem está no campo Para."
+],
+"c": 2,
+"com": "Quem está em Cco vê Para e Cc, mas fica oculto para todos. A) o Cc é visível. B) Responder a todos não alcança quem estava oculto. D) ninguém vê o Cco. E) o oculto vê o campo Para."
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Durante uma instrução, o oficial está no slide 7 da apresentação e quer reiniciar a exibição a partir desse mesmo slide. No PowerPoint 2019 e no Impress 7, ele deve pressionar",
+"alt": [
+"F5, nos dois programas.",
+"Esc e, depois, Enter.",
+"Ctrl + F5 no PowerPoint e F5 no Impress.",
+"F7, nos dois programas.",
+"Shift + F5, nos dois programas."
+],
+"c": 4,
+"com": "Shift + F5 inicia do slide atual nos dois. A) F5 começa do primeiro slide. C) Ctrl + F5 não é o atalho. D) F7 é ortografia. B) Esc encerra a apresentação."
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre o Microsoft PowerPoint 2019, assinale a alternativa correta.",
+"alt": [
+"Transição é o efeito aplicado a um objeto, como uma imagem, dentro de um slide.",
+"Arquivos .ppsx abrem sempre no modo de edição Normal.",
+"O modo de exibição Classificação de Slides serve para digitar as anotações do apresentador.",
+"Para que o brasão da corporação apareça em todos os slides, o recurso indicado é o Slide Mestre.",
+"As anotações do apresentador são exibidas para a plateia durante a apresentação."
+],
+"c": 3,
+"com": "O Slide Mestre define elementos comuns a todos os slides. A) isso é animação; transição é a troca de slides. C) Classificação de Slides mostra miniaturas para reordenar; anotações têm modo próprio. B) .ppsx abre direto em apresentação. E) anotações são só do apresentador."
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um militar quer encontrar no Google apenas arquivos PDF do site do governo de Pernambuco que contenham exatamente a expressão escala de serviço. A pesquisa adequada é",
+"alt": [
+"escala de serviço pdf pe.gov.br",
+"\"escala de serviço\" site:pe.gov.br filetype:pdf",
+"escala OR serviço −pdf site:pe.gov.br",
+"\"escala de serviço\" filetype:pe.gov.br site:pdf",
+"*escala de serviço* +pdf +pe.gov.br"
+],
+"c": 1,
+"com": "Aspas = frase exata; site: limita o domínio; filetype: limita o tipo. A) sem operadores, não restringe nada. C) OR aceita qualquer termo e −pdf exclui a palavra pdf. D) inverte site e filetype. E) asteriscos e + não fazem essa restrição."
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "Instituto AOCP – UFFS - 2019 (ECPDF4EAF047E; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "médio",
+"enun": "Um software cliente de e-mail foi instalado e configurado para utilizar POP3. Com base nessa situação, assinale a alternativa correta.",
+"alt": [
+"Esse software não poderá enviar e-mails.",
+"O conteúdo dos e-mails não é recebido. Apenas notificações serão recebidas.",
+"Esse software não poderá receber e-mails.",
+"Os e-mails recebidos serão armazenados, permitindo leitura posterior mesmo sem conexão com a internet.",
+"Os anexos não serão recebidos. Apenas o texto do e-mail será recebido."
+],
+"c": 3,
+"com": "Com POP3 as mensagens são baixadas para o computador e podem ser lidas depois, sem conexão. A) o envio é feito pelo SMTP, que continua disponível. B) e E) o POP3 baixa a mensagem inteira, com anexos. C) POP3 é justamente protocolo de recebimento."
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "Instituto AOCP – ITEP-RN - 2021 (ECPDF109F8933; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "médio",
+"enun": "No cenário tecnológico atual, existem dispositivos que incorporam hardware e software com o objetivo de conectar e promover a troca de dados com outros dispositivos e sistemas pela internet. Tais dispositivos variam de objetos domésticos a ferramentas industriais bastante sofisticadas. Assinale a alternativa que apresenta o nome dessa tecnologia.",
+"alt": [
+"Internet das coisas.",
+"Tecnolgia 5G.",
+"Banco de dados.",
+"Data center.",
+"Nuvem."
+],
+"c": 0,
+"com": "Objetos e equipamentos com hardware e software que trocam dados pela internet = Internet das Coisas. B) 5G é tecnologia de rede móvel. C) banco de dados guarda informações. D) data center é a instalação de servidores. E) nuvem é a oferta de serviços pela rede."
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "Instituto AOCP – PM TO - 2018 (ECPDF6C6C7272; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "médio",
+"enun": "Considerando o Microsoft Word 2013, versão em português, instalado no Sistema Operacional Windows 10, para grifar um determinado trecho do texto, o usuário: selecionou o respectivo trecho, acessou a “Guia” Página inicial e, então, clicou no botão Sublinhado. Caso o usuário deseje aplicar a mesma “formatação”, em outro trecho do documento, ele pode selecionar o trecho desejado e pressionar a tecla que permite repetir a última ação. Essa tecla é.",
+"alt": [
+"F4.",
+"F6.",
+"F8.",
+"F10.",
+"F12."
+],
+"c": 0,
+"com": "F4 repete a última ação no Word. B) F6 alterna entre painéis. C) F8 é o modo de extensão da seleção. D) F10 mostra as dicas de tecla da faixa de opções. E) F12 é Salvar como."
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "Instituto AOCP – 2025 (reconstituída a partir de amostra pública; gabarito conferido pelo Claude)",
+"nivel": "difícil",
+"enun": "No Microsoft Word 365 (em português), na guia Referências, as funcionalidades Estilo e Referência Cruzada estão, respectivamente, nos grupos",
+"alt": [
+"Sumário; Índice.",
+"Notas de Rodapé; Citações e Bibliografia.",
+"Citações e Bibliografia; Legendas.",
+"Citações e Bibliografia; Índice.",
+"Legendas; Sumário."
+],
+"c": 2,
+"com": "Estilo (ABNT, APA etc. das citações) fica em Citações e Bibliografia; Referência Cruzada fica em Legendas. A), D) e E) põem a Referência Cruzada em Índice ou Sumário. B) Notas de Rodapé não contém Estilo."
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Um militar configura sua conta de e-mail funcional no celular e no computador do quartel e quer que as mensagens permaneçam no servidor, com as pastas e a marcação de lidas sincronizadas nos dois dispositivos. O protocolo de recebimento adequado e o protocolo usado para o envio são, respectivamente,",
+"alt": [
+"POP3 e IMAP.",
+"IMAP e SMTP.",
+"SMTP e POP3.",
+"HTTP e FTP.",
+"POP3 e SMTP."
+],
+"c": 1,
+"com": "IMAP mantém as mensagens no servidor e sincroniza; SMTP envia. A) POP3 baixa para um dispositivo, e IMAP não envia. C) SMTP não recebe. D) HTTP/FTP não são protocolos de e-mail (o webmail usa HTTP, mas não é o que se pede). E) POP3 não atende à sincronização."
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Ao usar um computador compartilhado, um militar abre no Google Chrome uma janela anônima (Ctrl + Shift + N), acessa o webmail, baixa um PDF e adiciona uma página aos favoritos. Depois de fechar a janela anônima,",
+"alt": [
+"nada é apagado, pois a janela anônima apenas oculta o endereço IP do usuário.",
+"o PDF é apagado automaticamente, e o favorito permanece.",
+"todos os vestígios são apagados, inclusive o registro de acesso no servidor da rede do quartel.",
+"o histórico fica gravado, mas os cookies são apagados.",
+"o PDF baixado e o favorito criado continuam no computador, mas o histórico e os cookies daquela sessão não ficam gravados."
+],
+"c": 4,
+"com": "A anônima não grava histórico, cookies e dados de formulário no dispositivo, mas downloads e favoritos permanecem. B) o download não é apagado. C) não esconde da rede, do provedor nem dos sites. D) o histórico não é gravado. A) não oculta o IP."
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Relacione os modelos de serviço de nuvem aos exemplos. 1. SaaS 2. PaaS 3. IaaS ( ) A corporação contrata máquinas virtuais em um provedor e nelas instala o próprio sistema operacional e o sistema de despacho. ( ) Os militares usam o webmail e o editor de textos on-line oferecidos pelo provedor, sem instalar nada. ( ) A equipe de TI desenvolve e hospeda um aplicativo em ambiente do provedor, sem administrar servidores nem sistema operacional. A sequência correta é",
+"alt": [
+"1 – 2 – 3.",
+"3 – 2 – 1.",
+"2 – 1 – 3.",
+"3 – 1 – 2.",
+"1 – 3 – 2."
+],
+"c": 3,
+"com": "Máquinas virtuais em que o cliente instala o sistema = IaaS (3); software pronto = SaaS (1); plataforma para desenvolver = PaaS (2): 3-1-2. As demais trocam os modelos."
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Um bombeiro mantém a pasta de relatórios sincronizada com o OneDrive no notebook e no computador do setor. Ao excluir, no notebook, um relatório dessa pasta, em situação normal,",
+"alt": [
+"o arquivo permanece na nuvem e no computador do setor, pois a sincronização só envia arquivos novos.",
+"o arquivo é excluído também da nuvem e do computador do setor, podendo ser recuperado, por prazo limitado, na lixeira do OneDrive.",
+"o arquivo é excluído apenas da nuvem, permanecendo nos dois computadores.",
+"a exclusão é bloqueada, pois arquivos sincronizados só podem ser apagados pelo navegador.",
+"o OneDrive cria automaticamente um backup completo, o que dispensa outras cópias de segurança."
+],
+"c": 1,
+"com": "Sincronização replica também as exclusões; o item vai para a lixeira do OneDrive por tempo limitado. A) e C) contrariam a sincronização. D) não há esse bloqueio. E) sincronização não é backup."
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Um servidor habituado ao LibreOffice Writer 7 passa a usar o Microsoft Word 2019 em português e, para salvar o documento, pressiona Ctrl + S, como fazia no Writer. No Word, esse atalho",
+"alt": [
+"salva o documento, como no Writer.",
+"aplica (ou retira) o sublinhado no texto selecionado; para salvar, o atalho é Ctrl + B.",
+"aplica negrito ao texto selecionado; para salvar, o atalho é Ctrl + N.",
+"abre a caixa Salvar como, equivalente à tecla F12.",
+"seleciona todo o texto do documento."
+],
+"c": 1,
+"com": "No Word em português, Ctrl + S = sublinhado e Ctrl + B = salvar. A) é o comportamento do Writer. C) negrito no Word é Ctrl + N (mas Ctrl + N não salva). D) Salvar como é F12. E) selecionar tudo é Ctrl + T no Word."
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Analise as afirmativas sobre computação em nuvem.<br>I. Elasticidade rápida é a capacidade de aumentar ou reduzir recursos conforme a demanda.<br>II. Na nuvem comunitária, a infraestrutura é compartilhada por organizações com interesses comuns.<br>III. Na nuvem pública, o cliente é dono da infraestrutura física e a mantém em suas próprias instalações.<br>IV. Serviço medido significa que o uso dos recursos é monitorado e pode ser cobrado conforme o consumo. Estão corretas",
+"alt": [
+"I e III, apenas.",
+"II e IV, apenas.",
+"I, II e IV, apenas.",
+"I, III e IV, apenas.",
+"I, II, III e IV."
+],
+"c": 2,
+"com": "I, II e IV reproduzem as definições do NIST. III está errada: na nuvem pública a infraestrutura é do provedor (o cenário descrito é de nuvem privada no local). Por isso as combinações com III (A, D, E) e sem I (B) estão erradas."
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "Instituto AOCP – UFPB - 2019 (ECPDFDFCDAD9D; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "difícil",
+"enun": "No Microsoft Word 2016, é possível gerenciar quebras de seções em um documento. Sobre esse recurso, assinale a alternativa correta.",
+"alt": [
+"Existe apenas um tipo de quebra de seção, a chamada “Próxima Página”, que inicia a nova seção na página seguinte.",
+"Não é possível ter várias seções diferentes dentro de uma mesma página do documento.",
+"Iniciar uma nova seção em um documento é praticamente iniciar um documento novo dentro de um mesmo documento. Com isso, é possível determinar diferentes formatações de texto dentro de um mesmo documento.",
+"Inserir seções dentro de um documento é somente uma maneira de organizar o documento para o usuário, mas não serve para alterar o documento em diferentes layouts.",
+"Ao excluir uma quebra de seção, todo texto que estiver antes da quebra perderá sua formatação."
+],
+"c": 2,
+"com": "Cada seção é quase um documento novo, com formatação própria (orientação, margens, colunas). A) há vários tipos (próxima página, contínua, par, ímpar). B) a quebra contínua permite seções diferentes na mesma página. D) as seções servem justamente para mudar o layout. E) excluir a quebra faz o texto anterior assumir a formatação da seção seguinte, não perder toda a formatação."
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "Instituto AOCP – ITEP RN - 2018 (ECPDF58E5B4AB; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "difícil",
+"enun": "Considere um documento de texto sendo escrito no Microsoft Word 2010 (versão padrão em português do Brasil). Em dado momento, o cursor do mouse está posicionado em uma palavra específica de um parágrafo. Assinale a alternativa que apresenta a sequência correta de teclas de atalho para realizar os seguintes passos, consecutivamente: 1. 2. 3. 4. Justificar parágrafo. Deixar palavra sublinhada. Salvar documento. Imprimir Documento.",
+"alt": [
+"CTRL + J, CTRL + S, CTRL + B, CTRL + P, e, por fim, a tecla ENTER.",
+"CTRL + J, CTRL + U, CTRL + S, CTRL + P, e, por fim, a tecla ENTER.",
+"CTRL + P, CTRL + U, CTRL + S, CTRL + I, e, por fim, a tecla ENTER.",
+"CTRL + P, CTRL + S, CTRL + B, CTRL + I, e, por fim, a tecla ENTER.",
+"CTRL + J, CTRL + U, CTRL + B, CTRL + P, e, por fim, a tecla ENTER."
+],
+"c": 0,
+"com": "Word em português: justificar Ctrl+J, sublinhar Ctrl+S, salvar Ctrl+B, imprimir Ctrl+P e Enter. B) Ctrl+U é Substituir, e Ctrl+S não salva no Word. C) e D) começam imprimindo e usam Ctrl+I (itálico). E) Ctrl+U é Substituir."
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "Instituto AOCP – IPE Prev - 2022 (ECPDF4D5E8ADA; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "difícil",
+"enun": "Qual é a combinação de teclas utilizada para visualizar impressão no programa LibreOffice Writer versão 5.0.0.1 para Windows, em sua instalação padrão em português do Brasil? Obs.: O caractere “+” foi utilizado apenas para interpretação.",
+"alt": [
+"Ctrl+V",
+"Alt+Ctrl+I",
+"Ctrl+Shift+O",
+"Ctrl+Alt+P",
+"Ctrl+Shift+P"
+],
+"c": 2,
+"com": "No Writer, Ctrl + Shift + O abre a visualização de impressão. A) Ctrl+V cola. E) Ctrl+Shift+P liga o sobrescrito. B) e D) não têm essa função no Writer."
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "Instituto AOCP – ITEP RN - 2018 (ECPDFF59C838F; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "difícil",
+"enun": "Considerando o aplicativo de escritório LibreOffice Writer (Versão 5, Instalação padrão em português), a tecla de atalho: Ctrl+Del elimina:",
+"alt": [
+"o texto até o final da palavra.",
+"o texto até o início da palavra.",
+"o texto até o final da frase.",
+"o texto até o final do parágrafo.",
+"a palavra onde se encontra o cursor."
+],
+"c": 0,
+"com": "Ctrl + Del apaga do cursor até o fim da palavra (Ctrl + Backspace apaga até o início). B) é o Ctrl + Backspace. C), D) e E) não correspondem a esse atalho."
+},
+{
+"m": "fim",
+"a": "internet, nuvem e editores (Word/Writer e PowerPoint/Impress)",
+"t": "as",
+"origem": "Instituto AOCP – MPE-RS - 2021 (ECPDFDCF7BC4B; gabarito do professor do Estratégia, conferido pelo Claude)",
+"nivel": "difícil",
+"enun": "Você necessita fazer uma apresentação no MS-Powerpoint. Para tanto, precisa conhecer alguns recursos dessa ferramenta. Diante desse cenário, assinale a alternativa que apresenta corretamente um recurso disponível no MS-Powerpoint e que lhe pode ser útil no uso.",
+"alt": [
+"O MS-Powerpoint possibilita o reaproveitamento, ou reuso, seletivo de slides pertencentes a outras apresentações.",
+"O MS-Powerpoint permite diferentes tipos de transição de slides, embora, uma vez salvo o arquivo, não seja mais possível modificar as transições já estabelecidas.",
+"O MS-Powerpoint, quando instalado em um computador ou notebook com o Windows em Língua Portuguesa, instala automaticamente o suporte a diferentes linguagens e as utiliza simultaneamente.",
+"É possível realizar a comparação de um arquivo do MS-Powerpoint com arquivos além do próprio “.pptx”, como do “.docx” do MS-Word.",
+"O MS-Powerpoint permite a edição automática de arquivos do tipo PDF."
+],
+"c": 0,
+"com": "O PowerPoint permite reutilizar slides escolhidos de outras apresentações. B) as transições podem ser alteradas a qualquer momento, mesmo depois de salvar. C) os idiomas de revisão dependem de instalação/configuração. D) o comando Comparar só compara apresentações. E) o PowerPoint não edita PDF."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

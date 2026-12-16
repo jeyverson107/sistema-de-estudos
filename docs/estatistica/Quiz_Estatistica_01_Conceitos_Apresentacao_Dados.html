@@ -1,0 +1,528 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Estatística 1</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Estatística 1: conceitos e apresentação de dados</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">20 questões da apostila Estatística 1. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Estatística";
+const AS = "conceitos e apresentação de dados";
+const CONFIG = {"chave": "quiz_estatistica_01_conceitos_apresentacao_dados_v1", "nome": "Caderno – Estatística 1 (quiz da apostila)", "assuntos": ["conceitos e apresentação de dados"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – conceitos e apresentação de dados", "subFinal": "20 questões da apostila (18 de provas reais e 2 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "conceitos e apresentação de dados",
+"t": "as",
+"origem": "Instituto AOCP – 2018 – Fundação Papa João XXIII (PA)",
+"nivel": "médio",
+"enun": "A utilização correta das técnicas de análise exploratória de dados depende da natureza de mensuração das variáveis de interesse. Selecione entre as seguintes técnicas aquela na qual “as variáveis são medidas em classes, mas não é possível estabelecer ordem”.",
+"alt": [
+"Intervalar.",
+"Discreta.",
+"Razão.",
+"Nominal.",
+"Contínua."
+],
+"c": 3,
+"com": "Variável medida em classes sem ordem possível = nominal. Ordinal teria ordem; intervalar e razão são escalas de variáveis numéricas; discreta e contínua são tipos de variável quantitativa."
+},
+{
+"m": "fim",
+"a": "conceitos e apresentação de dados",
+"t": "as",
+"origem": "Instituto AOCP – 2020 – Prefeitura de Novo Hamburgo (RS)",
+"nivel": "médio",
+"enun": "Para adiantar sua produção, uma fábrica brasileira de calças jeans fez uma pesquisa sobre o tamanho das calças vendidas no mês de janeiro para lojas de todo o mundo. Nesse levantamento, verificou-se que foram vendidas 30.000 calças do tamanho 36, 35.000 calças do tamanho 38, 40.000 calças do tamanho 40, 36.000 calças do tamanho 42 e 31.000 calças dos tamanhos maiores. Caso quiséssemos apresentar esses dados em uma Tabela de Distribuição de Frequências, a quantidade de calças vendidas de cada tamanho corresponderia à",
+"alt": [
+"frequência binomial.",
+"frequência acumulada.",
+"frequência simples.",
+"frequência percentual.",
+"frequência relativa."
+],
+"c": 2,
+"com": "A quantidade de calças de cada tamanho é a contagem simples de cada valor: frequência simples (absoluta). A relativa e a percentual dividem pelo total (172.000); a acumulada soma até cada tamanho; \"frequência binomial\" não é tipo de frequência de tabela."
+},
+{
+"m": "fim",
+"a": "conceitos e apresentação de dados",
+"t": "as",
+"origem": "Instituto AOCP – 2016 – IFBA",
+"nivel": "médio",
+"enun": "Assinale a alternativa INCORRETA.",
+"alt": [
+"A Estatística Descritiva é a etapa inicial da análise utilizada para descrever e resumir dados.",
+"A Estatística Descritiva tem como objetivo a descrição dos dados, sejam eles de uma amostra ou de uma população.",
+"A Estatística Descritiva tem por objetivo básico sintetizar uma série de valores de mesma natureza, permitindo que se tenha uma visão global da variação desses valores.",
+"A Estatística Descritiva organiza e descreve os dados coletados por meio de tabelas, de gráficos e de medidas descritivas.",
+"A Estatística Descritiva é a parte da Estatística que trabalha com análise e interpretação dos dados, com objetivo de obter e generalizar conclusões para a população a partir de uma amostra."
+],
+"c": 4,
+"com": "A INCORRETA é a que atribui à Estatística Descritiva \"obter e generalizar conclusões para a população a partir de uma amostra\": isso é a inferencial. As demais descrevem bem a descritiva: etapa inicial, sintetiza e dá visão global, usa tabelas, gráficos e medidas, vale para amostra ou população."
+},
+{
+"m": "fim",
+"a": "conceitos e apresentação de dados",
+"t": "as",
+"origem": "Instituto AOCP – 2024 – MPPR",
+"nivel": "médio",
+"enun": "Assinale a alternativa que NÃO corresponde a um conceito ou característica das distribuições de frequências: absoluta, relativa ou acumulada.",
+"alt": [
+"A frequência absoluta refere-se ao número de vezes que um determinado valor ou classe ocorre em um conjunto de dados.",
+"A frequência acumulada é a soma das frequências relativas de todos os valores ou classes para toda a distribuição.",
+"A frequência relativa é calculada dividindo-se a frequência absoluta de um valor ou classe pelo total de observações.",
+"A frequência acumulada é a soma das frequências absolutas de todos os valores ou classes até um determinado valor ou classe em uma distribuição.",
+"A frequência relativa é a proporção de observações em relação ao total, é expressa frequentemente como uma porcentagem."
+],
+"c": 1,
+"com": "A frequência acumulada soma as frequências até determinado valor ou classe; a soma das relativas de toda a distribuição é simplesmente 1 (100%). Por isso a afirmação que fala em \"toda a distribuição\" é a que NÃO corresponde. As outras definem corretamente absoluta, relativa e acumulada."
+},
+{
+"m": "fim",
+"a": "conceitos e apresentação de dados",
+"t": "as",
+"origem": "Instituto AOCP – 2024 – MPPR",
+"nivel": "médio",
+"enun": "Em relação a histogramas e curvas de frequência, assinale a alternativa INCORRETA.",
+"alt": [
+"Um histograma é uma representação gráfica que mostra a distribuição de um conjunto de dados contínuos por meio de barras retangulares adjacentes.",
+"A largura de cada barra em um histograma representa a amplitude de uma classe de dados, enquanto a altura da barra representa a frequência absoluta da classe.",
+"A soma das alturas das barras em um histograma deve ser maior que o total de observações no conjunto de dados.",
+"Em um histograma, é possível identificar a moda da distribuição como a classe com a maior frequência representada pela barra mais alta.",
+"A curva de frequência é uma estimativa suavizada da distribuição dos dados, traçada através dos pontos médios do topo das barras de um histograma, proporcionando uma visão contínua da distribuição dos dados."
+],
+"c": 2,
+"com": "A INCORRETA: a soma das alturas (frequências absolutas) é igual ao total de observações, não maior. As demais estão certas: barras adjacentes para dados contínuos; base = amplitude da classe e altura = frequência (com classes de mesma amplitude); curva de frequência pelos pontos médios do topo; classe modal = barra mais alta."
+},
+{
+"m": "fim",
+"a": "conceitos e apresentação de dados",
+"t": "as",
+"origem": "Instituto AOCP – 2024 – MGI",
+"nivel": "médio",
+"enun": "Existem diversas formas de organizar e apresentar variáveis estatísticas. A respeito do assunto, assinale a alternativa INCORRETA.",
+"alt": [
+"O diagrama de Pareto representa a distribuição de frequências de uma variável qualitativa.",
+"As tabelas estatísticas permitem a inspeção rigorosa e uma análise detalhada dos dados apresentados.",
+"Para calcular as separatrizes, primeiramente, devem ser organizadas as observações da variável estatística estudada em ordem decrescente.",
+"O histograma é um gráfico de barras vertical que representa a distribuição de frequências de uma variável quantitativa.",
+"Covariância e correlação somente se aplicam a variáveis quantitativas."
+],
+"c": 2,
+"com": "A INCORRETA: para calcular separatrizes (mediana, quartis, percentis), os dados devem estar em ordem crescente (rol). As demais estão certas: Pareto é para qualitativa; tabelas permitem análise detalhada; histograma é para quantitativa; covariância e correlação exigem variáveis quantitativas."
+},
+{
+"m": "fim",
+"a": "conceitos e apresentação de dados",
+"t": "as",
+"origem": "Instituto AOCP – 2024 – Prefeitura de Uberaba (MG)",
+"nivel": "médio",
+"enun": "Para populações cujos elementos estão divididos em grupos não superpostos, a seleção de indivíduos para compor uma amostra geralmente é realizada pela técnica de amostragem denominada amostragem estratificada. Considerando a amostragem estratificada, é correto afirmar que",
+"alt": [
+"os estratos são mais homogêneos entre si.",
+"dentro de cada estrato os dados são mais homogêneos do que na população.",
+"a coleta e a análise dos dados frequentemente têm maior custo quando comparadas à amostragem aleatória simples.",
+"dentro de cada estrato os dados são mais heterogêneos do que na população."
+],
+"c": 1,
+"com": "Na estratificada, cada estrato reúne elementos parecidos: dentro do estrato os dados são mais homogêneos do que na população. Os estratos são diferentes entre si (heterogêneos entre si), e o que caracteriza a técnica é o ganho de precisão com o mesmo tamanho de amostra, não um custo maior. (Questão com 4 alternativas na prova.)"
+},
+{
+"m": "fim",
+"a": "conceitos e apresentação de dados",
+"t": "as",
+"origem": "Instituto AOCP – 2024 – SEAP-PR",
+"nivel": "médio",
+"enun": "Você é um pesquisador realizando um estudo sobre padrões de decisão em um tribunal de grande porte, e seu objetivo é analisar como diferentes fatores, como o tipo de caso e a carga de trabalho dos juízes, influenciam as sentenças judiciais. Considerando que há milhares de casos no tribunal, você decide empregar uma técnica de amostragem para escolher uma amostra representativa de casos para o seu estudo. Diante dessa situação, analise as seguintes técnicas de amostragem e assinale a alternativa mais adequada para alcançar os objetivos do seu estudo.",
+"alt": [
+"Amostragem Estratificada.",
+"Amostragem Aleatória Simples.",
+"Amostragem por Conglomerados.",
+"Amostragem Sistemática.",
+"Amostragem de Conveniência."
+],
+"c": 0,
+"com": "Os casos diferem por tipo e por carga de trabalho do juiz: para garantir que cada grupo esteja representado, divide-se a população em estratos e sorteia-se dentro de cada um. A aleatória simples pode deixar grupos de fora; conglomerados e sistemática não garantem a representação dos tipos; conveniência não é probabilística."
+},
+{
+"m": "fim",
+"a": "conceitos e apresentação de dados",
+"t": "as",
+"origem": "Instituto AOCP – 2017 – Polícia Penal do Pará",
+"nivel": "médio",
+"enun": "Uma empresa emprega 5698 funcionários, distribuídos segundo o grau de instrução de cada um: 1325 com curso superior; 2114 com nível médio e 2259 com nível fundamental. O diretor da empresa quer verificar o “grau de satisfação em relação ao salário pago pela empresa”, para isso, solicitou ao setor de estatística um estudo amostral. A melhor maneira de selecionar uma amostra dessa população é através da técnica",
+"alt": [
+"aleatória simples.",
+"sistemática.",
+"por quotas.",
+"conglomerado.",
+"estratificada proporcional."
+],
+"c": 4,
+"com": "A população já vem dividida por grau de instrução, e a satisfação com o salário tende a variar entre esses grupos. A melhor técnica é a estratificada proporcional: cada estrato entra na amostra na mesma proporção da população (≈ 23%, 37% e 40%). (Roteiro do exemplo dos oficiais e praças.)"
+},
+{
+"m": "fim",
+"a": "conceitos e apresentação de dados",
+"t": "as",
+"origem": "Instituto AOCP – 2025 – Prefeitura de São Paulo (SP)",
+"nivel": "médio",
+"enun": "Um relatório conta com um gráfico de pizza mostrando a distribuição de R$ 500.000 entre 4 programas. Se o Programa ALFA corresponde a um setor de 144º no gráfico, qual é o valor, em reais, alocado para esse programa?",
+"alt": [
+"R$ 160.000.",
+"R$ 170.000.",
+"R$ 180.000.",
+"R$ 200.000.",
+"R$ 190.000."
+],
+"c": 3,
+"com": "Valor = (ângulo ÷ 360°) × total = (144 ÷ 360) × 500.000 = 0,4 × 500.000 = R$ 200.000. (Roteiro do exemplo do gráfico de setores, de trás para a frente.)"
+},
+{
+"m": "fim",
+"a": "conceitos e apresentação de dados",
+"t": "as",
+"origem": "Cebraspe – 2024",
+"nivel": "médio",
+"enun": "Considerando um formulário com as variáveis nome, altura, idade, CPF e peso, julgue os itens a seguir. I Nesse formulário, há quatro variáveis quantitativas e uma variável qualitativa. II A altura e o peso são exemplos de variáveis quantitativas contínuas. III Idade é um exemplo de variável qualitativa ordinal. Assinale a opção correta.",
+"alt": [
+"Nenhum item está certo.",
+"Apenas o item II está certo.",
+"Apenas o item III está certo.",
+"Apenas os itens I e II estão certos.",
+"Apenas os itens I e III estão certos."
+],
+"c": 1,
+"com": "Nome e CPF são qualitativas (CPF é identificação); altura, idade e peso, quantitativas: são 3 quantitativas e 2 qualitativas (I errado). II certo: altura e peso são medidas → contínuas. III errado: idade é quantitativa (discreta, em anos completos), não ordinal. Só o II está certo."
+},
+{
+"m": "fim",
+"a": "conceitos e apresentação de dados",
+"t": "as",
+"origem": "Consulplan – 2024",
+"nivel": "médio",
+"enun": "Roberta trabalha no setor de processos de uma repartição pública e possui uma planilha com os dados de todas as pessoas que foram denunciadas no seu setor. As quatro primeiras variáveis dessa planilha são: Variável 1: Número do Cadastro de Pessoa Física (CPF). Variável 2: Idade, em anos completos. Variável 3: Município de residência. Variável 4: Escolaridade (ensino fundamental, ensino médio ou ensino superior). De acordo com a natureza dessas variáveis, quantas delas são classificadas como qualitativas?",
+"alt": [
+"3.",
+"2.",
+"1.",
+"4."
+],
+"c": 0,
+"com": "CPF (identificação), município e escolaridade são qualitativas (nominal, nominal e ordinal). Idade em anos completos é quantitativa discreta. Logo, 3 qualitativas. Erro comum: achar que CPF é quantitativo porque é um número."
+},
+{
+"m": "fim",
+"a": "conceitos e apresentação de dados",
+"t": "as",
+"origem": "CESGRANRIO – 2024 – IPEA",
+"nivel": "médio",
+"enun": "Um instituto de pesquisa está planejando uma pesquisa em que uma das perguntas diz respeito à escolaridade do entrevistado. A pergunta admite os valores 1, 2, 3, 4 e 5, abrangendo desde ensino fundamental incompleto (1) até ensino superior completo (5). Essa é uma variável",
+"alt": [
+"discreta",
+"ordinal",
+"contínua",
+"nominal",
+"natural"
+],
+"c": 1,
+"com": "Os códigos 1 a 5 apenas rotulam níveis com ordem natural (fundamental incompleto &lt; ... &lt; superior completo): a variável é qualitativa ordinal. Ser representada por número não a torna discreta: não faz sentido calcular \"escolaridade 2,7\"."
+},
+{
+"m": "fim",
+"a": "conceitos e apresentação de dados",
+"t": "as",
+"origem": "Instituto AOCP – 2009 – CASAN (SC)",
+"nivel": "difícil",
+"enun": "Uma distribuição de frequências é um sumário tabular que mostra a frequência de observações em cada uma das classes não sobrepostas. Essa definição vale tanto para os dados qualitativos como para os dados quantitativos. As etapas necessárias para definir as classes de uma distribuição de frequência com dados quantitativos são<br>I. determinar o número de classes não sobrepostas.<br>II. determinar o número de classes sobrepostas.<br>III. determinar a extensão de cada classe.<br>IV. determinar os limites da classe.",
+"alt": [
+"Apenas III.",
+"Apenas II e IV.",
+"Apenas I.",
+"Apenas I, III e IV.",
+"I, II, III e IV."
+],
+"c": 3,
+"com": "Etapas: (I) número de classes não sobrepostas; (III) extensão (amplitude) de cada classe; (IV) limites das classes. O item II está errado: classes não podem ser sobrepostas, senão um mesmo dado cairia em duas. Corretas: I, III e IV."
+},
+{
+"m": "fim",
+"a": "conceitos e apresentação de dados",
+"t": "as",
+"origem": "Instituto AOCP – 2024 – MGI",
+"nivel": "difícil",
+"enun": "Um elemento importante para escolher uma estratégia de análise de dados categorizados é definir qual escala de mensuração de variáveis categóricas será utilizada. De modo geral, as variáveis podem ser classificadas em quatro categorias: dicotômicas, ordinais, nominais ou contagens discretas. Considerando o assunto, analise as assertivas e assinale a alternativa que aponta as corretas.<br>I. As escalas de mensuração dicotômicas são aquelas que apresentam duas possibilidades de resposta.<br>II. As escalas de mensuração ordinal são aquelas que apresentam mais do que duas possibilidades de respostas e não apresentam uma ordenação natural.<br>III. As escalas de mensuração nominal são aquelas que apresentam mais do que duas categorias de respostas e apresentam uma ordenação natural.<br>IV. As escalas de mensuração de contagens discretas apresentam respostas apenas com números e não categorias.",
+"alt": [
+"Apenas I e II.",
+"Apenas II e IV.",
+"Apenas I, II e III.",
+"Apenas I e IV.",
+"Apenas II e III."
+],
+"c": 3,
+"com": "I certa: dicotômica tem duas respostas. II errada: ordinal tem ordenação natural. III errada: nominal não tem ordenação (o item inverteu as definições). IV certa: contagens discretas são números. Corretas: I e IV."
+},
+{
+"m": "fim",
+"a": "conceitos e apresentação de dados",
+"t": "as",
+"origem": "Instituto AOCP – 2017 – Polícia Penal do Pará",
+"nivel": "difícil",
+"enun": "Uma clínica tem interesse em estudar certas características de seus pacientes, cujas fichas de cadastro estão enumeradas, consecutivamente, de 511 a 973. Destes, deve ser selecionada uma amostra aleatória de 25 pacientes. Responda qual é o número de elementos dessa população e qual é o melhor método de amostragem nesse caso?",
+"alt": [
+"463; amostragem sistemática.",
+"464; amostragem sistemática.",
+"464; amostragem aleatória simples.",
+"463; amostragem por conglomerado.",
+"464; amostragem estratificada."
+],
+"c": 0,
+"com": "Fichas de 511 a 973: 973 − 511 + 1 = 463 pacientes (quem faz só 973 − 511 = 462, ou soma 1 a mais, erra). Com fichas numeradas em sequência, o método indicado pelo gabarito é a amostragem sistemática (k ≈ 463 ÷ 25 ≈ 18, de 18 em 18 fichas). (Roteiro do exemplo dos prontuários: b − a + 1.)"
+},
+{
+"m": "fim",
+"a": "conceitos e apresentação de dados",
+"t": "as",
+"origem": "FGV – 2024",
+"nivel": "difícil",
+"enun": "Um pesquisador está realizando um estudo sobre o tempo médio de espera dos clientes em uma fila de supermercado. Ele coletou dados de 100 clientes e calculou, a partir da amostra, o tempo total de espera, que foi de 75 minutos. O pesquisador está interessado em estimar o tempo médio de espera dos clientes que frequentam o supermercado. O conceito relacionado à média amostral encontrada de 45 segundos é:",
+"alt": [
+"estimativa;",
+"estimador;",
+"censo;",
+"parâmetro;",
+"população."
+],
+"c": 0,
+"com": "75 min ÷ 100 clientes = 0,75 min = 45 s. O número calculado em uma amostra específica é uma estimativa. O estimador é a fórmula (soma ÷ n); o parâmetro é a média verdadeira de todos os clientes (desconhecida); censo e população não se aplicam. (Ver o quadro \"estimador = receita, estimativa = bolo\".)"
+},
+{
+"m": "fim",
+"a": "conceitos e apresentação de dados",
+"t": "as",
+"origem": "FGV – 2024",
+"nivel": "difícil",
+"enun": "A afirmação que descreve corretamente os conceitos e as relações entre variáveis quantitativas e qualitativas é:",
+"alt": [
+"variáveis quantitativas são representadas por números inteiros.",
+"variáveis quantitativas são características observadas em populações, enquanto variáveis qualitativas são características observadas em amostras;",
+"variáveis quantitativas são características subjetivas, enquanto variáveis qualitativas são características objetivas;",
+"variáveis quantitativas são contínuas, enquanto variáveis qualitativas são discretas;",
+"variáveis quantitativas podem ser obtidas a partir de variáveis qualitativas em situações particulares;"
+],
+"c": 4,
+"com": "Em situações particulares, uma qualitativa pode gerar uma quantitativa: contar quantas pessoas de cada categoria há, ou codificar sim/não como 1/0 e tirar a proporção. As erradas: quantitativa e qualitativa existem em população e em amostra; nenhuma é \"subjetiva\" por definição; quantitativas podem ser discretas ou contínuas; e não precisam ser inteiras."
+},
+{
+"m": "fim",
+"a": "conceitos e apresentação de dados",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Em uma tabela estatística elaborada segundo as Normas de Apresentação Tabular do IBGE, sobre os atendimentos de um Corpo de Bombeiros por município, aparecem nas casas do corpo da tabela os sinais \"-\", \"...\" e \"x\". Esses sinais indicam, respectivamente, que o dado",
+"alt": [
+"é zero resultante de arredondamento; não se aplica; é desconhecido.",
+"não está disponível; é zero não resultante de arredondamento; foi omitido para evitar a individualização da informação.",
+"é zero não resultante de arredondamento; não está disponível; foi omitido para evitar a individualização da informação.",
+"foi omitido por sigilo; é zero; não está disponível.",
+"não se aplica; não está disponível; é zero resultante de arredondamento de valor positivo."
+],
+"c": 2,
+"com": "Convenções do IBGE: - (traço) = dado numérico igual a zero não resultante de arredondamento; ... = dado numérico não disponível; x = dado omitido para evitar a individualização (sigilo). \"Não se aplica\" é .. (dois pontos) e o zero resultante de arredondamento é 0; 0,0; 0,00. (Ver o quadro dos sinais convencionais.)"
+},
+{
+"m": "fim",
+"a": "conceitos e apresentação de dados",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O tempo de resposta (em minutos) de 50 atendimentos de um quartel foi agrupado nas classes: 0 ⊢ 5: 6; 5 ⊢ 10: 14; 10 ⊢ 15: 18; 15 ⊢ 20: 8; 20 ⊢ 25: 4. Com base nessa distribuição, é correto afirmar que",
+"alt": [
+"a frequência relativa da 2ª classe é 14%, e a soma das frequências acumuladas é 50.",
+"a frequência acumulada da 3ª classe é 18, e a classe modal é 15 ⊢ 20.",
+"40% dos atendimentos tiveram tempo de resposta inferior a 10 minutos, e a amplitude de cada classe é 4 minutos.",
+"24% dos atendimentos levaram 15 minutos ou mais, e o ponto médio da última classe é 25 minutos.",
+"76% dos atendimentos tiveram tempo de resposta inferior a 15 minutos, e o ponto médio da classe modal é 12,5 minutos."
+],
+"c": 4,
+"com": "Acumuladas: 6, 20, 38, 46, 50. Inferior a 15 min = 38 ÷ 50 = 76%; classe modal = 10 ⊢ 15 (frequência 18), ponto médio 12,5 → correta. As erradas: a acumulada da 3ª classe é 38 (18 é a simples) e a modal é 10 ⊢ 15; menos de 10 min = 20 ÷ 50 = 40%, mas a amplitude é 5; 15 min ou mais = 12 ÷ 50 = 24%, mas o ponto médio da última classe é 22,5; a relativa da 2ª classe é 14 ÷ 50 = 28%, e quem é igual a 50 é a última acumulada, não a soma delas. (Roteiro do exemplo das idades.)"
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

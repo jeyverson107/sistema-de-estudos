@@ -1,0 +1,462 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Constitucional 3</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Constitucional 3: Direitos sociais e nacionalidade</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">16 questões da apostila Constitucional 3. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Direito Constitucional";
+const AS = "Direitos sociais e nacionalidade";
+const CONFIG = {"chave": "quiz_constitucional_03_direitos_sociais_nacionalidade_v1", "nome": "Caderno – Constitucional 3 (quiz da apostila)", "assuntos": ["Direitos sociais e nacionalidade"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Direitos sociais e nacionalidade", "subFinal": "16 questões da apostila (7 de provas reais e 9 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Direitos sociais e nacionalidade",
+"t": "as",
+"origem": "Instituto AOCP – 2024 – INSTITUTO AOCP/TRF-2ª Região/Técnico Judiciário – Área Administrativa/2024",
+"nivel": "fácil",
+"enun": "Chico é brasileiro naturalizado e pretende ocupar cargo público no alto escalão da Administração Pública, mas sabe que existem cargos que somente podem ser ocupados por brasileiros natos. De acordo com o disposto na Constituição da República Federativa do Brasil, é privativo de brasileiro nato o cargo de",
+"alt": [
+"Governador do Distrito Federal.",
+"Deputado Federal.",
+"Senador da República.",
+"Ministro do Supremo Tribunal Federal.",
+"Advogado-Geral da União."
+],
+"c": 3,
+"com": "Ministro do STF é cargo privativo de brasileiro nato (art. 12, § 3º, IV). Governador, Deputado, Senador e AGU podem ser ocupados por naturalizados (só os presidentes da Câmara e do Senado são privativos)."
+},
+{
+"m": "fim",
+"a": "Direitos sociais e nacionalidade",
+"t": "as",
+"origem": "IDECAN – 2025 – IDECAN/PM BA/Oficial Auxiliar/2025",
+"nivel": "médio",
+"enun": "Acerca do tema “nacionalidade”, expresso na Constituição Federal de 1988, é correto afirmar que são brasileiros natos:",
+"alt": [
+"os nascidos na República Federativa do Brasil, exceto os de pais estrangeiros que não estejam a serviço de seu país.",
+"os nascidos na República Federativa do Brasil, ainda que de pais estrangeiros, independentemente de estes estarem a serviço de seu país.",
+"os nascidos no estrangeiro, de pai brasileiro ou mãe brasileira, desde que qualquer deles esteja a serviço da República Federativa do Brasil.",
+"os que, na forma da lei, adquiram a nacionalidade brasileira, exigidas aos originários de países de língua portuguesa apenas residência por um ano ininterrupto e idoneidade moral.",
+"os estrangeiros de qualquer nacionalidade, residentes na República Federativa do Brasil há mais de quinze anos ininterruptos e sem condenação penal, desde que requeiram a nacionalidade brasileira."
+],
+"c": 2,
+"com": "C: art. 12, I, b. A) o nascido no Brasil é nato ainda que de pais estrangeiros, salvo se estes estiverem a serviço de seu país (a alternativa inverte). B) se os pais estiverem a serviço de seu país, não é nato. D) e E) são hipóteses de naturalização (art. 12, II, a e b)."
+},
+{
+"m": "fim",
+"a": "Direitos sociais e nacionalidade",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2025 – SANESUL",
+"nivel": "médio",
+"enun": "Os direitos e garantias fundamentais na Constituição Federal de 1988 estão previstos no Título II, que é subdividido em cinco capítulos. O Capítulo I trata dos direitos e deveres individuais e coletivos. O Capítulo II aborda os direitos sociais. O Capítulo III trata da nacionalidade. O Capítulo IV aborda os direitos políticos. Por fim, o Capítulo V trata dos partidos políticos. Tendo isso em vista, assinale a alternativa que apresenta um direito NÃO arrolado como direito social pela Constituição Federal de 1988.",
+"alt": [
+"Décimo terceiro salário com base na remuneração integral ou no valor da aposentadoria.",
+"Gratuidade para os reconhecidamente pobres, na forma da lei, do registro civil de nascimento e da certidão de óbito.",
+"Gozo de férias anuais remuneradas com, pelo menos, um terço a mais do que o salário normal.",
+"Proibição de diferença de salários, de exercício de funções e de critério de admissão por motivo de sexo, idade, cor ou estado civil.",
+"Licença à gestante, sem prejuízo do emprego e do salário, com a duração de cento e vinte dias."
+],
+"c": 1,
+"com": "Gratuidade do registro civil de nascimento e da certidão de óbito aos reconhecidamente pobres é garantia do art. 5º, LXXVI (direitos individuais), não do capítulo dos direitos sociais. As demais estão no art. 7º (VIII, XVII, XXX e XVIII)."
+},
+{
+"m": "fim",
+"a": "Direitos sociais e nacionalidade",
+"t": "as",
+"origem": "Instituto AOCP – 2024 – INSTITUTO AOCP/DPE-MS/Analista de Defensoria – Direito/2024",
+"nivel": "médio",
+"enun": "Em relação aos direitos sociais e considerando o disposto na Constituição da República Federativa do Brasil, assinale a alternativa correta.",
+"alt": [
+"É facultativa a participação dos sindicatos nas negociações coletivas de trabalho.",
+"São direitos sociais a educação, a saúde, a alimentação, o trabalho, a moradia, o transporte, o lazer, a segurança, a previdência social, a proteção à maternidade e à infância, a assistência aos desamparados, na forma da Constituição.",
+"É assegurada a participação dos trabalhadores e empregadores nos colegiados de empresas privadas, excluídos os órgãos públicos, em que seus interesses profissionais ou previdenciários sejam objeto de discussão e deliberação.",
+"Nas empresas de mais de cem empregados, é assegurada a eleição de dois representantes destes com a finalidade exclusiva de promover-lhes o entendimento direto com os empregadores.",
+"É proibido trabalho noturno, perigoso ou insalubre a menores de dezesseis e de qualquer trabalho a menores de quatorze anos, salvo na condição de aprendiz, a partir de doze anos."
+],
+"c": 1,
+"com": "B: art. 6º. A) a participação dos sindicatos é obrigatória (art. 8º, VI). C) o art. 10 fala em colegiados dos órgãos públicos. D) são empresas com mais de 200 empregados e um representante (art. 11). E) as idades são 18, 16 e 14 (art. 7º, XXXIII)."
+},
+{
+"m": "fim",
+"a": "Direitos sociais e nacionalidade",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2025 – TRIBUNAL REGIONAL ELEITORAL DO TOCANTINS",
+"nivel": "médio",
+"enun": "A nacionalidade é o vínculo jurídico e político que relaciona o indivíduo a um Estado soberano. No Brasil, a nacionalidade é um direito fundamental assegurado pela Constituição Federal, adquirida pelo nascimento ou naturalização. Porém, Pedro, brasileiro nato, residente atualmente no Canadá, manifestou formalmente perante o Consulado Brasileiro em Toronto o seu interesse em renunciar à nacionalidade brasileira com objetivo de adquirir a nacionalidade canadense, país com o qual tem laços mais significativos no presente. Considerando essa situação hipotética e as disposições constitucionais, especialmente após as alterações promovidas pela Emenda Constitucional nº 131/2023, assinale a alternativa correta sobre a perda da nacionalidade brasileira.",
+"alt": [
+"Pedro perderá a nacionalidade brasileira caso adquira outra nacionalidade por naturalização voluntária.",
+"Pedro terá declarada a perda da nacionalidade mediante pedido expresso perante autoridade brasileira competente, ressalvadas situações que acarretem apatridia.",
+"Pedro somente pode ter sua nacionalidade cancelada por sentença judicial em virtude de atentado contra a ordem constitucional e o Estado Democrático.",
+"A renúncia da nacionalidade por Pedro impede o interessado de readquirir sua nacionalidade brasileira originária.",
+"A Constituição brasileira não prevê a possibilidade de declaração de perda da nacionalidade a Pedro, sendo tal hipótese aplicada apenas para os naturalizados."
+],
+"c": 1,
+"com": "Pela EC 131/2023, perde a nacionalidade quem faz pedido expresso perante autoridade brasileira, ressalvada a apatridia (art. 12, § 4º, II). A) a hipótese de perda por aquisição de outra nacionalidade foi suprimida. C) o cancelamento judicial é só para naturalizados. D) a renúncia não impede a reaquisição (§ 5º). E) a perda por pedido alcança também o nato."
+},
+{
+"m": "fim",
+"a": "Direitos sociais e nacionalidade",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Segundo o art. 7º, XXXIII, da CF, é correto afirmar que",
+"alt": [
+"é proibido qualquer trabalho a menores de 14 anos, salvo na condição de aprendiz, a partir de 12.",
+"o menor aprendiz pode exercer trabalho insalubre a partir de 16 anos.",
+"é proibido trabalho noturno a menores de 16 anos, permitido o perigoso a partir de 14.",
+"é proibido trabalho noturno, perigoso ou insalubre a menores de 18 anos e qualquer trabalho a menores de 16, salvo na condição de aprendiz, a partir de 14.",
+"o trabalho de menores de 18 anos é proibido em qualquer hipótese."
+],
+"c": 3,
+"com": "Literal do art. 7º, XXXIII: 18 (noturno, perigoso ou insalubre), 16 (qualquer trabalho), 14 (aprendiz). A), C) e B) trocam as idades. E) a CF admite trabalho a partir de 16 e aprendizagem a partir de 14."
+},
+{
+"m": "fim",
+"a": "Direitos sociais e nacionalidade",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Quanto à organização sindical (art. 8º da CF), assinale a alternativa correta.",
+"alt": [
+"A base territorial do sindicato não pode ser inferior à área de um Município.",
+"É livre a criação de mais de um sindicato da mesma categoria na mesma base territorial.",
+"A lei pode exigir autorização do Estado para a fundação de sindicato.",
+"O aposentado filiado não tem direito a votar nas organizações sindicais.",
+"É obrigatória a filiação para que o trabalhador seja beneficiado pela convenção coletiva."
+],
+"c": 0,
+"com": "Art. 8º, II: unicidade sindical, com base territorial definida pelos interessados, não inferior à área de um Município. B) contraria a unicidade. C) o Estado não pode exigir autorização (art. 8º, I). D) o aposentado filiado vota e pode ser votado (VII). E) ninguém é obrigado a filiar-se (V)."
+},
+{
+"m": "fim",
+"a": "Direitos sociais e nacionalidade",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um português com residência permanente no Brasil, havendo reciprocidade em favor de brasileiros, poderá",
+"alt": [
+"ser Presidente da República.",
+"ser nomeado Ministro do STF.",
+"ser oficial das Forças Armadas, por ser equiparado ao nato.",
+"votar apenas em eleições municipais, como qualquer estrangeiro.",
+"exercer os direitos inerentes ao brasileiro, salvo os casos previstos na Constituição."
+],
+"c": 4,
+"com": "Art. 12, § 1º (quase-nacionalidade): direitos inerentes ao brasileiro, salvo os casos previstos na Constituição. A), C) e B) são cargos privativos de nato. D) estrangeiro não vota no Brasil; o português equiparado exerce os direitos de brasileiro."
+},
+{
+"m": "fim",
+"a": "Direitos sociais e nacionalidade",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre a nacionalidade, após a EC 131/2023, assinale a alternativa INCORRETA.",
+"alt": [
+"O brasileiro naturalizado pode perder a nacionalidade por cancelamento judicial da naturalização, em caso de fraude no processo de naturalização.",
+"O brasileiro que fizer pedido expresso de perda da nacionalidade a terá declarada, salvo se isso acarretar apatridia.",
+"Perde automaticamente a nacionalidade brasileira o nato que adquirir outra nacionalidade por naturalização voluntária.",
+"A renúncia à nacionalidade não impede a reaquisição da nacionalidade brasileira originária.",
+"A lei não pode estabelecer distinção entre brasileiros natos e naturalizados, salvo nos casos previstos na Constituição."
+],
+"c": 2,
+"com": "C é a incorreta: a perda por aquisição de outra nacionalidade foi suprimida pela EC 131/2023. A) e B) art. 12, § 4º, I e II. D) § 5º. E) § 2º."
+},
+{
+"m": "fim",
+"a": "Direitos sociais e nacionalidade",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Assinale a alternativa que contém apenas direitos sociais previstos no art. 6º da CF.",
+"alt": [
+"Educação, habeas data, lazer e assistência aos desamparados.",
+"Moradia, alimentação, propriedade e segurança.",
+"Trabalho, liberdade de expressão, saúde e previdência social.",
+"Educação, saúde, transporte e lazer.",
+"Moradia, livre associação, transporte e segurança."
+],
+"c": 3,
+"com": "Educação, saúde, transporte e lazer estão no art. 6º. Propriedade (B), liberdade de expressão (C), habeas data (A) e livre associação (E) são direitos ou garantias individuais do art. 5º."
+},
+{
+"m": "fim",
+"a": "Direitos sociais e nacionalidade",
+"t": "as",
+"origem": "Instituto AOCP – 2024 – INSTITUTO AOCP/TRF 2ª Região/Técnico Judiciário – Área Administrativa/2024",
+"nivel": "difícil",
+"enun": "De acordo com o disposto na Constituição da República Federativa do Brasil e o entendimento dos tribunais superiores, assinale a alternativa correta.",
+"alt": [
+"A trabalhadora gestante tem direito ao gozo de licença-maternidade e à estabilidade provisória, independentemente do regime jurídico aplicável, se contratual ou administrativo, ainda que ocupe cargo em comissão ou seja contratada por tempo determinado.",
+"A enfermidade ou doença mental, ainda que tenha sido estabelecida a curatela, configura, por si, elemento suficiente para determinar que a pessoa com deficiência não tem discernimento para os atos da vida civil.",
+"O adicional de 1/3 (um terço) constitucional não incide sobre a remuneração relativa a todo período de férias.",
+"Observada a independência das esferas, são admissíveis em processos administrativos, de qualquer espécie, as provas consideradas ilícitas pelo Poder Judiciário.",
+"É defeso o pagamento de remuneração em valor inferior ao salário mínimo ao servidor público, exceto se laborar em jornada reduzida de trabalho."
+],
+"c": 0,
+"com": "A: STF, Tema 542 – licença-maternidade e estabilidade provisória para a gestante, qualquer que seja o regime, inclusive cargo em comissão ou contrato temporário. B) a curatela, por si, não presume falta de discernimento (Estatuto da Pessoa com Deficiência). C) o terço incide sobre todo o período de férias. D) prova ilícita é inadmissível em qualquer processo (art. 5º, LVI). E) a garantia do salário mínimo vale para a remuneração total do servidor (SV 16), sem a exceção sugerida."
+},
+{
+"m": "fim",
+"a": "Direitos sociais e nacionalidade",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2025 – CORPO DE BOMBEIROS MILITAR DO ESTADO DO PARANÁ",
+"nivel": "difícil",
+"enun": "Quanto aos variados temas de Direito Constitucional, analise as assertivas e assinale a alternativa que aponta as corretas.<br>I. Constituem objetivo fundamental da República Federativa do Brasil os valores sociais do trabalho e da livre iniciativa.<br>II. O cargo de Ministro de Estado da Defesa é privativo de brasileiro nato.<br>III. Compete à União, aos Estados e ao Distrito Federal legislar concorrentemente sobre produção e consumo.<br>IV. Compete privativamente à União legislar sobre floresta, caça e pesca.",
+"alt": [
+"Apenas I e IV.",
+"Apenas II e III.",
+"Apenas III e IV.",
+"Apenas I, II e III.",
+"Apenas I e II."
+],
+"c": 1,
+"com": "II – art. 12, § 3º, VII. III – art. 24, V. I errada: os valores sociais do trabalho e da livre iniciativa são fundamento (art. 1º, IV), não objetivo (art. 3º). IV errada: floresta, caça e pesca são de competência concorrente (art. 24, VI)."
+},
+{
+"m": "fim",
+"a": "Direitos sociais e nacionalidade",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Um grupo de soldados do CBMPE pretende fundar um sindicato e, se as negociações salariais falharem, deflagrar greve. Assinale a alternativa correta.",
+"alt": [
+"Podem sindicalizar-se, mas não podem fazer greve.",
+"Podem fazer greve, desde que mantenham 30% do efetivo em serviço.",
+"Podem sindicalizar-se e fazer greve, pois o art. 9º assegura a greve a todos os trabalhadores.",
+"A greve é permitida se aprovada em assembleia com dois terços da tropa.",
+"São proibidas aos militares a sindicalização e a greve."
+],
+"c": 4,
+"com": "Art. 142, § 3º, IV, aplicado aos militares dos Estados pelo art. 42, § 1º: ao militar são proibidas a sindicalização e a greve. A), B), D) e C) contrariam a proibição expressa; o art. 9º não alcança os militares."
+},
+{
+"m": "fim",
+"a": "Direitos sociais e nacionalidade",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "João nasceu na Itália, filho de mãe brasileira que lá estudava (sem estar a serviço do Brasil). Não foi registrado em repartição brasileira. Aos 25 anos, passou a residir no Brasil. Segundo a CF, João",
+"alt": [
+"já é brasileiro nato, sem necessidade de qualquer ato.",
+"só poderá naturalizar-se após 15 anos de residência.",
+"poderá ser brasileiro nato se optar, a qualquer tempo, pela nacionalidade brasileira.",
+"é brasileiro naturalizado automaticamente ao fixar residência.",
+"não pode adquirir a nacionalidade brasileira, pois a mãe não estava a serviço do Brasil."
+],
+"c": 2,
+"com": "Art. 12, I, c: nascido no estrangeiro de pai ou mãe brasileiros, não registrado, que venha a residir no Brasil e opte, a qualquer tempo, depois da maioridade, é nato (nacionalidade potestativa). A) falta a opção. B) e D) tratam como naturalização, mas a hipótese é de nato. E) ignora a alínea c."
+},
+{
+"m": "fim",
+"a": "Direitos sociais e nacionalidade",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Analise os cargos: I. Ministro de Estado da Defesa; II. Oficial do Corpo de Bombeiros Militar; III. Presidente do Senado Federal; IV. Ministro do Superior Tribunal de Justiça; V. Oficial das Forças Armadas. São privativos de brasileiro nato, segundo a CF,",
+"alt": [
+"I, II, III e V, apenas.",
+"I, III e V, apenas.",
+"III, IV e V, apenas.",
+"I, III, IV e V, apenas.",
+"todos."
+],
+"c": 1,
+"com": "Art. 12, § 3º: Ministro da Defesa (VII), Presidente do Senado (III) e oficial das Forças Armadas (VI).<br>II) oficial de CBM não está no rol. IV) só o Ministro do STF é privativo de nato, não o do STJ."
+},
+{
+"m": "fim",
+"a": "Direitos sociais e nacionalidade",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Segundo a jurisprudência do STF, assinale a alternativa correta sobre direitos sociais.",
+"alt": [
+"A cláusula da reserva do possível autoriza o Estado a negar qualquer prestação de saúde por falta de orçamento.",
+"A greve é proibida apenas para os militares das Forças Armadas, sendo permitida aos policiais civis.",
+"Os direitos sociais são normas meramente programáticas, sem eficácia jurídica.",
+"A vedação do retrocesso social impede qualquer alteração em lei sobre direitos sociais.",
+"O Judiciário pode determinar a implementação de políticas públicas para garantir o mínimo existencial, como vagas em creche, sem violar a separação de Poderes."
+],
+"c": 4,
+"com": "Correta: o STF admite a intervenção judicial para garantir o mínimo existencial (ex.: vagas em creche – RE 1.008.166, Tema 548). A) a reserva do possível não justifica negar o núcleo mínimo. C) os direitos sociais têm eficácia e podem ser exigidos. D) a vedação impede retrocesso desarrazoado, não qualquer mudança. B) o STF proibiu a greve de policiais civis e demais servidores que atuam diretamente na segurança pública (Tema 541). Complemento da versão 2 (15/12/2026) Constitucional 3 – Direitos sociais e nacionalidade – revisão feita com o Manual de Direito Constitucional de Nathalia Masson (livro de aprofundamento, ed. 2020) e com o edital. Pontos do livro que podiam estar desatualizados foram conferidos na CF/88 vigente, nas leis e na jurisprudência atual do STF; quando o livro e a regra atual divergem, vale o que está aqui. As páginas anteriores continuam valendo; aqui está só o que foi acrescentado. • A apostila já cobre bem o texto da CF. Do livro entram as súmulas vinculantes dos direitos sociais que faltavam (uma delas trata das praças no serviço militar inicial) e a atualização das contribuições sindicais: o livro (2020) é anterior à virada do STF de 2023. • 4 questões extras: 1 real da bateria do livro (MPT, gabarito conferido) e 3 elaboradas. 1. Súmulas vinculantes dos direitos sociais Súmula O que diz SV 6 Não viola a Constituição a remuneração inferior ao salário mínimo para as praças que prestam serviço militar inicial (obrigatório). SV 4 Salvo os casos previstos na CF, o salário mínimo não pode ser indexador de base de cálculo de vantagem de servidor ou empregado, nem ser substituído por decisão judicial. SV 40 A contribuição confederativa (art. 8º, IV) só é exigível dos filiados ao sindicato. 2. As contribuições ao sindicato hoje Contribuição Quem paga (regra atual) Sindical (\"imposto sindical\", CLT) Facultativa desde a Reforma Trabalhista (Lei 13.467/2017); o STF validou o fim da obrigatoriedade (ADI 5794, 2018). Confederativa (CF, art. 8º, IV) Só os filiados (SV 40). Assistencial (acordo ou convenção coletiva) Todos os empregados da categoria, filiados ou não, desde que assegurado o direito de oposição (STF, Tema 935, 2023). Em 2025 o STF vedou cobrança retroativa e exigiu valores razoáveis. ⚠ PEGADINHA O livro (2020) ainda traz a posição antiga do STF: contribuição assistencial proibida para não filiados. Ela foi superada em 2023. Em prova atual, vale: assistencial pode alcançar não filiados, com direito de oposição; confederativa, só filiados. ★ CAI NA PROVA Para o militar: SV 6 (praça no serviço militar inicial pode ganhar menos que o mínimo) e a vedação de sindicalização e greve (art. 142, § 3º, IV, c/c art. 42, § 1º). ✎ COMO MEMORIZAR \"Confederativa = só Cadastrados (filiados); Assistencial = Abrange todos, mas Admite oposição.\" Questões extras (4) – gabarito comentado no final do complemento A origem aparece no início de cada questão (prova real ou elaborada no estilo AOCP). Nas reais, o gabarito vem do site/curso e foi conferido pelo Claude na letra da lei vigente; os comentários são próprios. C1. [M] (MPT – 2013 – Procurador do Trabalho (adaptada) – questão da bateria do livro, gabarito conferido na regra atual) Julgue a assertiva sobre os direitos sociais dos trabalhadores, à luz da jurisprudência sumulada do STF: \"A contribuição confederativa é exigível de todos os trabalhadores integrantes da categoria, ainda que não sejam filiados ao sindicato, em razão do princípio da unicidade sindical.\" A) Certo B) Errado C2. [M] (Elaborada – estilo AOCP) Um jovem incorporado às Forças Armadas para o serviço militar obrigatório recebe soldo inferior ao salário mínimo. Segundo o STF, A) a situação viola o art. 7º, IV, que garante salário mínimo a todos os trabalhadores. B) a situação é válida só para os militares estaduais. C) a situação é válida apenas em tempo de guerra. D) a situação é válida, pois a Súmula Vinculante 6 admite remuneração inferior ao salário mínimo para as praças que prestam serviço militar inicial. E) a União deve complementar o soldo até o salário mínimo, por força da Súmula Vinculante 4. C3. [D] (Elaborada – estilo AOCP) Uma convenção coletiva instituiu contribuição assistencial a ser descontada de todos os empregados da categoria. Um empregado não sindicalizado questiona o desconto. Considerando a jurisprudência atual do STF, é correto afirmar que A) o desconto é inconstitucional, pois só os filiados podem contribuir ao sindicato. B) o desconto é obrigatório e não admite oposição, por se tratar de tributo. C) o desconto é constitucional, mas deve ser assegurado ao empregado o direito de oposição. D) a contribuição assistencial é a mesma contribuição confederativa da SV 40. E) o desconto só é válido se autorizado por lei complementar. C4. [D] (Elaborada – estilo AOCP) Analise as afirmativas. I. A contribuição sindical prevista na CLT é hoje facultativa. II. A contribuição confederativa é exigível de toda a categoria.<br>III. O salário mínimo pode servir de indexador da base de cálculo de adicional de servidor, se a lei estadual assim previr. IV. Os militares dos Estados não podem sindicalizar-se nem fazer greve. Estão corretas A) apenas I e IV. B) apenas II e III. C) apenas I, II e IV. D) apenas III e IV. E) I, II, III e IV. Constitucional 3 – Direitos sociais e nacionalidade · Complemento v2 Gabarito comentado do complemento Gabarito rápido: C1-B C2-D C3-C C4-A C1 – B. Errado. Súmula Vinculante 40: a contribuição confederativa do art. 8º, IV, só é exigível dos filiados. A unicidade sindical (um sindicato por categoria na mesma base territorial) não torna a contribuição obrigatória. C2 – D. SV 6 do STF. O serviço militar inicial é um dever cívico, não relação de trabalho comum. E) a SV 4 trata de outro assunto: o salário mínimo não pode ser indexador de vantagens. C3 – C. Tema 935 (STF, 2023): é constitucional instituir, por acordo ou convenção coletiva, contribuição assistencial imposta a todos os empregados da categoria, ainda que não sindicalizados, desde que assegurado o direito de oposição. A) era a posição antiga, superada. C) não é tributo. D) confederativa (SV 40) é outra e só alcança filiados. C4 – A. I – correta (Lei 13.467/2017; ADI 5794). II – errada (SV 40: só filiados). III – errada (SV 4). IV – correta (art. 142, § 3º, IV, c/c art. 42, § 1º). Constitucional 3 – Direitos sociais e nacionalidade · Complemento v2"
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

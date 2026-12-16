@@ -1,0 +1,530 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Estatística 2</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Estatística 2: média, moda, mediana</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">20 questões da apostila Estatística 2. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Estatística";
+const AS = "média, moda, mediana";
+const CONFIG = {"chave": "quiz_estatistica_02_media_mediana_moda_v1", "nome": "Caderno – Estatística 2 (quiz da apostila)", "assuntos": ["média, moda, mediana"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – média, moda, mediana", "subFinal": "20 questões da apostila (18 de provas reais e 2 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "média, moda, mediana",
+"t": "as",
+"origem": "Instituto AOCP – 2015 – EBSERH/HU-UFSCar",
+"nivel": "médio",
+"enun": "Quais medidas são consideradas de posição e separatrizes, respectivamente?",
+"alt": [
+"Média e variância .",
+"Variância e moda.",
+"Média e quartil.",
+"Percentil e desvio padrão.",
+"Coeficiente de variação e mediana."
+],
+"c": 2,
+"com": "Média (assim como moda e mediana) é medida de posição/tendência central; quartil é separatriz. As erradas trazem medidas de dispersão (variância, desvio-padrão, coeficiente de variação) em uma das posições, ou invertem a ordem pedida (\"percentil e desvio\"; \"CV e mediana\")."
+},
+{
+"m": "fim",
+"a": "média, moda, mediana",
+"t": "as",
+"origem": "Instituto AOCP – 2013 – Prefeitura de Vitória da Conquista (BA)",
+"nivel": "médio",
+"enun": "Considere a seguinte amostra: 18; 18; 19; 20; 21; 22; 22; 22; 23; 24; 25; 27; 28; 29; 30; 32; 33. A moda e a mediana são, respectivamente,",
+"alt": [
+"22 e 23.",
+"22 e 25.",
+"23 e 22.",
+"33 e 18.",
+"18 e 23."
+],
+"c": 0,
+"com": "Os dados já estão em ordem (n = 17). Moda: o 22 aparece 3 vezes → 22. Mediana: posição (17 + 1) ÷ 2 = 9ª → 23. Quem conta mal a posição responde 22 ou 25; quem escolhe a primeira ou a última repetição cai em 18 ou 33."
+},
+{
+"m": "fim",
+"a": "média, moda, mediana",
+"t": "as",
+"origem": "Instituto AOCP – 2009 – CASAN (SC)",
+"nivel": "médio",
+"enun": "Relacione as colunas, e, em seguida, assinale a alternativa que apresenta a sequência correta, com relação às medidas de posição: 1. Média. 2. Mediana. 3. Moda. 4. Percentil. ( ) Valor que fica no meio da sequência quando os dados são arranjados na ordem ascendente (classificação do menor valor para o maior). Com um número ímpar de observações, ela é o valor do meio e um número par de observações não tem um valor único no meio. ( ) Valor de dados que ocorre com maior frequência. ( ) Fornece a informação sobre como os valores de dados estão distribuídos sobre o intervalo, do menor para o maior. ( ) Fornece uma medida de posição central. Se os dados são de uma amostra ela é denotada por: x , se os dados são de uma população ela é denotada pela letra grega µ.",
+"alt": [
+"3 – 2 – 4 – 1.",
+"2 – 3 – 4 – 1.",
+"4 – 1 – 3 – 2.",
+"1 – 2 – 4 – 3 .",
+"2 – 4 – 3 – 1."
+],
+"c": 1,
+"com": "Na ordem dos parênteses: valor do meio do rol = mediana (2); valor de maior frequência = moda (3); informa como os dados se distribuem do menor ao maior = percentil (4); medida de posição central representada por x̄ (amostra) ou μ (população) = média (1). Sequência 2 – 3 – 4 – 1."
+},
+{
+"m": "fim",
+"a": "média, moda, mediana",
+"t": "as",
+"origem": "Instituto AOCP – 2021 – Polícia Civil do Pará",
+"nivel": "médio",
+"enun": "Uma testemunha de um roubo afirma que o ladrão tem uma estatura mediana de 1,70 m. Então, pode-se esperar que, em termos de probabilidade, as alturas X de possíveis suspeitos se situem em",
+"alt": [
+"P(X &lt; 1,70) = 25%",
+"P(X = 1,70) = 50%",
+"P(X &gt; 1,70) = 75%",
+"P(X &lt; 1,70) = P(X &gt; 1,70) = 50%",
+"P(X &lt; 1,70) = P(X &gt; 1,70) = 25%"
+],
+"c": 3,
+"com": "A mediana divide a distribuição ao meio: metade abaixo e metade acima dela. Logo, P(X &lt; 1,70) = P(X &gt; 1,70) = 50%. As erradas confundem com quartis (25% e 75%) ou dizem que metade das pessoas tem exatamente 1,70 m."
+},
+{
+"m": "fim",
+"a": "média, moda, mediana",
+"t": "as",
+"origem": "Instituto AOCP – 2016 – Prefeitura de Juiz de Fora (MG)",
+"nivel": "médio",
+"enun": "Quais são, respectivamente, a média, a moda e a mediana do conjunto de valores a seguir? (2, 10, 10, 5, 7, 8, 2, 8, 7, 5, 8, 9, 7, 4, 3, 8)",
+"alt": [
+"6,44 ; 7 ; 8.",
+"7,12 ; 8 ; 8.",
+"6,44 ; 8 ; 7.",
+"6,44 ; 6 ; 8.",
+"7,12 ; 7 ; 6."
+],
+"c": 2,
+"com": "n = 16. Soma = 103 → média = 103 ÷ 16 ≈ 6,44. Moda: o 8 aparece 4 vezes → 8. Rol: 2, 2, 3, 4, 5, 5, 7, 7, 7, 8, 8, 8, 8, 9, 10, 10 → 8ª e 9ª posições = 7 e 7 → mediana 7. As distratoras trocam moda e mediana (6,44; 7; 8) ou erram a soma (7,12)."
+},
+{
+"m": "fim",
+"a": "média, moda, mediana",
+"t": "as",
+"origem": "Instituto AOCP – 2016 – IFBA",
+"nivel": "médio",
+"enun": "Sobre medidas de tendência central, considerando o conjunto T das temperaturas, em grau Celsius, registradas nos dez primeiros dias do mês de junho em determinada região, respectivamente: 11 ºC; 11 ºC; 6 ºC; 6 ºC; 3 ºC; 3 ºC; 0 ºC; 3 ºC; 5 ºC; 6 ºC, analise as assertivas e assinale a alternativa que aponta a(s) correta(s).<br>I. A média aritmética das temperaturas é 6 ºC.<br>II. A mediana é igual a 5 ºC ou 6 ºC.<br>III. P é multimodal.",
+"alt": [
+"Apenas I.",
+"Apenas III.",
+"Apenas II.",
+"Apenas I e III.",
+"Apenas II e III."
+],
+"c": 1,
+"com": "Soma = 54 → média = 5,4 °C (I falsa). Rol: 0, 3, 3, 3, 5, 6, 6, 6, 11, 11 → mediana = (5 + 6) ÷ 2 = 5,5 °C; a mediana não \"é 5 ou 6\" (II falsa). O 3 e o 6 aparecem 3 vezes cada → conjunto bimodal, ou seja, tem mais de uma moda (III verdadeira). (O enunciado original chama o conjunto de \"P\" no item III; é o conjunto T.)"
+},
+{
+"m": "fim",
+"a": "média, moda, mediana",
+"t": "as",
+"origem": "Instituto AOCP – 2009 – Câmara Municipal de Irati (PR)",
+"nivel": "médio",
+"enun": "Um técnico de basquete já escalou quatro atletas, cujas estaturas são: 1,88 m; 1,98 m; 1,92 m e 1,96 m. Desejando que a média das alturas dos cinco atletas escalados seja, no mínimo, 1,93 m, então o quinto atleta deve ter pelo menos,",
+"alt": [
+"1,94 m.",
+"1,93 m.",
+"1,92 m.",
+"1,90 m.",
+"1,91 m."
+],
+"c": 4,
+"com": "Truque do total: para média mínima 1,93 m com 5 atletas, a soma deve ser 5 × 1,93 = 9,65 m. Os quatro somam 1,88 + 1,98 + 1,92 + 1,96 = 7,74 m. Quinto atleta: 9,65 − 7,74 = 1,91 m. (Roteiro do exemplo das viaturas.)"
+},
+{
+"m": "fim",
+"a": "média, moda, mediana",
+"t": "as",
+"origem": "FCC – 2023",
+"nivel": "médio",
+"enun": "Em uma turma de 60 alunos, 10 foram reprovados. Sabendo-se que a média dos alunos aprovados foi 8,5 e a média dos alunos reprovados foi de 3,4, a média da turma foi",
+"alt": [
+"8,35",
+"6,95",
+"7,95",
+"7,65",
+"7,05"
+],
+"c": 3,
+"com": "Truque do total: aprovados 50 × 8,5 = 425; reprovados 10 × 3,4 = 34. Total 459 ÷ 60 = 7,65. Erro comum: fazer (8,5 + 3,4) ÷ 2 ≈ 5,95, ignorando que os aprovados são cinco vezes mais. (Roteiro do exemplo dos pelotões.)"
+},
+{
+"m": "fim",
+"a": "média, moda, mediana",
+"t": "as",
+"origem": "CESGRANRIO – 2024 – Caixa",
+"nivel": "médio",
+"enun": "Uma empresa resolveu analisar a percepção que os seus 30 principais fornecedores tinham da empresa. Para isso, foi enviado um questionário com algumas perguntas. Uma dessas perguntas solicitava que os fornecedores atribuíssem uma nota de 0 a 10 para o prazo de pagamento aos fornecedores. Após os 30 fornecedores responderem, obteve-se uma nota média de 7,5. Retirando-se as cinco maiores notas, a média das 25 notas restantes cai para 7,0. Qual é a média dessas cinco maiores notas atribuídas pelos fornecedores?",
+"alt": [
+"7,5",
+"8,0",
+"8,5",
+"9,0",
+"10,0"
+],
+"c": 4,
+"com": "Soma das 30 notas = 30 × 7,5 = 225. Soma das 25 restantes = 25 × 7,0 = 175. As 5 maiores somam 225 − 175 = 50 → média = 50 ÷ 5 = 10,0."
+},
+{
+"m": "fim",
+"a": "média, moda, mediana",
+"t": "as",
+"origem": "CESGRANRIO – 2023 – Banco do Brasil",
+"nivel": "médio",
+"enun": "Considere que, em uma agência bancária, o tempo médio que um cliente aguardou para começar a ser atendido, na primeira semana de um determinado mês de 2022, foi de 8min 30s e, na semana seguinte, esse tempo médio passou para 5min 30s. Considere, ainda, que na primeira semana foram atendidos 2.700 clientes, e na segunda semana, 1.350 clientes. O tempo médio de espera para um cliente começar a ser atendido no caixa, considerando essas duas semanas, foi de, aproximadamente,",
+"alt": [
+"7min 30s",
+"6min 30s",
+"6min 50s",
+"5min 50s",
+"7min 50s"
+],
+"c": 0,
+"com": "Média ponderada pelo número de clientes: 8,5 min × 2.700 + 5,5 min × 1.350 = 22.950 + 7.425 = 30.375; ÷ 4.050 = 7,5 min = 7 min 30 s. Atalho: a 1ª semana tem o dobro de clientes, então a média fica a 1/3 do caminho de 8,5 para 5,5 (8,5 − 1 = 7,5). Erro comum: (8,5 + 5,5) ÷ 2 = 7 min."
+},
+{
+"m": "fim",
+"a": "média, moda, mediana",
+"t": "as",
+"origem": "FUNDATEC – 2023 – Câmara Municipal de São Gabriel (RS)",
+"nivel": "médio",
+"enun": "Lívia está requisitando pessoas para fazerem parte da sua equipe. Ela tem dois candidatos e a seleção deles é realizada por meio de prova, análise de curriculum e entrevistas. A prova tem peso 3, o Curriculum, 3 e a entrevista peso 4. Ângela tirou 7,5 na prova, 7,5 no currículo e 8,0 na entrevista. Sabendo que Patrick tirou 8,0 na prova e 9,0 no currículo, qual deve ser a nota que Patrick deve tirar na entrevista para ter exatamente 1 ponto a mais que Ângela na média final?",
+"alt": [
+"9,75.",
+"9,5.",
+"6,5.",
+"8,8.",
+"9."
+],
+"c": 4,
+"com": "Ângela: (7,5·3 + 7,5·3 + 8,0·4) ÷ 10 = (22,5 + 22,5 + 32) ÷ 10 = 7,7. Patrick precisa de 8,7: (8·3 + 9·3 + 4x) ÷ 10 = 8,7 → 24 + 27 + 4x = 87 → 4x = 36 → x = 9. (Roteiro do exemplo do curso de formação: divida pela soma dos pesos, 10.)"
+},
+{
+"m": "fim",
+"a": "média, moda, mediana",
+"t": "as",
+"origem": "Instituto AOCP – 2025 – Polícia Militar do Paraná (Cadete)",
+"nivel": "difícil",
+"enun": "Um cadete foi incumbido de elaborar uma projeção de ocorrências com base em dados históricos de determinada região com alto índice de criminalidade. Após a análise de um gráfico, foi exibido o total de ocorrências registradas nos primeiros quatro meses do ano: em janeiro, foram registradas 20 ocorrências; em fevereiro, 28 ocorrências; em março, 36 ocorrências; em abril, 44 ocorrências. O comportamento analisado indica um crescimento aritmético linear de 8 ocorrências por mês. No entanto, a inteligência da corporação alerta que, para os três meses seguintes (maio, junho e julho), deve-se aplicar um ajuste de 25% de acréscimo sobre o valor estimado de cada mês, devido a eventos sazonais e ao aumento da circulação urbana. Com base nessas projeções ajustadas, qual será a média aritmética dos valores corrigidos para os meses de maio, junho e julho?",
+"alt": [
+"75.",
+"76.",
+"74.",
+"73.",
+"72."
+],
+"c": 0,
+"com": "Passo 1 – projeção linear (+8 por mês): maio 52, junho 60, julho 68. Passo 2 – acréscimo de 25% (× 1,25): 65, 75 e 85. Passo 3 – média = (65 + 75 + 85) ÷ 3 = 225 ÷ 3 = 75. Atalho: a média de 52, 60 e 68 é 60; 60 × 1,25 = 75 (multiplicar todos os dados multiplica a média). Erros comuns: esquecer o ajuste (60) ou aplicar 25% só no último mês."
+},
+{
+"m": "fim",
+"a": "média, moda, mediana",
+"t": "as",
+"origem": "Instituto AOCP – 2015 – CASAN (SC)",
+"nivel": "difícil",
+"enun": "Uma empresa de abastecimento de água efetuou uma pesquisa com a população de uma cidade de 5.000 habitantes, com relação a casos de doenças relativas à falta de saneamento, e coletou dados entrevistando 25 cidadãos. A pesquisa consiste em relatar a necessidade anual de ir ao pronto atendimento devido a casos de viroses. Os resultados das incidências estão apresentados a seguir. Referente ao assunto, assinale a alternativa correta. 6 8 9 7 6 6 7 8 9 10 7 8 10 9 9 9 7 6 5 7 7 7 8 10 11",
+"alt": [
+"A moda é de ir 9 meses anualmente ao pronto atendimento.",
+"O segundo quartil é a necessidade de ir 8 vezes ao pronto atendimento.",
+"A média é 8 idas anuais ao pronto atendimento.",
+"A mediana é 7 idas anuais ao pronto atendimento.",
+"O primeiro quartil é a necessidade de ir 6 vezes ao pronto atendimento."
+],
+"c": 1,
+"com": "Rol (n = 25): 5, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 9, 10, 10, 10, 11. Moda: o 7 aparece 7 vezes → moda 7 (não 9). Mediana = 13ª posição = 8 (não 7). Média = 196 ÷ 25 = 7,84 (não 8). O segundo quartil é a própria mediana = 8 → correta. Q1 (mediana da metade de baixo) = 7, não 6. (Roteiro da tabela por valor: conte posições.)"
+},
+{
+"m": "fim",
+"a": "média, moda, mediana",
+"t": "as",
+"origem": "Instituto AOCP – 2017 – Polícia Penal do Pará",
+"nivel": "difícil",
+"enun": "As idades dos funcionários de uma empresa de transporte coletivo são: 18, 20, 34, 19, 33, 57, 60, 48, 34, 30, 24, 19, 19, 21, 39, 55, 28, 45 e 32. Quanto à idade dos empregados dessa empresa, é correto afirmar que",
+"alt": [
+"moda &gt;mediana &gt;média e a distribuição é assimétrica à esquerda.",
+"moda &lt;mediana &lt;média e a distribuição é assimétrica à esquerda.",
+"moda &gt;mediana &gt;média e a distribuição é assimétrica à direita.",
+"moda &lt;mediana &lt;média e a distribuição é assimétrica à direita.",
+"moda=mediana=média e a distribuição é simétrica."
+],
+"c": 3,
+"com": "n = 19. Moda: o 19 aparece 3 vezes → 19. Rol: 18, 19, 19, 19, 20, 21, 24, 28, 30, 32, 33, 34, 34, 39, 45, 48, 55, 57, 60 → mediana (10ª posição) = 32. Soma = 635 → média ≈ 33,4. Mo &lt; Md &lt; média → assimetria à direita (positiva): poucos funcionários bem mais velhos formam a cauda. Quem associa \"Mo &lt; Md &lt; média\" a \"esquerda\" erra o lado da cauda. (Roteiro do exemplo dos anos de serviço.)"
+},
+{
+"m": "fim",
+"a": "média, moda, mediana",
+"t": "as",
+"origem": "Adaptada de Instituto AOCP – 2021 – FUNPRESP-JUD (itens Certo/Errado reunidos)",
+"nivel": "difícil",
+"enun": "Considerando os números 0, 214, 324, 498, 729, 848, 911, 324, 2549, 324 e 348, analise as assertivas e assinale a alternativa que aponta as corretas.<br>I. A mediana é 324.<br>II. A média e a moda são, respectivamente, aproximadamente 642,64 e 324.<br>III. A média é maior que a mediana, o que é compatível com assimetria à direita.",
+"alt": [
+"Apenas I e III.",
+"Apenas I.",
+"Apenas I e II.",
+"Apenas II e III.",
+"I, II e III."
+],
+"c": 3,
+"com": "Rol (n = 11): 0, 214, 324, 324, 324, 348, 498, 729, 848, 911, 2549 → mediana = 6ª posição = 348 (I falsa; 324 é a moda). Soma = 7.069 → média = 7.069 ÷ 11 ≈ 642,64; moda = 324 (II verdadeira; na prova original, item CERTO). Média (642,64) &gt; mediana (348), puxada pelo 2549: assimetria à direita (III verdadeira)."
+},
+{
+"m": "fim",
+"a": "média, moda, mediana",
+"t": "as",
+"origem": "FGV – 2022",
+"nivel": "difícil",
+"enun": "Considere a lista de números: 2, 1, 5, 3, 5, 8, 2, 7, x, 4, 6. Sabe-se que essa lista tem moda única igual a 2. A mediana dessa lista de números é",
+"alt": [
+"2.",
+"3.",
+"4.",
+"5.",
+"6."
+],
+"c": 2,
+"com": "Moda única igual a 2: hoje o 2 e o 5 aparecem 2 vezes cada; para o 2 ganhar sozinho, x = 2. Rol (n = 11): 1, 2, 2, 2, 3, 4, 5, 5, 6, 7, 8 → mediana = 6ª posição = 4. Erro comum: responder 2 (a moda) ou esquecer de pôr x na lista."
+},
+{
+"m": "fim",
+"a": "média, moda, mediana",
+"t": "as",
+"origem": "CESGRANRIO – 2024 – BASA",
+"nivel": "difícil",
+"enun": "Originalmente, uma distribuição possuía cinco dados: 2, 7, 11, 5, 3 Um sexto dado foi inserido, de modo que a nova distribuição passou a ter moda e mediana iguais. Qual foi o sexto dado inserido?",
+"alt": [
+"2",
+"5",
+"3",
+"7",
+"11"
+],
+"c": 1,
+"com": "Para haver moda, o 6º dado tem de repetir um dos cinco (todos aparecem uma vez). Com 6 dados, a mediana é a média do 3º e do 4º termos. Testando o 5: 2, 3, 5, 5, 7, 11 → mediana 5 = moda 5. Teste os outros: com 3 → mediana (3 + 5) ÷ 2 = 4 ≠ 3; com 7 → (5 + 7) ÷ 2 = 6 ≠ 7; com 2 → mediana 4; com 11 → mediana 6."
+},
+{
+"m": "fim",
+"a": "média, moda, mediana",
+"t": "as",
+"origem": "FGV – 2022",
+"nivel": "difícil",
+"enun": "Os resultados de certo experimento estão na lista abaixo: x 6 8 4 x 14 6 y 6 onde x ≠ y. O número y é a única moda, e também é a mediana da lista. A média da lista é 8. A média dos três maiores números dessa lista é",
+"alt": [
+"10.",
+"10,5.",
+"12.",
+"11,5.",
+"11."
+],
+"c": 2,
+"com": "Lista com 9 números e média 8 → soma 72: 2x + y + 44 = 72 → 2x + y = 28. O 6 já aparece 3 vezes; para y ser a única moda, y = 6 (com x ≠ y). Então x = 11. Rol: 4, 6, 6, 6, 6, 8, 11, 11, 14 → mediana 6 = y (confere). Três maiores: 14, 11, 11 → média = 36 ÷ 3 = 12."
+},
+{
+"m": "fim",
+"a": "média, moda, mediana",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Em 25 dias de plantão, o número de saídas de uma viatura de salvamento foi registrado na tabela: 1 saída – 3 dias; 2 saídas – 5 dias; 3 saídas – 8 dias; 4 saídas – 6 dias; 5 saídas – 3 dias. A respeito dessa distribuição, é correto afirmar que",
+"alt": [
+"a média é 15 saídas por dia, a mediana é 3 e a moda é 3.",
+"a média é 3 saídas por dia, a mediana é 4 e a moda é 8.",
+"a média é 3,04 saídas por dia, a mediana é 3,5 e a moda é 3.",
+"a média é 3 saídas por dia, a mediana é 3 e a moda é 8.",
+"a média é 3,04 saídas por dia, a mediana é 3 e a moda é 3."
+],
+"c": 4,
+"com": "Média: Σ(x·f) = 1·3 + 2·5 + 3·8 + 4·6 + 5·3 = 3 + 10 + 24 + 24 + 15 = 76 → 76 ÷ 25 = 3,04. Mediana: n = 25 (ímpar) → 13ª posição. Acumulada: 3 (até 1), 8 (até 2), 16 (até 3) → a 13ª está no valor 3. Moda: maior frequência (8 dias) é do valor 3. Erros: \"moda 8\" confunde o valor com a frequência; \"média 15\" divide 76 pelo número de linhas (5); \"mediana 3,5\" trata n como par. (Roteiro do exemplo das ocorrências por dia.)"
+},
+{
+"m": "fim",
+"a": "média, moda, mediana",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Os tempos (em minutos) de deslocamento de uma guarnição até 6 ocorrências foram 8, 10, 10, 12, 14 e 18. Na 7ª ocorrência, em área rural, o tempo foi de 60 minutos. Comparando os dados antes e depois da 7ª ocorrência, é correto afirmar que",
+"alt": [
+"a média aumentou mais de 6 minutos, enquanto a mediana aumentou apenas 1 minuto e a moda não mudou.",
+"a média e a mediana aumentaram igualmente, pois ambas usam todos os valores.",
+"a mediana passou a ser 60 minutos, por ser o maior valor.",
+"a moda deixou de existir, porque o 60 aparece uma só vez.",
+"a média aumentou exatamente 60 ÷ 7 minutos."
+],
+"c": 0,
+"com": "Antes: soma 72 → média 12; rol 8, 10, 10, 12, 14, 18 → mediana 11; moda 10. Depois: soma 132 → média 132 ÷ 7 ≈ 18,86 (aumento ≈ 6,86 min); rol 8, 10, 10, 12, 14, 18, 60 → mediana 12 (aumento de 1); moda continua 10. A mediana é resistente; a média é puxada pelo valor extremo. O aumento da média não é 60 ÷ 7 ≈ 8,57: é 18,86 − 12. (Roteiro do exemplo das vistorias.)"
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

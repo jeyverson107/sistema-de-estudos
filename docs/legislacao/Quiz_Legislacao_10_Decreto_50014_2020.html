@@ -1,0 +1,394 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Legislação 10</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Legislação 10: Decreto 50.014/2020</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">12 questões da apostila Legislação 10. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Legislação dos Militares de PE";
+const AS = "Decreto 50.014/2020";
+const CONFIG = {"chave": "quiz_legislacao_10_decreto_50014_2020_v1", "nome": "Caderno – Legislação 10 (quiz da apostila)", "assuntos": ["Decreto 50.014/2020"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Decreto 50.014/2020", "subFinal": "12 questões da apostila (0 de provas reais e 12 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Decreto 50.014/2020",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "De acordo com o art. 2º do Decreto nº 50.014/2020, as sanções de detenção e prisão previstas no art. 28 da Lei nº 11.817/2000, ao serem aplicadas,",
+"alt": [
+"deixam de produzir qualquer efeito.",
+"são convertidas automaticamente em repreensão.",
+"surtem todos os efeitos administrativos e secundários a elas inerentes, com exceção da privação da liberdade, absoluta e relativa, do transgressor.",
+"só produzem efeito se o militar for reincidente.",
+"são substituídas por multa."
+],
+"c": 2,
+"com": "Art. 2º."
+},
+{
+"m": "fim",
+"a": "Decreto 50.014/2020",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Segundo o art. 3º do Decreto nº 50.014/2020, NÃO consta expressamente entre os efeitos secundários e administrativos da sanção:",
+"alt": [
+"o registro nos assentamentos funcionais.",
+"a atualização e classificação do comportamento.",
+"o início da contagem do prazo para recursos.",
+"o desconto, na remuneração, dos dias de detenção aplicados.",
+"a contagem de tempo para reclassificação e melhoria do comportamento."
+],
+"c": 3,
+"com": "O desconto da remuneração não está no rol (a suspensão de pagamento é dos dias faltados injustificadamente, como medida administrativa). Lembre que o rol é exemplificativo (art. 7º)."
+},
+{
+"m": "fim",
+"a": "Decreto 50.014/2020",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O Soldado BM Xavier, sem reincidência e no comportamento BOM, comete transgressão leve. O Cabo BM Yuri, reincidente específico e no comportamento INSUFICIENTE, comete transgressão grave. Pelo art. 6º do Decreto,",
+"alt": [
+"Xavier recebe medida cumulativa e Yuri, alternativa.",
+"as medidas administrativas podem substituir as penas dos dois.",
+"as medidas administrativas só podem ser aplicadas a Yuri.",
+"nenhum dos dois pode receber medida administrativa.",
+"as medidas administrativas podem substituir totalmente a pena de Xavier e complementar a pena de Yuri."
+],
+"c": 4,
+"com": "Art. 6º, I e II."
+},
+{
+"m": "fim",
+"a": "Decreto 50.014/2020",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre o rol de efeitos secundários do art. 3º do Decreto nº 50.014/2020, o art. 7º estabelece que ele é",
+"alt": [
+"meramente exemplificativo, sem prejuízo de outras medidas definidas em lei, portaria ou regulamento.",
+"taxativo.",
+"aplicável apenas aos oficiais.",
+"revogado pela Lei 13.967/2019.",
+"aplicável só às transgressões graves."
+],
+"c": 0,
+"com": "Art. 7º."
+},
+{
+"m": "fim",
+"a": "Decreto 50.014/2020",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O 2º Sargento BM Zé foi punido com detenção e interpôs reconsideração e, depois, queixa, ambas indeferidas; não houve revisão disciplinar. Pelo art. 9º do Decreto, a sanção considera-se cumprida",
+"alt": [
+"na data em que a transgressão foi praticada.",
+"a partir da data da publicação do ato punitivo após o exaurimento de todos os recursos interpostos.",
+"na data da primeira publicação da pena, independentemente dos recursos.",
+"após 30 dias da publicação.",
+"somente após decisão da Comissão Recursal, obrigatoriamente."
+],
+"c": 1,
+"com": "Art. 9º. Como ele não interpôs revisão, a última decisão é a da queixa."
+},
+{
+"m": "fim",
+"a": "Decreto 50.014/2020",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre a vigência do Decreto nº 50.014/2020, é correto afirmar que",
+"alt": [
+"entrou em vigor e produziu efeitos em 01/01/2021.",
+"produz efeitos desde a edição da Lei 11.817/2000.",
+"só produz efeitos após aprovação da Assembleia Legislativa.",
+"entrou em vigor na data de sua publicação, produzindo efeitos a partir de 27/12/2020.",
+"foi editado pelo Comandante-Geral."
+],
+"c": 3,
+"com": "Art. 10. O decreto é do Governador (art. 37, IV, da Constituição Estadual)."
+},
+{
+"m": "fim",
+"a": "Decreto 50.014/2020",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Considere: I. A aplicação da sanção disciplinar não impede o militar de cumprir atos de serviço ou instrução. II. A pena deve ser publicada com sua dosimetria e classificada como leve, média ou grave. III. Oficiais e Aspirantes, por não terem comportamento classificado, não se sujeitam às regras de aplicação das medidas administrativas. IV. O decreto alcança a repreensão. Estão corretas",
+"alt": [
+"I e II, apenas.",
+"I, II e III, apenas.",
+"II e IV, apenas.",
+"I, II, III e IV.",
+"III e IV, apenas."
+],
+"c": 0,
+"com": "III é falsa (art. 6º, § 2º: aplicam-se a eles no que couber); IV é falsa (só detenção e prisão). I: art. 8º; II: art. 4º."
+},
+{
+"m": "fim",
+"a": "Decreto 50.014/2020",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Assinale a alternativa que apresenta corretamente uma medida administrativa que pode substituir a pena disciplinar, segundo o art. 5º do Decreto nº 50.014/2020.",
+"alt": [
+"Multa de até 10% do soldo.",
+"Advertência verbal registrada.",
+"Rebaixamento de graduação.",
+"Prisão domiciliar.",
+"Suspensão da folga, para prestação compulsória de serviço administrativo ou operacional à OME."
+],
+"c": 4,
+"com": "Art. 5º, IV."
+},
+{
+"m": "fim",
+"a": "Decreto 50.014/2020",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Um Soldado BM está no comportamento MAU há 14 meses e, após o Decreto nº 50.014/2020, continua com conduta irregular. É correto afirmar que",
+"alt": [
+"o decreto impede qualquer consequência, pois afastou as penas de detenção e prisão.",
+"ele volta automaticamente ao comportamento BOM.",
+"a submissão a processo administrativo por estar no comportamento MAU há no mínimo 1 ano e continuar com conduta irregular é um dos efeitos secundários mantidos pelo decreto.",
+"ele deve ser preso para cumprir as penas anteriores.",
+"ele só pode ser submetido a processo pelo TJPE."
+],
+"c": 2,
+"com": "Art. 3º, IV (ligado ao licenciamento a bem da disciplina do art. 30, § 1º, II, da Lei 11.817)."
+},
+{
+"m": "fim",
+"a": "Decreto 50.014/2020",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre o contexto jurídico do Decreto nº 50.014/2020, assinale a correta.",
+"alt": [
+"Ele criou novas transgressões disciplinares.",
+"Ele revogou a Lei 11.817/2000.",
+"Ele foi editado após decisão do STF que proibiu a prisão disciplinar.",
+"Ele foi editado para cumprir a vedação de medida privativa e restritiva de liberdade como sanção disciplinar, trazida pela Lei federal 13.967/2019 ao Decreto-Lei 667/1969; depois, o STF declarou essa lei inconstitucional na ADI 6595.",
+"Ele extinguiu o comportamento das praças."
+],
+"c": 3,
+"com": "Considerandos e art. 1º do decreto; STF, ADI 6595 (julgada em 20/05/2022)."
+},
+{
+"m": "fim",
+"a": "Decreto 50.014/2020",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Assinale a INCORRETA sobre o Decreto nº 50.014/2020.",
+"alt": [
+"Considera-se reincidência específica a prática da mesma transgressão durante o tempo necessário para o cancelamento da pena aplicada à primeira.",
+"As medidas administrativas cumulativas exigem que o transgressor esteja, pelo menos, no comportamento INSUFICIENTE.",
+"A aplicação da pena disciplinar não se confunde com o cumprimento da sanção.",
+"O registro da pena nos assentamentos funcionais é efeito mantido pelo decreto.",
+"A pena de prisão continua implicando confinamento do transgressor em local específico da OME."
+],
+"c": 4,
+"com": "Art. 2º: fica excluída a privação da liberdade (absoluta e relativa) do art. 28, § 4º, da Lei 11.817."
+},
+{
+"m": "fim",
+"a": "Decreto 50.014/2020",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Pelo art. 4º do Decreto nº 50.014/2020, a aplicação da pena disciplinar deve ser publicada",
+"alt": [
+"sem dosimetria, para preservar o militar.",
+"somente no Diário Oficial.",
+"apenas em boletim reservado.",
+"só se houver recurso.",
+"com sua dosimetria, em consonância com o julgamento das transgressões (Capítulo II do Título II da Lei 11.817) e classificada conforme o art. 26 (leve, média ou grave), para os fins da LC 351/2017."
+],
+"c": 4,
+"com": "Art. 4º."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

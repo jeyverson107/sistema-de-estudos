@@ -221,7 +221,8 @@ ORIENTACOES_PADRAO_PATH = os.path.join(BASE_DIR, "orientacoes_cfo.json")
 def _linha_do_app(linha):
     """Linhas que o app mantém sozinho na orientação do bloco (links de revisão interativa e de apostila)."""
     l = linha.strip()
-    return l.startswith("🔁 **Revisões interativas") or l.startswith("📄 **Apostila")
+    # NOVO (16/12/2026): a linha do quiz interativo da apostila (📝 **Questões (quiz interativo)) também é mantida pelo app.
+    return l.startswith("🔁 **Revisões interativas") or l.startswith("📄 **Apostila") or l.startswith("📝 **Questões (quiz interativo)")
 
 def _chave_topico(nome):
     """Mesma limpeza de limpar_nome_topico (que é definida mais abaixo e ainda não existe quando o banco é preparado)."""

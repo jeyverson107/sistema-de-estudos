@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Legislação 1</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Legislação 1: Estatuto (Lei 6.783): hierarquia e disciplina</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">15 questões da apostila Legislação 1. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Legislação dos Militares de PE";
+const AS = "Estatuto (Lei 6.783): hierarquia e disciplina";
+const CONFIG = {"chave": "quiz_legislacao_01_estatuto_hierarquia_disciplina_v1", "nome": "Caderno – Legislação 1 (quiz da apostila)", "assuntos": ["Estatuto (Lei 6.783): hierarquia e disciplina"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Estatuto (Lei 6.783): hierarquia e disciplina", "subFinal": "15 questões da apostila (3 de provas reais e 12 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Estatuto (Lei 6.783): hierarquia e disciplina",
+"t": "as",
+"origem": "Simulado do banco (CB02-57) – estilo AOCP",
+"nivel": "médio",
+"enun": "Sobre a Lei Nº 6.783/74 - Estatuto dos Policiais Militares do Estado de Pernambuco, analise as seguintes proposições: I. Posto é o grau hierárquico do oficial, conferido por ato do Governador do Estado de Pernambuco. II. Graduação é o grau hierárquico da praça, conferido por ato do Comandante-Geral da Polícia Militar. III. Os Aspirantes-a-Oficial PM e os Alunos-Oficiais PM são denominados praças especiais. IV. Círculos hierárquicos são âmbitos de convivência entre os policiais-militares de categoria diferentes. Estão CORRETAS",
+"alt": [
+"I e II, apenas.",
+"III e IV, apenas.",
+"II e III, apenas.",
+"I, II e III, apenas.",
+"I, II, III e IV."
+],
+"c": 3,
+"com": "I, II e III reproduzem o art. 14, §§ 1º a 3º. IV é falsa: os círculos reúnem militares da mesma categoria (art. 13)."
+},
+{
+"m": "fim",
+"a": "Estatuto (Lei 6.783): hierarquia e disciplina",
+"t": "as",
+"origem": "Simulado do banco (CB03-56) – estilo AOCP",
+"nivel": "médio",
+"enun": "De acordo com o Estatuto dos Militares do Estado de Pernambuco (Lei nº 6.783/1974), a hierarquia e a disciplina são a base institucional das Forças Militares Estaduais. Sobre esses dois pilares, assinale a alternativa correta.",
+"alt": [
+"A disciplina é definida como a ordenação da autoridade em níveis diferentes dentro da estrutura das Instituições Militares, devendo ser mantida por todos.",
+"A hierarquia militar se caracteriza pela rigorosa observância e acatamento integral das leis, regulamentos e normas que fundamentam o organismo militar.",
+"A disciplina policial-militar é a rigorosa observância das leis, regulamentos, normas e disposições que fundamentem o organismo militar e coordenem seu funcionamento regular e harmônico.",
+"A hierarquia policial-militar não admite postos e graduações, sendo baseada exclusivamente no tempo de serviço prestado.",
+"A disciplina é atributo exclusivo dos oficiais, cabendo às praças apenas o dever de obediência., sem correspondência com o texto legal."
+],
+"c": 2,
+"com": "Letra do art. 12, § 2º. A e B trocam os conceitos de hierarquia e disciplina; D: a hierarquia se faz por postos e graduações; E: a disciplina é de todos e de cada um."
+},
+{
+"m": "fim",
+"a": "Estatuto (Lei 6.783): hierarquia e disciplina",
+"t": "as",
+"origem": "Simulado do banco (CB01-57) – estilo AOCP",
+"nivel": "médio",
+"enun": "Nos termos da Lei nº 6.783/1974 (Estatuto dos Policiais-Militares de Pernambuco), acerca do uso do posto ou graduação pelo policial-militar da reserva remunerada ou reformado, é correto afirmar que:",
+"alt": [
+"é vedado ao inativo fazer uso do posto ou graduação em qualquer circunstância.",
+"o inativo poderá usar o posto sem qualquer ressalva, equiparando-se plenamente ao da ativa.",
+"somente os reformados por invalidez podem fazer uso do posto ou graduação.",
+"sempre que fizer uso do posto ou graduação, deverá fazê-lo mencionando essa situação de inatividade.",
+"o uso do posto depende de autorização prévia do Comandante-Geral a cada evento."
+],
+"c": 3,
+"com": "Art. 14, § 5º: o inativo pode usar o posto ou a graduação, mas sempre mencionando a situação de inatividade."
+},
+{
+"m": "fim",
+"a": "Estatuto (Lei 6.783): hierarquia e disciplina",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre a situação dos militares do Estado prevista no art. 3º da Lei nº 6.783/1974, assinale a correta.",
+"alt": [
+"O aluno do Curso de Formação de Oficiais ainda não está na ativa, pois não foi declarado Aspirante.",
+"O reformado pode voluntariamente. ser convocado pelo Governador, desde que aceite",
+"O militar da reserva remunerada, quando convocado, encontra-se na ativa.",
+"Na reserva remunerada, o militar fica dispensado definitivamente do serviço ativo.",
+"Só os militares de carreira estão na ativa."
+],
+"c": 2,
+"com": "Art. 3º, § 1º, a, III. A) alunos de órgãos de formação estão na ativa (IV). C e D) a dispensa definitiva é do reformado; a reserva continua sujeita a convocação. E) há outras hipóteses na ativa."
+},
+{
+"m": "fim",
+"a": "Estatuto (Lei 6.783): hierarquia e disciplina",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O Governador pretende convocar o Major BM Saulo, da reserva remunerada, para presidir um procedimento por alguns meses. Segundo o art. 6º e seu parágrafo único, é correto afirmar que",
+"alt": [
+"a convocação é ato do Comandante-Geral e independe da vontade do militar.",
+"o tempo de convocação não é contado como tempo de serviço.",
+"o oficial convocado concorre normalmente às promoções.",
+"a convocação é permanente, até a reforma.",
+"a convocação é transitória, depende da aceitação voluntária do militar e, como oficial convocado, ele não concorrerá à promoção, contando o tempo como acréscimo."
+],
+"c": 4,
+"com": "Art. 6º: convocação pelo Governador, em caráter transitório, mediante aceitação voluntária, havendo conveniência; parágrafo único: sem promoção, com o tempo contado como acréscimo."
+},
+{
+"m": "fim",
+"a": "Estatuto (Lei 6.783): hierarquia e disciplina",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Dois Soldados BM de folga, em uma festa de família, discutem e um deles se recusa a cumprimentar um Subtenente BM reformado que estava presente, dizendo que \"fora do quartel não existe hierarquia\". À luz do art. 12, § 3º, do Estatuto,",
+"alt": [
+"a afirmação está errada: a disciplina e o respeito à hierarquia devem ser mantidos em todas as circunstâncias da vida, entre militares da ativa, da reserva remunerada e reformados.",
+"a afirmação está correta em relação ao reformado, que não integra mais a hierarquia.",
+"a afirmação está correta, pois a hierarquia só vale em serviço.",
+"a afirmação só estaria errada se ambos estivessem fardados.",
+"a hierarquia só se aplica entre militares da ativa."
+],
+"c": 0,
+"com": "Letra do art. 12, § 3º."
+},
+{
+"m": "fim",
+"a": "Estatuto (Lei 6.783): hierarquia e disciplina",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Os 2º Tenentes BM Carla (QOBM) e Davi (QOA) foram promovidos pelo mesmo ato, publicado na mesma data. Ambos foram declarados Aspirantes na mesma data e incluídos na Corporação no mesmo dia. Carla nasceu em 1995 e Davi em 1993. Pelo art. 15, § 2º, do Estatuto, é mais antigo",
+"alt": [
+"Carla, por ser mais jovem.",
+"quem o Comandante-Geral indicar.",
+"quem tiver mais tempo de serviço público anterior.",
+"Davi, pois, esgotados os critérios anteriores, o mais velho é considerado o mais antigo.",
+"nenhum dos dois: o empate se resolve por sorteio."
+],
+"c": 3,
+"com": "Quadros diferentes → alínea b: posto anterior, graus anteriores, data de inclusão e, por fim, data de nascimento, sendo o mais velho o mais antigo."
+},
+{
+"m": "fim",
+"a": "Estatuto (Lei 6.783): hierarquia e disciplina",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Em igualdade de graduação, um 1º Sargento BM de carreira da ativa e um 1º Sargento BM da reserva remunerada que está convocado disputam a precedência. Pelo art. 15, § 4º, ela é definida",
+"alt": [
+"sempre em favor do militar de carreira.",
+"pelo Comandante-Geral, caso a caso.",
+"pela idade.",
+"pela data de inclusão.",
+"pelo tempo de efetivo serviço na graduação."
+],
+"c": 4,
+"com": "Art. 15, § 4º. Não confunda com o § 3º: entre ativa e inatividade (não convocada), a ativa tem precedência."
+},
+{
+"m": "fim",
+"a": "Estatuto (Lei 6.783): hierarquia e disciplina",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Assinale a alternativa que apresenta a ordem hierárquica correta, do mais alto para o mais baixo, segundo os arts. 14 e 16 do Estatuto.",
+"alt": [
+"2º Tenente – Aluno-Oficial – Aspirante-a-Oficial – Subtenente.",
+"2º Tenente – Aspirante-a-Oficial – Aluno-Oficial – Subtenente.",
+"Aspirante-a-Oficial – 2º Tenente – Subtenente – Aluno-Oficial.",
+"2º Tenente – Subtenente – Aspirante-a-Oficial – Aluno-Oficial.",
+"Aspirante-a-Oficial – Aluno-Oficial – 2º Tenente – Subtenente."
+],
+"c": 1,
+"com": "O Aspirante é praça especial superior às demais praças (inclusive ao Aluno-Oficial); o Aluno-Oficial é superior ao Subtenente (art. 16). Acima de todos, o oficial (2º Tenente)."
+},
+{
+"m": "fim",
+"a": "Estatuto (Lei 6.783): hierarquia e disciplina",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Associe a autoridade ao ato previsto no Estatuto. 1. Governador do Estado 2. Comandante-Geral ( ) Conferir o posto ao oficial. ( ) Conferir a graduação à praça. ( ) Declarar Aspirante-a-Oficial o Aluno-Oficial. ( ) Convocar o militar da reserva remunerada para o serviço ativo. A sequência correta é",
+"alt": [
+"2 – 1 – 2 – 1.",
+"1 – 2 – 1 – 1.",
+"1 – 2 – 2 – 1.",
+"1 – 1 – 2 – 2.",
+"1 – 2 – 2 – 2."
+],
+"c": 2,
+"com": "Arts. 14, §§ 1º e 2º, 18 e 6º."
+},
+{
+"m": "fim",
+"a": "Estatuto (Lei 6.783): hierarquia e disciplina",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre os círculos hierárquicos, assinale a correta.",
+"alt": [
+"O aluno do Curso de Formação de Soldados frequenta o Círculo de Cabos e Soldados.",
+"O Aspirante-a-Oficial apenas excepcionalmente tem acesso ao Círculo de Oficiais.",
+"O Aluno-Oficial frequenta o Círculo de Oficiais.",
+"O aluno do Curso de Formação de Sargentos frequenta o Círculo de Oficiais Subalternos.",
+"O Capitão integra o Círculo de Oficiais Subalternos."
+],
+"c": 0,
+"com": "Art. 14 (quadro). A e B invertem Aspirante (frequenta) e Aluno-Oficial (tem acesso). D) o aluno do CFS tem acesso, excepcionalmente, ao Círculo de Subtenentes e Sargentos. E) Capitão é intermediário."
+},
+{
+"m": "fim",
+"a": "Estatuto (Lei 6.783): hierarquia e disciplina",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Assinale a INCORRETA, de acordo com os arts. 2º, 5º, 9º e 10 do Estatuto.",
+"alt": [
+"A Corporação é subordinada ao Governador e considerada força auxiliar e reserva do Exército.",
+"A carreira de Oficial é privativa de brasileiro nato.",
+"O Estatuto aplica-se, no que couber, aos capelães militares.",
+"O Estatuto não se aplica aos militares reformados, que já deixaram o serviço ativo.",
+"O ingresso se dá por inclusão, matrícula ou nomeação, sem distinção de raça ou crença religiosa."
+],
+"c": 3,
+"com": "Art. 9º, I: o Estatuto aplica-se, no que couber, aos militares da reserva remunerada e reformados."
+},
+{
+"m": "fim",
+"a": "Estatuto (Lei 6.783): hierarquia e disciplina",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O Capitão BM Edson foi promovido por ato assinado em 10/04 e publicado em 15/04; o Capitão BM Fábio, do mesmo Quadro, por ato assinado em 12/04 e publicado em 13/04. Nenhum dos atos fixou outra data. Pelo Estatuto,",
+"alt": [
+"Fábio é mais antigo, porque seu ato foi publicado antes.",
+"o mais velho é o mais antigo.",
+"os dois têm a mesma antiguidade, resolvendo-se pela escala numérica.",
+"a antiguidade é contada da data de apresentação na nova unidade.",
+"Edson é mais antigo, porque a antiguidade conta da data da assinatura do ato."
+],
+"c": 4,
+"com": "Art. 15, § 1º: a antiguidade conta a partir da data da assinatura do ato, salvo data taxativamente fixada."
+},
+{
+"m": "fim",
+"a": "Estatuto (Lei 6.783): hierarquia e disciplina",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Considere: I. Hierarquia é a ordenação de autoridade em níveis diferentes. II. Dentro de um mesmo posto, a ordenação se faz pela antiguidade.<br>III. A autoridade e a responsabilidade crescem com o grau hierárquico. IV. Disciplina é o espírito de acatamento à sequência de autoridade. Estão corretas",
+"alt": [
+"II e IV, apenas.",
+"I e IV, apenas.",
+"I, II e III, apenas.",
+"I, II, III e IV.",
+"III e IV, apenas."
+],
+"c": 2,
+"com": "IV mistura: o espírito de acatamento à sequência de autoridade é a forma como se consubstancia o respeito à hierarquia (art. 12, § 1º, parte final), não o conceito de disciplina (§ 2º)."
+},
+{
+"m": "fim",
+"a": "Estatuto (Lei 6.783): hierarquia e disciplina",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "A Cadete Helena, aluna do Curso de Formação de Oficiais do CBMPE, e o Subtenente BM Ivo disputam a precedência numa formatura. Na mesma solenidade está a Aspirante Júlia. Pelo art. 16 do Estatuto, a ordem de precedência é",
+"alt": [
+"Ivo, Helena, Júlia.",
+"Júlia, Helena, Ivo.",
+"Helena, Júlia, Ivo.",
+"Júlia, Ivo, Helena.",
+"Ivo, Júlia, Helena."
+],
+"c": 1,
+"com": "Aspirante é superior às demais praças (inclusive à Aluna-Oficial); Aluno-Oficial é superior ao Subtenente."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

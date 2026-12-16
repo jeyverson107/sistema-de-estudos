@@ -1,0 +1,546 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Penal Militar 2</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Penal Militar 2: Crime militar: art. 9º do CPM e Lei 13.491/2017</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">21 questões da apostila Penal Militar 2. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Direito Penal Militar";
+const AS = "Crime militar: art. 9º do CPM e Lei 13.491/2017";
+const CONFIG = {"chave": "quiz_penal_militar_02_crime_militar_art9_v1", "nome": "Caderno – Penal Militar 2 (quiz da apostila)", "assuntos": ["Crime militar: art. 9º do CPM e Lei 13.491/2017"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Crime militar: art. 9º do CPM e Lei 13.491/2017", "subFinal": "21 questões da apostila (5 de provas reais e 16 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Crime militar: art. 9º do CPM e Lei 13.491/2017",
+"t": "as",
+"origem": "VUNESP – 2025 – PM-SP – Curso de Formação de Sargentos",
+"nivel": "médio",
+"enun": "Nos termos do Código Penal Militar, entre outras hipóteses, consideram-se crimes militares, em tempo de paz, os crimes previstos no Código e os previstos na legislação penal, quando praticados por",
+"alt": [
+"militar da ativa contra o patrimônio sob a administração militar ou contra a ordem administrativa militar.",
+"militar da ativa ou reserva contra militar na mesma situação",
+"civil contra o patrimônio sob a administração militar ou contra a ordem administrativa militar.",
+"militar da ativa, reserva ou reformado em lugar sujeito à administração militar, contra militar da reserva ou reformado ou contra civil."
+],
+"c": 0,
+"com": "Letra do art. 9º, II, e. B) a alínea a exige militar da ativa contra militar da ativa; a reserva fica de fora. C) o civil está no inciso III, não no II. D) a alínea b exige militar da ativa, não da reserva ou reformado."
+},
+{
+"m": "fim",
+"a": "Crime militar: art. 9º do CPM e Lei 13.491/2017",
+"t": "as",
+"origem": "Instituto Consulpam – 2025 – CBM (Aspirante)",
+"nivel": "médio",
+"enun": "De acordo com o art. 9º do CPM, só há crime militar, em tempo de paz, quando o fato é praticado:",
+"alt": [
+"Por militar em situação de atividade, ou assemelhado, contra o patrimônio sob administração pública estadual e assemelhados.",
+"Por militar da ativa, em lugar sujeito à administração militar, contra militar da reserva ou reformado ou contra civil.",
+"Por militar da ativa, em atividade puramente particular contra militar da reserva ou reforma ou civil.",
+"Por militar em situação de atividade ou assemelhado, embora não estando de serviço, use armamento de propriedade militar, sob sua guarda, para a prática de ato ilegal.",
+"Por militar em serviço, em território nacional; se cometer crime contra a vida de civil será de competência do tribunal do júri."
+],
+"c": 1,
+"com": "Art. 9º, II, b (redação da Lei 14.688/2023). A) o patrimônio protegido é o \"sob a administração militar\", e o assemelhado saiu do texto. C) atividade puramente particular não está em nenhuma alínea. D) é a antiga alínea f, revogada pela Lei 9.299/1996. E) mistura e generaliza: o militar estadual vai ao Júri, mas \"em território nacional\" não é critério do art. 9º."
+},
+{
+"m": "fim",
+"a": "Crime militar: art. 9º do CPM e Lei 13.491/2017",
+"t": "as",
+"origem": "IDECAN – 2025 – PM-BA – Oficiais Auxiliares",
+"nivel": "difícil",
+"enun": "Serão considerados CRIMES MILITARES EM TEMPO DE PAZ, os crimes praticados por militar da reserva, ou reformado, ou por civil, contra as instituições militares, considerando-se como tais não só os crimes de que trata o Código Penal Militar (CPM), quando definidos de modo diverso na lei penal comum, ou nela não previstos, qualquer que seja o agente, salvo disposição especial, como os crimes previstos no próprio CPM e os previstos na legislação penal, quando praticados em situações específicas, nos casos corretamente esposados apenas em:",
+"alt": [
+"Contra militar em formatura, ou durante o período de prontidão, vigilância, observação, exploração, exercício, acampamento, acantonamento ou manobras; em lugar sujeito à administração militar, contra militar da ativa ou contra servidor público das instituições militares ou da Justiça Militar, no exercício de função inerente ao seu cargo; dentre outros previstos no art. 9º, III, do CPM.",
+"Contra o patrimônio sob a administração militar, ou contra a ordem administrativa militar; contra militar da ativa em qualquer hipótese; dentre outros previstos no art. 9º, III, do CPM.",
+"Ainda que fora do lugar sujeito à administração militar, contra militar em função de natureza militar, ou no desempenho de serviço de vigilância, garantia e preservação da ordem pública, administrativa ou judiciária, quando legalmente requisitado para aquele fim, ou em obediência a determinação legal superior; contra a vida de militares da ativa; dentre outros previstos no art. 9º, III, do CPM.",
+"Em lugar sujeito à administração militar, contra militar da ativa ou contra servidor público das instituições militares ou da Justiça Militar, no exercício de função inerente ao seu cargo; em ação que envolva a segurança de instituição militar ou de missão militar, mesmo que não beligerante; dentre outros previstos no art. 9º, III, do CPM.",
+"Em cumprimento de atribuições que lhes forem estabelecidas pelo Presidente da República ou pelo Ministro de Estado da Defesa; contra militar em formatura, ou durante o período de prontidão, vigilância, observação, exploração, exercício, acampamento, acantonamento ou manobras; dentre outros previstos no art. 9º, III, do CPM."
+],
+"c": 0,
+"com": "A reúne as alíneas c e b do inciso III. B) \"contra militar da ativa em qualquer hipótese\" não existe: a alínea b exige lugar sujeito à administração militar e militar no exercício da função. C) \"contra a vida de militares da ativa\" não é hipótese do inciso III. D) e E) misturam hipóteses do § 2º (Forças Armadas) com o inciso III."
+},
+{
+"m": "fim",
+"a": "Crime militar: art. 9º do CPM e Lei 13.491/2017",
+"t": "as",
+"origem": "VUNESP – 2025 – EsFCEx – Oficiais do Quadro Complementar (Direito)",
+"nivel": "médio",
+"enun": "Nos termos do artigo 9o do Código Penal Militar, os crimes militares, incluídos os previstos na legislação penal, conforme o inciso II do caput do mencionado artigo, quando dolosos contra a vida e cometidos por militares das Forças Armadas contra civil, se praticados no contexto de cumprimento de atribuições que lhes forem estabelecidas pelo Presidente da República, serão da competência",
+"alt": [
+"do Tribunal do Júri.",
+"da Justiça Militar do Estado federado ou do Distrito Federal onde ocorreu o fato.",
+"da Justiça Criminal Federal onde ocorreu o fato.",
+"da Justiça Militar da União.",
+"do Tribunal de Justiça Militar."
+],
+"c": 3,
+"com": "Art. 9º, § 2º, I: Forças Armadas + doloso contra a vida de civil + cumprimento de atribuições estabelecidas pelo Presidente da República ou pelo Ministro da Defesa → Justiça Militar da União. A) o Júri é a regra do § 1º, afastada pelo § 2º. B) e E) a Justiça Militar estadual julga militares dos Estados."
+},
+{
+"m": "fim",
+"a": "Crime militar: art. 9º do CPM e Lei 13.491/2017",
+"t": "as",
+"origem": "IDECAN – 2025 – PM-BA – Oficiais Auxiliares",
+"nivel": "fácil",
+"enun": "Os CRIMES MILITARES EM TEMPO DE PAZ, quando dolosos contra a vida e cometidos por militares contra civis, serão da competência:",
+"alt": [
+"Do Estado-Maior Conjunto das Forças Auxiliares e Reservas.",
+"Do Tribunal do Júri.",
+"Da Justiça Militar Estadual.",
+"Do Tribunal Penal Internacional.",
+"Da Justiça Militar da União."
+],
+"c": 1,
+"com": "Art. 9º, § 1º. A exceção (Justiça Militar da União) só vale para as Forças Armadas nos contextos do § 2º."
+},
+{
+"m": "fim",
+"a": "Crime militar: art. 9º do CPM e Lei 13.491/2017",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Considere as condutas a seguir e assinale aquela que configura crime militar com base no inciso I do art. 9º do CPM, isto é, independentemente da condição do agente e das circunstâncias das alíneas.",
+"alt": [
+"Lesão corporal leve praticada por bombeiro de folga contra vizinho civil.",
+"Furto de celular de civil praticado por soldado da ativa dentro do shopping.",
+"Deserção praticada por cabo que se ausenta da unidade por mais de oito dias sem licença.",
+"Homicídio culposo de civil praticado por sargento ao dirigir seu carro particular nas férias.",
+"Ameaça praticada por militar reformado contra seu inquilino civil."
+],
+"c": 2,
+"com": "Inciso I: crimes do CPM não previstos na lei comum (ou com definição diversa). A deserção (art. 187) só existe no CPM. As demais existem no CP com definição igual ou semelhante e, nas situações descritas, não se encaixam em alínea nenhuma: são crimes comuns."
+},
+{
+"m": "fim",
+"a": "Crime militar: art. 9º do CPM e Lei 13.491/2017",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O Soldado BM Kaio, da ativa e em serviço de prevenção num show, pratica importunação sexual (CP, art. 215-A) contra uma espectadora civil. O crime não tem tipo correspondente no CPM. À luz do art. 9º do CPM, com a redação da Lei nº 13.491/2017, é correto afirmar que",
+"alt": [
+"trata-se de crime comum, pois só é crime militar o que estiver tipificado no CPM.",
+"trata-se de crime militar por extensão, pois o inciso II abrange os crimes previstos na legislação penal praticados por militar em serviço contra civil (alínea c).",
+"trata-se de crime militar com base no inciso I, por não estar previsto na lei penal comum.",
+"trata-se de crime militar, mas a competência é do Tribunal do Júri, pois a vítima é civil.",
+"trata-se de crime comum, pois a alínea c exige que o fato ocorra em lugar sujeito à administração militar."
+],
+"c": 1,
+"com": "Após a Lei 13.491/2017, o inciso II alcança \"os crimes previstos neste Código e os previstos na legislação penal\". Militar em serviço contra civil, ainda que fora do lugar militar → alínea c. A) é a regra anterior a 2017. C) o crime está no CP, não só no CPM. D) o Júri só julga crimes dolosos contra a vida. E) a alínea c diz \"ainda que fora do lugar sujeito à administração militar\"."
+},
+{
+"m": "fim",
+"a": "Crime militar: art. 9º do CPM e Lei 13.491/2017",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Dentro do quartel, o Soldado BM Neto, da ativa, que não estava de serviço, ofende a honra de um civil que tinha ido à unidade pedir informações sobre vistoria, chamando-o de \"ladrão\" na frente de outras pessoas. A conduta é",
+"alt": [
+"crime comum, pois o soldado não estava em serviço.",
+"mera transgressão disciplinar, pois o CPM não protege a honra de civis.",
+"crime militar, com base no art. 9º, II, a, pois a vítima estava no quartel.",
+"crime militar, com base no art. 9º, III, b, por ter sido praticada em lugar sujeito à administração militar.",
+"crime militar, com base no art. 9º, II, b, pois foi praticada por militar da ativa, em lugar sujeito à administração militar, contra civil."
+],
+"c": 4,
+"com": "Alínea b: militar da ativa + lugar sujeito à administração militar + vítima reserva, reformado ou civil. Não é preciso estar de serviço (A errada). A alínea a exige vítima militar da ativa. O inciso III trata de crimes praticados por reserva, reformado ou civil. O CPM tem crimes contra a honra (arts. 214 a 221)."
+},
+{
+"m": "fim",
+"a": "Crime militar: art. 9º do CPM e Lei 13.491/2017",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Durante um exercício de campo de salvamento em área rural, fora do quartel, o Cabo BM Lima dispara um sinalizador pirotécnico sem a devida cautela e queima o braço de um agricultor civil que observava o treino. O fato configura",
+"alt": [
+"crime militar, com base no art. 9º, II, d, por ter ocorrido durante o período de exercício, contra civil.",
+"crime comum, pois ocorreu fora de lugar sujeito à administração militar.",
+"crime militar, com base no art. 9º, I, pois a lesão culposa só existe no CPM.",
+"crime militar de competência do Tribunal do Júri, pois a vítima é civil.",
+"crime militar somente se o agricultor também for militar da reserva."
+],
+"c": 0,
+"com": "Alínea d: \"por militar, durante o período de manobras ou exercício, contra militar da reserva ou reformado ou contra civil\". Não exige lugar militar. A lesão culposa existe no CP e no CPM, logo não é inciso I. O Júri não julga crime culposo."
+},
+{
+"m": "fim",
+"a": "Crime militar: art. 9º do CPM e Lei 13.491/2017",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "O Cabo BM Ramos, da ativa, leva para casa dois cilindros de mergulho do almoxarifado da sua unidade, pertencentes ao CBMPE, para usar em pescaria particular, sem intenção de devolvê-los. Quanto à natureza do crime, a hipótese do art. 9º do CPM que se aplica é a do inciso",
+"alt": [
+"I, pois o furto só está previsto no CPM.",
+"II, alínea a.",
+"II, alínea c, desde que ele estivesse de serviço.",
+"III, alínea a.",
+"II, alínea e."
+],
+"c": 4,
+"com": "Militar da ativa contra o patrimônio sob a administração militar → II, e. Não exige serviço (E errada). III, a é para crimes praticados por reserva, reformado ou civil. O furto existe no CP e no CPM."
+},
+{
+"m": "fim",
+"a": "Crime militar: art. 9º do CPM e Lei 13.491/2017",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Na solenidade de aniversário do CBMPE, realizada em praça pública, um civil embriagado invade a tropa em formatura e agride um Soldado BM. Sobre o caso, assinale a alternativa correta.",
+"alt": [
+"O fato se enquadra no art. 9º, III, c, do CPM; contudo, o civil será processado e julgado pela Justiça comum, porque a Justiça Militar estadual só julga militares dos Estados.",
+"O fato não se enquadra no art. 9º, pois ocorreu fora de lugar sujeito à administração militar.",
+"O civil será julgado pela Justiça Militar estadual, por se tratar de crime contra militar em formatura.",
+"O civil será julgado pela Justiça Militar da União, por se tratar de crime contra instituição militar.",
+"O fato se enquadra no art. 9º, II, c, pois a vítima estava em formatura."
+],
+"c": 0,
+"com": "Pela letra do CPM, crime de civil \"contra militar em formatura\" está no inciso III, c (que dispensa o lugar militar). Mas a CF, art. 125, § 4º, limita a Justiça Militar estadual aos militares dos Estados: o civil vai para a Justiça comum (Súmula 53/STJ). D) a JMU julga crimes contra as Forças Armadas, não contra o CBMPE. E) o inciso II trata de crimes praticados por militar."
+},
+{
+"m": "fim",
+"a": "Crime militar: art. 9º do CPM e Lei 13.491/2017",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O Subtenente BM Assis, reformado, vai ao quartel retirar documentos e, na recepção, furta o celular de uma civil que aguardava atendimento. Pelo art. 9º do CPM, o fato é",
+"alt": [
+"crime militar, pois ocorreu em lugar sujeito à administração militar (III, b).",
+"crime militar, pois o reformado conserva as responsabilidades do posto ou graduação (art. 13).",
+"crime comum, pois o inciso III exige ataque às instituições militares nas hipóteses de suas alíneas, e a vítima é civil e o bem é particular.",
+"crime militar, pois o reformado equipara-se ao militar da ativa sempre que estiver no quartel.",
+"crime militar, com base no inciso II, b."
+],
+"c": 2,
+"com": "O inciso III, b exige vítima militar da ativa ou servidor das instituições militares em função; a vítima aqui é civil e o bem, particular. A) omite essa condição. B) o art. 13 não cria hipótese de crime militar: só vale quando o crime já é militar. D) a equiparação do art. 12 exige que ele esteja empregado na administração militar. E) a alínea b do II exige militar da ativa."
+},
+{
+"m": "fim",
+"a": "Crime militar: art. 9º do CPM e Lei 13.491/2017",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Em serviço numa ocorrência de briga, o Soldado BM Souza dispara dolosamente contra um civil, que sobrevive por ter sido socorrido a tempo. Sobre a competência, é correto afirmar que",
+"alt": [
+"a Justiça Militar estadual julga o fato, pois o resultado morte não ocorreu.",
+"a Justiça Militar da União julga o fato, nos termos do § 2º do art. 9º.",
+"o Conselho de Justiça julga o fato, pois o crime foi praticado em serviço.",
+"o Tribunal do Júri julga o fato, pois a tentativa de homicídio é crime doloso contra a vida e a vítima é civil.",
+"o juiz de direito do juízo militar julga o fato, singularmente, pois a vítima é civil."
+],
+"c": 3,
+"com": "A tentativa de homicídio também é crime doloso contra a vida. Vítima civil + militar estadual → Júri (art. 9º, § 1º; CF, art. 125, § 4º, parte final). E) o juiz singular julga os demais crimes militares contra civis, ressalvado o Júri. B) o § 2º só se aplica às Forças Armadas."
+},
+{
+"m": "fim",
+"a": "Crime militar: art. 9º do CPM e Lei 13.491/2017",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Em serviço, durante uma demonstração de salvamento em altura aberta ao público, o Sargento BM Félix ancora a corda sem a devida cautela; a ancoragem se solta e um voluntário civil que participava da demonstração cai e morre. Ficou demonstrado que ele agiu com culpa (imprudência), sem dolo. Assinale a alternativa correta.",
+"alt": [
+"O fato é crime militar (art. 9º, II, c), e o processo cabe ao juiz de direito do juízo militar, singularmente, por ser a vítima civil.",
+"O fato é crime militar doloso contra a vida e vai ao Tribunal do Júri.",
+"O fato é crime comum, pois a demonstração era aberta ao público.",
+"O fato é crime militar, julgado pelo Conselho de Justiça, pois o agente estava em serviço.",
+"O fato é crime militar, julgado pela Justiça Militar da União."
+],
+"c": 0,
+"com": "Militar em serviço contra civil → II, c (homicídio culposo, CPM, art. 206). Não é doloso: não vai ao Júri (B errada). Crime militar contra civil → juiz de direito singular (CF, art. 125, § 5º), e não o Conselho (D). O local aberto ao público não afasta a alínea c (\"ainda que fora do lugar sujeito à administração militar\"). Atenção: se fosse acidente de trânsito com viatura, haveria a Súmula 6 do STJ (apostila nº 3)."
+},
+{
+"m": "fim",
+"a": "Crime militar: art. 9º do CPM e Lei 13.491/2017",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um sentinela do Exército, de serviço na guarda de um quartel, mata dolosamente um civil que tentava invadir a unidade à noite. Supondo que não haja excludente de ilicitude, a competência para o julgamento é",
+"alt": [
+"do Tribunal do Júri, pois a vítima é civil.",
+"da Justiça Militar estadual, por se tratar de crime em serviço.",
+"da Justiça Militar da União, pois o fato ocorreu no contexto de ação que envolve a segurança de instituição militar (art. 9º, § 2º, II).",
+"da Justiça Federal comum, por ser o agente servidor federal.",
+"do Superior Tribunal Militar, originariamente."
+],
+"c": 2,
+"com": "Forças Armadas + doloso contra a vida de civil + contexto de segurança de instituição militar → JMU (§ 2º, II). A) o Júri é a regra geral do § 1º, afastada aqui. B) Justiça Militar estadual é para militares dos Estados. E) o STM é o órgão de 2º grau da JMU, não julga esse caso originariamente."
+},
+{
+"m": "fim",
+"a": "Crime militar: art. 9º do CPM e Lei 13.491/2017",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Analise as assertivas sobre a Lei nº 13.491/2017 e o art. 9º do CPM.<br>I. Antes da Lei nº 13.491/2017, o inciso II só alcançava crimes previstos no CPM, ainda que também previstos com igual definição na lei penal comum.<br>II. Após a lei, crimes previstos apenas na legislação penal comum ou especial podem ser crimes militares, desde que praticados numa das situações das alíneas do inciso II.<br>III. A lei tornou crime militar qualquer delito praticado por militar da ativa, ainda que de folga e em atividade particular.<br>IV. A lei passou a prever a competência da Justiça Militar da União para crimes dolosos contra a vida de civis praticados por militares das Forças Armadas em contextos específicos. Estão corretas apenas",
+"alt": [
+"I e III.",
+"II e III.",
+"I, II e III.",
+"III e IV.",
+"I, II e IV."
+],
+"c": 4,
+"com": "III é falsa: as alíneas continuam obrigatórias, e o militar de folga em atividade particular comete, em regra, crime comum. As demais descrevem corretamente a mudança (redação anterior do inciso II; \"legislação penal\"; § 2º)."
+},
+{
+"m": "fim",
+"a": "Crime militar: art. 9º do CPM e Lei 13.491/2017",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Sobre a competência da Justiça Militar estadual (CF, art. 125, §§ 4º e 5º), analise as assertivas.<br>I. Compete à Justiça Militar estadual processar e julgar os militares dos Estados nos crimes militares definidos em lei e as ações judiciais contra atos disciplinares militares.<br>II. Os crimes militares cometidos contra civis são julgados singularmente pelo juiz de direito do juízo militar, ressalvada a competência do júri.<br>III. O Conselho de Justiça, presidido pelo juiz de direito, julga os demais crimes militares.<br>IV. A perda do posto e da patente dos oficiais é decidida pelo tribunal competente, mas a perda da graduação das praças é sempre decidida administrativamente pelo Comandante-Geral. Estão corretas apenas",
+"alt": [
+"I, II e III.",
+"II e IV.",
+"I e IV.",
+"III e IV.",
+"I e II."
+],
+"c": 0,
+"com": "IV é falsa: o § 4º atribui ao tribunal competente decidir sobre a perda do posto e da patente dos oficiais e da graduação das praças. I, II e III reproduzem os §§ 4º e 5º."
+},
+{
+"m": "fim",
+"a": "Crime militar: art. 9º do CPM e Lei 13.491/2017",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Associe cada hipótese do art. 9º, II, do CPM ao critério auxiliar que a doutrina aponta como predominante nela. 1. Alínea a (militar da ativa contra militar da ativa). 2. Alínea b (em lugar sujeito à administração militar). 3. Alínea d (durante o período de manobras ou exercício). 4. Alínea e (contra o patrimônio sob a administração militar). A sequência correta, de 1 a 4, é",
+"alt": [
+"ratione loci, ratione personae, ratione materiae, ratione temporis.",
+"ratione personae, ratione loci, ratione temporis, ratione materiae.",
+"ratione materiae, ratione loci, ratione temporis, ratione personae.",
+"ratione personae, ratione temporis, ratione loci, ratione materiae.",
+"ratione temporis, ratione loci, ratione personae, ratione materiae."
+],
+"c": 1,
+"com": "Pessoa (a), lugar (b), tempo (d) e matéria (e). Lembre que esses são critérios auxiliares: o critério adotado pelo Brasil para definir crime militar é o ratione legis."
+},
+{
+"m": "fim",
+"a": "Crime militar: art. 9º do CPM e Lei 13.491/2017",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre a evolução legislativa do art. 9º do CPM, assinale a alternativa INCORRETA.",
+"alt": [
+"A Lei nº 9.299/1996 revogou a alínea f do inciso II, que tratava do militar de folga que usasse armamento de propriedade militar para a prática de ato ilegal.",
+"A Lei nº 13.491/2017 passou a prever, no § 1º, a competência do Tribunal do Júri para os crimes dolosos contra a vida cometidos por militares contra civil.",
+"A Lei nº 14.688/2023 substituiu, nas alíneas do inciso II, a expressão \"militar em situação de atividade ou assemelhado\" por \"militar da ativa\".",
+"A Lei nº 14.688/2023 manteve o assemelhado como sujeito ativo de crime militar, apenas mudando seu conceito.",
+"A Lei nº 13.491/2017 incluiu no inciso II os crimes previstos na legislação penal."
+],
+"c": 3,
+"com": "A Lei 14.688/2023 revogou o art. 21 (conceito de assemelhado) e retirou o assemelhado do art. 9º. As demais estão corretas."
+},
+{
+"m": "fim",
+"a": "Crime militar: art. 9º do CPM e Lei 13.491/2017",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "O Cabo BM Prado, da ativa, envia reiteradamente, pelas redes sociais e durante a folga de ambos, mensagens que ameaçam a integridade psicológica da Sargento BM Luna, também da ativa, configurando o crime de perseguição (CP, art. 147-A), que não tem tipo correspondente no CPM. Pela letra do art. 9º do CPM, a conduta é",
+"alt": [
+"crime comum, pois a perseguição não está prevista no CPM.",
+"crime comum, pois ambos estavam de folga.",
+"crime militar com base no art. 9º, I.",
+"crime militar por extensão, com base no art. 9º, II, a, por ser praticada por militar da ativa contra militar da ativa.",
+"crime militar com base no art. 9º, III, b."
+],
+"c": 3,
+"com": "A alínea a não exige serviço nem lugar militar, e o inciso II alcança crimes da legislação penal (Lei 13.491). C) o inciso I é para crimes previstos no CPM. E) o inciso III é para reserva, reformado ou civil. Atenção: há decisões do STF e do STJ que, em casos entre militares de folga sem relação com o serviço, exigem vínculo com a atividade militar. A questão pede a letra da lei."
+},
+{
+"m": "fim",
+"a": "Crime militar: art. 9º do CPM e Lei 13.491/2017",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Assinale a alternativa correta sobre os incisos I e III do art. 9º do CPM.",
+"alt": [
+"O inciso I só se aplica quando o agente é militar da ativa.",
+"O inciso III alcança crimes praticados por militar da reserva, reformado ou civil contra as instituições militares, considerando como tais tanto os crimes do inciso I quanto os do inciso II, nas hipóteses de suas alíneas.",
+"Pelo inciso III, o crime de civil contra militar da ativa é sempre militar, qualquer que seja o lugar e a situação da vítima.",
+"O inciso III, d, exige que o fato ocorra em lugar sujeito à administração militar.",
+"Pelo inciso III, b, o crime contra servidor da Justiça Militar é militar ainda que a vítima não esteja no exercício de função inerente ao seu cargo."
+],
+"c": 1,
+"com": "Letra do caput do inciso III. A) o inciso I diz \"qualquer que seja o agente\". C) é preciso uma das alíneas (lugar militar e função, formatura etc.). D) a alínea d diz \"ainda que fora do lugar sujeito à administração militar\". E) a alínea b exige o exercício de função inerente ao cargo."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

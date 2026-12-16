@@ -1,0 +1,496 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Administrativo 3</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Administrativo 3: Centralização, descentralização e desconcentração</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">18 questões da apostila Administrativo 3. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Direito Administrativo";
+const AS = "Centralização, descentralização e desconcentração";
+const CONFIG = {"chave": "quiz_administrativo_03_centralizacao_descentralizacao_orgaos_v1", "nome": "Caderno – Administrativo 3 (quiz da apostila)", "assuntos": ["Centralização, descentralização e desconcentração"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Centralização, descentralização e desconcentração", "subFinal": "18 questões da apostila (10 de provas reais e 8 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Centralização, descentralização e desconcentração",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2020 – PREFEITURA DE NOVO HAMBURGO (RS)",
+"nivel": "fácil",
+"enun": "Quando a administração pública realiza a distribuição do serviço dentro da mesma Pessoa Jurídica, no mesmo núcleo, é correto afirmar que estamos diante de uma prestação de serviço de qual tipo ou forma?",
+"alt": [
+"Descentralizada –desconcentração.",
+"Centralizada –desconcentração.",
+"Descentralizada –indireta.",
+"Direta –Indireta.",
+"Indireta –Centralizada."
+],
+"c": 1,
+"com": "Distribuir o serviço dentro da mesma pessoa jurídica é desconcentração, e quem presta é a própria Administração direta: centralizada. A) e C) falam em descentralização, que exige outra pessoa. D) e E) misturam termos incompatíveis."
+},
+{
+"m": "fim",
+"a": "Centralização, descentralização e desconcentração",
+"t": "as",
+"origem": "Instituto AOCP – 2019 – Instituto AOCP – PC ES/2019",
+"nivel": "médio",
+"enun": "Dentro da organização da Administração Pública, pode-se conceituar o processo de desconcentração como",
+"alt": [
+"a distribuição de competências entre órgãos dentro da mesma pessoa jurídica, a fim de permitir o mais adequado e racional desempenho das atividades estatais.",
+"o fenômeno inerente à Administração Indireta, que consiste na criação de entidades para atividades de fiscalização e regulação de um determinado setor.",
+"a prestação de serviço ao Poder Público, por meio de contrato de gestão ou termo de parceria com empresas do setor privado.",
+"a transferência de poderes e atribuições para um sujeito distinto e autônomo do ente federativo criador.",
+"o ato de criação de pessoas jurídicas meramente administrativas, sem a característica de ente político."
+],
+"c": 0,
+"com": "Desconcentração = distribuição de competências entre órgãos da mesma pessoa jurídica. B), D) e E) descrevem descentralização (criação ou transferência a outra pessoa). C) contrato de gestão/termo de parceria com o setor privado é fomento/colaboração, não desconcentração."
+},
+{
+"m": "fim",
+"a": "Centralização, descentralização e desconcentração",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2018 – ADAF - AM",
+"nivel": "médio",
+"enun": "No âmbito da Administração Pública Direta, a reunião da competência de um órgão público para um número menor de órgãos públicos, em razão da extinção daquele órgão, refere-se ao fenômeno da",
+"alt": [
+"desconcentração.",
+"centralização.",
+"descentralização.",
+"concentração.",
+"delegação de competência."
+],
+"c": 3,
+"com": "Extinguir um órgão e reunir suas competências em menos órgãos é concentração. A) desconcentração é o oposto (distribuir). B) centralização é prestar pela Administração direta. C) descentralização envolve outra pessoa. E) delegação de competência é ato pontual de transferir o exercício de atribuições."
+},
+{
+"m": "fim",
+"a": "Centralização, descentralização e desconcentração",
+"t": "as",
+"origem": "Instituto AOCP – 2024 – INSTITUTO AOCP / TRF - 2ª REGIÃO / 2024",
+"nivel": "médio",
+"enun": "Suponha que, em determinado município, o prefeito tenha decidido transferir os serviços públicos de limpeza urbana para uma autarquia municipal. Nesse caso, é correto afirmar que",
+"alt": [
+"haverá descentralização administrativa, e a criação da autarquia será por meio de lei específica.",
+"haverá desconcentração administrativa, e a criação da autarquia será por meio de decreto.",
+"haverá centralização administrativa, e a criação da autarquia ocorrerá com a inscrição, no registro próprio, dos seus atos constitutivos.",
+"haverá concentração administrativa, e a criação da autarquia será por meio de estatuto social.",
+"haverá delegação administrativa, e a criação da autarquia ocorrerá com a inscrição no Registro Público de Empresas Mercantis."
+],
+"c": 0,
+"com": "Passar o serviço a uma autarquia (outra pessoa) é descentralização administrativa por outorga, e a autarquia é criada por lei específica (CF, art. 37, XIX). B) e D) não há desconcentração/concentração, e autarquia não nasce de decreto nem de estatuto. C) não é centralização, e o registro de atos constitutivos vale para as pessoas de direito privado. E) delegação é por contrato ou ato a particular."
+},
+{
+"m": "fim",
+"a": "Centralização, descentralização e desconcentração",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2025 – PREFEITURA DE SÃO PAULO (SP)",
+"nivel": "médio",
+"enun": "A Administração Pública compreende o conjunto de órgãos, entidades e agentes que exercem a função administrativa do Estado. Para o desenvolvimento de sua atividade, a Administração Pública pode se dividir em Administração Direta e Indireta. Assim, com base nesses conceitos e definições de Direito Administrativo, assinale a alternativa correta.",
+"alt": [
+"A Administração Direta pode ser definida como o conjunto de órgãos integrados à estrutura do Estado, com personalidade jurídica própria, que exercem as atividades administrativas de forma centralizada.",
+"A Administração Indireta é formada por entidades com personalidade jurídica própria, criadas por lei específica para desempenhar atividades administrativas de forma descentralizada, vinculadas ao ente político que as instituiu.",
+"Alguns exemplos de Administração Indireta são Ministérios da União, Secretarias Estaduais e Municipais e outros departamentos subordinados diretamente ao chefe do Poder Executivo.",
+"De acordo com a Constituição Federal, integram a Administração Direta: Autarquias, Fundações, Empresas Públicas e Sociedades de Economia Mista.",
+"Algumas características da Administração Indireta são: personalidade jurídica própria, autonomia administrativa e financeira e subordinação ao órgão da administração direta para controle finalístico."
+],
+"c": 1,
+"com": "B descreve a Administração indireta: personalidade própria, atuação descentralizada e vinculação ao ente instituidor. A) os órgãos da Administração direta não têm personalidade jurídica. C) Ministérios e Secretarias são Administração direta. D) essas entidades formam a indireta. E) não há subordinação, mas vinculação; o controle é finalístico."
+},
+{
+"m": "fim",
+"a": "Centralização, descentralização e desconcentração",
+"t": "as",
+"origem": "Instituto AOCP – 2019 – Instituto AOCP – PC ES/2019",
+"nivel": "médio",
+"enun": "Assinale a alternativa INCORRETA acerca do que preconiza o Direito Administrativo sobre a organização administrativa.",
+"alt": [
+"Órgão Público pode ser definido como pessoa jurídica de natureza pública, com personalidade jurídica própria e com atribuições para atuar em prol do interesse público.",
+"As Secretarias de Estado são órgãos públicos que integram a administração direta.",
+"As áreas em que poderão atuar as fundações públicas são definidas e estabelecidas por lei complementar.",
+"As empresas públicas e as sociedades de economia mista são pessoas jurídicas de direito privado.",
+"Um ministério criado no âmbito da União é órgão sem personalidade jurídica própria, sendo componente da administração direta."
+],
+"c": 0,
+"com": "A é a incorreta: órgão público não tem personalidade jurídica. B) e E) Secretarias e Ministérios são órgãos da Administração direta. C) CF, art. 37, XIX: lei complementar define as áreas das fundações. D) empresas públicas e sociedades de economia mista são de direito privado."
+},
+{
+"m": "fim",
+"a": "Centralização, descentralização e desconcentração",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "O Governo de Pernambuco decide criar, dentro do CBMPE, um novo Grupamento de Bombeiros no Sertão, subordinado ao Comando Operacional, sem criar nova pessoa jurídica. O fenômeno descrito é",
+"alt": [
+"descentralização por outorga, pois o serviço passa a ser prestado por outra unidade.",
+"concentração, porque o novo grupamento reúne competências de outros órgãos.",
+"descentralização territorial, por se tratar de unidade no interior do estado.",
+"desconcentração, com distribuição de competências entre órgãos da mesma pessoa jurídica, sob hierarquia.",
+"delegação, porque o Comando Operacional transfere a execução do serviço ao grupamento."
+],
+"c": 3,
+"com": "O grupamento é órgão do CBMPE, que é órgão do Estado: mesma pessoa jurídica → desconcentração (critério territorial), com hierarquia. A) e C) descentralização exige outra pessoa (a territorial, aliás, é de pessoa jurídica com capacidade genérica, como os antigos Territórios Federais). B) concentração é extinguir e reunir. E) delegação (descentralização por colaboração) é a particular, por contrato ou ato."
+},
+{
+"m": "fim",
+"a": "Centralização, descentralização e desconcentração",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre as formas de descentralização administrativa, assinale a alternativa correta.",
+"alt": [
+"Na descentralização por delegação, a titularidade do serviço passa ao particular, que o presta em nome do Estado.",
+"A autorização de serviço público é delegação feita por contrato com prazo determinado.",
+"A descentralização por outorga depende de lei e transfere a titularidade e a execução do serviço à entidade criada.",
+"Na descentralização por outorga, a subordinada ao ministério ou à secretaria. entidade criada fica hierarquicamente",
+"A descentralização política ocorre quando o estado cria uma autarquia por lei."
+],
+"c": 2,
+"com": "C correta. A) na delegação, a titularidade fica com o Estado; o particular presta em nome próprio, por sua conta e risco. B) a autorização é ato unilateral e precário (contrato é concessão/permissão). D) não há hierarquia, só vinculação e controle finalístico. E) criar autarquia é descentralização administrativa; a política vem da CF (federação)."
+},
+{
+"m": "fim",
+"a": "Centralização, descentralização e desconcentração",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Relacione os órgãos à classificação quanto à posição estatal. 1. Independente 2. Autônomo 3. Superior 4. Subalterno ( ) Secretaria de Defesa Social de Pernambuco. ( ) Tribunal de Justiça de Pernambuco. ( ) Seção de protocolo de um grupamento. ( ) Departamento de uma secretaria, com poder de direção, mas sem autonomia. A sequência correta é",
+"alt": [
+"2 – 3 – 4 – 1.",
+"1 – 2 – 4 – 3.",
+"2 – 1 – 3 – 4.",
+"3 – 1 – 4 – 2.",
+"2 – 1 – 4 – 3."
+],
+"c": 4,
+"com": "Secretaria de Estado = autônomo (2); Tribunal = independente (1); protocolo = subalterno (4); departamento com direção sem autonomia = superior (3): 2-1-4-3. As outras invertem autônomo/independente ou superior/subalterno."
+},
+{
+"m": "fim",
+"a": "Centralização, descentralização e desconcentração",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "A respeito da teoria do órgão, assinale a alternativa correta.",
+"alt": [
+"Foi idealizada para explicar que o agente público é mandatário da pessoa jurídica.",
+"Equipara o Estado ao incapaz e o agente público ao seu tutor ou curador.",
+"Fundamenta-se na imputação: a vontade manifestada pelo agente, na qualidade de integrante do órgão, é atribuída à pessoa jurídica.",
+"Exige que o órgão tenha personalidade jurídica para que seus atos sejam válidos.",
+"Impede que os atos de agente de fato sejam considerados válidos perante terceiros de boa-fé."
+],
+"c": 2,
+"com": "C: teoria do órgão (Gierke) = imputação volitiva. A) é a teoria do mandato. B) é a teoria da representação. D) órgão não tem personalidade. E) justamente pela imputação, os atos do agente de fato são aproveitados perante terceiros de boa-fé."
+},
+{
+"m": "fim",
+"a": "Centralização, descentralização e desconcentração",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2018 – IPM - SP",
+"nivel": "difícil",
+"enun": "Assinale a alternativa correta referente à organização da Administração Pública.",
+"alt": [
+"Planejamento, coordenação, descentralização, delegação de competência e controle são princípios inerentes à organização administrativa.",
+"A descentralização se caracteriza pela distribuição interna de competências no âmbito de uma mesma pessoa jurídica.",
+"A delegação consiste na transferência da execução e da titularidade do serviço público a outra entidade.",
+"A criação e a extinção de órgãos públicos devem ser feitas por intermédio de lei, se admitindo, excepcionalmente, a sua extinção por meio de decreto regulamentar",
+"As associações públicas não podem ser consideradas como entes da Administração Indireta."
+],
+"c": 0,
+"com": "A: princípios do art. 6º do DL 200/1967. B) distribuição interna é desconcentração. C) delegação transfere só a execução; titularidade + execução é outorga. D) órgão só se cria e extingue por lei; o decreto não extingue órgão (CF, art. 84, VI, a). E) associações públicas (consórcios de direito público) são autarquias e integram a indireta."
+},
+{
+"m": "fim",
+"a": "Centralização, descentralização e desconcentração",
+"t": "as",
+"origem": "AOCP – 2018 – FUNPAPA",
+"nivel": "difícil",
+"enun": "De acordo com a estrutura administrativa da Administração Pública, assinale a alternativa INCORRETA.",
+"alt": [
+"São entes da administração pública indireta as autarquias, inclusive as associações públicas, as fundações públicas, as empresas públicas e as sociedades de economia mista.",
+"Como princípios inerentes à organização administrativa, podem ser listados os seguintes princípios: coordenação, descentralização administrativa e controle.",
+"O instituto da desconcentração está fundado na hierarquia, uma vez que a administração pública distribui e escalona as competências, internamente, no bojo de uma mesma pessoa jurídica.",
+"A outorga também pode ser denominada de descentralização por serviço ou descentralização funcional.",
+"Somente por lei complementar poderá ser criada autarquia e autorizada a instituição de empresa pública, de sociedade de economia mista e de fundação, cabendo à lei especifica, nesse último caso, definir as áreas de sua atuação."
+],
+"c": 4,
+"com": "E é a incorreta: a autarquia é criada por lei específica (e a lei específica autoriza as demais); só a definição das áreas das fundações exige lei complementar (CF, art. 37, XIX). A) associações públicas são autarquias. B) e C) corretas. D) outorga = descentralização por serviços ou funcional."
+},
+{
+"m": "fim",
+"a": "Centralização, descentralização e desconcentração",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2024 – TRF - 2ª REGIÃO",
+"nivel": "difícil",
+"enun": "A respeito de órgão público, assinale a alternativa correta.",
+"alt": [
+"É considerado uma repartição funcional de competência, dotado de personalidade jurídica.",
+"Quanto à situação estrutural, pode ser singular ou coletivo.",
+"Quanto à esfera de ação, pode ser classificado como independente, autônomo, superior e subalterno.",
+"Sua criação ocorre exclusivamente no âmbito da Administração Pública Direta.",
+"Pode ser reconhecida a personalidade judiciária (ou capacidade processual) para a defesa das suas competências/prerrogativas."
+],
+"c": 4,
+"com": "E: órgãos independentes e autônomos podem ter personalidade judiciária para defender suas prerrogativas. A) órgão não tem personalidade jurídica. B) singular × coletivo é critério da atuação funcional. C) independente/autônomo/superior/subalterno é critério da posição estatal (esfera de ação = central × local). D) a indireta também tem órgãos."
+},
+{
+"m": "fim",
+"a": "Centralização, descentralização e desconcentração",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2018 – TRT - 1ª REGIÃO (RJ)",
+"nivel": "difícil",
+"enun": "Sobre os órgãos públicos, analise as assertivas e assinale a alternativa que aponta as corretas.<br>I. Quanto à estrutura, os órgãos podem ser classificados em singulares e coletivos.<br>II. Órgão é a unidade de atuação integrante da estrutura da Administração direta e da estrutura da Administração indireta.<br>III. Os Ministérios e as Secretarias de Estado e de Municípios podem ser classificados, quanto à posição estatal, como órgãos autônomos.<br>IV. Segundo a teoria eclética, o órgão é formado por dois elementos, quais sejam, o agente e o complexo de atribuições.",
+"alt": [
+"Apenas I e IV.",
+"Apenas II e III.",
+"Apenas I, II e III.",
+"Apenas I, III e IV.",
+"Apenas II, III e IV."
+],
+"c": 4,
+"com": "I errada: quanto à estrutura, simples × compostos (singular × coletivo é atuação funcional). II certa: art. 1º, § 2º, I, da Lei 9.784 (órgão existe na direta e na indireta). III certa: Ministérios e Secretarias são autônomos. IV certa: teoria eclética (agente + complexo de atribuições). Só II, III e IV."
+},
+{
+"m": "fim",
+"a": "Centralização, descentralização e desconcentração",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Um morador ajuíza ação de indenização porque uma viatura do CBMPE, em deslocamento para ocorrência, danificou seu muro. Considerando a organização administrativa, assinale a alternativa correta.",
+"alt": [
+"A ação deve ser proposta contra o CBMPE, que responde com patrimônio próprio.",
+"A ação deve ser proposta contra a Secretaria de Defesa Social, órgão autônomo com personalidade jurídica.",
+"A ação deve ser proposta contra o motorista da viatura, pois a teoria do mandato faz do agente o responsável direto.",
+"A ação deve ser proposta contra o Estado de Pernambuco, pois o CBMPE é órgão sem personalidade jurídica e o ato do agente é imputado à pessoa jurídica.",
+"Não cabe ação, pois órgãos públicos não podem figurar em processo judicial."
+],
+"c": 3,
+"com": "Pela teoria do órgão (imputação), o ato do agente é atribuído ao Estado, pessoa jurídica que responde (CF, art. 37, § 6º). A) e B) órgão não tem personalidade nem patrimônio próprio. C) a teoria adotada é a do órgão, e o agente responde só regressivamente, por dolo ou culpa. E) a ação cabe contra o Estado; a personalidade judiciária excepcional dos órgãos nem é necessária aqui."
+},
+{
+"m": "fim",
+"a": "Centralização, descentralização e desconcentração",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Analise as afirmativas sobre órgãos públicos.<br>I. O Governador pode, por decreto, extinguir uma diretoria do CBMPE, desde que não haja aumento de despesa.<br>II. A Assembleia Legislativa, órgão independente, pode impetrar mandado de segurança para defender suas prerrogativas.<br>III. Quanto à atuação funcional, o Conselho de Disciplina é órgão colegiado.<br>IV. As autarquias, por serem entidades, não se dividem em órgãos. Estão corretas",
+"alt": [
+"I e II, apenas.",
+"II e III, apenas.",
+"I, II e III, apenas.",
+"II, III e IV, apenas.",
+"III e IV, apenas."
+],
+"c": 1,
+"com": "I errada: decreto pode organizar, mas não extinguir órgão (CF, art. 84, VI, a); extinção exige lei. II certa: personalidade judiciária dos órgãos independentes. III certa: decide por votação. IV errada: a indireta também tem órgãos (Lei 9.784, art. 1º, § 2º, I)."
+},
+{
+"m": "fim",
+"a": "Centralização, descentralização e desconcentração",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O Estado celebra contrato de concessão do transporte intermunicipal com uma empresa privada e, no mesmo ano, cria por lei uma autarquia para cuidar da vistoria de veículos. Os dois fenômenos são, respectivamente,",
+"alt": [
+"descentralização por outorga e descentralização por delegação.",
+"desconcentração e descentralização por outorga.",
+"descentralização por delegação (colaboração) e descentralização por outorga (serviços).",
+"descentralização política e desconcentração.",
+"concentração e centralização."
+],
+"c": 2,
+"com": "Concessão por contrato a particular = delegação (só a execução). Autarquia criada por lei = outorga (titularidade + execução). A) inverte. B) e D) não há desconcentração nem descentralização política. E) não se trata de concentração nem de centralização."
+},
+{
+"m": "fim",
+"a": "Centralização, descentralização e desconcentração",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Assinale a alternativa INCORRETA sobre centralização e descentralização.",
+"alt": [
+"A Administração direta presta serviços de forma centralizada, ainda que distribuídos por vários órgãos.",
+"Uma autarquia pode ser, ao mesmo tempo, fruto de descentralização e internamente desconcentrada.",
+"Na descentralização por delegação, o controle do Estado é mais amplo do que na outorga.",
+"A descentralização administrativa pressupõe hierarquia entre o ente político e a entidade descentralizada, que deve obedecer às ordens do ministro ou secretário.",
+"A outorga tem presunção de definitividade e só pode ser desfeita por lei."
+],
+"c": 3,
+"com": "D é a incorreta: não há hierarquia na descentralização, só vinculação e controle finalístico, nos limites da lei. A) centralizada e desconcentrada. B) descentralizada e desconcentrada. C) a delegação admite fiscalização e alteração unilateral do contrato. E) só lei retira o que a lei outorgou."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

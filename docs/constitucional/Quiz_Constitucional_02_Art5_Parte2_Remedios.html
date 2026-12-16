@@ -1,0 +1,479 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Constitucional 2</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Constitucional 2: Art. 5º – parte 2 e remédios constitucionais</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">17 questões da apostila Constitucional 2. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Direito Constitucional";
+const AS = "Art. 5º – parte 2 e remédios constitucionais";
+const CONFIG = {"chave": "quiz_constitucional_02_art5_parte2_remedios_v1", "nome": "Caderno – Constitucional 2 (quiz da apostila)", "assuntos": ["Art. 5º – parte 2 e remédios constitucionais"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Art. 5º – parte 2 e remédios constitucionais", "subFinal": "17 questões da apostila (9 de provas reais e 8 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Art. 5º – parte 2 e remédios constitucionais",
+"t": "as",
+"origem": "IDECAN – 2025 – IDECAN/PM-BA/Oficial Auxiliar/2025",
+"nivel": "fácil",
+"enun": "Gustavo foi preso e condenado a cinco anos de prisão pelo cometimento de determinada conduta ilícita, com regime inicial fechado. Após ultrapassado todo o período estipulado na sentença, Gustavo foi mantido preso por mais seis meses. Ante a situação apresentada e levando em consideração a responsabilidade do Estado e os Direitos Humanos, assinale a alternativa correta.",
+"alt": [
+"O Estado indenizará o condenado por erro judiciário, assim como o que ficar preso além do tempo fixado na sentença.",
+"O Estado não indenizará o condenado por erro judiciário por excesso de prazo, assim como o que ficar preso além do tempo fixado na sentença.",
+"Cabe indenização pelo Estado por erro judiciário ao preso que ficar por mais de um ano além do tempo fixado em sentença.",
+"Cabe indenização pelo Estado por erro judiciário ao preso que ficar mantido em cárcere por mais de cinco anos além do tempo fixado em sentença.",
+"Não cabe indenização pelo Estado por erro judiciário ao condenado que ficar preso por crime de tráfico ilícito de entorpecentes."
+],
+"c": 0,
+"com": "LXXV: o Estado indeniza o condenado por erro judiciário e quem ficar preso além do tempo fixado na sentença, sem prazo mínimo de excesso. B) nega a regra. C) e D) inventam prazos. E) a natureza do crime não afasta o direito."
+},
+{
+"m": "fim",
+"a": "Art. 5º – parte 2 e remédios constitucionais",
+"t": "as",
+"origem": "UECE-CEV/PM-CE/Soldado/2025 – 2025 – UECE-CEV/PM-CE/Soldado/2025",
+"nivel": "médio",
+"enun": "Sempre que alguém sofrer ou se achar na iminência de sofrer violência ou coação ilegal na sua liberdade de ir e vir, dar-se-á",
+"alt": [
+"alvará de soltura.",
+"mandado de segurança.",
+"salvo-conduto.",
+"mandado de injunção.",
+"medida de segurança."
+],
+"c": 2,
+"com": "Ameaça à liberdade de ir e vir → habeas corpus preventivo, que resulta em salvo-conduto. A) alvará de soltura é para quem já está preso (HC liberatório). B) MS não protege locomoção. D) MI é para falta de norma. E) medida de segurança é sanção penal."
+},
+{
+"m": "fim",
+"a": "Art. 5º – parte 2 e remédios constitucionais",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2026 – UNIVERSIDADE FEDERAL DO ESTADO DO RIO DE JANEIRO",
+"nivel": "médio",
+"enun": "Acerca dos deveres e direitos individuais e coletivos previstos na Constituição Federal de 1988, assinale a alternativa correta.",
+"alt": [
+"É livre a manifestação do pensamento e a proteção ao anonimato.",
+"As associações só poderão ser compulsoriamente dissolvidas e ter suas atividades suspensas por decisão administrativa de última instância ou decisão judicial, exigindo-se, no segundo caso, o trânsito em julgado.",
+"No caso de perigo, a autoridade competente poderá usar de propriedade particular, assegurada ao proprietário indenização prévia como indenização de eventuais danos.",
+"a pena será cumprida em estabelecimentos distintos, de acordo com a preferência pessoal do apenado.",
+"o preso tem direito à identificação dos responsáveis por sua prisão ou por seu interrogatório policial."
+],
+"c": 4,
+"com": "E: inciso LXIV. A) é vedado o anonimato (IV). B) a dissolução compulsória exige decisão judicial com trânsito em julgado; a suspensão, decisão judicial (XIX). C) no uso de propriedade em perigo iminente, a indenização é ulterior, se houver dano (XXV). D) o critério é natureza do delito, idade e sexo (XLVIII)."
+},
+{
+"m": "fim",
+"a": "Art. 5º – parte 2 e remédios constitucionais",
+"t": "as",
+"origem": "COSEAC/SEAP-RJ/Inspetor de Polícia Penal/2025 – 2025 – COSEAC/SEAP-RJ/Inspetor de Polícia Penal/2025",
+"nivel": "médio",
+"enun": "Considerando o disposto no artigo 5º da Constituição Federal de 1988, identifique a opção INCORRETA.",
+"alt": [
+"O preso será informado de seus direitos, entre os quais o de permanecer calado, sendo-lhe assegurada a assistência da família e de advogado.",
+"O preso tem direito à identificação dos responsáveis por sua prisão ou por seu interrogatório policial.",
+"Apenas a prisão de brasileiros natos será comunicada imediatamente ao juiz competente e à família do preso ou à pessoa por ele indicada, sendo dispensável tal comunicação no caso de brasileiros naturalizados.",
+"Ninguém será preso senão em flagrante delito ou por ordem escrita e fundamentada de autoridade judiciária competente, salvo nos casos de transgressão militar ou crime propriamente militar, definidos em lei.",
+"O Estado prestará assistência jurídica integral e gratuita aos que comprovarem insuficiência de recursos."
+],
+"c": 2,
+"com": "C é a incorreta: a comunicação imediata da prisão (LXII) vale para qualquer pessoa. A) LXIII; B) LXIV; D) LXI; E) LXXIV."
+},
+{
+"m": "fim",
+"a": "Art. 5º – parte 2 e remédios constitucionais",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2025 – PREFEITURA DE SÃO PAULO (SP)",
+"nivel": "médio",
+"enun": "O mandado de segurança coletivo é instrumento de tutela de direitos fundamentais de natureza coletiva, disciplinado pela Constituição Federal de 1988 e pela Lei nº 12.016/2009. De acordo com a Constituição e a jurisprudência consolidada, pode impetrar mandado de segurança coletivo",
+"alt": [
+"qualquer cidadão, independentemente de filiação ou mandato.",
+"o Ministério Público, em nome próprio.",
+"partido político com representação no Congresso Nacional, na defesa de interesses de seus filiados ou da coletividade.",
+"o Ministério Público, em nome próprio, para proteção de direitos coletivos.",
+"empresa pública, quando houver interesse direto de seus empregados."
+],
+"c": 2,
+"com": "LXX, a: partido político com representação no Congresso Nacional. A) cidadão propõe ação popular. B) e D) o MP não está no rol do MS coletivo da CF (atua por ação civil pública). E) empresa pública não está no rol."
+},
+{
+"m": "fim",
+"a": "Art. 5º – parte 2 e remédios constitucionais",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2025 – MPE-RS",
+"nivel": "médio",
+"enun": "Conforme expressamente disposto na Constituição Federal de 1988, acerca do mandado de segurança, assinale a alternativa correta.",
+"alt": [
+"Para possibilitar a impetração de mandado de segurança coletivo pelo partido político, a Constituição Federal não exige que sua constituição tenha ocorrido há pelo menos um ano.",
+"Conceder-se-á mandado de segurança para proteger direito líquido e certo, ainda que amparado por habeas-corpus ou habeas-data.",
+"O mandado de segurança coletivo pode ser impetrado por partido político, tenha ou não representação no Congresso Nacional.",
+"Conceder-se-á mandado de segurança para assegurar o conhecimento de informações relativas à pessoa do impetrante, constantes de registros ou bancos de dados de entidades governamentais ou de caráter público.",
+"Associação legalmente constituída e em funcionamento há pelo menos dois anos pode impetrar mandado de segurança em defesa dos interesses de seus associados."
+],
+"c": 0,
+"com": "A: a CF exige do partido só a representação no Congresso; o \"1 ano\" é da associação. B) o MS é residual: não cabe se o caso for de HC ou HD. C) exige representação no Congresso. D) é o habeas data. E) o prazo é de 1 ano."
+},
+{
+"m": "fim",
+"a": "Art. 5º – parte 2 e remédios constitucionais",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Segundo a CF, são crimes inafiançáveis e imprescritíveis",
+"alt": [
+"a tortura e o terrorismo.",
+"o racismo e a ação de grupos armados, civis ou militares, contra a ordem constitucional e o Estado Democrático.",
+"o tráfico ilícito de entorpecentes e os crimes hediondos.",
+"o racismo e a tortura.",
+"todos os crimes hediondos."
+],
+"c": 1,
+"com": "Imprescritíveis = racismo (XLII) e ação de grupos armados (XLIV). A), C) e E) são inafiançáveis e insuscetíveis de graça ou anistia, mas prescrevem (XLIII). D) mistura um imprescritível com um que prescreve."
+},
+{
+"m": "fim",
+"a": "Art. 5º – parte 2 e remédios constitucionais",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre a prisão civil por dívida no Brasil, assinale a alternativa correta.",
+"alt": [
+"É vedada em qualquer hipótese, por força do Pacto de San José da Costa Rica.",
+"É admitida apenas para o devedor voluntário e inescusável de alimentos, já que a prisão do depositário infiel é ilícita (Súmula Vinculante 25).",
+"É admitida para o devedor de alimentos e para o depositário infiel, como diz o texto da CF, sem restrição.",
+"É admitida para qualquer dívida com a Fazenda Pública.",
+"É admitida para o depositário infiel, mas não para o devedor de alimentos."
+],
+"c": 1,
+"com": "O texto do LXVII cita as duas hipóteses, mas a SV 25 afastou a do depositário infiel; resta a dos alimentos. A) a de alimentos continua. C) ignora a SV 25. D) não existe prisão por dívida fiscal. E) inverte."
+},
+{
+"m": "fim",
+"a": "Art. 5º – parte 2 e remédios constitucionais",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um ex-servidor deseja saber o conteúdo das anotações a seu respeito no banco de dados de um órgão público e, depois, corrigir uma informação errada. O pedido administrativo foi negado. O remédio adequado é",
+"alt": [
+"mandado de segurança, sempre cabível para informações pessoais.",
+"mandado de injunção, por falta de norma sobre bancos de dados.",
+"ação popular, por envolver ato da Administração.",
+"habeas data, que é gratuito e pressupõe a recusa administrativa prévia.",
+"habeas corpus, por envolver direito de personalidade."
+],
+"c": 3,
+"com": "Conhecer e retificar dados pessoais em banco de dados público → habeas data (LXXII), gratuito (LXXVII), com prova da recusa administrativa (Súm. 2/STJ). A) o MS é residual: não cabe quando o caso é de HD. C), B) e E) não se aplicam."
+},
+{
+"m": "fim",
+"a": "Art. 5º – parte 2 e remédios constitucionais",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um vereador e uma associação de moradores querem anular um contrato superfaturado da prefeitura por meio de ação popular. Assinale a alternativa correta.",
+"alt": [
+"Ambos podem propor, pois a ação popular é aberta a qualquer pessoa física ou jurídica.",
+"O vereador pode propor como cidadão; a associação, como pessoa jurídica, não tem legitimidade (Súmula 365 do STF).",
+"Só a associação pode, porque o vereador tem interesse político.",
+"Nenhum dos dois: só o Ministério Público propõe ação popular.",
+"O vereador pode, mas pagará custas mesmo sem má-fé."
+],
+"c": 1,
+"com": "Legitimado é o cidadão (eleitor), o que inclui o vereador. Pessoa jurídica não propõe ação popular (Súm. 365/STF). A) e C) erram a legitimidade. D) o MP não propõe ação popular (pode prosseguir nela). E) o autor é isento de custas e sucumbência, salvo má-fé."
+},
+{
+"m": "fim",
+"a": "Art. 5º – parte 2 e remédios constitucionais",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2025 – TJ-GO",
+"nivel": "difícil",
+"enun": "A respeito dos writs constitucionais, observada a jurisprudência do STF, assinale a alternativa correta.",
+"alt": [
+"A concessão de mandado de segurança depende de que o responsável pela ilegalidade ou abuso de poder seja autoridade pública ou agente de pessoa jurídica no exercício de atribuições do Poder Público.",
+"A concessão de habeas corpus exige violência ou coação concreta à liberdade de locomoção, não bastando a mera ameaça.",
+"O habeas data é meio adequado para retificação de dados desde que essa providência não seja viável em sede de processo judicial ou administrativo.",
+"O texto constitucional prevê a gratuidade para o habeas corpus, excluídos dessa prerrogativa o mandado de segurança e o habeas data.",
+"A concessão de mandado de injunção é admissível nas situações em que a falta de norma regulamentadora tornar inviável o exercício de qualquer direito."
+],
+"c": 0,
+"com": "A: LXIX. B) cabe HC preventivo diante de ameaça. C) o HD retifica dados \"quando não se prefira\" fazê-lo por processo sigiloso, judicial ou administrativo; não depende de inviabilidade. D) HC e HD são gratuitos. E) o MI exige falta de norma que inviabilize direito constitucional ou prerrogativas de nacionalidade, soberania e cidadania, não \"qualquer direito\"."
+},
+{
+"m": "fim",
+"a": "Art. 5º – parte 2 e remédios constitucionais",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2026 – MPE-GO",
+"nivel": "difícil",
+"enun": "Um jornal de circulação nacional requereu ao Senado Federal cópia dos documentos que demonstrassem a utilização, por senadores da República, de verba indenizatória destinada ao custeio de despesas relacionadas ao exercício da atividade parlamentar. A Presidência da Casa Legislativa indeferiu o pedido, sob o fundamento de que os documentos solicitados seriam sigilosos e de que sua divulgação violaria a privacidade e a intimidade dos parlamentares. Esgotada a via administrativa, o veículo de imprensa pretende ajuizar a medida judicial cabível para obter acesso às informações solicitadas. Considerando esse caso, à luz da Constituição Federal e da jurisprudência do Supremo Tribunal Federal, é correto afirmar que",
+"alt": [
+"a ação constitucional cabível é o habeas data, devendo o pedido ser deferido, pois se busca o acesso a informações constantes de banco de dados mantido por órgão público.",
+"a ação constitucional cabível é o mandado de injunção, devendo o pedido ser deferido, diante da ausência de norma regulamentadora que discipline o acesso a informações parlamentares.",
+"a ação constitucional cabível é o mandado de segurança, devendo o pedido ser deferido, pois as verbas destinadas ao custeio da atividade parlamentar possuem natureza pública, sendo a publicidade a regra quanto às informações relativas à sua utilização.",
+"a ação constitucional cabível é a ação popular, devendo o pedido ser deferido caso demonstrada lesão concreta ao patrimônio público ou à moralidade administrativa.",
+"não há ação constitucional cabível para a hipótese, pois os documentos relativos a despesas parlamentares possuem natureza interna corporis e estão protegidos, no caso, pela intimidade e pela vida privada dos agentes políticos."
+],
+"c": 2,
+"com": "Pedido de acesso a informações de interesse coletivo (gastos com verba pública), negado por autoridade: mandado de segurança, e a publicidade é a regra. A) HD é para dados da própria pessoa. B) não falta norma (há a Lei de Acesso à Informação). D) ação popular anula ato lesivo; não é meio de obter documentos. E) verba pública não é assunto interna corporis protegido por sigilo."
+},
+{
+"m": "fim",
+"a": "Art. 5º – parte 2 e remédios constitucionais",
+"t": "as",
+"origem": "FCC – 2026 – FCC/CPU-PE/Concurso Público Unificado de Pernambuco/Gestor Governamental Especialidade: Administrativa/2026",
+"nivel": "difícil",
+"enun": "Suponha que tenha sido impetrado habeas corpus contra ato de desembargador de um Tribunal de Justiça de determinado Estado, sendo esse desembargador, portanto, a autoridade dita coatora. Nessa situação, considerando apenas as informações fornecidas, a competência para processar e julgar, originariamente, o referido habeas corpus é do",
+"alt": [
+"Superior Tribunal de Justiça, não cabendo nenhum recurso da decisão desse Tribunal, seja ela denegatória ou não.",
+"Supremo Tribunal Federal, cabendo, apenas, recurso extraordinário para o mesmo Supremo Tribunal Federal, caso a decisão desse Tribunal contrarie dispositivo da Constituição Federal.",
+"Superior Tribunal de Justiça, sendo que, independentemente de ser denegatória ou não a decisão desse Tribunal, caberá recurso ordinário a ser julgado pelo Supremo Tribunal Federal.",
+"Supremo Tribunal Federal, não cabendo nenhum recurso da decisão desse Tribunal, seja ela denegatória ou não.",
+"Superior Tribunal de Justiça, sendo que, se for denegatória a decisão desse Tribunal, caberá recurso ordinário a ser julgado pelo Supremo Tribunal Federal."
+],
+"c": 4,
+"com": "HC contra ato de desembargador (membro de TJ): competência originária do STJ (CF, art. 105, I, c). Se a decisão for denegatória, cabe recurso ordinário ao STF (art. 102, II, a). A) e C) erram o recurso. B) e D) erram o tribunal."
+},
+{
+"m": "fim",
+"a": "Art. 5º – parte 2 e remédios constitucionais",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Analise a situação de três pessoas: I. Ana, brasileira nata, acusada de tráfico internacional de drogas na Espanha; II. Bruno, naturalizado em 2015, acusado de furto cometido na Itália em 2012; III. Carlos, naturalizado em 2010, acusado de estelionato cometido na França em 2020. Pode(m) ser extraditado(s)",
+"alt": [
+"apenas Ana.",
+"Bruno e Carlos.",
+"apenas Carlos.",
+"apenas Bruno.",
+"Ana, Bruno e Carlos."
+],
+"c": 3,
+"com": "I – brasileiro nato nunca é extraditado, nem por tráfico. II – naturalizado, crime comum anterior à naturalização: pode. III – crime comum posterior e sem envolvimento com tráfico: não pode. Só Bruno."
+},
+{
+"m": "fim",
+"a": "Art. 5º – parte 2 e remédios constitucionais",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Um soldado do CBMPE cumpre prisão disciplinar aplicada pelo comandante e impetra habeas corpus alegando que a punição foi \"injusta\" e \"excessiva\". Considerando a CF e a jurisprudência do STF, assinale a alternativa correta.",
+"alt": [
+"O HC deve ser concedido, pois toda prisão exige ordem escrita de autoridade judiciária.",
+"O HC é cabível sem restrição, inclusive para reavaliar a conveniência e a proporcionalidade da punição.",
+"O meio correto é o mandado de injunção, por falta de lei sobre punições disciplinares.",
+"Cabe ação popular, pois a punição atinge a moralidade administrativa.",
+"Não cabe HC contra punição disciplinar militar quanto ao mérito, mas o STF o admite para examinar a legalidade, como a competência da autoridade e a previsão legal da pena."
+],
+"c": 4,
+"com": "Art. 142, § 2º, + LXI: a prisão disciplinar dispensa ordem judicial e o HC não discute o mérito (justiça, conveniência) da punição; examina só a legalidade. A) ignora a exceção do LXI. C) há lei (Código Disciplinar). D) ação popular protege patrimônio público, não direito individual. B) é exatamente o que a jurisprudência veda."
+},
+{
+"m": "fim",
+"a": "Art. 5º – parte 2 e remédios constitucionais",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Analise as afirmativas.<br>I. As normas definidoras de direitos e garantias fundamentais têm aplicação imediata.<br>II. Tratado de direitos humanos aprovado em cada Casa do Congresso, em dois turnos, por três quintos dos votos, equivale a emenda constitucional.<br>III. Tratado de direitos humanos não aprovado por esse rito tem, segundo o STF, status de lei ordinária.<br>IV. O Brasil se submete à jurisdição de Tribunal Penal Internacional a cuja criação tenha manifestado adesão. Estão corretas",
+"alt": [
+"I, II e IV, apenas.",
+"I e III, apenas.",
+"II, III e IV, apenas.",
+"I, II, III e IV.",
+"II e IV, apenas."
+],
+"c": 0,
+"com": "I – § 1º. II – § 3º. IV – § 4º. III errada: para o STF, os tratados de direitos humanos não aprovados pelo rito do § 3º têm status supralegal (acima da lei, abaixo da CF), não de lei ordinária."
+},
+{
+"m": "fim",
+"a": "Art. 5º – parte 2 e remédios constitucionais",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Assinale a alternativa INCORRETA sobre o art. 5º da CF.",
+"alt": [
+"Nenhuma pena passará da pessoa do condenado, mas a obrigação de reparar o dano e o perdimento de bens podem ser estendidos aos sucessores, até o limite do patrimônio transferido.",
+"Não haverá penas de morte (salvo guerra declarada), de caráter perpétuo, de trabalhos forçados, de banimento ou cruéis.",
+"São inadmissíveis, no processo, as provas obtidas por meios ilícitos.",
+"Ninguém será considerado culpado até o julgamento em segunda instância de sentença penal condenatória.",
+"A todos, no âmbito judicial e administrativo, são assegurados a razoável duração do processo e os meios que garantam a celeridade de sua tramitação."
+],
+"c": 3,
+"com": "D é a incorreta: o LVII fala em trânsito em julgado, não em segunda instância. A) XLV; B) XLVII; C) LVI; E) LXXVIII. Complemento da versão 2 (15/12/2026) Constitucional 2 – Art. 5º (parte 2) e remédios constitucionais – revisão feita com o Manual de Direito Constitucional de Nathalia Masson (livro de aprofundamento, ed. 2020) e com o edital. Pontos do livro que podiam estar desatualizados foram conferidos na CF/88 vigente, nas leis e na jurisprudência atual do STF; quando o livro e a regra atual divergem, vale o que está aqui. As páginas anteriores continuam valendo; aqui está só o que foi acrescentado. • O livro aprofunda os remédios além da letra da CF. Entram aqui as súmulas do habeas corpus (uma delas trata de militar), as restrições ao mandado de segurança na Lei 12.016/2009, os efeitos do mandado de injunção (Lei 13.300/2016, greve de servidor e de militar) e os detalhes da ação popular (Lei 4.717/1965). • 7 questões extras: 3 reais da bateria do livro (CESPE, MPE-PR e DESPI, gabaritos conferidos) e 4 elaboradas. 1. Habeas corpus: quando NÃO cabe (súmulas do STF) Súmula Não cabe habeas corpus... 694 contra a imposição da pena de exclusão de militar ou de perda de patente ou de função pública (não há risco à locomoção). 693 contra condenação a pena de multa, ou em processo por infração cuja única pena seja a pecuniária. 695 quando já extinta a pena privativa de liberdade. 691 contra decisão do relator que, em HC impetrado em tribunal superior, indefere a liminar (o STF afasta a súmula em caso de ilegalidade flagrante). Art. 142, § 2º em relação a punições disciplinares militares – mas cabe para examinar a legalidade (competência, procedimento, pena prevista em lei), nunca o mérito. • Legitimidade: qualquer pessoa impetra (nacional ou estrangeiro, sem advogado, até analfabeto, com alguém assinando a rogo); pessoa jurídica pode impetrar, mas não é paciente (não tem liberdade de locomoção). • Contra quem: em regra autoridade, mas cabe também contra particular (ex.: hospital que retém paciente até pagar a conta). • Espécies: preventivo (salvo-conduto), liberatório/repressivo (alvará de soltura) e, na doutrina, suspensivo (contramandado de prisão). O juiz pode concedê-lo de ofício. • HC coletivo: admitido pelo STF (HC 143.641/2018 – presas gestantes e mães de crianças até 12 anos ou de pessoas com deficiência, com prisão preventiva substituída por domiciliar). ✎ COMO MEMORIZAR Súmulas do HC = \"MULTA, MILITAR, MORTA\": pena de multa (693), exclusão do militar/perda de patente (694) e pena já morta (extinta – 695). Em nenhuma delas a liberdade de ir e vir está em jogo. 2. Mandado de segurança: o que a Lei 12.016/2009 acrescenta Ponto Regra Não cabe MS contra atos de gestão comercial de empresas públicas, sociedades de economia mista e concessionárias (art. 1º, § 2º); ato de que caiba recurso administrativo com efeito suspensivo, sem caução; decisão judicial com recurso com efeito suspensivo; decisão judicial transitada em julgado (art. 5º e Súm. 268/STF); lei em tese (Súm. 266/STF). Prazo 120 dias da ciência do ato (art. 23) – prazo decadencial, constitucional (Súm. 632/STF). Honorários Não há condenação em honorários advocatícios (art. 25 e Súm. 512/STF). Não substitui ação de cobrança (Súm. 269) nem ação popular (Súm. 101). Urgência Pode ser impetrado por telegrama, fax ou meio eletrônico de autenticidade comprovada (art. 4º). Coletivo Protege direitos coletivos e individuais homogêneos (art. 21); entidade de classe pode impetrar ainda que a pretensão interesse só parte da categoria (Súm. 630/STF); dispensa autorização dos associados (Súm. 629). ★ CAI NA PROVA Parlamentar pode impetrar MS para garantir o devido processo legislativo (ex.: PEC tendente a abolir cláusula pétrea). A legitimidade é só do parlamentar da Casa – não de partido nem de cidadão. 3. Mandado de injunção: efeitos (Lei 13.300/2016) • Reconhecida a mora, o tribunal dá prazo razoável para o legislador editar a norma e, se ele não o fizer, fixa as condições para o exercício do direito (posição concretista, art. 8º). • Eficácia, em regra, só entre as partes; pode ser ultra partes ou erga omnes quando isso for inerente ou indispensável ao exercício do direito (art. 9º). • Norma regulamentadora superveniente: efeitos ex nunc para quem já tem decisão transitada, salvo se a nova norma for mais favorável (art. 11). • MI coletivo (art. 12): MP, partido com representação no Congresso, organização sindical, entidade de classe ou associação com 1 ano de funcionamento e Defensoria Pública. Não induz litispendência com o individual, mas quem não desistir da ação individual em 30 dias não aproveita a coisa julgada coletiva (art. 13). ★ CAI NA PROVA Greve de servidor civil: o STF (MIs 670, 708 e 712) mandou aplicar a lei de greve do setor privado (Lei 7.783/1989) até que venha a lei específica. Militar não faz greve nem se sindicaliza (art. 142, § 3º, IV, aplicado aos militares estaduais pelo art. 42, § 1º); o STF estendeu a proibição de greve a todos os órgãos de segurança pública (ARE 654.432/2017). 4. Habeas data e ação popular: detalhes que caem • Habeas data (Lei 9.507/1997): serve para conhecer, retificar e também para anotar explicação ou contestação sobre dado verdadeiro, mas justificável. Exige recusa administrativa prévia (Súm. 2/STJ). Não serve para dados de terceiros. • Ação popular (Lei 4.717/1965): o autor é o cidadão (eleitor; prova-se com o título). Pode ser preventiva ou repressiva. Prescreve em 5 anos (art. 21). Constitucional 2 – Art. 5º (parte 2) e remédios · Complemento v2 • Se o autor desistir, o MP ou qualquer cidadão pode prosseguir (art. 9º). O MP não propõe a ação, atua como fiscal e não pode defender o ato impugnado. • Competência: juiz de 1º grau, conforme a origem do ato – mesmo contra o Presidente da República (não há foro por prerrogativa na ação popular). ⚠ PEGADINHA \"A ação popular protege o patrimônio cultural?\" Sim: patrimônio histórico e cultural está no próprio inciso LXXIII. E \"MS cabe contra contrato de compra de material de expediente de uma sociedade de economia mista\"? Não: é ato de gestão comercial. Constitucional 2 – Art. 5º (parte 2) e remédios · Complemento v2 Questões extras (7) – gabarito comentado no final do complemento A origem aparece no início de cada questão (prova real ou elaborada no estilo AOCP). Nas reais, o gabarito vem do site/curso e foi conferido pelo Claude na letra da lei vigente; os comentários são próprios. C1. [D] (CESPE – 2015 – TJ-DFT – Juiz Substituto – questão da bateria do livro, gabarito conferido na regra atual) À luz da Lei nº 12.016/2009, assinale a opção correta a respeito do mandado de segurança. A) É cabível mandado de segurança contra ato de gestão comercial praticado por administrador de empresa pública, de sociedade de economia mista e de concessionária de serviço público. B) É admissível o ingresso de litisconsorte ativo até que sejam prestadas as informações pela autoridade coatora. C) Em caso de urgência, é permitido impetrar mandado de segurança por telegrama, radiograma, fax ou outro meio eletrônico de autenticidade comprovada, desde que observados os requisitos legais. D) Findo o prazo de dez dias para que sejam prestadas as informações, é facultado ao juiz, dentro de igual prazo, ouvir o representante do MP. E) A sentença que decida o mérito, denegando o pedido feito em mandado de segurança, não impedirá que o requerente pleiteie seus direitos e respectivos efeitos patrimoniais por ação própria. C2. [M] (DESPI – 2014 – PC-PI – Delegado de Polícia – questão da bateria do livro, gabarito conferido na regra atual) No que diz respeito aos chamados remédios constitucionais, assinale a alternativa CORRETA. A) Não cabe habeas corpus para questionar a legalidade de punições disciplinares militares. B) Entre os legitimados para a impetração de mandado de segurança coletivo, figuram, entre outros, o Procurador-Geral da República e partido político com representação no Congresso Nacional. C) Em matéria de mandado de injunção, o pacífico entendimento contemporaneamente adotado pelo STF, em oposição à sua antiga posição, é o chamado não concretista. D) O habeas data é o remédio constitucional adequado para viabilizar o acesso a informações relativas à pessoa do impetrante, não se prestando para a retificação de dados. E) A ação popular pode ser ajuizada por qualquer cidadão, assim considerado o brasileiro nato ou naturalizado, desde que comprove estar em pleno gozo de seus direitos políticos. Constitucional 2 – Art. 5º (parte 2) e remédios · Complemento v2 C3. [D] (MPE-PR – 2016 – Promotor Substituto – questão da bateria do livro, gabarito conferido na regra atual) Assinale a alternativa INCORRETA sobre o mandado de injunção (Lei nº 13.300/2016). A) A decisão terá, em regra, eficácia subjetiva limitada às partes, mas poderá ter eficácia ultra partes ou erga omnes quando isso for inerente ou indispensável ao exercício do direito. B) O mandado de injunção coletivo não induz litispendência em relação aos individuais, mas os efeitos da coisa julgada não beneficiarão o impetrante que não requerer a desistência da demanda individual no prazo de 30 dias a contar da ciência comprovada da impetração coletiva. C) A norma regulamentadora superveniente produzirá efeitos ex nunc em relação aos beneficiados por decisão transitada em julgado, salvo se a aplicação das regras da decisão judicial lhes for mais favorável. D) Recebida a petição inicial, é obrigatório dar ciência do ajuizamento ao órgão de representação judicial da pessoa jurídica interessada, enviando-lhe cópia da inicial, para que, querendo, ingresse no feito. E) Se o documento necessário à prova estiver em repartição pública ou em poder de autoridade ou de terceiro que se recuse a fornecê-lo, será ordenada, a pedido do impetrante, a exibição no prazo de 10 dias. C4. [D] (Elaborada – estilo AOCP) Um 2º Tenente do CBMPE foi condenado, em processo perante o Conselho de Justificação e o Tribunal competente, à perda do posto e da patente. Sua defesa pretende impetrar habeas corpus para anular a decisão. Segundo a jurisprudência sumulada do STF, A) não cabe habeas corpus contra a imposição de pena de exclusão de militar ou de perda de patente ou de função pública. B) cabe habeas corpus apenas se houver risco de prisão disciplinar decorrente da decisão. C) cabe habeas corpus, pois a perda do posto afeta a liberdade do militar. D) cabe habeas data, por se tratar de registro funcional do oficial. E) cabe habeas corpus, desde que impetrado por advogado. C5. [M] (Elaborada – estilo AOCP) Analise as afirmativas sobre o habeas corpus. I. Não cabe contra condenação exclusivamente à pena de multa. II. Não cabe quando já extinta a pena privativa de liberdade. III. Pessoa jurídica pode impetrá-lo em favor de pessoa física, mas não pode figurar como paciente. IV. Só pode ser impetrado contra ato de autoridade pública. Estão corretas A) apenas I e II. B) apenas I, III e IV. C) apenas III e IV. D) apenas I, II e III. E) I, II, III e IV. Constitucional 2 – Art. 5º (parte 2) e remédios · Complemento v2 C6. [D] (Elaborada – estilo AOCP) A diretoria de uma sociedade de economia mista estadual rescindiu, por conveniência comercial, contrato de fornecimento com uma empresa privada. Além disso, um servidor teve indeferido recurso administrativo, sem efeito suspensivo, contra a sua remoção ilegal. Sobre o cabimento do mandado de segurança, é correto afirmar que A) cabe nos dois casos, pois ambos são atos de dirigentes de entidades públicas. B) não cabe no primeiro caso, por se tratar de ato de gestão comercial; no segundo, cabe, porque o recurso não tinha efeito suspensivo. C) não cabe em nenhum dos casos, pois o MS só se volta contra atos de autoridades da administração direta. D) cabe no primeiro caso e não cabe no segundo, pois o servidor deveria esgotar a via administrativa. E) cabe nos dois casos, e o impetrante vencedor terá direito a honorários advocatícios. C7. [D] (Elaborada – estilo AOCP) Sobre a ação popular, assinale a alternativa correta. A) Se o autor desistir da ação, o processo é extinto, pois o Ministério Público não pode prosseguir no polo ativo. B) Contra ato do Presidente da República, a ação popular é processada originariamente no STF. C) A pessoa jurídica de direito privado pode propô-la quando tiver interesse no patrimônio público. D) O Ministério Público pode propô-la, como autor originário, em defesa da moralidade administrativa. E) A ação popular prescreve em 5 anos e pode ser proposta de forma preventiva, antes de o ato produzir efeitos lesivos. Constitucional 2 – Art. 5º (parte 2) e remédios · Complemento v2 Gabarito comentado do complemento Gabarito rápido: C1-C C2-E C3-C C4-A C5-D C6-B C7-E C1 – C. Art. 4º da Lei 12.016. A) art. 1º, § 2º: não cabe contra ato de gestão comercial. B) art. 10, § 2º: o litisconsorte ativo não é admitido após o despacho da inicial. D) a oitiva do MP é obrigatória (art. 12). E) o art. 19 ressalva a ação própria quando a decisão denegatória não decidiu o mérito. C2 – E. Cidadão, para a ação popular, é quem está no gozo dos direitos políticos (prova-se com o título de eleitor). A) cabe HC para examinar a legalidade da punição; o que o art. 142, § 2º, veda é o exame do mérito. B) o PGR não está no art. 5º, LXX. C) o STF hoje é concretista (e a Lei 13.300 confirmou). D) o HD serve também para retificar. C3 – C. Art. 11 da Lei 13.300: a norma superveniente tem efeitos ex nunc, salvo se a aplicação da norma editada (a nova lei) for mais favorável. A alternativa inverteu: falou em regras da decisão judicial. As demais reproduzem os arts. 9º, 13, 4º e 4º, § 2º. C4 – A. Súmula 694 do STF. A perda de posto e patente não ameaça a liberdade de locomoção; a via adequada seria outra (ex.: mandado de segurança ou recurso próprio). A) e B) confundem efeitos funcionais com liberdade de ir e vir. D) HD é para conhecer ou corrigir dados. E) HC dispensa advogado e, aqui, nem cabe. C5 – D. I – Súm. 693. II – Súm. 695. III – a PJ impetra, mas não tem liberdade de locomoção para ser paciente. IV – errada: cabe HC contra ato de particular (ex.: internação forçada em clínica ou hospital que retém o paciente). C6 – B. Lei 12.016: não cabe MS contra ato de gestão comercial (art. 1º, § 2º) nem contra ato de que caiba recurso administrativo com efeito suspensivo, independentemente de caução (art. 5º, I). Sem efeito suspensivo, cabe. Não é preciso esgotar a via administrativa. Não há honorários no MS (art. 25; Súm. 512). C7 – E. Lei 4.717: prescrição em 5 anos (art. 21); a ação pode ser preventiva. A) se o autor desiste, o MP ou qualquer cidadão pode prosseguir (art. 9º). B) não há foro por prerrogativa: competência do juiz de 1º grau. D) o MP não é autor da ação popular (atua como fiscal). E) Súm. 365/STF: PJ não propõe ação popular. Constitucional 2 – Art. 5º (parte 2) e remédios · Complemento v2"
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Legislação 3</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Legislação 3: Estatuto: direitos, prerrogativas, férias e licenças</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">15 questões da apostila Legislação 3. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Legislação dos Militares de PE";
+const AS = "Estatuto: direitos, prerrogativas, férias e licenças";
+const CONFIG = {"chave": "quiz_legislacao_03_estatuto_direitos_licencas_v1", "nome": "Caderno – Legislação 3 (quiz da apostila)", "assuntos": ["Estatuto: direitos, prerrogativas, férias e licenças"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Estatuto: direitos, prerrogativas, férias e licenças", "subFinal": "15 questões da apostila (2 de provas reais e 13 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Estatuto: direitos, prerrogativas, férias e licenças",
+"t": "as",
+"origem": "Simulado do banco (CB02-56) – estilo AOCP",
+"nivel": "médio",
+"enun": "Acerca da Lei 6.783/74 - Estatuto dos Policiais Militares do Estado de Pernambuco, analise as seguintes proposições: I. É direito do Policial Militar a percepção de remuneração correspondente ao grau hierárquico superior ou melhoria desta, quando, ao ser transferido para a inatividade, contar mais de 30(trinta) anos de serviço. II. As promoções dos Policiais Militares serão efetuadas pelos critérios de antiguidade e merecimento. III. A concessão de férias não é prejudicada pelo gozo anterior de licenças para tratamento de saúde. IV. A licença especial é a autorização para afastamento total do serviço, relativa a cada quinquênio de tempo de efetivo serviço prestado, concedida ao Policial Militar que a requerer, sem que implique em qualquer restrição para a sua carreira. Estão CORRETAS",
+"alt": [
+"I, II, III e IV.",
+"I, II e III, apenas.",
+"I, III e IV, apenas.",
+"I, II e IV, apenas.",
+"I e II, apenas."
+],
+"c": 1,
+"com": "I (art. 49, II), II (art. 59) e III (art. 61, § 2º) estão corretas. IV erra: a licença especial é relativa a cada decênio (art. 65)."
+},
+{
+"m": "fim",
+"a": "Estatuto: direitos, prerrogativas, férias e licenças",
+"t": "as",
+"origem": "Simulado do banco (CB02-58) – estilo AOCP",
+"nivel": "difícil",
+"enun": "Acerca da Lei Nº 6.783/74 - Estatuto dos Policiais Militares do Estado de Pernambuco, analise as seguintes proposições: I. É direito do Policial Militar a garantia da patente, em toda a sua plenitude, com as vantagens, prerrogativas e deveres a ela inerentes, quando oficial. II. É direito do Policial Militar a remuneração calculada com base no soldo integral do posto ou graduação quando, não contando 30 (trinta) anos de serviço, for transferido para a reserva remunerada, “ex-officio” por ter atingido a idade- limite de permanência em atividade no posto ou na graduação. III. A promoção por bravura é aquela motivada por ato de coragem que, ultrapassando os limites normais do cumprimento do dever, represente feito significativo ou exemplo relevante de conduta cívica ou militar, sendo oficializada independentemente da existência de vaga, conforme dispuser o regulamento da Lei 6.783/74. IV. A promoção de policial-militar feita em ressarcimento de preterição será efetuada segundo os princípios de antiguidade ou merecimento, recebendo ele o número que lhe competir na escala hierárquica, como se houvesse sido promovido na época devida pelo princípio em que ora é feita sua promoção. Estão CORRETAS",
+"alt": [
+"I, II, III e IV.",
+"I, II e III, apenas.",
+"I, III e IV, apenas.",
+"I, II e IV, apenas.",
+"I e II, apenas."
+],
+"c": 0,
+"com": "Todas corretas: I (art. 49, I), II (art. 49, III), III (art. 59, § 3º) e IV (art. 59, § 2º)."
+},
+{
+"m": "fim",
+"a": "Estatuto: direitos, prerrogativas, férias e licenças",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "O Comandante publica a inclusão do Major BM Abel na quota compulsória. Abel quer recorrer administrativamente. Pelo art. 50, § 1º, do Estatuto, o prazo é de",
+"alt": [
+"120 dias corridos.",
+"30 dias corridos.",
+"5 dias úteis.",
+"15 dias corridos, a contar do recebimento da comunicação oficial.",
+"2 dias úteis."
+],
+"c": 3,
+"com": "Art. 50, § 1º, a (redação da LC 92/2007): quota compulsória ou Quadro de Acesso → 15 dias corridos; demais casos → 120 dias corridos."
+},
+{
+"m": "fim",
+"a": "Estatuto: direitos, prerrogativas, férias e licenças",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O Cabo BM Breno, com 4 anos de efetivo serviço, e o 1º Sargento BM Caio, com 12 anos, candidatam-se a vereador. Pelo art. 51 da Lei nº 6.783/1974,",
+"alt": [
+"ambos serão agregados e, se eleitos, irão para a reserva.",
+"Breno será agregado e Caio excluído.",
+"Breno será excluído do serviço ativo (demissão ou licenciamento ex officio); Caio será agregado em licença para tratar de interesse particular e, se eleito, transferido para a reserva no ato da diplomação.",
+"ambos serão excluídos do serviço ativo.",
+"nenhum deles pode se candidatar."
+],
+"c": 2,
+"com": "Art. 51, parágrafo único, a e b. Atenção: a CF, art. 14, § 8º, usa o marco de 10 anos; a questão pediu a Lei 6.783."
+},
+{
+"m": "fim",
+"a": "Estatuto: direitos, prerrogativas, férias e licenças",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "A Tenente BM Diana, com 10 anos de efetivo serviço, requer licença especial. Pelo art. 65 do Estatuto, com a redação da LC 300/2015,",
+"alt": [
+"a licença tem duração de 3 meses e não pode ser parcelada.",
+"a licença não gozada é perdida.",
+"a licença interrompe a contagem do tempo de efetivo serviço.",
+"a licença só é concedida com prejuízo da remuneração.",
+"a licença tem duração de 6 meses, podendo ser parcelada em 2 ou 3 meses por ano civil, se julgado conveniente pelo Comandante-Geral, pelo Secretário de Defesa Social ou pelo Chefe da Casa Militar (quanto ao seu efetivo)."
+],
+"c": 4,
+"com": "Art. 65, §§ 1º, 2º e 3º."
+},
+{
+"m": "fim",
+"a": "Estatuto: direitos, prerrogativas, férias e licenças",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O 2º Sargento BM Elton, com 12 anos de serviço, quer afastar-se por dois anos para cuidar de um negócio da família. Sobre a licença para tratar de interesse particular, é correto afirmar que",
+"alt": [
+"é concedida com prejuízo da remuneração e da contagem do tempo de efetivo serviço, sendo de competência do Secretário de Defesa Social, ouvido o Comandante-Geral.",
+"exige mais de 5 anos de efetivo serviço.",
+"é concedida pelo Comandante-Geral, com remuneração integral.",
+"conta em dobro para a inatividade.",
+"não pode ser interrompida."
+],
+"c": 0,
+"com": "Art. 66 (mais de 10 anos; § 1º sem remuneração e sem tempo; § 2º competência do Secretário de Defesa Social, ouvido o CG – LC 314/2015). Ultrapassados 6 meses contínuos, ele será agregado (art. 75); ultrapassados 2 anos, vai para a reserva ex officio (art. 90, IV)."
+},
+{
+"m": "fim",
+"a": "Estatuto: direitos, prerrogativas, férias e licenças",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Associe os afastamentos totais do serviço do art. 62 aos prazos. 1. Núpcias 2. Luto 3. Instalação 4. Trânsito ( ) até 30 dias ( ) 8 dias ( ) até 10 dias ( ) 8 dias A sequência correta é",
+"alt": [
+"1 – 2 – 3 – 4.",
+"3 – 1 – 4 – 2.",
+"4 – 3 – 1 – 2.",
+"4 – 1 – 3 – 2.",
+"4 – 1 – 2 – 3."
+],
+"c": 3,
+"com": "Núpcias 8, luto 8, instalação até 10, trânsito até 30."
+},
+{
+"m": "fim",
+"a": "Estatuto: direitos, prerrogativas, férias e licenças",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "O Subtenente BM Fred perdeu o sogro. Pelo art. 62, § 2º, do Estatuto, ele",
+"alt": [
+"não tem direito ao afastamento por luto, que é só para pais e filhos.",
+"tem direito a 10 dias de luto.",
+"tem direito a 8 dias de afastamento por luto, concedido tão logo a autoridade a que estiver subordinado tenha conhecimento do óbito.",
+"deve pedir licença para tratar de interesse particular.",
+"tem direito a 3 dias, descontados das férias."
+],
+"c": 2,
+"com": "O § 2º inclui os sogros; o § 1º, II, diz quando o luto é concedido."
+},
+{
+"m": "fim",
+"a": "Estatuto: direitos, prerrogativas, férias e licenças",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Sobre as férias do militar, assinale a INCORRETA.",
+"alt": [
+"São afastamentos totais, anual e obrigatoriamente concedidos.",
+"A concessão não é prejudicada por punição disciplinar anterior.",
+"Podem ser interrompidas por extrema necessidade do serviço.",
+"Na impossibilidade absoluta de gozo, o período não gozado conta em dobro na passagem para a inatividade.",
+"A concessão é prejudicada pelo gozo anterior de licença para tratamento de saúde."
+],
+"c": 4,
+"com": "Art. 61, § 2º: a concessão não é prejudicada pelo gozo anterior de licença para tratamento de saúde."
+},
+{
+"m": "fim",
+"a": "Estatuto: direitos, prerrogativas, férias e licenças",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um militar do CBMPE de folga é preso em flagrante por crime comum por um delegado da Polícia Civil. Pelo art. 69 do Estatuto, o delegado deve",
+"alt": [
+"mantê-lo na delegacia até a audiência de custódia.",
+"entregá-lo imediatamente à autoridade militar mais próxima, só podendo retê-lo pelo tempo necessário à lavratura do flagrante.",
+"liberá-lo imediatamente, pois militar só pode ser preso pela própria Corporação.",
+"levá-lo ao presídio comum.",
+"aguardar ordem do Comandante-Geral."
+],
+"c": 1,
+"com": "Art. 69, caput. O § 1º atribui ao Comandante-Geral a iniciativa de responsabilizar a autoridade que descumprir a regra."
+},
+{
+"m": "fim",
+"a": "Estatuto: direitos, prerrogativas, férias e licenças",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Assinale a alternativa que contém apenas promoções previstas no Estatuto como excepcionais, após a LC 92/2007.",
+"alt": [
+"Ressarcimento de preterição, bravura e post mortem.",
+"Antiguidade, merecimento e bravura.",
+"Merecimento, post mortem e quota compulsória.",
+"Antiguidade, preterição e decenal.",
+"Bravura, merecimento e preterição."
+],
+"c": 0,
+"com": "Art. 59, § 1º. Antiguidade e merecimento são os critérios comuns (caput)."
+},
+{
+"m": "fim",
+"a": "Estatuto: direitos, prerrogativas, férias e licenças",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Considere: I. O soldo é irredutível e, em regra, não está sujeito a penhora. II. O valor do soldo é igual para o militar da ativa, da reserva e reformado do mesmo grau. III. É permitido acumular remunerações de inatividade. IV. O militar da ativa em funções militares é dispensado do serviço do júri. Estão corretas",
+"alt": [
+"II e III, apenas.",
+"I e III, apenas.",
+"I, II e IV, apenas.",
+"I, II, III e IV.",
+"III e IV, apenas."
+],
+"c": 2,
+"com": "III é falsa: o art. 56 proíbe acumular remuneração de inatividade (com as exceções do parágrafo único). I: art. 54; II: art. 55; IV: art. 70."
+},
+{
+"m": "fim",
+"a": "Estatuto: direitos, prerrogativas, férias e licenças",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um Coronel BM da reserva remunerada, conhecido por comportamento ofensivo à dignidade da classe, comparece fardado a eventos político-partidários. Pelo Estatuto,",
+"alt": [
+"o uso é livre, pois ele está na inatividade.",
+"o uso em eventos políticos é permitido se houver autorização do partido.",
+"só o Governador pode proibi-lo.",
+"o uso só é proibido aos praças.",
+"é proibido o uso do uniforme em manifestação político-partidária, e o inativo de conduta ofensiva pode ser definitivamente proibido de usar uniformes por decisão do Comandante-Geral."
+],
+"c": 4,
+"com": "Art. 72, § 1º, a, e § 2º."
+},
+{
+"m": "fim",
+"a": "Estatuto: direitos, prerrogativas, férias e licenças",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O Comandante-Geral deve fixar o número de vagas para promoção obrigatória da quota compulsória. Pelo art. 60 do Estatuto,",
+"alt": [
+"o ato é do Governador, até 31 de dezembro.",
+"as frações inferiores a 0,5 são desprezadas definitivamente.",
+"a quota se aplica também às praças.",
+"as vagas são fixadas pelo Comandante-Geral até 15 de janeiro do ano seguinte ao ano-base, e primeiro são apreciados os requerimentos dos oficiais com mais de 25 anos de serviço, com prioridade aos mais idosos.",
+"a quota só se aplica quando não houver oficiais aptos no posto abaixo."
+],
+"c": 3,
+"com": "Art. 60, §§ 2º e 6º, I. As frações inferiores a 0,5 acumulam para os anos seguintes (§ 3º); a quota só se aplica quando houver, no posto abaixo, oficiais que satisfaçam as condições de acesso (§ 8º)."
+},
+{
+"m": "fim",
+"a": "Estatuto: direitos, prerrogativas, férias e licenças",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre as prerrogativas do art. 68 do Estatuto, assinale a correta.",
+"alt": [
+"O militar cumpre pena de prisão ou detenção somente em organização militar cujo comandante tenha precedência hierárquica sobre o preso.",
+"O militar cumpre prisão disciplinar em qualquer presídio estadual.",
+"O foro especial abrange os crimes comuns.",
+"As prerrogativas dependem de autorização caso a caso.",
+"O uso de títulos e insígnias é vedado ao inativo."
+],
+"c": 0,
+"com": "Art. 68, parágrafo único, c. O foro especial é nos crimes militares (d)."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

@@ -1,0 +1,460 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Penal Militar 16</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Penal Militar 16: Crimes contra o serviço e o dever militar</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">16 questões da apostila Penal Militar 16. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Direito Penal Militar";
+const AS = "Crimes contra o serviço e o dever militar";
+const CONFIG = {"chave": "quiz_penal_militar_16_desercao_e_crimes_em_servico_v1", "nome": "Caderno – Penal Militar 16 (quiz da apostila)", "assuntos": ["Crimes contra o serviço e o dever militar"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Crimes contra o serviço e o dever militar", "subFinal": "16 questões da apostila (8 de provas reais e 8 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Crimes contra o serviço e o dever militar",
+"t": "as",
+"origem": "Instituto AOCP – 2025 – PM-PR – Cadete",
+"nivel": "difícil",
+"enun": "De acordo com o Código Penal Militar, o crime de deserção",
+"alt": [
+"é punido com pena de reclusão.",
+"pode ter a pena agravada em metade se praticado em unidade estacionada em fronteira ou país estrangeiro.",
+"qualificado é aplicável quando a conduta criminosa for praticada por sargento, subtenente, suboficial ou oficial.",
+"tem a pena diminuída de metade se o agente se apresenta voluntariamente dentro de 8 (oito) dias após a consumação do crime.",
+"pune o militar que se ausentar por mais de 10 (dez) dias, sem licença e sem justificativa, do lugar em que deve permanecer."
+],
+"c": 3,
+"com": "Art. 189, I. A) é detenção. B) a agravação na fronteira é de um terço. C) o aumento para sargento, subtenente, suboficial e oficial é da deserção especial (art. 190, § 3º), não da deserção comum. E) são mais de 8 dias."
+},
+{
+"m": "fim",
+"a": "Crimes contra o serviço e o dever militar",
+"t": "as",
+"origem": "FGV – 2024 – PM-SP",
+"nivel": "médio",
+"enun": "Luiz, sargento da Polícia Militar do Estado de São Paulo, agindo com dolo, deixou de apresentar-se no momento da partida da aeronave de que é tripulante. Nesse cenário, considerando as disposições do Código Penal Militar, é correto afirmar que Luiz responderá pelo crime de",
+"alt": [
+"abandono de posto, com a incidência de uma causa de aumento de pena, pois a conduta foi praticada por sargento.",
+"deserção especial, com a incidência de uma causa de aumento de pena, pois a conduta foi praticada por sargento.",
+"deserção qualificada, pois a conduta foi praticada por sargento.",
+"deserção especial, sem causas de aumento de pena."
+],
+"c": 1,
+"com": "Art. 190 (deserção especial) com o § 3º: aumento de 1/3 para sargento."
+},
+{
+"m": "fim",
+"a": "Crimes contra o serviço e o dever militar",
+"t": "as",
+"origem": "Cebraspe – 2026 – PM-DF – Oficial",
+"nivel": "fácil",
+"enun": "Considere a situação em que se encerrou o horário do turno de uma sentinela, o militar que deveria assumir o turno seguinte não a substituiu e ela, sem autorização, foi embora e não mais retornou. Nesse caso, segundo o CPM, a sentinela em questão cometeu o crime de",
+"alt": [
+"descumprimento de missão.",
+"prevaricação.",
+"retenção indevida.",
+"abandono de posto.",
+"omissão de eficiência da força."
+],
+"c": 3,
+"com": "Art. 195: o serviço só termina com a substituição; sair antes, sem ordem, é abandono de posto."
+},
+{
+"m": "fim",
+"a": "Crimes contra o serviço e o dever militar",
+"t": "as",
+"origem": "Instituto AOCP – 2025 – PM-PR – Cadete",
+"nivel": "fácil",
+"enun": "Um policial militar está sendo investigado por ter se retirado, sem justificativa e sem autorização, do local para onde havia sido designado para cumprir determinada missão. Com base nesse contexto, nos termos do Código Penal Militar, esse policial teria praticado o crime de",
+"alt": [
+"deserção, cuja conduta típica consiste em ausentar-se o militar, sem licença, da unidade em que serve, ou do lugar em que deve permanecer.",
+"insubmissão, cuja conduta típica consiste em recusar-se a obedecer a ordem do superior sobre assunto ou matéria de serviço, ou relativamente a um dever imposto em lei, regulamento ou instrução.",
+"abandono de posto, cuja conduta típica consiste em abandonar, sem ordem superior, o posto ou lugar de serviço que lhe tenha sido designado, ou o serviço que lhe cumpria, antes de terminá-lo.",
+"recusa de obediência, cuja conduta típica consiste em deixar de apresentar-se o convocado à incorporação, dentro do prazo que lhe foi marcado, ou, apresentando-se, ausentar-se antes do ato oficial de incorporação.",
+"desrespeito a superior, cuja conduta típica consiste em desobedecer a ordem legal de autoridade militar."
+],
+"c": 2,
+"com": "Art. 195. A) a deserção exige ausência por mais de 8 dias. B) e D) trocam as definições de insubmissão e recusa de obediência. E) é a desobediência (art. 301), não o desrespeito."
+},
+{
+"m": "fim",
+"a": "Crimes contra o serviço e o dever militar",
+"t": "as",
+"origem": "FGV – 2024 – TJ-SC (Juiz)",
+"nivel": "difícil",
+"enun": "Ernesto, soldado da Polícia Militar, escalado para serviço de guarda no seu batalhão, durante o horário de descanso, subtraiu a chave de uma viatura militar e com ela saiu da referida unidade, sem autorização ou justificativa, para visitar parentes que se encontravam em localidade vizinha, tendo retornado horas depois para se apresentar e devolver a viatura militar nas mesmas condições. Nos termos do disposto no Código Penal Militar, tal conduta configura crimes de:",
+"alt": [
+"desobediência e furto de uso;",
+"deserção instantânea e furto de uso;",
+"abandono de posto ou lugar de serviço e furto;",
+"abandono de posto ou lugar de serviço e furto de uso;",
+"abandono de posto ou lugar de serviço e peculato furto."
+],
+"c": 3,
+"com": "Saiu do lugar de serviço sem autorização: abandono de posto (art. 195). Pegou a viatura para uso momentâneo e a devolveu nas mesmas condições: furto de uso (art. 241). Não há deserção (voltou em horas)."
+},
+{
+"m": "fim",
+"a": "Crimes contra o serviço e o dever militar",
+"t": "as",
+"origem": "FGV – 2023 – PM-SP",
+"nivel": "médio",
+"enun": "Acerca das disposições contidas no Código Penal Militar, julgue os itens a seguir:<br>I. É punível com pena de detenção a conduta de embriagar-se o militar, quando em serviço, ou apresentar-se embriagado para prestá-lo.<br>II. É punível com detenção a conduta de dormir o militar, quando em serviço, como oficial de quarto ou de ronda, ou em situação equivalente, ou, não sendo oficial, em serviço de sentinela, vigia, plantão às máquinas, ao leme, de ronda ou em qualquer serviço de natureza semelhante.<br>III. É punível com reclusão desacatar superior, ofendendo-lhe a dignidade ou o decoro, ou procurando deprimir-lhe a autoridade. Está correto o que se afirma em",
+"alt": [
+"I e II, apenas.",
+"II e III, apenas.",
+"I e III, apenas.",
+"I, II e III."
+],
+"c": 3,
+"com": "I – art. 202 (detenção). II – art. 203 (detenção). III – art. 298 (desacato a superior: reclusão, até 4 anos)."
+},
+{
+"m": "fim",
+"a": "Crimes contra o serviço e o dever militar",
+"t": "as",
+"origem": "FUNDATEC – 2026 – PM-RS",
+"nivel": "fácil",
+"enun": "Conforme o artigo 203 do Código Penal Militar, dormir o militar, quando em serviço de sentinela, vigia, plantão às máquinas, ao leme, de ronda ou em qualquer serviço de natureza semelhante é considerado:",
+"alt": [
+"Crime, punido com detenção.",
+"Crime, punido com reclusão.",
+"Infração administrativa, punida com prisão simples e isolamento por período não inferior a 30 dias.",
+"Falta disciplinar, punida com impedimento de progressão na carreira pelo período de 5 anos.",
+"Contravenção penal, punida com isolamento por período não superior a 30 dias."
+],
+"c": 0,
+"com": "Art. 203: detenção de 3 meses a 1 ano."
+},
+{
+"m": "fim",
+"a": "Crimes contra o serviço e o dever militar",
+"t": "as",
+"origem": "FUNDATEC – 2026 – PM-RS",
+"nivel": "difícil",
+"enun": "Joaquim e João, policiais militares, foram designados para a guarda do quartel em turno de 24 horas. Após 6 horas de serviço, o comandante da guarnição, seu superior hierárquico, determinou que Joaquim saísse do posto para realizar a entrega de um documento sigiloso na sede do governo do Estado. No caminho, Joaquim encontrou Flávia, sua ex-namorada, a qual não via há muitos anos. Ela o convidou para um café, tendo ele resistido, de início, mas aceitado o convite após a insistência de Flávia. O encontro alongou-se, quando Joaquim percebeu, não havia mais tempo hábil para entregar o documento, conforme determinado. Ele voltou ao posto da guarda para encontrar João, que, por sua vez, estava muito revoltado com o abandono de posto por parte de Joaquim por longo período. Faltando três horas para o final do turno, querendo compensar o fato de ter deixado João sozinho na guarda por muito tempo, Joaquim disse que ele poderia sair mais cedo e que lhe cobriria. Inicialmente João resistiu, mas, após insistência de Joaquim, deixou o posto, indo embora antes do final do turno. Perto do final do turno, o comandante foi ao posto para verificar se o documento havia sido entregue. Sobre o caso hipotético apresentado, analise as assertivas abaixo:<br>I. Ao constatar que o documento não foi entregue, o comandante poderá proceder com a prisão em flagrante de Joaquim pelo crime de descumprimento de missão.<br>II. Ao constatar que João não está no posto, o comandante poderá ordenar a sua custódia pelo delito de abandono de posto.<br>III. Por ter induzido João a sair do posto, Joaquim deverá obrigatoriamente ser expulso da corporação. Quais estão corretas?",
+"alt": [
+"Apenas III.",
+"Apenas I e II.",
+"Apenas I e III.",
+"Apenas II e III.",
+"I, II e III."
+],
+"c": 1,
+"com": "I – Joaquim deixou de desempenhar a missão (entregar o documento): descumprimento de missão (art. 196). II – João saiu antes do fim do turno, sem ordem superior: abandono de posto (art. 195). III – não há expulsão obrigatória por esse fato."
+},
+{
+"m": "fim",
+"a": "Crimes contra o serviço e o dever militar",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "O Cabo BM Toledo terminou suas férias numa sexta-feira e, sem justificativa, não se apresentou na unidade. Pelo CPM,",
+"alt": [
+"comete deserção desde o primeiro dia de atraso.",
+"comete abandono de posto.",
+"comete o crime assimilado à deserção se não se apresentar no lugar designado dentro de oito dias, findo o prazo das férias.",
+"não comete crime, pois estava de férias.",
+"comete insubmissão."
+],
+"c": 2,
+"com": "Art. 188, I (casos assimilados): não se apresentar dentro de 8 dias, findo o prazo de trânsito ou férias."
+},
+{
+"m": "fim",
+"a": "Crimes contra o serviço e o dever militar",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "O Soldado BM Paiva desertou. Consumado o crime, apresentou-se voluntariamente 30 dias depois. A unidade estava estacionada em região de fronteira. Pelo art. 189 do CPM,",
+"alt": [
+"a pena é diminuída de metade e agravada de metade.",
+"a pena é diminuída de um terço, pela apresentação voluntária entre mais de oito e sessenta dias, e agravada de um terço, por ser unidade estacionada em fronteira.",
+"a pena não sofre alteração.",
+"a pena é diminuída de metade, pela apresentação voluntária, sem agravação.",
+"aplica-se apenas a agravação, pois a apresentação passou de oito dias."
+],
+"c": 1,
+"com": "Art. 189, I (apresentação de mais de 8 até 60 dias → −1/3) e II (fronteira → +1/3)."
+},
+{
+"m": "fim",
+"a": "Crimes contra o serviço e o dever militar",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Três soldados combinam desertar juntos e efetivamente desertam. Pelo CPM, respondem por",
+"alt": [
+"concerto para deserção, na modalidade complexa, com pena de reclusão de 2 a 4 anos.",
+"deserção simples, com pena de detenção de 6 meses a 2 anos.",
+"conspiração.",
+"motim.",
+"concerto para deserção, com pena de detenção de 3 meses a 1 ano."
+],
+"c": 0,
+"com": "Art. 191, II (deserção consumada). E) é a pena quando a deserção não chega a consumar-se (inciso I). C) a conspiração é o concerto para motim ou revolta."
+},
+{
+"m": "fim",
+"a": "Crimes contra o serviço e o dever militar",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "O irmão de um Soldado desertor o esconde em casa por um mês. O tio do mesmo desertor lhe empresta o carro para fugir. Pelo CPM,",
+"alt": [
+"os dois são isentos de pena.",
+"nenhum comete crime, pois são civis.",
+"os dois cometem favorecimento a desertor.",
+"só o tio é isento.",
+"o irmão é isento de pena; o tio comete favorecimento a desertor."
+],
+"c": 4,
+"com": "Art. 193, parágrafo único: isento o ascendente, descendente, cônjuge ou irmão. O tio não está no rol."
+},
+{
+"m": "fim",
+"a": "Crimes contra o serviço e o dever militar",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Preso por outro crime, um Cabo BM foge da escolta durante o transporte e permanece ausente por 15 dias. Pelo CPM, configura-se",
+"alt": [
+"apenas evasão de preso.",
+"abandono de posto.",
+"deserção por evasão ou fuga (art. 192).",
+"insubmissão.",
+"nenhum crime, por ausência de dolo."
+],
+"c": 2,
+"com": "Art. 192: evadir-se do poder da escolta, permanecendo ausente por mais de 8 dias. (A evasão do art. 180 exige violência contra a pessoa ou arrombamento.)"
+},
+{
+"m": "fim",
+"a": "Crimes contra o serviço e o dever militar",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um Capitão BM sabe que um soldado desertor está trabalhando, escondido, na própria companhia que comanda, e nada faz. Pelo CPM, o Capitão",
+"alt": [
+"comete omissão de oficial (art. 194).",
+"não comete crime.",
+"comete favorecimento a desertor, com isenção.",
+"comete omissão de lealdade militar.",
+"comete prevaricação, obrigatoriamente."
+],
+"c": 0,
+"com": "Art. 194: deixar o oficial de proceder contra desertor, sabendo ou devendo saber encontrar-se entre os seus comandados."
+},
+{
+"m": "fim",
+"a": "Crimes contra o serviço e o dever militar",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Assinale a alternativa INCORRETA sobre a deserção no CPM.",
+"alt": [
+"Na deserção, a prescrição só extingue a punibilidade quando o desertor atinge 45 anos e, se oficial, 60 anos.",
+"Não cabe suspensão condicional da pena na deserção em tempo de paz.",
+"Incorre na mesma pena da deserção o militar que consegue exclusão do serviço ativo criando ou simulando incapacidade.",
+"Se o desertor for oficial, a pena é agravada.",
+"A deserção pode ser praticada por civil."
+],
+"c": 4,
+"com": "A deserção é crime propriamente militar: só o militar pratica. As demais: arts. 132, 88, 188, IV, e 187."
+},
+{
+"m": "fim",
+"a": "Crimes contra o serviço e o dever militar",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um Sargento BM se apresenta para o serviço de plantão visivelmente embriagado. Pelo CPM,",
+"alt": [
+"não há crime, pois ainda não tinha assumido o serviço.",
+"comete dormir em serviço.",
+"comete apenas transgressão disciplinar.",
+"comete abandono de posto.",
+"comete embriaguez em serviço, pois o tipo inclui apresentar-se embriagado para prestá-lo."
+],
+"c": 4,
+"com": "Art. 202: \"embriagar-se o militar, quando em serviço, ou apresentar-se embriagado para prestá-lo\"."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

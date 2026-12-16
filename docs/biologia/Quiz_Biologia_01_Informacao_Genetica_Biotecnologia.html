@@ -1,0 +1,462 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Biologia 1</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Biologia 1: genética e biotecnologia</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">16 questões da apostila Biologia 1. Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Biologia";
+const AS = "genética e biotecnologia";
+const CONFIG = {"chave": "quiz_biologia_01_informacao_genetica_biotecnologia_v1", "nome": "Caderno – Biologia 1 (quiz da apostila)", "assuntos": ["genética e biotecnologia"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – genética e biotecnologia", "subFinal": "16 questões da apostila (6 de provas reais e 10 elaboradas). Médio e difícil.", "dicaErro": "Volte ao trecho da apostila indicado no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "genética e biotecnologia",
+"t": "as",
+"origem": "Instituto AOCP – 2026 – IF-CE – Professor de Biologia",
+"nivel": "médio",
+"enun": "A síntese proteica em células eucarióticas envolve transcrição, processamento do RNA e tradução. Sobre esse processo, assinale a alternativa correta.",
+"alt": [
+"A tradução ocorre no núcleo e depende da ação direta da DNA polimerase.",
+"O RNA mensageiro é sintetizado por ribossomos a partir de molde proteico.",
+"A tradução ocorre no citoplasma e envolve pareamento entre códons e anticódons.",
+"A transcrição ocorre no citoplasma e produz cadeias polipeptídicas funcionais.",
+"O RNA transportador contém códons que determinam a sequência do DNA."
+],
+"c": 2,
+"com": "C) correta: a tradução ocorre no citoplasma, nos ribossomos, com pareamento entre os códons do RNAm e os anticódons dos RNAt. A) a tradução é citoplasmática e não usa DNA polimerase. B) o RNAm é sintetizado pela RNA polimerase, com molde de DNA. D) a transcrição (nos eucariotos) ocorre no núcleo e produz RNA. E) o RNAt tem anticódon; quem tem códon é o RNAm."
+},
+{
+"m": "fim",
+"a": "genética e biotecnologia",
+"t": "as",
+"origem": "Instituto AOCP – 2026 – IF-CE – Professor de Biologia",
+"nivel": "difícil",
+"enun": "Considere a seguinte cadeia de fita simples de DNA: AATCCGATAGAC Assinale a alternativa que apresenta a sequência do RNAm sintetizado (leitura da esquerda para a direita) a partir da fita complementar desse ácido desoxirribonucleico.",
+"alt": [
+"TTAGGCTATCTG.",
+"AAUCCGAUAGAC.",
+"UUAGGCUAUCUG.",
+"UUACCGUAUGAC.",
+"TTACCGATACAC."
+],
+"c": 1,
+"com": "Passo 1: fita complementar da dada (AATCCGATAGAC) → TTAGGCTATCTG. Passo 2: o RNAm é complementar a essa fita molde, trocando T por U → AAUCCGAUAGAC (B). Atalho: o RNAm tem a mesma sequência da fita dada, com U no lugar de T. C) seria o RNA transcrito da própria fita dada. A) e E) contêm T, que não existe no RNA."
+},
+{
+"m": "fim",
+"a": "genética e biotecnologia",
+"t": "as",
+"origem": "Instituto AOCP – 2026 – IF-CE – Professor de Biologia",
+"nivel": "médio",
+"enun": "A tecnologia do DNA recombinante revolucionou os meios de produção, seja a indústria seja a agropecuária, na obtenção de insumos ou produtos geneticamente modificados. Sobre as especificidades dessa técnica, assinale a alternativa correta.",
+"alt": [
+"Em experimentos in vitro, a reação da cadeia de polimerase (PCR) é usada para isolamento e amplificação de um fragmento de DNA de interesse.",
+"Normalmente o DNA de interesse é incorporado a um vetor, como o bacteriófago.",
+"Os cortes no DNA são realizados por endonucleases de restrição e as sequências de DNA obtidas são denominadas sítios de ligação.",
+"A enzima EcoR1 realiza cortes entre os nucleotídeos C e G.",
+"Os primers são usados em experimentos in vivo para descondensação da cadeia do DNA genômico."
+],
+"c": 0,
+"com": "A) correta: a PCR isola e amplifica in vitro o trecho de interesse. B) o vetor mais usado é o plasmídeo. C) as sequências cortadas são sítios de restrição. D) a EcoRI corta entre G e A (G^AATTC). E) os primers são usados in vitro, na PCR, para iniciar a cópia, e não para descondensar DNA."
+},
+{
+"m": "fim",
+"a": "genética e biotecnologia",
+"t": "as",
+"origem": "Instituto AOCP – 2026 – IF-CE – Professor de Biologia",
+"nivel": "médio",
+"enun": "Durante uma aula prática de extração de DNA a partir de células vegetais, os estudantes adicionaram detergente e álcool frio à solução obtida após a maceração do material biológico. Observou-se a formação de uma massa filamentosa branca, característica da presença de DNA. Diante disso, o professor deve explicar que esse fenômeno ocorre porque",
+"alt": [
+"o detergente quebra membranas e proteínas ribossômicas, liberando o DNA que permanece solúvel na fase aquosa.",
+"o álcool interage com a água e grupos fosfato do DNA, aumentando sua solubilidade e permitindo sua dispersão uniforme.",
+"a maceração e o detergente causam degradação do DNA, que se precipita formando porções desnaturadas visíveis.",
+"o DNA forma complexos com RNA e proteínas citoplasmáticas, gerando agregados filamentosos visíveis.",
+"o DNA, polar pelos grupos fosfato, torna-se insolúvel em álcool e se acumula formando filamentos visíveis."
+],
+"c": 4,
+"com": "E) correta: o DNA é polar (fosfatos) e insolúvel em álcool; ao encontrar o álcool frio, precipita e forma os filamentos brancos. A) o detergente rompe membranas (lipídios), e o DNA não fica \"solúvel\" ao final. B) o álcool diminui a solubilidade. C) o DNA não é degradado; precipita íntegro. D) os filamentos são de DNA, não agregados com proteínas citoplasmáticas."
+},
+{
+"m": "fim",
+"a": "genética e biotecnologia",
+"t": "as",
+"origem": "Instituto AOCP – 2026 – IF-CE – Professor (Zootecnia)",
+"nivel": "difícil",
+"enun": "Você trabalha para uma central de biotecnologia reprodutiva animal e pretende desenvolver uma linhagem leiteira com os objetivos estratégicos principais de fixar integralmente o genótipo de uma vaca campeã de produtividade leiteira, introduzir resistência específica a uma enfermidade viral em potencial e manter viabilidade regulatória e aceitação de mercado. Desse modo, avalia três abordagens: clonagem por transferência nuclear (SCNT) para replicação da matriz superior, transgenia clássica com inserção de gene exógeno de resistência viral e edição gênica via CRISPRCas9 para modificação condicionada de gene associado à resposta imunológica. Considerando os fundamentos biológicos, as implicações regulatórias e o impacto no melhoramento genético, assinale a alternativa correta.",
+"alt": [
+"A estratégia mais indicada serie a transgenia, para fixação do genótipo da matriz elite, porque insere genes adicionais sem a necessidade de alterar sua composição genética original.",
+"A clonagem é recomendada para replicação do genótipo superior, enquanto a edição gênica permite modificação direcionada de resistência, sendo que ambas não substituem programas contínuos de seleção genética.",
+"A clonagem resolve simultaneamente os objetivos propostos, porque replica o genótipo superior e concede introdução automática de novos genes resistentes.",
+"A utilização combinada das três biotecnologias elimina a necessidade de avaliação genética quantitativa e controle populacional.",
+"A edição gênica via CRISPR-Cas9 substitui a clonagem e a seleção, por garantir a padronização genética permanente da população e gerações futuras."
+],
+"c": 1,
+"com": "B) correta: a clonagem replica o genótipo da matriz superior; a edição gênica altera de forma direcionada o gene de resistência; nenhuma das duas dispensa a seleção genética contínua. A) a transgenia insere genes, mas não serve para fixar um genótipo inteiro. C) a clonagem copia, não introduz genes novos. D) e E) nenhuma biotecnologia elimina a avaliação genética da população."
+},
+{
+"m": "fim",
+"a": "genética e biotecnologia",
+"t": "as",
+"origem": "Instituto AOCP – 2026 – IF-CE – Professor (Zootecnia)",
+"nivel": "difícil",
+"enun": "Uma empresa exportadora de genética pretende expandir seu mercado para países com diferentes níveis de regulamentação sobre biotecnologias reprodutivas e moleculares e solicitou sua consultoria. O objetivo da empresa é equilibrar avanço tecnológico, viabilidade regulatória e retorno econômico sustentável. Avaliando as estratégias para desenvolver uma nova linhagem com maior eficiência alimentar, chegou-se à conclusão de que deveria ser levada em conta a clonagem de um touro superior já aprovado comercialmente, transgenia, com inserção de gene exógeno associado ao metabolismo energético e edição gênica via CRISPR, resultando em modificação direcionada em gene já presente na espécie, sem incremento de DNA exógeno. Junto à equipe técnica, você identificou que os mercados importadores possuem legislações mais restritivas para organismos transgênicos e que existe maior aceitação internacional para produtos sem adição de material genético exógeno. Considerando fundamentos técnicos, regulatórios e estratégicos, assinale a alternativa correta.",
+"alt": [
+"A modificação genética estrutural do genoma é representada pela clonagem, sendo classificada internacionalmente como organismo geneticamente modificado de modo majoritário entre os países.",
+"A estratégia mais recomendável economicamente seria a transgenia, porque a inserção de gene exógeno não experimenta restrições comerciais internacionais.",
+"A edição gênica sem inserção de DNA exógeno permite uma menor barreira regulatória em mercados específicos, mantendo um potencial de avanço genético direcionado.",
+"A técnica eleita deve levar em conta apenas o ganho produtivo estimado, já que a regulamentação e a aceitação de mercado não impactam a viabilidade econômica.",
+"As três estratégias mantêm um enquadramento regulatório idêntico uma pela outra, sem interferência nas decisões de exportação."
+],
+"c": 2,
+"com": "C) correta: a edição gênica sem DNA exógeno enfrenta menos barreiras regulatórias em vários mercados e permite avanço direcionado. A) clonagem não modifica o genoma. B) a transgenia sofre mais restrições. D) regulação e aceitação de mercado afetam a viabilidade. E) as três técnicas têm enquadramentos diferentes."
+},
+{
+"m": "fim",
+"a": "genética e biotecnologia",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre o código genético, assinale a alternativa correta.",
+"alt": [
+"Existem 20 códons possíveis, um para cada aminoácido.",
+"O códon de início AUG não codifica nenhum aminoácido.",
+"Cada códon pode especificar mais de um aminoácido, conforme o tipo de célula.",
+"Existem 64 códons possíveis; três deles são de parada, e vários códons podem especificar o mesmo aminoácido.",
+"O código genético é exclusivo de cada espécie, o que impede a produção de proteínas humanas por bactérias."
+],
+"c": 3,
+"com": "D) correta: 4³ = 64 códons; 61 codificam aminoácidos e 3 são de parada; o código é degenerado. A) confunde códons com aminoácidos. C) cada códon tem um único significado (não é ambíguo). B) AUG codifica a metionina. E) o código é praticamente universal, o que torna possível a insulina humana produzida por bactérias."
+},
+{
+"m": "fim",
+"a": "genética e biotecnologia",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "A região codificante de um RNA mensageiro maduro, do códon de início até o códon de parada (inclusive), possui 1.200 nucleotídeos. O número de aminoácidos do polipeptídeo traduzido é",
+"alt": [
+"400.",
+"401.",
+"1.200.",
+"3.600.",
+"399."
+],
+"c": 4,
+"com": "1.200 ÷ 3 = 400 códons. O último é o códon de parada, que não recebe aminoácido: 400 − 1 = 399 (E). A) esquece que o códon de parada não codifica. C) e D) confundem nucleotídeos com códons."
+},
+{
+"m": "fim",
+"a": "genética e biotecnologia",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Sobre as células-tronco, assinale a alternativa correta.",
+"alt": [
+"As células-tronco adultas da medula óssea são totipotentes e formam inclusive a placenta.",
+"As células da massa interna do blastocisto são multipotentes, formando apenas células sanguíneas.",
+"As células-tronco pluripotentes induzidas (iPS) são células adultas reprogramadas em laboratório para um estado semelhante ao embrionário.",
+"O zigoto é uma célula multipotente.",
+"As células-tronco do cordão umbilical são embrionárias e pluripotentes."
+],
+"c": 2,
+"com": "C) correta (técnica de Yamanaka). A) as adultas são multipotentes. B) a massa interna do blastocisto é pluripotente. D) o zigoto é totipotente. E) as do cordão são consideradas adultas, multipotentes."
+},
+{
+"m": "fim",
+"a": "genética e biotecnologia",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Na clonagem por transferência nuclear, o núcleo de uma célula somática da ovelha A foi inserido em um óvulo anucleado da ovelha B, e o embrião foi gestado pela ovelha C. O animal clonado terá",
+"alt": [
+"o DNA nuclear de A e o DNA mitocondrial de B.",
+"o DNA nuclear de B e o DNA mitocondrial de A.",
+"metade do DNA nuclear de A e metade de B.",
+"o DNA nuclear de C, que gestou o embrião.",
+"o DNA nuclear de A e o DNA mitocondrial de C."
+],
+"c": 0,
+"com": "O núcleo veio de A: DNA nuclear de A. As mitocôndrias estavam no óvulo de B: DNA mitocondrial de B (A). A barriga de aluguel (C) não transmite DNA. C) seria reprodução sexuada."
+},
+{
+"m": "fim",
+"a": "genética e biotecnologia",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Analise as afirmativas sobre a tecnologia do DNA recombinante. I. As enzimas de restrição cortam o DNA em sequências específicas de nucleotídeos. II. A DNA ligase une o fragmento de DNA de interesse ao vetor. III. Os plasmídeos bacterianos são vetores frequentemente usados. IV. A insulina humana produzida por bactérias é obtida por clonagem reprodutiva. Estão corretas",
+"alt": [
+"I e II, apenas.",
+"II e IV, apenas.",
+"I, II e III, apenas.",
+"I, III e IV, apenas.",
+"I, II, III e IV."
+],
+"c": 2,
+"com": "I, II e III corretas. IV errada: a bactéria produz insulina por DNA recombinante (transgenia), e não por clonagem reprodutiva de organismos. Resposta: I, II e III (C)."
+},
+{
+"m": "fim",
+"a": "genética e biotecnologia",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Em um laboratório forense, uma amostra com 5 moléculas de um trecho de DNA passa por 6 ciclos completos de PCR. Supondo eficiência total, o número de moléculas ao final será",
+"alt": [
+"30.",
+"60.",
+"160.",
+"320.",
+"640."
+],
+"c": 3,
+"com": "Cada ciclo dobra: 5 · 2⁶ = 5 · 64 = 320 (D). A) e B) supõem crescimento linear. C) usa 2⁵. E) usa 2⁷."
+},
+{
+"m": "fim",
+"a": "genética e biotecnologia",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Após o desabamento de uma encosta, uma equipe pericial precisa identificar uma vítima cujo DNA está muito degradado. A única familiar viva é a avó materna da vítima. A análise mais adequada, nesse caso, é a do",
+"alt": [
+"cromossomo Y, herdado da linhagem materna.",
+"cromossomo X, herdado apenas do pai.",
+"DNA nuclear completo, que é idêntico ao da avó.",
+"RNA mensageiro, mais estável que o DNA.",
+"DNA mitocondrial, herdado pela linhagem materna e presente em muitas cópias por célula."
+],
+"c": 4,
+"com": "O DNA mitocondrial é passado pela mãe a todos os filhos e é igual em toda a linhagem materna (avó → mãe → vítima); além disso, há muitas cópias por célula, o que ajuda em amostras degradadas (E). A) o Y segue a linhagem paterna. C) o DNA nuclear da vítima não é idêntico ao da avó. D) o RNA é menos estável. B) a mulher herda um X da mãe e outro do pai; o homem herda o X da mãe."
+},
+{
+"m": "fim",
+"a": "genética e biotecnologia",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Considerando a Lei de Biossegurança (Lei 11.105/2005), é correto afirmar que",
+"alt": [
+"é permitida, para pesquisa e terapia, a utilização de células-tronco obtidas de embriões produzidos por fertilização in vitro, desde que inviáveis ou congelados há três anos ou mais, com consentimento dos genitores.",
+"é permitida a clonagem humana para fins reprodutivos, desde que autorizada pela CTNBio.",
+"é permitida a comercialização de embriões humanos excedentes de clínicas de reprodução.",
+"a pesquisa com células-tronco embrionárias dispensa a aprovação de comitês de ética.",
+"o STF declarou inconstitucional a pesquisa com células-tronco embrionárias."
+],
+"c": 0,
+"com": "A) correta (art. 5º, I, II e § 1º). B) a clonagem humana é proibida (art. 6º, IV). C) a comercialização é vedada (art. 5º, § 3º). D) exige aprovação dos comitês de ética (§ 2º). E) o STF julgou o art. 5º constitucional (ADI 3.510)."
+},
+{
+"m": "fim",
+"a": "genética e biotecnologia",
+"t": "as",
+"origem": "",
+"nivel": "médio",
+"enun": "Um neurônio e uma célula do músculo cardíaco de uma mesma pessoa produzem proteínas muito diferentes. Isso se explica porque",
+"alt": [
+"o neurônio perdeu os genes do músculo durante o desenvolvimento.",
+"o código genético é diferente em cada tecido.",
+"as células musculares têm mais cromossomos que os neurônios.",
+"as duas células têm o mesmo genoma, mas expressam conjuntos diferentes de genes.",
+"apenas os neurônios realizam transcrição."
+],
+"c": 3,
+"com": "Diferenciação celular = expressão gênica diferencial: o genoma é o mesmo, mas cada tipo celular ativa e silencia genes diferentes (D). A), C) e B) negam que todas as células têm o mesmo DNA e o mesmo código. E) toda célula viva nucleada transcreve."
+},
+{
+"m": "fim",
+"a": "genética e biotecnologia",
+"t": "as",
+"origem": "",
+"nivel": "difícil",
+"enun": "Sobre terapia gênica e aplicações da biotecnologia, assinale a alternativa correta.",
+"alt": [
+"Na terapia gênica somática, a alteração introduzida é transmitida aos descendentes do paciente.",
+"O milho Bt foi obtido por clonagem reprodutiva de plantas resistentes.",
+"Vetores virais modificados são frequentemente usados para levar genes terapêuticos às células.",
+"A edição gênica por CRISPR-Cas9 sempre exige a inserção de DNA de outra espécie.",
+"Na eletroforese, os fragmentos maiores de DNA migram mais rapidamente."
+],
+"c": 2,
+"com": "C) correta. A) só a terapia germinativa seria herdada. B) o milho Bt é transgênico (gene de Bacillus thuringiensis). D) a edição pode ocorrer sem DNA exógeno. E) os fragmentos menores migram mais."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Constitucional 5, Art. 5º parte 1</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Quiz – Constitucional 5: Art. 5º, caput e incisos I a XL</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">22 questões da apostila Constitucional 5 (direitos individuais, art. 5º, parte 1). Toque na alternativa para responder; ✂️ risca; marque 🎲 antes de responder se for chute. O comentário aparece logo depois. No fim, toque em <b>📋 Copiar resultado</b> e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Direito Constitucional";
+const AS = "Direitos individuais (art. 5º) – parte 1";
+const CONFIG = {
+ chave: "quiz_dc05_art5_parte1_v1",
+ nome: "Caderno – Constitucional 5, Art. 5º parte 1 (quiz da apostila)",
+ assuntos: [AS],
+ nav: [["fim","📝 Questões"],["resultado","📊 Resultado"]],
+ tituloFinal: "📝 Questões – Art. 5º, caput e incisos I a XL",
+ subFinal: "22 questões: 12 de provas reais (UFMT, TRT-8, FUNIVERSA, FUNCAB, FAPEMS, FGV, FCC, VUNESP, IDECAN, Instituto Consulpam) e 10 elaboradas. Médio e difícil.",
+ dicaErro: "Volte à seção da apostila indicada no comentário de cada uma."
+};
+const MODULOS = [];
+const QUESTOES = [
+// ---------- reais ----------
+{m:"fim", a:AS, t:"mc", origem:"TRT 8ª Região – 2013 – Juiz do Trabalho (questão do livro da Masson)", nivel:"médio",
+ enun:"Nos termos da Constituição da República, é CORRETO dizer, nos termos do artigo 5º, caput, que:",
+ alt:["Todos são iguais perante a lei, sem distinção de qualquer natureza, garantindo-se aos brasileiros e aos estrangeiros residentes no País a inviolabilidade do direito à vida, à liberdade, à igualdade, à segurança e à propriedade.",
+      "Todos são iguais perante a lei, sem distinção de qualquer natureza, garantindo-se aos brasileiros e aos estrangeiros residentes no País a inviolabilidade do direito à vida, à liberdade, à igualdade, ao trabalho e à propriedade.",
+      "Todos são iguais perante a lei, sem distinção de qualquer natureza, garantindo-se aos brasileiros e aos estrangeiros residentes no País a inviolabilidade do direito à vida, à liberdade, à igualdade, ao trabalho e à segurança.",
+      "Todos são iguais perante a lei, sem distinção de qualquer natureza, garantindo-se, desde que brasileiros, a inviolabilidade do direito à vida, à liberdade, à igualdade, à segurança e à propriedade.",
+      "Todos são iguais perante a lei, sem distinção de qualquer natureza, garantindo-se, desde que brasileiros, a inviolabilidade do direito à vida, à liberdade, à igualdade, ao trabalho e à propriedade."], c:0,
+ com:"Letra do caput: brasileiros <b>e estrangeiros residentes</b>; vida, liberdade, igualdade, <b>segurança</b> e propriedade. As erradas trocam segurança ou propriedade por \"trabalho\" (direito social, art. 6º) ou restringem a titularidade aos brasileiros. Apostila, seção 1."},
+{m:"fim", a:AS, t:"mc", origem:"IDECAN – 2025 – PM-BA – Oficial Auxiliar", nivel:"médio",
+ enun:"Dentro de um crime de extorsão mediante sequestro, a fim de assegurar perigo iminente e garantir bem jurídico de maior relevância para o ordenamento (a vida da vítima sequestrada), o Sargento Harley, juntamente com Cabo Davidson, ao deter um dos suspeitos do referido delito, com o emprego de tortura, conseguiu extrair dele o exato local do cativeiro e prender os demais coautores. Tendo em vista o caso acima, bem como os mandamentos expressos na Constituição Federal de 1988 acerca da prática de tortura, assinale a alternativa correta.",
+ alt:["A tortura somente será autorizada nas situações em que seja indispensável o conhecimento de informações aptas a auxiliar no combate ao terrorismo e ao crime organizado.",
+      "Ninguém será submetido a tortura nem a tratamento desumano ou degradante.",
+      "A tortura é ato vedado em todo território nacional, sendo permitida em caso de guerra declarada, de modo a obter informações que contribuam com a repressão ao crime organizado.",
+      "A tortura é prática vedada pela Constituição Federal, exceto nos casos de guerra ou repressão a facção criminosa reconhecida nacionalmente.",
+      "É licita a prática de tortura no caso do direito penal do inimigo, sendo este ato indispensável à obtenção de informações que privilegiem a execução de manobras de defesa."], c:1,
+ com:"Art. 5º, III: a proibição da tortura <b>não tem exceção</b>, nem guerra, nem terrorismo, nem facção, nem a justificativa de salvar outra vida. A guerra declarada só excepciona a pena de morte (inciso XLVII, a), não a tortura. A conduta dos policiais é crime de tortura (Lei 9.455/1997) e a prova assim obtida é ilícita. Apostila, seção 3."},
+{m:"fim", a:AS, t:"mc", origem:"FGV – 2019 – TJ-MA – Analista Judiciário (questão do livro da Masson)", nivel:"médio",
+ enun:"Segundo a Constituição Federal, bem como o entendimento do Supremo Tribunal Federal sobre os direitos e garantias fundamentais,",
+ alt:["é livre a manifestação do pensamento, ainda que exercida sob o anonimato.",
+      "é livre a expressão da atividade intelectual, artística, científica e de comunicação, desde que haja prévia licença do Poder Público.",
+      "é inconstitucional fixar cotas em universidades para alunos que sejam egressos de escolas públicas, por ofensa ao princípio da igualdade.",
+      "as associações só poderão ser compulsoriamente dissolvidas ou ter suas atividades suspensas por decisão judicial, exigindo-se, em ambos os casos, o trânsito em julgado.",
+      "é ilícita a prisão civil do depositário infiel, qualquer que seja a modalidade do depósito."], c:4,
+ com:"Correta: Súmula Vinculante 25 (tema da apostila 2). As outras são do nosso bloco: o anonimato é <b>vedado</b> (IV); a expressão independe de censura <b>ou licença</b> (IX); cotas são ações afirmativas constitucionais (igualdade material, ADPF 186); o trânsito em julgado só é exigido para a <b>dissolução</b> (XIX). Apostila, seções 2, 4 e 10."},
+{m:"fim", a:AS, t:"mc", origem:"VUNESP – 2019 – ISS Campinas – Agente Fiscal Tributário (questão do livro da Masson)", nivel:"médio",
+ enun:"Com relação aos direitos e deveres individuais e coletivos previstos na Constituição Federal, assinale a alternativa correta:",
+ alt:["É inviolável o sigilo da correspondência, salvo por ordem da autoridade policial.",
+      "É assegurado a todos o acesso à informação e resguardado o sigilo da fonte, quando necessário ao exercício profissional.",
+      "Não haverá prisão civil por dívida, salvo a do responsável pelo inadimplemento de obrigações tributárias.",
+      "No caso de iminente perigo público, a autoridade competente poderá usar de propriedade particular, vedando-se ao proprietário a indenização ulterior.",
+      "A criação de associações e de cooperativas dependerá de autorização do Poder Público."], c:1,
+ com:"Correta: letra do inciso XIV. Erradas: o XII não prevê ordem da polícia (a única exceção expressa é a interceptação telefônica por ordem <b>judicial</b>); a prisão civil admitida é a do devedor de alimentos; na requisição há indenização ulterior <b>se houver dano</b> (XXV); associações e cooperativas <b>independem</b> de autorização (XVIII). Apostila, seções 4, 7, 10 e 11."},
+{m:"fim", a:AS, t:"mc", origem:"IDECAN – 2024 – Prefeitura de João Pessoa-PB – Guarda Civil Municipal", nivel:"médio",
+ enun:"A Constituição Federal de 1988 prevê que, no caso de iminente perigo público, a autoridade competente poderá usar de propriedade particular, sendo assegurado ao proprietário:",
+ alt:["indenização posterior, se houver dano.","justa e prévia indenização em dinheiro, se houver dano.","indenização posterior, havendo ou não dano.","justa e prévia indenização em dinheiro, havendo ou não dano."], c:0,
+ com:"Requisição (XXV): uso temporário diante de iminente perigo público, com indenização <b>ulterior</b> e <b>só se houver dano</b>. \"Justa e prévia indenização em dinheiro\" é a regra da <b>desapropriação</b> (XXIV). Apostila, seção 11."},
+{m:"fim", a:AS, t:"mc", origem:"Instituto Consulpam – 2025 – CFESS – Assistente Técnico Administrativo", nivel:"médio",
+ enun:"Um grupo de cidadãos está organizando uma manifestação pacífica para protestar contra políticas públicas que consideram prejudiciais aos seus interesses. Eles pretendem se reunir em uma praça pública, portar cartazes com frases de protesto e discursar em um carro de som. Considerando o direito à liberdade de reunião, garantido pela Constituição Federal, assinale a alternativa que apresenta uma condição para o exercício legítimo desse direito.",
+ alt:["Autorização prévia da autoridade competente.","Pagamento de taxas para a utilização do espaço público.","Comunicação prévia à autoridade competente, sem necessidade de autorização.","Proibição de manifestações com conteúdo político."], c:2,
+ com:"Inciso XVI: a reunião independe de autorização; exige-se apenas <b>prévio aviso</b>. Cobrar taxa ou proibir conteúdo político violaria o próprio direito (e a liberdade de expressão). Apostila, seção 9."},
+{m:"fim", a:AS, t:"mc", origem:"UFMT – 2014 – MPE-MT – Promotor de Justiça (questão do livro da Masson)", nivel:"médio",
+ enun:"Sobre o direito de reunião, é correto afirmar:",
+ alt:["Pressupõe o caráter de oficialidade, devendo ser a reunião assentada em ata.",
+      "Não poderá a reunião ser realizada em locais públicos, sem a devida autorização.",
+      "Poderá ser garantida mediante a propositura do habeas corpus.",
+      "É uma das \"cláusulas pétreas\" da Constituição Federal brasileira de 1988.",
+      "Caso ocorra em locais públicos, a reunião de pessoas portando armas exigirá prévia apresentação do registro e porte, perante as autoridades."], c:3,
+ com:"O direito de reunião é direito individual e, portanto, <b>cláusula pétrea</b> (art. 60, § 4º, IV). Erradas: não há formalidade de ata; não depende de autorização; o remédio é o <b>mandado de segurança</b> (o HC protege a locomoção); reunião armada não é protegida, com ou sem porte. Apostila, seção 9."},
+{m:"fim", a:AS, t:"mc", origem:"FUNCAB – 2016 – PC-PA – Delegado de Polícia Civil (questão do livro da Masson)", nivel:"difícil",
+ enun:"Acerca dos direitos e deveres individuais e coletivos previstos na Constituição Federal de 1988, é correto afirmar que:",
+ alt:["é livre a locomoção no território nacional, podendo qualquer pessoa, nos termos da lei, nele entrar, permanecer ou dele sair com seus bens.",
+      "a lei considerará crimes inafiançáveis e insuscetíveis de graça ou indulto a prática da tortura, o tráfico ilícito de entorpecentes e drogas afins, o terrorismo e os definidos como crimes hediondos, por eles respondendo os mandantes, os executores e os que, podendo evitá-los, se omitirem.",
+      "as entidades associativas, independentemente de autorização, têm legitimidade para representar seus filiados judicial ou extrajudicialmente.",
+      "no caso de iminente perigo público, a autoridade competente poderá usar de propriedade particular, assegurada ao proprietário, em qualquer caso, indenização ulterior.",
+      "todos podem reunir-se pacificamente, sem armas, em locais abertos ao público, independentemente de autorização, desde que não frustrem outra reunião anteriormente convocada para o mesmo local, sendo apenas exigido prévio aviso à autoridade competente."], c:4,
+ com:"Correta: letra do inciso XVI. Cada errada corta ou troca uma palavra: o XV diz \"<b>em tempo de paz</b>\"; o XLIII fala em graça ou <b>anistia</b> (não indulto); o XXI exige que as entidades estejam <b>expressamente autorizadas</b>; o XXV garante indenização <b>se houver dano</b>, não \"em qualquer caso\". Apostila, seções 8 a 11."},
+{m:"fim", a:AS, t:"mc", origem:"FUNIVERSA – 2015 – PC-DF – Delegado de Polícia (questão do livro da Masson)", nivel:"difícil",
+ enun:"No que diz respeito aos direitos e às garantias fundamentais, assinale a alternativa correta à luz da interpretação dada pelo STF.",
+ alt:["O advogado tem direito, no interesse de seu cliente, a ter acesso aos elementos de prova que, já documentados em procedimento investigatório realizado pela polícia, digam respeito ao exercício do direito de defesa.",
+      "Não é inconstitucional a exigência de depósito ou arrolamento de bens para admissibilidade de recurso administrativo.",
+      "As associações podem ser dissolvidas, por meio de ato administrativo, quando se verificar a prática de atos ilegais.",
+      "Os sindicatos e as associações representam os seus filiados como substituto processual na defesa de interesses e direitos coletivos ou individuais homogêneos, desde que haja prévia autorização dos sindicalizados e associados.",
+      "As propriedades rurais não serão objeto de penhora para pagamento de débitos decorrentes de sua atividade produtiva."], c:0,
+ com:"Correta: Súmula Vinculante 14. Erradas: a SV 21 declarou <b>inconstitucional</b> o depósito para recurso administrativo; associação só se dissolve por <b>decisão judicial</b> transitada em julgado (XIX); o sindicato é substituto processual e <b>não precisa</b> de autorização (art. 8º, III), e a associação, para representar, precisa de autorização expressa (XXI) – a alternativa mistura as duas coisas; a impenhorabilidade é só da <b>pequena</b> propriedade rural trabalhada pela família (XXVI). Apostila, seções 10 a 12."},
+{m:"fim", a:AS, t:"mc", origem:"FAPEMS – 2017 – PC-MS – Delegado de Polícia (questão do livro da Masson)", nivel:"difícil",
+ enun:"Com base na jurisprudência do Supremo Tribunal Federal sobre direitos e garantias fundamentais, assinale a alternativa correta.",
+ alt:["O fato de o réu estar sendo processado por outros crimes e respondendo a outros inquéritos policiais é suficiente para justificar a manutenção da constrição cautelar.",
+      "A entrada forçada em domicílio sem mandado judicial só é lícita, mesmo em período noturno, quando amparada em fundadas razões, devidamente justificadas a posteriori, que indiquem que dentro da casa ocorre situação de flagrante delito.",
+      "É nulo o inquérito policial instaurado a partir da prisão em flagrante dos acusados, quando a autoridade policial tenha tomado conhecimento prévio dos fatos por meio de denúncia anônima.",
+      "Ante o princípio constitucional da não culpabilidade, a existência de inquéritos policiais ou de ações penais sem trânsito em julgado pode ser considerada como maus antecedentes criminais para fins de dosimetria da pena.",
+      "A constatação de situação de flagrância, posterior ao ingresso, justifica a entrada forçada em domicílio sem determinação judicial, sendo desnecessário o controle judicial posterior à execução da medida."], c:1,
+ com:"Correta: tese do Tema 280 (RE 603.616). A E inverte a tese: o que justifica a entrada são as <b>fundadas razões anteriores</b>, controladas depois pelo juiz; achar a droga só depois não convalida uma entrada sem justa causa. Inquéritos e ações em curso não são maus antecedentes (Súmula 444 do STJ) nem bastam, sozinhos, para manter a prisão; a denúncia anônima seguida de diligências e flagrante não anula o inquérito. Apostila, seção 6.3."},
+{m:"fim", a:AS, t:"as", origem:"FCC – 2019 – TRF 4ª Região – Analista Judiciário (questão do livro da Masson)", nivel:"difícil",
+ enun:"Mostram-se incompatíveis com as normas da Constituição Federal em matéria de direitos fundamentais os seguintes atos:<br>I. a penhora da pequena propriedade rural, desde que trabalhada pela família, para pagamento de débitos decorrentes de sua atividade produtiva;<br>II. a exigência de autorização administrativa prévia para o exercício do direito de reunião;<br>III. a entrada forçada em domicílio, sem mandado judicial, ainda que amparada em fundadas razões que indiquem que dentro da casa ocorre situação de flagrante delito.<br>Está correto o que se afirma APENAS em:",
+ alt:["I e II.","I e III.","I.","II e III.","III."], c:0,
+ com:"I é incompatível (XXVI veda essa penhora). II é incompatível (XVI: reunião independe de autorização). III é <b>compatível</b>: com fundadas razões de flagrante, a entrada sem mandado é lícita, a qualquer hora (XI e Tema 280). Logo, I e II. Apostila, seções 6, 9 e 11."},
+{m:"fim", a:AS, t:"mc", origem:"FGV – 2019 – TJ-CE – Técnico Judiciário (questão do livro da Masson)", nivel:"médio",
+ enun:"Após tomar conhecimento da prática de determinada conduta, de grande lesividade social, mas que não era considerada crime pela legislação penal, os órgãos competentes da União aprovaram a Lei nº XX/2019, dispondo, ainda, que ela se aplicaria aos fatos ocorridos nos doze meses anteriores à sua vigência. À luz da sistemática constitucional, a Lei nº XX/2019:",
+ alt:["somente será incompatível com a Constituição da República de 1988 caso não assegure o perdão judicial àqueles que praticaram condutas em momento anterior à sua vigência;",
+      "é incompatível com a Constituição da República de 1988, pois somente condutas que configurem crimes inafiançáveis podem ser alcançadas por lei posterior mais gravosa;",
+      "é incompatível com a Constituição da República de 1988, pois somente poderia retroagir caso se limitasse a ampliar as penas dos crimes já existentes;",
+      "é incompatível com a Constituição da República de 1988, pois não poderia retroagir para considerar crimes condutas anteriores à sua vigência;",
+      "é compatível com a Constituição da República de 1988, pois compete à lei indicar as condutas que se enquadram em seus comandos."], c:3,
+ com:"Lei incriminadora não retroage (XXXIX: anterioridade; XL: a lei penal só retroage para beneficiar). Nenhuma lei mais grave retroage, nem para crimes inafiançáveis nem para aumentar penas. Apostila, seção 15."},
+// ---------- elaboradas ----------
+{m:"fim", a:AS, t:"mc", nivel:"difícil",
+ enun:"À 1h da madrugada, uma guarnição do Corpo de Bombeiros percebe fumaça densa saindo de um apartamento trancado, cujo morador está viajando. Os bombeiros arrombam a porta, entram e debelam o princípio de incêndio. À luz do art. 5º, XI, da Constituição, a conduta foi:",
+ alt:["ilícita, pois sem consentimento do morador só se entra na casa com ordem judicial, durante o dia.",
+      "lícita, porque o desastre autoriza o ingresso sem consentimento e sem ordem judicial, a qualquer hora do dia ou da noite.",
+      "lícita apenas se houver ordem judicial posterior que convalide o ingresso noturno.",
+      "ilícita, porque o ingresso noturno só é admitido em caso de flagrante delito.",
+      "lícita apenas se havia pessoa no interior do imóvel, já que a Constituição só autoriza a entrada para prestar socorro."], c:1,
+ com:"Flagrante, <b>desastre</b> e socorro autorizam a entrada <b>a qualquer hora</b>, sem ordem judicial. Só a entrada por <b>determinação judicial</b> fica restrita ao dia. Não é preciso haver pessoa lá dentro: o desastre, sozinho, basta. Apostila, seção 6.2 (mnemônico \"FDS a qualquer hora; o Juiz só de Dia\")."},
+{m:"fim", a:AS, t:"as", nivel:"difícil",
+ enun:"Sobre a inviolabilidade da casa, analise as afirmativas:<br>I. A Comissão Parlamentar de Inquérito, por ter poderes de investigação próprios das autoridades judiciais, pode determinar busca e apreensão domiciliar, desde que por decisão fundamentada.<br>II. O escritório profissional, na parte não aberta ao público, está protegido pela inviolabilidade domiciliar.<br>III. O quarto de hotel ocupado pelo hóspede é considerado casa para fins constitucionais.<br>IV. O auditor fiscal pode ingressar, sem consentimento, na sala reservada de uma empresa para apreender livros contábeis, pois a fiscalização tributária é atividade de interesse público.<br>Está correto o que se afirma em:",
+ alt:["I e II, apenas.","II e III, apenas.","I, II e III, apenas.","II, III e IV, apenas.","III e IV, apenas."], c:1,
+ com:"II e III estão certas: o conceito de casa abrange espaço profissional fechado ao público e aposento ocupado de habitação coletiva. I está errada: a busca domiciliar está sob <b>reserva de jurisdição</b>, e a CPI não pode determiná-la. IV está errada: o fisco também precisa de consentimento ou de ordem judicial. Apostila, seções 6.1 e 6.3."},
+{m:"fim", a:AS, t:"mc", nivel:"médio",
+ enun:"No curso de uma investigação, cogita-se o uso de interceptação telefônica. Segundo o art. 5º, XII, da Constituição e a Lei 9.296/1996, é correto afirmar que a interceptação:",
+ alt:["pode ser determinada pela autoridade policial, em caso de urgência, com comunicação posterior ao juiz.",
+      "pode ser determinada por Comissão Parlamentar de Inquérito, já que ela pode quebrar o sigilo de dados telefônicos.",
+      "depende de ordem judicial e só se admite para investigação criminal ou instrução processual penal.",
+      "pode ser autorizada pelo juiz para instruir ação de improbidade administrativa ou processo civil.",
+      "é dispensável quando um dos interlocutores grava a conversa, mas nesse caso a prova é sempre ilícita."], c:2,
+ com:"Interceptação: <b>só o juiz</b>, e só para fins <b>criminais</b>. A CPI quebra sigilo de <b>dados</b> (registros), mas não pode interceptar conversas. Não cabe para processo civil (o processo civil pode, no máximo, receber a interceptação já feita no processo penal como prova emprestada). A gravação feita por um dos interlocutores não é interceptação e, em regra, é <b>lícita</b> (RE 583.937). Apostila, seção 7."},
+{m:"fim", a:AS, t:"mc", nivel:"médio",
+ enun:"O Ministério Público ajuizou ação pedindo a dissolução de uma associação acusada de desviar recursos. O juiz concedeu liminar suspendendo as atividades da entidade, e a sentença que decretou a dissolução ainda está pendente de recurso. Nesse cenário:",
+ alt:["a liminar é inconstitucional, porque a suspensão das atividades também exige trânsito em julgado.",
+      "a associação já pode ser considerada dissolvida, pois houve sentença.",
+      "a suspensão é válida, mas a dissolução só produzirá efeitos com o trânsito em julgado.",
+      "o Executivo poderia ter dissolvido a associação por decreto, já que há indícios de fins ilícitos.",
+      "a dissolução dispensa decisão judicial se a associação tiver caráter paramilitar."], c:2,
+ com:"Inciso XIX: suspensão e dissolução dependem de <b>decisão judicial</b>; só a <b>dissolução</b> exige trânsito em julgado. Ato do Executivo ou do Legislativo nunca pode suspender ou dissolver associação, nem a de fins ilícitos (ADI 3.045). Apostila, seção 10."},
+{m:"fim", a:AS, t:"mc", nivel:"difícil",
+ enun:"Um jovem convocado para o serviço militar obrigatório alega convicção filosófica pacifista e se recusa a servir. Oferecido o serviço alternativo previsto em lei, também o recusa. À luz da Constituição, é correto afirmar:",
+ alt:["a recusa ao serviço militar, por si só, já acarreta a privação de direitos, independentemente da prestação alternativa.",
+      "por ser direito fundamental, a escusa de consciência impede qualquer consequência jurídica para o jovem.",
+      "como recusou a obrigação legal e também a prestação alternativa, ele pode ser privado de direitos, com reflexo nos direitos políticos (art. 15, IV).",
+      "a escusa só é admitida por motivo de crença religiosa, e não por convicção filosófica ou política.",
+      "a prestação alternativa ao serviço militar depende de regulamentação por decreto do Comandante da força."], c:2,
+ com:"Inciso VIII: ninguém é privado de direitos por crença ou convicção, <b>salvo</b> se as invocar para fugir de obrigação a todos imposta <b>e</b> recusar a prestação alternativa fixada <b>em lei</b> (art. 143, § 1º; Lei 8.239/1991). A convicção pode ser religiosa, filosófica ou política. A consequência alcança os direitos políticos (art. 15, IV). Apostila, seção 5."},
+{m:"fim", a:AS, t:"mc", nivel:"difícil",
+ enun:"Assinale a alternativa em que o crime doloso contra a vida será julgado pelo Tribunal do Júri.",
+ alt:["Governador de Estado que, no exercício do mandato, mata um desafeto político.",
+      "Deputado federal que, no exercício do mandato, comete homicídio relacionado às funções.",
+      "Vereador com foro no Tribunal de Justiça previsto apenas na Constituição Estadual que comete homicídio doloso.",
+      "Agente que, para roubar, mata a vítima (latrocínio).",
+      "Militar do Exército que mata civil durante operação de garantia da lei e da ordem, nas hipóteses do art. 9º, § 2º, do CPM."], c:2,
+ com:"Súmula Vinculante 45: o júri prevalece sobre foro previsto <b>exclusivamente na Constituição Estadual</b>. Governador (STJ) e deputado federal (STF) têm foro na própria CF. Latrocínio é crime contra o patrimônio (Súmula 603: juiz singular). O militar das Forças Armadas nas hipóteses do art. 9º, § 2º, do CPM vai à Justiça Militar da União. Já o <b>militar estadual</b> que mata civil dolosamente vai ao júri (art. 125, § 4º). Apostila, seção 14."},
+{m:"fim", a:AS, t:"mc", nivel:"médio",
+ enun:"Uma lei estadual alterou a forma de cálculo de uma gratificação dos militares, sem reduzir o valor total da remuneração que cada um recebia. Militares alegam violação ao direito adquirido (art. 5º, XXXVI). Segundo o entendimento do STF:",
+ alt:["há violação, pois o militar tem direito adquirido à manutenção das regras de cálculo vigentes quando ingressou.",
+      "não há violação, pois não existe direito adquirido a regime jurídico, ficando assegurada a irredutibilidade do valor nominal da remuneração.",
+      "há violação, pois o inciso XXXVI não se aplica às leis de ordem pública.",
+      "não há violação, pois o direito adquirido só pode ser oposto a emendas constitucionais.",
+      "há violação, pois qualquer alteração de regime jurídico exige emenda constitucional."], c:1,
+ com:"O STF entende que <b>não há direito adquirido a regime jurídico</b>: as regras da carreira podem mudar, desde que se preserve o <b>valor nominal</b> da remuneração. O inciso XXXVI se aplica a qualquer lei, inclusive às de ordem pública (ADI 493). Apostila, seção 13."},
+{m:"fim", a:AS, t:"mc", nivel:"difícil",
+ enun:"Sobre a lei penal no tempo (art. 5º, XXXIX e XL), assinale a alternativa correta.",
+ alt:["A lei penal mais benéfica não alcança fatos já julgados com trânsito em julgado.",
+      "Medida provisória pode criar crime em situação de relevância e urgência, desde que convertida em lei.",
+      "A lei penal mais grave aplica-se ao crime permanente se a sua vigência é anterior à cessação da permanência.",
+      "A abolitio criminis mantém os efeitos penais da condenação já transitada em julgado.",
+      "A anterioridade penal impede a aplicação de lei mais branda a crimes praticados antes de sua vigência."], c:2,
+ com:"Súmula 711 do STF: a lei mais grave se aplica ao crime <b>continuado ou permanente</b> se entrou em vigor antes de cessar a continuidade ou a permanência. A lei benéfica retroage <b>mesmo após o trânsito em julgado</b> (Súmula 611); MP nunca cria crime (art. 62, § 1º, I, b); a abolitio apaga os efeitos penais. Apostila, seção 15."},
+{m:"fim", a:AS, t:"mc", nivel:"difícil",
+ enun:"Sobre a liberdade de manifestação do pensamento e de expressão (art. 5º, IV, V e IX), segundo a Constituição e a jurisprudência do STF, assinale a alternativa correta.",
+ alt:["A denúncia anônima pode, por si só, fundamentar a instauração formal de inquérito e a decretação de busca e apreensão.",
+      "A publicação de biografia depende de autorização prévia do biografado, em respeito à intimidade e à imagem.",
+      "A vedação ao anonimato não impede que uma notícia anônima leve a autoridade a realizar diligências preliminares para apurar a veracidade das informações.",
+      "O direito de resposta substitui a indenização por dano moral, pois a Constituição não admite cumular as duas reparações.",
+      "A liberdade de expressão protege a publicação de obras que incitem o ódio contra determinado povo, por ser vedada qualquer forma de censura."], c:2,
+ com:"O anonimato é vedado (IV), mas a notícia anônima pode motivar <b>diligências preliminares</b>; sozinha, não basta para instaurar formalmente o inquérito nem para medidas invasivas. Biografias <b>dispensam</b> autorização (ADI 4.815). O inciso V assegura resposta proporcional <b>além</b> da indenização. Discurso de ódio não é protegido (caso Ellwanger, HC 82.424). Apostila, seção 4."},
+{m:"fim", a:AS, t:"mc", nivel:"médio",
+ enun:"Um edital de concurso para bombeiro militar, sem previsão na lei da carreira, fixa idade máxima de 28 anos, exige exame psicotécnico e elimina candidatos com qualquer tatuagem visível. À luz do princípio da igualdade e da jurisprudência do STF:",
+ alt:["todas as exigências são válidas, pois o edital é a lei do concurso.",
+      "o limite de idade e o psicotécnico só valem se previstos em lei; a eliminação por tatuagem, em regra, é inconstitucional.",
+      "o limite de idade nunca pode ser fixado em concurso público, por ofender a igualdade.",
+      "o psicotécnico pode ser exigido apenas pelo edital, mas a idade depende de lei.",
+      "a eliminação por tatuagem é sempre válida em carreiras militares, por causa da hierarquia e da disciplina."], c:1,
+ com:"Súmula 683 (idade: só se justificada pelas atribuições do cargo, e o STF exige lei), Súmula Vinculante 44 (psicotécnico: só por lei) e Tema 838 (tatuagem: só elimina se o conteúdo violar valores constitucionais, o que vale também para as carreiras militares). O edital não pode inovar sozinho. Apostila, seção 2."}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

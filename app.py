@@ -5182,6 +5182,188 @@ def _pg_sim_resultados():
                     avisar(f"Simulado apagado: {esc}.")
                     st.rerun()
 
+
+# -----------------------------------------------------------------------------
+# NOVO (20/12/2026): PEDIDO DE CADERNO AVULSO (fora dos blocos), com o desempenho do aluno no assunto.
+# Usado na aba 📝 Questões e em 📊 Desempenho → 🧠 Prioridades.
+# -----------------------------------------------------------------------------
+def _mesmo_assunto(a, b):
+    a, b = str(a or "").strip().lower(), str(b or "").strip().lower()
+    return bool(a) and bool(b) and (a == b or a in b or b in a)
+
+def desempenho_do_assunto(conn, meta_id, materia, assunto):
+    """Números do aluno num assunto: questões do dia a dia, simulados, erros com certeza, chutes certos e erros pendentes."""
+    import json as _js
+    r = {"resp_dia": 0, "ac_dia": 0, "resp_sim": 0, "ac_sim": 0, "err_cert": 0, "chute_ok": 0, "ultima": None}
+    try:
+        ex = conn.execute("""SELECT t.nome, e.data, e.acertos, e.erros, e.detalhes FROM exercicios e
+                             JOIN topicos t ON e.topico_id = t.id JOIN materias m ON t.materia_id = m.id
+                             WHERE m.meta_id = ? AND m.nome = ?""", (int(meta_id), materia)).fetchall()
+    except Exception:
+        ex = []
+    for nome, data, ac, er, det in ex:
+        d = None
+        if isinstance(det, str) and det.strip():
+            try:
+                d = _js.loads(det)
+            except Exception:
+                d = None
+        usou = False
+        if d and d.get("itens"):
+            for it in d["itens"]:
+                a = it.get("a") or limpar_nome_topico(nome)
+                if _mesmo_assunto(a, assunto):
+                    r["resp_dia"] += _int0(it.get("resp")); r["ac_dia"] += _int0(it.get("ac"))
+                    r["err_cert"] += max(0, _int0(it.get("cresp")) - _int0(it.get("cac"))); r["chute_ok"] += _int0(it.get("hac"))
+                    usou = True
+        elif any(_mesmo_assunto(x, assunto) for x in limpar_nome_topico(nome).split(" | ")):
+            r["resp_dia"] += _int0(ac) + _int0(er); r["ac_dia"] += _int0(ac); usou = True
+        if usou and data and (r["ultima"] is None or str(data) > r["ultima"]):
+            r["ultima"] = str(data)[:10]
+    try:
+        sims, itens = dados_simulados(conn, meta_id)
+        if not itens.empty:
+            for _, x in itens.iterrows():
+                if x["materia"] == materia and _mesmo_assunto(x["assunto"], assunto):
+                    r["resp_sim"] += _int0(x["respondidas"]); r["ac_sim"] += _int0(x["acertos"])
+                    r["err_cert"] += max(0, _int0(x.get("certeza_resp")) - _int0(x.get("certeza_acertos")))
+                    r["chute_ok"] += _int0(x.get("chute_acertos"))
+    except Exception:
+        pass
+    return r
+
+def erros_do_assunto(conn, meta_id, materia, assunto, limite=6):
+    """Questões erradas ainda ativas no 📕 Caderno de erros, para o Claude cobrar o mesmo ponto de outro jeito."""
+    import json as _js
+    try:
+        _criar_tabelas_erros(conn)
+        rows = conn.execute("""SELECT assunto, enunciado, texto, alternativas, correta, qid FROM caderno_erros
+                               WHERE meta_id = ? AND materia = ? AND COALESCE(status, 'ativa') = 'ativa'
+                               ORDER BY id DESC""", (int(meta_id), materia)).fetchall()
+    except Exception:
+        return []
+    out = []
+    for a, enun, texto, alts, correta, qid in rows:
+        if not _mesmo_assunto(a, assunto):
+            continue
+        e = " ".join(_re.sub(r"<[^>]+>", " ", str(enun or texto or "")).split())
+        certa = ""
+        try:
+            lst = _js.loads(alts) if isinstance(alts, str) else (alts or [])
+            certa = " ".join(_re.sub(r"<[^>]+>", " ", str(lst[int(correta)])).split()) if lst else ""
+        except Exception:
+            certa = ""
+        out.append({"enunciado": e[:220] + ("…" if len(e) > 220 else ""), "certa": certa[:120], "qid": qid})
+        if len(out) >= limite:
+            break
+    return out
+
+def codigos_ja_vistos(conn, meta_id, materia):
+    """Códigos do banco das questões que o aluno já errou (para não repetir)."""
+    try:
+        _criar_tabelas_erros(conn)
+        return [q for (q,) in conn.execute("SELECT DISTINCT qid FROM caderno_erros WHERE meta_id = ? AND materia = ? "
+                                            "AND qid IS NOT NULL AND qid <> ''", (int(meta_id), materia)).fetchall()]
+    except Exception:
+        return []
+
+def texto_pedido_avulso(conn, meta_id, materia, assuntos, recorte="", n_questoes=20, mirar=True):
+    mapa = mapa_assuntos_topicos(conn, meta_id).get(materia, {})
+    nomes = dict(conn.execute("SELECT t.id, t.nome FROM topicos t JOIN materias m ON t.materia_id = m.id WHERE m.meta_id = ?",
+                              (int(meta_id),)).fetchall())
+    estudados = set(assuntos_estudados(conn, meta_id).get(materia, []))
+    linhas = ["CADERNO DE QUESTÕES",
+              f"Matéria: {materia}",
+              "Assunto(s): " + " | ".join(assuntos)]
+    if recorte.strip():
+        linhas.append(f"Recorte que eu quero: {recorte.strip()}")
+    itens = []
+    for a in assuntos:
+        tid = mapa.get(a)
+        if tid and tid in nomes:
+            for it in edital_cfo.itens_do_bloco(materia, nomes[tid]) or []:
+                if it not in itens:
+                    itens.append(it)
+    if itens:
+        linhas.append("Itens do edital: " + " · ".join(itens))
+    linhas += [f"Quantidade: {n_questoes} questões, nível médio e difícil (no máximo 10% fácil)",
+               "Pedido avulso (aba 📝 Questões do app), fora dos blocos do cronograma.",
+               "",
+               "MEU DESEMPENHO NESTE(S) ASSUNTO(S) (dados do app):"]
+    tem_dado, erros_todos = False, []
+    for a in assuntos:
+        d = desempenho_do_assunto(conn, meta_id, materia, a)
+        partes = []
+        if d["resp_dia"]:
+            partes.append(f"{d['resp_dia']} questões no dia a dia ({d['ac_dia'] / d['resp_dia']:.0%} de acerto)")
+        if d["resp_sim"]:
+            partes.append(f"{d['resp_sim']} em simulados ({d['ac_sim'] / d['resp_sim']:.0%})")
+        if d["err_cert"]:
+            partes.append(f"{d['err_cert']} erro(s) marcando \"tenho certeza\"")
+        if d["chute_ok"]:
+            partes.append(f"{d['chute_ok']} acerto(s) no chute")
+        if d["ultima"]:
+            partes.append(f"últimas questões em {datetime.date.fromisoformat(d['ultima']):%d/%m}")
+        if partes:
+            tem_dado = True
+        situ = "" if a in estudados else " [ainda não marquei este assunto como estudado no cronograma]"
+        linhas.append(f"- {a}: " + ("; ".join(partes) if partes else "ainda sem questões registradas") + situ)
+        for e in erros_do_assunto(conn, meta_id, materia, a):
+            erros_todos.append((a, e))
+    if erros_todos:
+        linhas += ["", "QUESTÕES QUE ERREI E AINDA ESTÃO NO MEU CADERNO DE ERROS (não repita estas; cobre os mesmos pontos de outro jeito):"]
+        for k, (a, e) in enumerate(erros_todos, 1):
+            linhas.append(f"{k}. [{a}] {e['enunciado']}" + (f" → certa: {e['certa']}" if e["certa"] else ""))
+    vistos = codigos_ja_vistos(conn, meta_id, materia)
+    if vistos:
+        linhas.append("Códigos do banco que já vi (não repetir): " + " · ".join(vistos[:40]))
+    linhas.append("")
+    if mirar and (tem_dado or erros_todos):
+        linhas.append("FOCO: use cerca de 60% das questões nos pontos em que eu erro (os números e as questões erradas "
+                      "acima, inclusive erros com certeza e acertos no chute) e 40% no restante do assunto, para não deixar buraco.")
+    else:
+        linhas.append("FOCO: cubra o(s) assunto(s) por igual" + ("" if tem_dado else " (ainda não tenho dados de questões aqui)") + ".")
+    linhas.append("Prioridade para questões de provas reais (de preferência Instituto AOCP; se faltarem, outras bancas de nível "
+                  "médio ou difícil); complete com elaboradas no estilo AOCP, marcadas como tal. Respeite o que o edital do "
+                  "CFO CBMPE cobra. Quiz interativo no padrão dos meus cadernos (NOME começando com \"Caderno\"), com "
+                  "comentário de cada alternativa e o 📋 Copiar resultado para eu colar na aba 📝 Questões.")
+    return "\n".join(linhas)
+
+def ui_pedido_avulso(conn, meta_id, materia, chave, assuntos_padrao=None):
+    """Formulário: escolher assunto(s), recorte e quantidade → botão de copiar o pedido."""
+    mapa = mapa_assuntos_topicos(conn, meta_id).get(materia, {})
+    estudados = assuntos_estudados(conn, meta_id).get(materia, [])
+    todos = [a for a in mapa if not any(g in a.lower() for g in TOPICOS_GENERICOS)]
+    ordem = [a for a in estudados if a in todos] + [a for a in todos if a not in estudados]
+    if not ordem:
+        st.info("Esta matéria ainda não tem assuntos no cronograma.")
+        return
+    for a in (assuntos_padrao or []):
+        if a not in ordem:
+            ordem.append(a)   # assunto que veio de simulado com nome diferente do cronograma
+    rot = {a: (f"✅ {a}" if a in estudados else a) for a in ordem}
+    padrao = [a for a in (assuntos_padrao or []) if a in ordem]
+    sel = st.multiselect("Assunto(s) do caderno", ordem, default=padrao, format_func=lambda a: rot[a],
+                         key=f"pav_ass_{chave}", help="✅ = assunto que você já estudou. Pode marcar mais de um.")
+    recorte = st.text_input("Recorte (opcional)", key=f"pav_rec_{chave}",
+                            placeholder="ex.: só separatrizes e box plot; arts. 38 a 47")
+    c1, c2 = st.columns([2, 1])
+    with c1:
+        n_q = st.select_slider("Quantidade de questões", options=[10, 15, 20, 25, 30, 40], value=20, key=f"pav_n_{chave}")
+    with c2:
+        mirar = st.toggle("🎯 Mirar nos meus erros", value=True, key=f"pav_mir_{chave}",
+                          help="O pedido leva seu desempenho e as questões que você errou, para o caderno focar onde você erra.")
+    if not sel:
+        st.caption("Marque pelo menos um assunto para montar o pedido.")
+        return
+    ped = texto_pedido_avulso(conn, meta_id, materia, sel, recorte, n_q, mirar)
+    botao_copiar(ped, f"pav_{chave}_{abs(hash(ped)) % 10**8}")
+    st.caption("Depois de copiar, cole na conversa com o Claude no projeto CONCURSO CBMPE. Ele devolve o caderno em quiz; "
+               "no fim, toque em 📋 Copiar resultado e cole aqui em 📝 Questões → 📥 Colar resultado do quiz.")
+    if st.toggle("👀 Ver o texto do pedido", key=f"pav_ver_{chave}"):
+        st.text_area("Pedido", value=ped, height=260, key=f"pav_txt_{chave}", label_visibility="collapsed")
+
+
 def _pg_questoes():
     st.header("📝 Questões")
     
@@ -5207,10 +5389,12 @@ def _pg_questoes():
             df_top = pd.read_sql_query("SELECT id, nome FROM topicos WHERE materia_id = ? ORDER BY COALESCE(semana, 0), COALESCE(dia, 0), COALESCE(ordem, 0), id", conn, params=(int(mat_id),))
             
             modo_reg = st.radio("O que quer fazer?",
-                                ["📥 Colar resultado do quiz (caderno)", "Um tópico só", "Vários tópicos (bateria mista)",
-                                 "📕 Refazer meus erros"],
+                                ["🎯 Pedir caderno", "📥 Colar resultado do quiz (caderno)", "Um tópico só",
+                                 "Vários tópicos (bateria mista)", "📕 Refazer meus erros"],
                                 horizontal=True, key="ex_modo")
-            if modo_reg.startswith("📕"):
+            if modo_reg.startswith("🎯"):
+                ui_pedido_avulso(conn, int(meta_id), mat_sel, "menu")
+            elif modo_reg.startswith("📕"):
                 quiz_caderno_erros(conn, int(meta_id), "menu", materia=mat_sel, limite=15)
             elif df_top.empty:
                 st.warning("Nenhum tópico cadastrado nesta matéria.")
@@ -5889,6 +6073,25 @@ def _pg_analise():
                 except Exception as e:
                     avisar(f"NÃO foi ajustado. Erro: {e}", "error")
                 st.rerun()
+
+        # NOVO (20/12/2026): pedir caderno direto dos assuntos mais fracos
+        st.divider()
+        st.subheader("🎯 Pedir caderno dos assuntos em que você mais erra")
+        try:
+            _pr = prioridades_revisao(conn, meta_an)
+        except Exception:
+            _pr = pd.DataFrame()
+        _pr = _pr[(_pr["n"] > 0)] if not _pr.empty else _pr
+        if _pr.empty:
+            st.caption("Aparece quando houver questões registradas por assunto (cadernos em quiz, baterias ou simulados).")
+        else:
+            _top = _pr.head(10)
+            _rot = [f"{r['materia']} – {r['assunto']} (domínio ≈ {r['dominio']:.0%})" if pd.notna(r["dominio"])
+                    else f"{r['materia']} – {r['assunto']}" for _, r in _top.iterrows()]
+            _i = st.selectbox("Assunto (os primeiros são os que mais precisam de reforço)", range(len(_rot)),
+                              format_func=lambda k: _rot[k], key="pav_pr_sel")
+            _r = _top.iloc[int(_i)]
+            ui_pedido_avulso(conn, int(meta_an), _r["materia"], f"pr{int(_i)}", assuntos_padrao=[_r["assunto"]])
 
 
 # =============================================================================

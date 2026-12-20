@@ -3632,9 +3632,27 @@ def gemini_texto(prompt):
     chave, modelo = _gemini_cfg()
     if not chave:
         raise RuntimeError("a chave GEMINI_API_KEY não está nos Secrets do Streamlit")
-    r = _req.post(f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
-                  params={"key": chave}, timeout=90,
-                  json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.3}})
+    # NOVO (20/12/2026): o Google às vezes devolve 503 ("modelo sobrecarregado") ou 500/504 por alguns segundos.
+    # O app tenta de novo sozinho (3 tentativas, esperando 3 s e depois 8 s) antes de mostrar erro.
+    import time as _t
+    r = None
+    for _espera in (0, 3, 8):
+        if _espera:
+            _t.sleep(_espera)
+        try:
+            r = _req.post(f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
+                          params={"key": chave}, timeout=90,
+                          json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.3}})
+        except _req.exceptions.RequestException:
+            r = None
+            continue
+        if r.status_code not in (500, 502, 503, 504):
+            break
+    if r is None:
+        raise RuntimeError("não consegui falar com o Gemini (sem conexão). Tente de novo em instantes")
+    if r.status_code in (500, 502, 503, 504):
+        raise RuntimeError("o Gemini está sobrecarregado agora (erro do Google, não do app). Tentei 3 vezes; "
+                           "o que você escreveu já pode ser salvo em 💾 Salvar o que estudei. Tente analisar de novo daqui a alguns minutos")
     if r.status_code == 404:
         raise RuntimeError(f"o modelo '{modelo}' não foi encontrado. Ajuste GEMINI_MODEL nos Secrets")
     if r.status_code == 429:

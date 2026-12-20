@@ -222,7 +222,8 @@ def _linha_do_app(linha):
     """Linhas que o app mantém sozinho na orientação do bloco (links de revisão interativa e de apostila)."""
     l = linha.strip()
     # NOVO (16/12/2026): a linha do quiz interativo da apostila (📝 **Questões (quiz interativo)) também é mantida pelo app.
-    return l.startswith("🔁 **Revisões interativas") or l.startswith("📄 **Apostila") or l.startswith("📝 **Questões (quiz interativo)")
+    return (l.startswith("🔁 **Revisões interativas") or l.startswith("📄 **Apostila") or l.startswith("📝 **Questões (quiz interativo)")
+            or l.startswith("📈 **Ficha de evolução"))   # NOVO (20/12/2026): ficha de evolução da redação
 
 def _chave_topico(nome):
     """Mesma limpeza de limpar_nome_topico (que é definida mais abaixo e ainda não existe quando o banco é preparado)."""
@@ -3345,6 +3346,34 @@ def mostrar_proposta(p, chave):
     st.caption("Depois de escrever à mão, fotografe e envie ao Claude para a correção pelos critérios do edital; "
                "lance a nota em ✍️ Redações.")
 
+def pedido_ficha_redacao(conn, p):
+    """NOVO (20/12/2026): pedido da FICHA DE EVOLUÇÃO de redação (apostila viva), para copiar e colar no Claude.
+    Leva a proposta do bloco e TODAS as correções já salvas (notas e texto da correção)."""
+    linhas = ["FICHA DE EVOLUÇÃO DE REDAÇÃO – CFO CBMPE 2027",
+              "Monte a minha ficha de evolução (apostila viva de redação), no padrão combinado: gráfico das notas, "
+              "mapa dos erros que se repetem (com as etiquetas de erro), erros já vencidos, no máximo 3 focos para esta "
+              "redação, treino de reescrita com frases minhas e repertório/esqueleto para o tema de hoje (sem escrever a "
+              "redação por mim). Coloque o link no bloco de redação do app.", ""]
+    if p:
+        linhas += [f"PROPOSTA DE HOJE: nº {p['id']} – {p['tema']}", f"Fonte: {p.get('fonte', '')}"]
+        if p.get("resumo_textos"):
+            linhas.append(f"Textos motivadores: {p['resumo_textos']}")
+        for t in p.get("textos") or []:
+            linhas.append(f"{t.get('titulo', '')}: {t.get('texto', '')}")
+        linhas.append("")
+    regs = conn.execute("SELECT data, tema, linhas, a1, a2, a3, a4, total, zerada, motivo_zero, comentario "
+                        "FROM redacoes ORDER BY data, id").fetchall()
+    linhas.append(f"REDAÇÕES JÁ CORRIGIDAS: {len(regs)}")
+    for i, r in enumerate(regs, 1):
+        d = str(r[0] or "")
+        dt = f"{d[8:10]}/{d[5:7]}/{d[:4]}" if len(d) >= 10 else d
+        notas = " | ".join(f"A{k}=" + f"{(r[2 + k] or 0):g}".replace(".", ",") for k in range(1, 5))
+        z = f" | ZERADA ({r[9]})" if r[8] else ""
+        linhas += ["", f"=== Redação {i} – {dt} – {r[1]}",
+                   f"Notas: {notas} | TOTAL=" + f"{(r[7] or 0):g}".replace(".", ",") + f"/30 | linhas={r[2]}{z}",
+                   "Correção registrada:", (r[10] or "(sem texto da correção)").strip()]
+    return "\n".join(linhas)
+
 # -----------------------------------------------------------------------------
 # NOVO (09/11/2026): REGISTRO DA CORREÇÃO DA REDAÇÃO (usado no bloco do dia e em ✍️ Redações)
 # A correção do Claude termina com uma linha-código, por exemplo:
@@ -3827,6 +3856,11 @@ def cartao_bloco(conn, row, meta_id, mostrar_data=False, expandido=None):
                         if st.button("🔄 Trocar por outra proposta", key=f"prop_troca_{topico_id}"):
                             proposta_do_bloco(conn, topico_id, trocar=True)
                             st.rerun()
+            # NOVO (20/12/2026): ficha de evolução (apostila viva de redação) antes de escrever
+            if not concluido and st.toggle("📈 Pedir a ficha de evolução (leia antes de escrever)", key=f"ficha_tg_{topico_id}"):
+                st.caption("Toque em copiar e cole na conversa com o Claude. O pedido já leva a proposta de hoje e todas "
+                           "as suas correções anteriores. A ficha volta em PDF, com o link aqui no bloco (📈).")
+                botao_copiar(pedido_ficha_redacao(conn, _prop), f"ficha_{topico_id}", "📋 Copiar pedido da ficha de evolução")
         _quadro_rev = False
         if not concluido and _rev_dir:
             try:

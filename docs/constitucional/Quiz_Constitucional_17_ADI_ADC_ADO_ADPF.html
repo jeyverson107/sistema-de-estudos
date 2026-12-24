@@ -1,0 +1,393 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caderno – Constitucional 17, ADI, ADC, ADO e ADPF (quiz da apostila)</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Questões – Constitucional 17</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">12 questões: 4 do banco (2 de provas reais e 2 de simulados) e 8 elaboradas. Médio e difícil.<br>Toque na alternativa para responder; ✂️ risca; 🎲 marque antes se for chute. No fim, 📋 Copiar resultado e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Direito Constitucional";
+const CONFIG = {"chave": "quiz_dc17_v1", "nome": "Caderno – Constitucional 17, ADI, ADC, ADO e ADPF (quiz da apostila)", "assuntos": ["ADI, ADC, ADO e ADPF"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Constitucional 17", "subFinal": "12 questões: 4 do banco (2 de provas reais e 2 de simulados) e 8 elaboradas. Médio e difícil.", "dicaErro": "Volte à seção da apostila indicada no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "ADI, ADC, ADO e ADPF",
+"t": "mc",
+"origem": "VUNESP – 2023 – VUNESP/PREF. SP/2023",
+"nivel": "difícil",
+"enun": "A respeito da Ação Direta de Inconstitucionalidade por Omissão (ADO) e da Ação Direta de Inconstitucionalidade (ADI), assinale a alternativa correta.",
+"alt": [
+"Admite-se a intervenção de terceiros na ADO, na forma disciplinada pelo Código de Processo Civil.",
+"O Governador do Estado e a Mesa da Assembleia Legislativa podem propor ADI apenas em face das normas que provenham do seu próprio Estado.",
+"O Conselho Federal da Ordem dos Advogados do Brasil deve demonstrar relação de pertinência temática entre a impugnação que apresenta e seus interesses.",
+"São passíveis de controle via ADI as normas constitucionais primárias.",
+"Partidos políticos com representação no Congresso Nacional não têm capacidade postulatória para propor ADI."
+],
+"c": 4,
+"com": "Partidos políticos (e confederações/entidades de classe) não têm capacidade postulatória: precisam de advogado. Erros: não se admite intervenção de terceiros; o Governador e a Mesa podem impugnar norma de outro Estado, desde que haja pertinência temática; o Conselho Federal da OAB é legitimado universal; normas constitucionais originárias não são objeto de controle. Seções 1 e 2."
+},
+{
+"m": "fim",
+"a": "ADI, ADC, ADO e ADPF",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "Em ação direta de inconstitucionalidade, o STF pretende restringir os efeitos da declaração de inconstitucionalidade para que só tenham eficácia a partir do trânsito em julgado, por razões de segurança jurídica. Nos termos da Lei nº 9.868/1999, essa providência",
+"alt": [
+"depende do voto de dois terços dos membros do Tribunal.",
+"depende do voto da maioria absoluta dos membros do Tribunal.",
+"depende do voto de seis ministros, quórum para declarar a inconstitucionalidade.",
+"é vedada, pois a declaração de inconstitucionalidade sempre produz efeitos ex tunc.",
+"depende de autorização do Senado Federal."
+],
+"c": 0,
+"com": "Modulação: razões de segurança jurídica ou excepcional interesse social, por maioria de <b>2/3</b> dos membros (art. 27). Seis votos é o quórum para declarar; maioria absoluta é o da cautelar. Seção 2."
+},
+{
+"m": "fim",
+"a": "ADI, ADC, ADO e ADPF",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Sobre a ação declaratória de constitucionalidade, é correto afirmar que",
+"alt": [
+"tem por objeto lei ou ato normativo federal e exige a demonstração de controvérsia judicial relevante sobre a aplicação da norma.",
+"pode ter por objeto lei ou ato normativo federal, estadual ou municipal.",
+"pode ser proposta apenas pelo Presidente da República, pelas Mesas do Congresso e pelo PGR.",
+"dispensa a comprovação de divergência na aplicação da norma, pois toda lei se presume constitucional.",
+"admite medida cautelar que suspende os processos por prazo indeterminado, até o julgamento final."
+],
+"c": 0,
+"com": "ADC: só norma <b>federal</b> e com controvérsia judicial relevante (art. 14, III). Os legitimados são todos os do art. 103 (EC 45/2004). A cautelar suspende os processos por até 180 dias (art. 21). Seção 3."
+},
+{
+"m": "fim",
+"a": "ADI, ADC, ADO e ADPF",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2026 – MPE-GO",
+"nivel": "médio",
+"enun": "De acordo com a Constituição Federal, são legitimados para propor ação direta de inconstitucionalidade, EXCETO",
+"alt": [
+"o Presidente da República.",
+"a Mesa de Assembleia Legislativa.",
+"o Governador do Distrito Federal.",
+"confederação sindical ou entidade de classe de âmbito nacional.",
+"o Presidente do Supremo Tribunal Federal."
+],
+"c": 4,
+"com": "O Presidente do STF não está no rol do art. 103. Presidente da República, Mesa de Assembleia Legislativa, Governador do DF e confederação sindical ou entidade de classe de âmbito nacional são legitimados. Seção 1."
+},
+{
+"m": "fim",
+"a": "ADI, ADC, ADO e ADPF",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Dentre os legitimados para propor ação direta de inconstitucionalidade, deve demonstrar pertinência temática entre o objeto da ação e seus interesses institucionais",
+"alt": [
+"o Governador de Estado.",
+"o Procurador-Geral da República.",
+"o Conselho Federal da Ordem dos Advogados do Brasil.",
+"a Mesa do Senado Federal.",
+"o partido político com representação no Congresso Nacional."
+],
+"c": 0,
+"com": "Legitimados especiais (pertinência temática): Governador, Mesa de Assembleia Legislativa/CLDF e confederação sindical ou entidade de classe de âmbito nacional. PGR, Conselho Federal da OAB, Mesas do Congresso e partidos são universais. Seção 1."
+},
+{
+"m": "fim",
+"a": "ADI, ADC, ADO e ADPF",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "Declarada pelo STF a inconstitucionalidade por omissão de medida para tornar efetiva norma constitucional, nos termos do art. 103, § 2º, da Constituição Federal,",
+"alt": [
+"será dada ciência ao Poder competente para a adoção das providências necessárias e, em se tratando de órgão administrativo, para fazê-lo em trinta dias.",
+"o STF editará a norma faltante, com efeitos erga omnes, até que o Legislativo delibere.",
+"o Poder Legislativo terá o prazo de trinta dias para editar a lei, sob pena de crime de responsabilidade.",
+"o Presidente da República deverá editar medida provisória sobre a matéria em trinta dias.",
+"será dada ciência ao Senado Federal para suspender a execução da norma incompleta."
+],
+"c": 0,
+"com": "Letra do art. 103, § 2º: ciência ao Poder competente; prazo de 30 dias só para órgão administrativo. O STF não legisla na ADO e não há prazo fixado pela CF ao Legislativo. Seção 4."
+},
+{
+"m": "fim",
+"a": "ADI, ADC, ADO e ADPF",
+"t": "as",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Analise as assertivas sobre a ação direta de inconstitucionalidade, nos termos da Lei nº 9.868/1999, e assinale a alternativa que aponta as corretas.<br>I. Proposta a ação, não se admitirá desistência.<br>II. Não se admite intervenção de terceiros, mas o relator pode admitir a manifestação de outros órgãos ou entidades (amicus curiae).<br>III. A decisão de mérito é irrecorrível, ressalvados os embargos declaratórios, e não pode ser objeto de ação rescisória.<br>IV. A medida cautelar é concedida, em regra, com efeito retroativo (ex tunc).",
+"alt": [
+"I, II, III e IV.",
+"Apenas I, II e III.",
+"Apenas I e II.",
+"Apenas II e IV.",
+"Apenas III e IV."
+],
+"c": 1,
+"com": "I: art. 5º. II: art. 7º e § 2º. III: art. 26. IV está errada: a cautelar é, em regra, <b>ex nunc</b> (art. 11, § 1º). Seção 2."
+},
+{
+"m": "fim",
+"a": "ADI, ADC, ADO e ADPF",
+"t": "mc",
+"origem": "Banco de simulados Estratégia Militar (Instituto AOCP) – CB02-45",
+"nivel": "médio",
+"enun": "O controle de constitucionalidade no Brasil é um mecanismo fundamental para garantir que as leis e atos normativos estejam em conformidade com a Constituição Federal. Considerando o texto da Constituição Federal de 1988, é correto afirmar que podem propor a ação direta de inconstitucionalidade e a ação declaratória de constitucionalidade",
+"alt": [
+"o Presidente da República; o Procurador- Geral da República; o Advogado-Geral da União; Presidente de partido político com representação no Congresso Nacional.",
+"o Presidente do Conselho Federal da Ordem dos Advogados do Brasil; Prefeito de capital do Estado; o Governador de Estado ou do Distrito Federal.",
+"confederação sindical ou entidade de classe de âmbito nacional; partido político com representação no Congresso Nacional; a Mesa da Câmara dos Deputados; a Mesa do Senado Federal; a Mesa de Assembleia Legislativa ou da Câmara Legislativa do Distrito Federal.",
+"Presidente de confederação sindical ou entidade de classe de âmbito nacional; o Presidente de partido político com representação no Congresso Nacional; o Presidente da Câmara dos Deputados; o Presidente do Senado Federal.",
+"o Presidente da República; o Procurador- Geral da República; o Advogado-Geral da União; partido político com representação no Congresso Nacional."
+],
+"c": 2,
+"com": "Todos os da alternativa correta estão no art. 103 (IV, VIII e IX, além das Mesas do Senado e da Câmara). Erros: o AGU não é legitimado; é o <b>partido</b> (não seu presidente); prefeito não é legitimado; Presidente da Câmara e do Senado não – são as <b>Mesas</b>. Seção 1."
+},
+{
+"m": "fim",
+"a": "ADI, ADC, ADO e ADPF",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Uma lei municipal de 1986, ainda em vigor, contraria frontalmente preceito fundamental da Constituição Federal de 1988. Para levar a questão diretamente ao STF, em controle concentrado, o instrumento adequado é a",
+"alt": [
+"arguição de descumprimento de preceito fundamental.",
+"ação direta de inconstitucionalidade.",
+"ação declaratória de constitucionalidade.",
+"ação direta de inconstitucionalidade por omissão.",
+"representação interventiva proposta pelo Governador do Estado."
+],
+"c": 0,
+"com": "Lei municipal e lei anterior à CF não são objeto de ADI; a ADPF alcança atos federais, estaduais e municipais, inclusive anteriores à Constituição (Lei 9.882, art. 1º). ADC só admite lei federal. Seção 5."
+},
+{
+"m": "fim",
+"a": "ADI, ADC, ADO e ADPF",
+"t": "mc",
+"origem": "Banco de simulados Estratégia Militar (sem rótulo) – CB03-44",
+"nivel": "médio",
+"enun": "A respeito do controle de constitucionalidade no Brasil, conforme estabelecido pela Constituição Federal de 1988 e suas alterações, assinale a alternativa correta.",
+"alt": [
+"A Ação Direta de Inconstitucionalidade (ADI) pode ser proposta por cidadão, desde que tenha interesse legítimo na declaração de inconstitucionalidade de normas infraconstitucionais.",
+"O controle concentrado de constitucionalidade é exercido por todos os órgãos judiciários, que podem declarar a inconstitucionalidade de uma lei ou ato normativo em um caso concreto.",
+"A Arguição de Descumprimento de Preceito Fundamental (ADPF) é uma ferramenta destinada a questionar a constitucionalidade de normas infraconstitucionais que violam preceitos fundamentais da Constituição, sendo de competência exclusiva do Superior Tribunal de Justiça.",
+"Um Deputado ou um Senador, individualmente, podem ajuizar uma Ação Direta de Inconstitucionalidade (ADI), assim como as Mesas da Câmara ou do Senado.",
+"As decisões definitivas do julgamento do mérito da Ação Direta de Inconstitucionalidade (ADI) possui efeitos “ex tunc”, ou seja, em regra, a ADI terá efeitos retroativos, podendo haver a modulação dos efeitos da decisão."
+],
+"c": 4,
+"com": "A decisão de mérito em ADI tem, em regra, efeitos <b>ex tunc</b>, admitida a modulação (art. 27 da Lei 9.868). Erros: cidadão não propõe ADI; o concentrado é do STF (não de todos os órgãos); ADPF é do <b>STF</b>; parlamentar isolado não é legitimado. Seção 2."
+},
+{
+"m": "fim",
+"a": "ADI, ADC, ADO e ADPF",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "Sobre a arguição de descumprimento de preceito fundamental (Lei nº 9.882/1999), assinale a alternativa correta.",
+"alt": [
+"Não será admitida quando houver qualquer outro meio eficaz de sanar a lesividade, e a decisão exige a presença de pelo menos dois terços dos ministros na sessão.",
+"Pode ser proposta por qualquer pessoa lesada ou ameaçada por ato do Poder Público.",
+"Tem por objeto apenas leis federais posteriores à Constituição de 1988.",
+"A liminar nunca pode ser concedida pelo relator, mesmo em caso de extrema urgência.",
+"É julgada pelo Superior Tribunal de Justiça quando o ato impugnado for municipal."
+],
+"c": 0,
+"com": "Subsidiariedade (art. 4º, § 1º) e quórum de presença de 2/3 (art. 8º). O inciso que permitia \"qualquer interessado\" foi vetado; alcança atos municipais e anteriores à CF; o relator pode conceder liminar ad referendum em extrema urgência (art. 5º, § 1º); a competência é do STF. Seção 5."
+},
+{
+"m": "fim",
+"a": "ADI, ADC, ADO e ADPF",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "Julgada procedente ação direta de inconstitucionalidade contra lei estadual, a Assembleia Legislativa aprovou, meses depois, nova lei com conteúdo idêntico ao da norma declarada inconstitucional. Considerando o efeito vinculante das decisões do STF, é correto afirmar que",
+"alt": [
+"o efeito vinculante não alcança o Poder Legislativo na função de legislar, de modo que a nova lei deve ser objeto de nova impugnação.",
+"a nova lei é inexistente, dispensando qualquer providência.",
+"cabe reclamação ao STF para anular diretamente a nova lei, pois o efeito vinculante alcança o Legislativo.",
+"a Assembleia cometeu crime de responsabilidade, devendo o Governador sustar a nova lei.",
+"a nova lei só poderá ser questionada no controle difuso."
+],
+"c": 0,
+"com": "O art. 102, § 2º vincula o Judiciário e a administração pública; o Legislativo, na função típica, não fica impedido de legislar de novo (evita a \"fossilização\" da Constituição). A nova lei deve ser impugnada por nova ADI. Seção 2."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

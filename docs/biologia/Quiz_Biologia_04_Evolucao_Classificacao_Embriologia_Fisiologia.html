@@ -1,0 +1,478 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caderno – Biologia 4, evolução, classificação, embriologia e fisiologia (quiz da apostila)</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Questões – Biologia 4</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">17 questões: 14 de provas e simulados reais (9 do Instituto AOCP e 5 do banco de simulados) e 3 elaboradas. Médio e difícil.<br>Toque na alternativa para responder; ✂️ risca; 🎲 marque antes se for chute. No fim, 📋 Copiar resultado e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Biologia";
+const CONFIG = {"chave": "quiz_bio04_v1", "nome": "Caderno – Biologia 4, evolução, classificação, embriologia e fisiologia (quiz da apostila)", "assuntos": ["evolução, classificação, embriologia e fisiologia humana"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Biologia 4", "subFinal": "17 questões: 14 de provas e simulados reais (9 do Instituto AOCP e 5 do banco de simulados) e 3 elaboradas. Médio e difícil.", "dicaErro": "Volte à seção da apostila indicada no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "evolução, classificação, embriologia e fisiologia humana",
+"t": "mc",
+"origem": "Banco de simulados Estratégia Militar (Instituto AOCP) – CB01-39",
+"nivel": "médio",
+"enun": "A classificação dos seres vivos facilita a compreensão e a organização deles para o estudo da diversidade da natureza. Sobre o tema, é correto afirmar que",
+"alt": [
+"fotossíntese e respiração aeróbia são processos celulares restritos ao domínio Eukarya.",
+"Plantae e Animalia constituem reinos que agrupam seres heterotróficos e autotróficos, respectivamente.",
+"os domínios Bacteria e Archaea incluem seres unicelulares, com organelas e núcleo envolto por membrana.",
+"no reino Fungi, estão incluídos os procariontes unicelulares, como as leveduras, e eucariontes, como os cogumelos.",
+"a organização dos domínios, Archaea, Bacteria e Eukarya, foi proposta por Woese e se baseia em relações filogenéticas para organização dos três grupos."
+],
+"c": 4,
+"com": "O sistema de três domínios (Archaea, Bacteria e Eukarya) foi proposto por Carl Woese, com base em relações filogenéticas (RNA ribossômico). Erros: procariontes também fazem fotossíntese e respiração aeróbia; plantas são autótrofas e animais heterótrofos; procariontes não têm núcleo nem organelas membranosas; leveduras são eucariontes. Seção 4."
+},
+{
+"m": "fim",
+"a": "evolução, classificação, embriologia e fisiologia humana",
+"t": "as",
+"origem": "Instituto AOCP – 2002 – AOCP 2002",
+"nivel": "médio",
+"enun": "Relacione corretamente a 1a coluna com todas as afirmativas da 2a coluna: I – Sistema Nervoso Central II – Sistema nervoso periférico ( ) Os neurônios sensitivos recolhem informações dos órgãos dos sentidos e dos órgãos internos. ( ) Os neurônios motores levam mensagens para os músculos e glândulas. ( ) É constituído pelo encéfalo e pela medula espinhal. ( ) É constituído por gânglios nervosos, nervos cranianos e nervos medulares. ( ) Encontra-se protegido por ossos e por três membranas: as meninges. A seqüência numérica correta é:",
+"alt": [
+"I, I, II, I, II;",
+"I, II, I, II, II;",
+"II, I, II, I, II;",
+"II, II, I, II, I;",
+"II, II, II, I, I."
+],
+"c": 3,
+"com": "Neurônios sensitivos e motores (nervos) pertencem ao <b>SNP</b> (II, II); encéfalo e medula formam o <b>SNC</b> (I); gânglios e nervos cranianos e medulares são do SNP (II); o SNC é protegido por ossos e meninges (I). Sequência II, II, I, II, I. Seção 5."
+},
+{
+"m": "fim",
+"a": "evolução, classificação, embriologia e fisiologia humana",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2026 – INSTITUTO FEDERAL DO CEARÁ",
+"nivel": "médio",
+"enun": "Em determinada população, a frequência do gene q é 0,3. Sabendo disso, assinale a alternativa que apresenta as frequências genotípicas esperadas.",
+"alt": [
+"49% homozigoto dominante, 42% heterozigoto e 9% homozigoto recessivo.",
+"42% homozigoto dominante, 49% heterozigoto e 9% homozigoto recessivo.",
+"36% homozigoto dominante, 36% heterozigoto e 28% homozigoto recessivo.",
+"50% homozigoto dominante, 25% heterozigoto e 25% homozigoto recessivo.",
+"30% homozigoto dominante, 30% heterozigoto e 40% homozigoto recessivo."
+],
+"c": 0,
+"com": "q = 0,3 → p = 0,7. AA = p² = 0,49 (49%); Aa = 2pq = 2 × 0,7 × 0,3 = 0,42 (42%); aa = q² = 0,09 (9%). Mesmo roteiro do exemplo da seção 3."
+},
+{
+"m": "fim",
+"a": "evolução, classificação, embriologia e fisiologia humana",
+"t": "mc",
+"origem": "Instituto AOCP – 2020 – AOCP 2020",
+"nivel": "médio",
+"enun": "Para Charles Darwin, autor de Origem das Espécies, existem dois aspectos fundamentais da evolução. Um desses aspectos é a transformação gradual das espécies, processo pelo qual surgem apomorfias a partir de características primitivas dos ancestrais, conhecida atualmente como",
+"alt": [
+"convergência evolutiva.",
+"cladogênese.",
+"homologia.",
+"anagênese.",
+"divergência evolutiva."
+],
+"c": 3,
+"com": "Transformação gradual de uma linhagem, com surgimento de novidades (apomorfias), é a <b>anagênese</b>. Cladogênese é a ramificação; homologia é origem comum; convergência e divergência tratam de semelhanças e diferenças entre linhagens. Seção 2."
+},
+{
+"m": "fim",
+"a": "evolução, classificação, embriologia e fisiologia humana",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2026 – INSTITUTO FEDERAL DO CEARÁ",
+"nivel": "difícil",
+"enun": "As ideias de Lamarck, apesar de terem sido superadas pelas teorias evolucionistas subsequentes, tiveram relevância científica na época. Sobre o lamarckismo, assinale a alternativa correta.",
+"alt": [
+"Para Lamarck, a complexidade de características entre as espécies tinha correlação direta com a adaptabilidade.",
+"Para Lamarck, as condições ambientais não influenciavam na aquisição de novas características.",
+"Para Lamarck, o surgimento de um novo órgão no corpo animal resultava de uma nova necessidade surgida de um novo movimento que essa necessidade mantém.",
+"Para Lamarck, se pelo menos um dos pais da geração parental tivesse uma característica adquirida, ela seria transmitida aos descendentes.",
+"Lamarck acreditava na indução direta do ambiente na formação de novas características."
+],
+"c": 2,
+"com": "Para Lamarck, uma nova necessidade gera novo uso, que desenvolve o órgão (lei do uso e desuso), e o caráter adquirido é herdado. Ele admitia a influência do ambiente (indireta, via necessidade), não a indução direta; e não ligava complexidade a adaptabilidade. Seção 2."
+},
+{
+"m": "fim",
+"a": "evolução, classificação, embriologia e fisiologia humana",
+"t": "mc",
+"origem": "Banco de simulados Estratégia Militar (Instituto AOCP) – CB01-40",
+"nivel": "médio",
+"enun": "A cladística, método mais frequentemente utilizado para classificar os mais diversos organismos, é conhecida como um método de",
+"alt": [
+"análise que busca entender e identificar as relações filogenéticas existentes entre os organismos sob investigação.",
+"avaliação morfológica que permite correlacionar características externas e internas entre os mais diferentes organismos.",
+"análise que se utiliza de comparações que buscam semelhanças e diferenças anatômicas e fisiológicas entre os organismos.",
+"avaliação biossintética por meio da técnica de criolipólise, a qual mensura o percentual de parentesco entre os organismos.",
+"avaliação da síntese proteica e formação de aminoácidos específicos de cada espécie, permitindo identificar similaridades e divergências entre elas."
+],
+"c": 0,
+"com": "A cladística busca as relações <b>filogenéticas</b> (de parentesco evolutivo), usando caracteres derivados compartilhados. Comparar semelhanças gerais sem filogenia é a fenética. Seção 4."
+},
+{
+"m": "fim",
+"a": "evolução, classificação, embriologia e fisiologia humana",
+"t": "as",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "Analise as assertivas sobre a digestão humana e assinale a alternativa que aponta as corretas.<br>I. A digestão do amido começa na boca, pela ação da amilase salivar.<br>II. No estômago, em meio ácido, a pepsina inicia a digestão das proteínas.<br>III. A bile, produzida pelo fígado, emulsiona as gorduras, facilitando a ação das lipases.<br>IV. A bile é uma enzima que digere quimicamente os lipídios, transformando-os em ácidos graxos.",
+"alt": [
+"Apenas I e IV.",
+"Apenas II e III.",
+"Apenas II, III e IV.",
+"I, II, III e IV.",
+"Apenas I, II e III."
+],
+"c": 4,
+"com": "I, II e III estão corretas. IV está errada: a bile <b>não contém enzimas digestivas</b>; ela emulsiona (fragmenta) as gorduras, e quem as digere é a lipase pancreática. Seção 5."
+},
+{
+"m": "fim",
+"a": "evolução, classificação, embriologia e fisiologia humana",
+"t": "mc",
+"origem": "Banco de simulados Estratégia Militar (Instituto AOCP) – CB04-40",
+"nivel": "médio",
+"enun": "Segundo as regras de nomenclatura biológica, algumas categorias taxonômicas possuem sufixos predeterminados, como o uso de -aceae para designar família em botânica. O sufixo designado para nomenclatura de família em zoologia é",
+"alt": [
+"-ales.",
+"-ieae.",
+"-eceae.",
+"-edeae.",
+"-idae."
+],
+"c": 4,
+"com": "Em zoologia, o sufixo de família é <b>-idae</b> (Felidae, Hominidae); em botânica, -aceae. \"-ales\" designa ordem em botânica. Seção 4."
+},
+{
+"m": "fim",
+"a": "evolução, classificação, embriologia e fisiologia humana",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2026 – INSTITUTO FEDERAL DO CEARÁ",
+"nivel": "difícil",
+"enun": "O isolamento reprodutivo é fundamental para a origem de novas espécies no processo evolutivo. A respeito desse assunto, assinale a alternativa correta.",
+"alt": [
+"A incompatibilidade gamética é um tipo de isolamento pós-zigótico em que gametas não sobrevivem em órgãos reprodutivos estranhos.",
+"A sazonalidade pode promover isolamento pós-zigótico devido à maturação sexual ocorrer em épocas diferentes.",
+"A inviabilidade ou a debilidade do híbrido configura um isolamento reprodutivo pós-zigótico.",
+"O habitat, assim como condições etológicas, não influencia em isolamento reprodutivo.",
+"A cópula sexual pode ser inviabilizada pela incompatibilidade gamética, caracterizando um isolamento pré-zigótico."
+],
+"c": 2,
+"com": "Inviabilidade ou debilidade do híbrido é isolamento <b>pós-zigótico</b>. Incompatibilidade gamética e isolamento sazonal são <b>pré-zigóticos</b>; habitat e comportamento também isolam. Seção 3."
+},
+{
+"m": "fim",
+"a": "evolução, classificação, embriologia e fisiologia humana",
+"t": "mc",
+"origem": "Instituto AOCP – 2016 – Inst. AOCP 2016",
+"nivel": "médio",
+"enun": "No passado, durante muito tempo, acreditou-se na teoria da geração espontânea para o surgimento da vida. Com a queda dessa teoria, surgiu a dúvida de como os seres vivos surgiram na Terra pela primeira vez. Um das teorias aceitas atualmente é a teoria da evolução química ou molecular, segundo a qual",
+"alt": [
+"a vida surgiu como resultado de um processo de evolução química, em que compostos inorgânicos se combinaram originando moléculas orgânicas simples, depois complexas, até originar os seres vivos.",
+"a vida na Terra se originou de seres vivos ou substâncias precursoras de vida provenientes de outros locais do cosmo.",
+"a vida surgiu pela evolução natural de vírus presentes desde o início do processo de formação do planeta Terra no big-bang.",
+"os primeiros organismos vivos originaram-se da combinação do nitrogênio gasoso presente em alta concentração na atmosfera com a sílica presente no solo.",
+"a vida surgiu da relação simbiótica entre dois seres primitivos que compartilhavam características comuns entre si, como a ausência de parede celular e envoltório nuclear."
+],
+"c": 0,
+"com": "A evolução química propõe que compostos inorgânicos formaram moléculas orgânicas simples e depois complexas, até originar os primeiros seres vivos (Oparin-Haldane; Miller-Urey). A outra hipótese citada (vida vinda do cosmo) é a panspermia. Seção 2."
+},
+{
+"m": "fim",
+"a": "evolução, classificação, embriologia e fisiologia humana",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2026 – INSTITUTO FEDERAL DO CEARÁ",
+"nivel": "difícil",
+"enun": "Em relação aos mecanismos evolutivos, analise as assertivas e assinale a alternativa que aponta as corretas.<br>I. A migração pode alterar frequências alélicas após algumas gerações, impactando a seleção natural.<br>II. A deriva genética é impulsionada pelo acaso e afeta mais intensamente populações com elevado número de indivíduos.<br>III. O efeito fundador ocorre quando um grupo grande sai da população e migra para outra área, formando uma nova população.<br>IV. O efeito gargalo ocorre quando algum fator promove uma redução drástica no tamanho populacional.",
+"alt": [
+"Apenas I e II.",
+"Apenas I e IV.",
+"Apenas II e III.",
+"Apenas III e IV.",
+"Apenas II e IV."
+],
+"c": 1,
+"com": "I: a migração altera as frequências alélicas. IV: gargalo = redução drástica da população. II está errada: a deriva é mais intensa em populações <b>pequenas</b>. III está errada: no efeito fundador, <b>poucos</b> indivíduos formam a nova população. Seção 3."
+},
+{
+"m": "fim",
+"a": "evolução, classificação, embriologia e fisiologia humana",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Um bombeiro resgata uma vítima de incêndio em ambiente fechado. Ela apresenta cefaleia, confusão mental e coloração avermelhada da pele, embora respire espontaneamente. Considerando a fisiologia respiratória, a explicação mais adequada para a hipóxia é que",
+"alt": [
+"o monóxido de carbono liga-se à hemoglobina com afinidade muito maior que o oxigênio, formando carboxi-hemoglobina e reduzindo o transporte de O₂ aos tecidos.",
+"o monóxido de carbono destrói os alvéolos pulmonares, impedindo a difusão dos gases.",
+"o excesso de oxigênio inspirado no incêndio inibe o centro respiratório do bulbo.",
+"o dióxido de carbono liga-se irreversivelmente ao ferro das hemácias, impedindo a liberação de CO₂.",
+"a fumaça provoca aumento do número de hemácias, deixando o sangue mais viscoso."
+],
+"c": 0,
+"com": "O CO tem afinidade cerca de 200 vezes maior que o O₂ pela hemoglobina: forma carboxi-hemoglobina e diminui a oferta de oxigênio, mesmo com a vítima respirando (por isso a oximetria comum pode enganar). O tratamento é oxigênio a 100% e remoção do ambiente. Seção 5."
+},
+{
+"m": "fim",
+"a": "evolução, classificação, embriologia e fisiologia humana",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Sobre a circulação sanguínea humana, assinale a alternativa correta.",
+"alt": [
+"Na pequena circulação, o sangue venoso sai do ventrículo direito pela artéria pulmonar, é oxigenado nos pulmões e retorna ao átrio esquerdo pelas veias pulmonares.",
+"A artéria pulmonar transporta sangue rico em oxigênio dos pulmões para o coração.",
+"Na grande circulação, o sangue sai do ventrículo direito pela aorta e retorna ao átrio esquerdo pelas veias cavas.",
+"A circulação humana é simples e incompleta, havendo mistura de sangue arterial e venoso no ventrículo.",
+"As veias são os vasos que sempre transportam sangue pobre em oxigênio."
+],
+"c": 0,
+"com": "Artéria sai do coração, veia chega: a artéria pulmonar leva sangue <b>venoso</b> aos pulmões e as veias pulmonares trazem sangue <b>arterial</b> ao átrio esquerdo. A grande circulação parte do ventrículo <b>esquerdo</b> (aorta) e volta ao átrio <b>direito</b> (cavas). A circulação humana é dupla e completa. Seção 5."
+},
+{
+"m": "fim",
+"a": "evolução, classificação, embriologia e fisiologia humana",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2026 – INSTITUTO FEDERAL DO CEARÁ",
+"nivel": "difícil",
+"enun": "Considerando as teorias evolutivas, assinale a alternativa que NÃO representa um pensamento de Charles Darwin.",
+"alt": [
+"Variações favoráveis à sobrevivência são transmitidas para os descendentes.",
+"Para a evolução ocorrer, os princípios de variação, hereditariedade e seleção devem ser mantidos.",
+"A evolução corresponde aos efeitos das alterações das frequências gênicas ao longo das gerações.",
+"Os organismos têm potencialidade para aumentar a população em uma progressão geométrica.",
+"Indivíduos com maior potencial de captura de alimento tendem a deixar mais descendentes."
+],
+"c": 2,
+"com": "\"Evolução como alteração das frequências gênicas\" é formulação do <b>neodarwinismo</b>; Darwin não conhecia genes. As demais são ideias darwinistas: variação herdável, seleção, crescimento populacional em PG. Seção 2."
+},
+{
+"m": "fim",
+"a": "evolução, classificação, embriologia e fisiologia humana",
+"t": "mc",
+"origem": "Banco de simulados Estratégia Militar (Instituto AOCP) – CB02-40",
+"nivel": "médio",
+"enun": "Durante uma aula prática de zoologia, um professor apresenta aos estudantes um vertebrado coletado em área alagada. O espécime possui pele fina e permeável, deposita ovos gelatinosos em água e apresenta fase larval aquática com brânquias, seguida de adulto com respiração pulmonar e cutânea. Com base nas características descritas e na evolução dos tetrápodes, assinale a alternativa correta.",
+"alt": [
+"Trata-se de um réptil, pertencente ao grupo dos amniotas, com dependência reprodutiva do meio aquático.",
+"Trata-se de um anfíbio, grupo basal de tetrápodes com dependência hídrica para reprodução.",
+"Trata-se de uma ave, caracterizada por endotermia e sistema respiratório com sacos aéreos.",
+"Trata-se de um peixe ósseo, que mantém respiração cutâneo-branquial ao longo de todo o ciclo de vida.",
+"Trata-se de um mamífero, grupo que apresenta circulação dupla completa e fecundação interna obrigatória."
+],
+"c": 1,
+"com": "Pele fina e permeável, ovos gelatinosos na água e larva aquática com brânquias que vira adulto com respiração pulmonar e cutânea: <b>anfíbio</b>, grupo basal dos tetrápodes, dependente da água para reproduzir. Répteis são amniotas e não dependem da água. Seção 4 (quadro dos vertebrados)."
+},
+{
+"m": "fim",
+"a": "evolução, classificação, embriologia e fisiologia humana",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2026 – INSTITUTO FEDERAL DO CEARÁ",
+"nivel": "difícil",
+"enun": "Sobre reprodução humana, informe se é verdadeiro (V) ou falso (F) o que se afirma a seguir e assinale a alternativa com a sequência correta.<br>(  ) A clivagem embrionária promove crescimento volumétrico progressivo do embrião desde as primeiras divisões mitóticas.<br>(  ) O corpo lúteo degenera antes da implantação embrionária, sem influência hormonal sobre o endométrio nas fases iniciais da gestação.<br>(  ) O blastocisto apresenta massa celular interna, que dará origem ao embrião propriamente dito, e trofoblasto, responsável pela participação na formação da placenta.<br>(  ) A gastrulação corresponde ao processo de formação do tubo neural e ocorre após o estabelecimento definitivo dos órgãos.",
+"alt": [
+"F – V – F – V.",
+"F – F – V – F.",
+"V – F – F – V.",
+"V – V – F – F.",
+"V – F – V – V."
+],
+"c": 1,
+"com": "1ª F: na clivagem não há crescimento do volume. 2ª F: o corpo lúteo é mantido pelo hCG e sustenta o endométrio no início da gestação. 3ª V: massa celular interna → embrião; trofoblasto → placenta. 4ª F: gastrulação forma os folhetos; o tubo neural surge na neurulação. Sequência F – F – V – F. Seção 1."
+},
+{
+"m": "fim",
+"a": "evolução, classificação, embriologia e fisiologia humana",
+"t": "mc",
+"origem": "Banco de simulados Estratégia Militar (Instituto AOCP) – CB01-38",
+"nivel": "médio",
+"enun": "A respeito da origem embrionária e do desenvolvimento dos tecidos animais, assinale a alternativa correta.",
+"alt": [
+"O celoma é uma cavidade interna que serve de depósito dos órgãos após o desenvolvimento completo e está presente em todos os seres vivos.",
+"Ectoderma é o folheto embrionário mais externo e origina pele, pelos, unhas, glândulas mamárias, sistema nervoso, retina, hipófise, epitélio de boca, nariz e orelhas.",
+"Diblásticos são animais que possuem um ou três folhetos embrionários, apresentando características variadas durante o desenvolvimento embrionário e a formação dos tecidos corporais.",
+"Endoderma é o folheto embrionário mais interno e é responsável pela formação dos revestimentos epiteliais externos, glândulas da tireoide e paratireoide, timo, fígado, pâncreas, bexiga, ovários, testículos e tímpanos.",
+"A notocorda é um cordão celular derivado do endoderma, que representa a primeira estrutura de sustentação do corpo dos cordados superiores e que desaparece na fase adulta de desenvolvimento."
+],
+"c": 1,
+"com": "O ectoderma (externo) origina epiderme e anexos, glândulas mamárias, sistema nervoso, retina, hipófise e epitélios de boca e nariz. Erros: nem todos os seres têm celoma; diblásticos têm <b>dois</b> folhetos; o endoderma forma revestimentos <b>internos</b> (não gônadas); a notocorda vem do <b>mesoderma</b>. Seção 1."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

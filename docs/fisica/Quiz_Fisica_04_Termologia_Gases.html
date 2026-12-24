@@ -1,0 +1,444 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caderno – Física 4, termologia e gases (quiz da apostila)</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Questões – Física 4</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">15 questões: 12 de provas reais (5 do Instituto AOCP, inclusive CBM-PE 2024; CESGRANRIO, FCC, VUNESP e IPAD) e 3 elaboradas. Médio e difícil.<br>Toque na alternativa para responder; ✂️ risca; 🎲 marque antes se for chute. No fim, 📋 Copiar resultado e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Física";
+const CONFIG = {"chave": "quiz_fis04_v1", "nome": "Caderno – Física 4, termologia e gases (quiz da apostila)", "assuntos": ["termologia e gases"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Física 4", "subFinal": "15 questões: 12 de provas reais (5 do Instituto AOCP, inclusive CBM-PE 2024; CESGRANRIO, FCC, VUNESP e IPAD) e 3 elaboradas. Médio e difícil.", "dicaErro": "Volte à seção da apostila indicada no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "termologia e gases",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2025 – SECRETARIA DE ESTADO DE EDUCAÇÃO DO RIO GRANDE DO SUL",
+"nivel": "difícil",
+"enun": "Acerca dos ciclos termodinâmicos, analise as assertivas e assinale a alternativa que aponta as corretas.<br>I. O ciclo de Carnot é aquele que apresenta rendimento de 100%.<br>II. Em toda transformação gasosa há variação da energia interna.<br>III. Se um gás realiza uma transformação isobárica, então necessariamente haverá variação de seu volume.<br>IV. Em transformações isocóricas, não há realização de trabalho.<br>V. O ciclo de Carnot é composto por duas transformações isotérmicas e duas adiabáticas.",
+"alt": [
+"Apenas III e V.",
+"Apenas III, IV e V.",
+"Apenas I, II e IV.",
+"Apenas I, IV e V.",
+"I, II, III, IV e V."
+],
+"c": 1,
+"com": "III: isobárica com troca de calor varia o volume. IV: isocórica → τ = 0. V: Carnot = 2 isotérmicas + 2 adiabáticas. I está errada (nenhuma máquina tem 100%); II está errada (na isotérmica ΔU = 0). Seção 4."
+},
+{
+"m": "fim",
+"a": "termologia e gases",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2025 – SECRETARIA DE ESTADO DE EDUCAÇÃO DO RIO GRANDE DO SUL",
+"nivel": "médio",
+"enun": "Um sistema composto por um pistão com êmbolo móvel, ao ser aquecido, realiza uma expansão isobárica de 1 litro sob pressão de 2,0.10⁵ Pa. Se nessa transformação o gás recebeu 100 cal de calor, é correto afirmar que a variação da sua energia interna foi de<br>(Adote 1 cal = 4,2 J.)",
+"alt": [
+"420 J.",
+"620 J.",
+"200 J.",
+"220 J.",
+"- 200 J."
+],
+"c": 3,
+"com": "<b>Passo 1</b> – τ = P·ΔV = 2,0 × 10⁵ × 1 × 10⁻³ = 200 J. <b>Passo 2</b> – Q = 100 cal × 4,2 = 420 J. <b>Passo 3</b> – ΔU = Q − τ = 420 − 200 = <b>220 J</b>. Mesmo roteiro do exemplo da seção 4."
+},
+{
+"m": "fim",
+"a": "termologia e gases",
+"t": "mc",
+"origem": "CESGRANRIO – PETROBRÁS – OPERADOR I/2006 – 2006 – CESGRANRIO – PETROBRÁS – OPERADOR I/2006",
+"nivel": "médio",
+"enun": "Uma máquina térmica ideal opera realizando Ciclos de Carnot entre duas fontes de calor: uma, a 500K, de onde retira 5.000J, e outra, a 300K. O trabalho útil fornecido por essa máquina, em joules, vale:",
+"alt": [
+"5.000",
+"4.400",
+"3.200",
+"2.000",
+"1.500"
+],
+"c": 3,
+"com": "η = 1 − 300/500 = 0,4. τ = 0,4 × 5.000 = <b>2.000 J</b> (os outros 3.000 J vão para a fonte fria). Mesmo roteiro do exemplo de Carnot. Seção 4."
+},
+{
+"m": "fim",
+"a": "termologia e gases",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Uma barra de aço com 20 m de comprimento, a 20 °C, é aquecida em um incêndio até 520 °C. Sendo o coeficiente de dilatação linear do aço 1,2 × 10⁻⁵ °C⁻¹, o aumento de comprimento da barra é de",
+"alt": [
+"12 cm.",
+"1,2 cm.",
+"24 cm.",
+"6 cm.",
+"120 cm."
+],
+"c": 0,
+"com": "ΔL = L₀·α·ΔT = 20 × 1,2 × 10⁻⁵ × 500 = 0,12 m = <b>12 cm</b>. Essa dilatação empurra paredes e pode causar colapso estrutural. Kit de cálculo."
+},
+{
+"m": "fim",
+"a": "termologia e gases",
+"t": "mc",
+"origem": "IPAD – PC/PE – PERITO CRIMINAL –  – IPAD – PC/PE – PERITO CRIMINAL",
+"nivel": "médio",
+"enun": "Uma escala termométrica X é construída de modo que um termômetro marque 10 °X e 90 °X, respectivamente, para as temperaturas de fusão e de ebulição da água à pressão atmosférica normal. O valor da temperatura na escala X que corresponde a 30 °C é",
+"alt": [
+"34 °X",
+"36 °X",
+"38 °X",
+"40 °X",
+"42 °X"
+],
+"c": 0,
+"com": "(X − 10)/(90 − 10) = 30/100 → X − 10 = 80 × 0,3 = 24 → <b>X = 34 °X</b>. Mesmo roteiro do exemplo da seção 1."
+},
+{
+"m": "fim",
+"a": "termologia e gases",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2024 – POLÍCIA CIENTÍFICA DO ESTADO DE PERNAMBUCO",
+"nivel": "médio",
+"enun": "Um forno de laboratório opera a uma temperatura de 1500 K. Qual é a potência total aproximada emitida pelo forno como radiação de corpo negro por unidade de área, supondo que o forno seja um emissor ideal de radiação?<br>Dado: constante de Stefan-Boltzmann 5,66.10⁻⁸W.m⁻² .K⁻⁴.",
+"alt": [
+"2,86.10⁵  W/m².",
+"1,91.10³ W/m².",
+"1,27.10¹ W/m².",
+"8,49.10⁻⁵ W/m².",
+"6,79.10⁻⁴ W/m²."
+],
+"c": 0,
+"com": "Stefan-Boltzmann: P/A = σT⁴ = 5,66 × 10⁻⁸ × (1.500)⁴ = 5,66 × 10⁻⁸ × 5,06 × 10¹² ≈ <b>2,86 × 10⁵ W/m²</b>. Erro comum: elevar ao quadrado ou ao cubo. Kit de cálculo."
+},
+{
+"m": "fim",
+"a": "termologia e gases",
+"t": "mc",
+"origem": "CESGRANRIO - LIQUIGÁS - Técnico Químico/2018 – 2018 – CESGRANRIO - LIQUIGÁS - Técnico Químico/2018",
+"nivel": "difícil",
+"enun": "Um recipiente de vidro tem seu volume de 500 cm³ completamente preenchido por glicerina líquida a 30 °C. Esse sistema é aquecido até a temperatura de 130 °C, quando ocorre o transbordamento de 10 cm³ de glicerina. A variação de volume da glicerina com o aquecimento, em cm³, é igual a (Dado: coeficiente de dilatação volumétrica do vidro = 3,0 × 10⁻⁴ °C⁻¹)",
+"alt": [
+"10",
+"15",
+"20",
+"25",
+"30"
+],
+"c": 3,
+"com": "O que transborda é a dilatação <b>aparente</b>. <b>Passo 1</b> – vidro: ΔV = 500 × 3,0 × 10⁻⁴ × 100 = 15 cm³. <b>Passo 2</b> – glicerina (real) = aparente + frasco = 10 + 15 = <b>25 cm³</b>. Seção 2."
+},
+{
+"m": "fim",
+"a": "termologia e gases",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2024 – CORPO DE BOMBEIROS MILITAR DO ESTADO DE PERNAMBUCO",
+"nivel": "médio",
+"enun": "Em relação aos conceitos de calor e temperatura, assinale a alternativa correta.",
+"alt": [
+"Calor é a quantidade de energia térmica que um corpo possui.",
+"Temperatura é o grau de liberdade das moléculas.",
+"Equilíbrio térmico ocorre quando dois corpos possuem a mesma quantidade de energia térmica.",
+"A transferência de energia térmica não pode ocorrer no interior de um corpo.",
+"Dois corpos podem possuir quantidades de energia térmica diferentes e apresentar a mesma temperatura."
+],
+"c": 4,
+"com": "Energia térmica depende da massa; temperatura, não. Dois corpos podem ter a mesma temperatura e quantidades diferentes de energia térmica (balde × xícara a 40 °C). Erros: calor é energia em trânsito; temperatura mede agitação; equilíbrio = mesma temperatura; há condução no interior dos corpos. Seção 1."
+},
+{
+"m": "fim",
+"a": "termologia e gases",
+"t": "mc",
+"origem": "VUNESP –  – VUNESP – SEED – PROFESSOR DE FÍSICA",
+"nivel": "médio",
+"enun": "Alguns metais que entram na composição de ligas empregadas na fabricação de peças de automóveis precisam ser fundidos para que possam ser moldados. A temperatura de fusão do ferro é de cerca de 1 500 °C, o calor específico é 0,12 cal/g °C e o seu calor latente de fusão é 65 cal/g. A quantidade de calor, em quilocalorias, necessária para fundir uma peça de ferro de 10 kg, que se encontra inicialmente a 50 °C, é",
+"alt": [
+"1 790.",
+"2 000.",
+"2 390.",
+"2 700.",
+"3 000."
+],
+"c": 2,
+"com": "<b>Passo 1</b> – aquecer até 1.500 °C: Q₁ = 10.000 × 0,12 × 1.450 = 1.740.000 cal. <b>Passo 2</b> – fundir: Q₂ = 10.000 × 65 = 650.000 cal. <b>Passo 3</b> – total = 2.390.000 cal = <b>2.390 kcal</b>. Seção 2."
+},
+{
+"m": "fim",
+"a": "termologia e gases",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2024 – POLÍCIA CIENTÍFICA DO ESTADO DE PERNAMBUCO",
+"nivel": "médio",
+"enun": "Quando a água é colocada em uma câmara a vácuo, várias coisas acontecem devido à ausência de pressão atmosférica no ambiente, EXCETO",
+"alt": [
+"evaporação acelerada: como a pressão no ambiente está muito baixa, a taxa de evaporação da água aumenta significativamente. A pressão reduzida na superfície da água permite que as moléculas de água escapem mais facilmente para o vapor.",
+"ebulição em temperaturas mais baixas: devido à redução da pressão, a água pode entrar em ebulição em temperaturas mais baixas do que o normal. Isso ocorre porque a pressão de vapor da água aumenta à medida que a pressão ambiente diminui, fazendo com que a água atinja seu ponto de ebulição a uma temperatura mais baixa.",
+"fervura violenta: se a pressão ambiente na câmara a vácuo for reduzida o suficiente, a água pode começar a ferver de forma muito mais violenta do que em condições normais de pressão atmosférica. Isso ocorre porque a pressão do vapor dentro da água pode exceder rapidamente a pressão ambiente reduzida, resultando em uma liberação rápida de vapor.",
+"possível congelamento: em algumas circunstâncias, a água pode até congelar em temperaturas mais altas do que o normal devido à redução da pressão. Isso é conhecido como congelamento por vácuo, em que a pressão reduzida faz com que a água perca calor mais rapidamente do que o normal e congele mais rapidamente.",
+"decantação dos sais minerais: como o grau de agitação das moléculas da água se eleva, há um acúmulo de sais minerais no fundo do recipiente, uma vez que as partículas são mais densas que a água líquida."
+],
+"c": 4,
+"com": "Na câmara de vácuo, a pressão baixa faz a água evaporar mais e ferver a temperatura menor, às vezes violentamente, e a evaporação rápida pode resfriá-la até congelar. Não há \"decantação de sais\" por aumento de agitação: isso não decorre da redução de pressão. Seção 2."
+},
+{
+"m": "fim",
+"a": "termologia e gases",
+"t": "mc",
+"origem": "CESGRANRIO – REFAP – OPERADOR I – 2007 – 2007 – CESGRANRIO – REFAP – OPERADOR I – 2007",
+"nivel": "médio",
+"enun": "Ao nível do mar, a temperatura de fusão do gelo corresponde, nas escalas Celsius e Fahrenheit, respectivamente, a 0 °C e 32 °F. À mesma altitude, a temperatura de ebulição da água corresponde, naquelas escalas, respectivamente, a 100 °C e 212 °F. Há uma temperatura que, tanto em Celsius quanto em Fahrenheit, é representada pelo mesmo número. Esse número é",
+"alt": [
+"27",
+"13",
+"-12",
+"-28",
+"-40"
+],
+"c": 4,
+"com": "C/5 = (F − 32)/9 com C = F = x: 9x = 5x − 160 → x = <b>−40</b>. Kit de cálculo."
+},
+{
+"m": "fim",
+"a": "termologia e gases",
+"t": "mc",
+"origem": "FCC – 2018 – FCC - SABESP - Controlador de Sistemas de Saneamento /2018",
+"nivel": "médio",
+"enun": "Energia interna de um sistema (U) é a soma das energias cinética e potencial das partículas que constituem um gás. Para um gás perfeito monoatômico, U = (3/2)·n·R·T, em que n é o número de mols, R é a constante universal dos gases perfeitos e T a temperatura absoluta (kelvin). A energia interna de 2 mols de um gás perfeito na temperatura de 27 °C é, em kJ, (Dado: R = 8,31 J/mol·K)",
+"alt": [
+"6805",
+"0,673",
+"6,80",
+"7,47",
+"7479"
+],
+"c": 3,
+"com": "U = (3/2)·n·R·T, com T em kelvin: 27 °C = 300 K. U = 1,5 × 2 × 8,31 × 300 = 7.479 J = <b>7,47 kJ</b>. 7.479 é o valor em J (a questão pede kJ). Kit de cálculo."
+},
+{
+"m": "fim",
+"a": "termologia e gases",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Em um incêndio em edificação, observam-se: (1) a fumaça quente subindo pela escada e acumulando-se junto ao teto; (2) a ignição de cortinas de um prédio vizinho, separado por uma rua, sem contato com chamas; (3) o aquecimento de uma viga de aço até o cômodo ao lado. Os processos de transmissão de calor predominantes em (1), (2) e (3) são, respectivamente,",
+"alt": [
+"convecção, irradiação e condução.",
+"condução, convecção e irradiação.",
+"irradiação, condução e convecção.",
+"convecção, condução e irradiação.",
+"irradiação, convecção e condução."
+],
+"c": 0,
+"com": "(1) movimento do próprio fluido aquecido → <b>convecção</b>; (2) calor que atravessa o espaço sem meio material → <b>irradiação</b>; (3) propagação pelo sólido → <b>condução</b>. Seção 3."
+},
+{
+"m": "fim",
+"a": "termologia e gases",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Em um recipiente termicamente isolado, misturam-se 400 g de água a 80 °C com 600 g de água a 20 °C. Desprezando trocas com o recipiente, a temperatura de equilíbrio é",
+"alt": [
+"44 °C.",
+"50 °C.",
+"40 °C.",
+"56 °C.",
+"60 °C."
+],
+"c": 0,
+"com": "ΣQ = 0: 400·1·(T − 80) + 600·1·(T − 20) = 0 → 1.000T = 32.000 + 12.000 → <b>T = 44 °C</b>. 50 °C é a média simples, que ignora as massas. Kit de cálculo (equilíbrio térmico)."
+},
+{
+"m": "fim",
+"a": "termologia e gases",
+"t": "mc",
+"origem": "CESGRANRIO - Transpetro - Técnico de Operação Júnior/2018 – 2018 – CESGRANRIO - Transpetro - Técnico de Operação Júnior/2018",
+"nivel": "difícil",
+"enun": "Em um processamento, 200 kg de água a 30 °C são aquecidos até a obtenção de 200 kg de vapor d'água a 110 °C. A quantidade de calor, em J, necessária para esse processamento corresponde aproximadamente a (Dados: calor latente de vaporização da água = 2,3 × 10⁶ J/kg; calor específico da água = 4,2 × 10³ J/kg·K; calor específico do vapor d'água = 2,0 × 10³ J/kg·K)",
+"alt": [
+"4,0 × 10⁶",
+"5,9 × 10⁷",
+"6,3 × 10⁷",
+"4,2 × 10⁸",
+"5,2 × 10⁸"
+],
+"c": 4,
+"com": "<b>Passo 1</b> – água de 30 a 100 °C: 200 × 4,2 × 10³ × 70 ≈ 5,9 × 10⁷ J. <b>Passo 2</b> – vaporização: 200 × 2,3 × 10⁶ = 4,6 × 10⁸ J. <b>Passo 3</b> – vapor de 100 a 110 °C: 200 × 2,0 × 10³ × 10 = 4 × 10⁶ J. Total ≈ <b>5,2 × 10⁸ J</b>. Seção 2 (exemplo)."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

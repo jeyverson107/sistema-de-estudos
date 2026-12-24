@@ -1,0 +1,427 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caderno – Constitucional 7, Estados, Municípios e competências (quiz da apostila)</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Questões – Constitucional 7</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">14 questões: 11 de provas reais (5 do Instituto AOCP; FCC, FGV, FUNDATEC, Consulplan, Instituto Mais) e 3 elaboradas. Médio e difícil.<br>Toque na alternativa para responder; ✂️ risca; 🎲 marque antes se for chute. No fim, 📋 Copiar resultado e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Direito Constitucional";
+const CONFIG = {"chave": "quiz_dc07_v1", "nome": "Caderno – Constitucional 7, Estados, Municípios e competências (quiz da apostila)", "assuntos": ["Estados, Municípios e repartição de competências"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Constitucional 7", "subFinal": "14 questões: 11 de provas reais (5 do Instituto AOCP; FCC, FGV, FUNDATEC, Consulplan, Instituto Mais) e 3 elaboradas. Médio e difícil.", "dicaErro": "Volte à seção da apostila indicada no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Estados, Municípios e repartição de competências",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2025 – PREFEITURA DE SÃO PAULO (SP)",
+"nivel": "médio",
+"enun": "O município Alfa decidiu implantar um novo sistema de transporte coletivo urbano, reorganizando as linhas de ônibus e estabelecendo regras para a concessão do serviço a empresas privadas. Um grupo de cidadãos questionou a medida, alegando que o transporte público não seria competência do município, mas sim do Estado. Considerando o ocorrido e com base na Constituição Federal, assinale a alternativa correta sobre a competência municipal na prestação de serviços públicos.",
+"alt": [
+"O transporte coletivo é serviço público de interesse local, sendo de competência do Município organizá-lo e prestá-lo.",
+"O transporte coletivo urbano é de competência exclusiva da União.",
+"O município poderia prestar o serviço público se houvesse delegação expressa do Estado.",
+"A prestação de serviços públicos é estadual, cabendo aos municípios apenas fiscalizar.",
+"O município poderia prestar o serviço público, caso a União e o Estado se negassem a fazê-lo."
+],
+"c": 0,
+"com": "Transporte coletivo urbano é serviço de interesse local, de competência municipal (art. 30, V), podendo ser concedido. Não é da União nem depende de delegação estadual. Apostila, seção 3."
+},
+{
+"m": "fim",
+"a": "Estados, Municípios e repartição de competências",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2025 – PREFEITURA DE SÃO PAULO (SP)",
+"nivel": "médio",
+"enun": "Nos termos da Constituição Federal de 1988, acerca da organização político-administrativa, estão entre as competências dos municípios, EXCETO",
+"alt": [
+"suplementar a legislação federal e a estadual no que couber.",
+"promover, no que couber, adequado ordenamento territorial, mediante planejamento e controle do uso, do parcelamento e da ocupação do solo urbano.",
+"organizar e prestar diretamente, vedados os regimes de concessão ou permissão, os serviços públicos de interesse local, incluído o de transporte coletivo, que tem caráter essencial.",
+"promover a proteção do patrimônio histórico-cultural local, observada a legislação e a ação fiscalizadora federal e estadual.",
+"prestar, com a cooperação técnica e financeira da União e do Estado, serviços de atendimento à saúde da população."
+],
+"c": 2,
+"com": "A EXCETO é a que diz \"vedados os regimes de concessão ou permissão\": o art. 30, V, permite prestar os serviços de interesse local diretamente <b>ou</b> por concessão/permissão. As demais estão no art. 30 (II, VIII, IX e VII). Apostila, seção 3."
+},
+{
+"m": "fim",
+"a": "Estados, Municípios e repartição de competências",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2025 – TRIBUNAL REGIONAL ELEITORAL DO TOCANTINS",
+"nivel": "difícil",
+"enun": "O Estado de Roraima, após a ocorrência de uma dupla vacância definitiva nos cargos de governador e vice-governador, decorrente de fatores não eleitorais, editou norma estadual que prevê a ocupação dos cargos pelos presidentes da Assembleia Legislativa e do Tribunal de Justiça, sem a realização de eleição direta ou indireta. Além disso, a Constituição do Estado prevê que a eleição da mesa diretora da Assembleia Legislativa para o segundo biênio somente pode ser realizada a partir do mês de outubro anterior ao início do biênio, bem como permite reeleições ilimitadas para os cargos de direção do Tribunal de Contas do Estado. Diante desse cenário, assinale a alternativa correta nos termos da Constituição Federal e entendimento do Supremo Tribunal Federal.",
+"alt": [
+"A previsão sobre a ocupação dos cargos de governador e vice-governador pelos presidentes da Assembleia Legislativa e do Tribunal de Justiça, sem eleição direta ou indireta, é constitucional, pois os estados têm autonomia para legislar sobre o processo de preenchimento dos cargos de chefia do Poder Executivo.",
+"A previsão no sentido de que a eleição da mesa diretora da Assembleia Legislativa para o segundo biênio somente pode ser realizada a partir do mês de outubro anterior ao início do biênio é inconstitucional, pois viola a regra da legislatura e atenta contra entendimento firmado pelo Supremo Tribunal Federal no sentido de não se admitir a eleição antecipada para a mesa diretora.",
+"A previsão que permite reeleições ilimitadas para os cargos de direção do Tribunal de Contas do Estado é constitucional, pois os estados têm autonomia para legislar sobre a organização de seus órgãos de controle.",
+"A norma que prevê a ocupação dos cargos de governador e vice-governador pelos presidentes da Assembleia Legislativa e do Tribunal de Justiça, sem eleição direta ou indireta, é inconstitucional, pois viola os princípios democrático e republicano, que exigem a realização de eleição direta ou indireta para o preenchimento desses cargos.",
+"A previsão sobre a ocupação dos cargos de governador e vice-governador pelos presidentes da Assembleia Legislativa e do Tribunal de Justiça é constitucional, pois há autonomia dos estados para legislar sobre o processo de preenchimento dos cargos de chefia do Poder Executivo no caso de dupla vacância decorrente de causas não eleitorais, motivo pelo qual se torna possível a opção pela supressão da realização de eleição direta ou indireta nesses casos."
+],
+"c": 3,
+"com": "Para o STF, mesmo na dupla vacância o Estado deve prever eleição (direta ou indireta); entregar os cargos aos presidentes da Assembleia e do TJ sem eleição viola os princípios democrático e republicano. Apostila, seção 2 (Cai na prova)."
+},
+{
+"m": "fim",
+"a": "Estados, Municípios e repartição de competências",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2025 – TRE-TO",
+"nivel": "difícil",
+"enun": "Fernando, na qualidade de governador do estado, editou medida provisória para regulamentar a exploração dos serviços locais de gás canalizado, bem como apresentou projeto de lei para regulamentar o uso das águas superficiais ou subterrâneas, fluentes, emergentes e em depósito, ressalvadas, neste caso, na forma da lei, as decorrentes de obras da União. Agora, na qualidade de deputado estadual, ele apresentou dois projetos de lei ordinária para: 1. regulamentar o uso das áreas localizadas nas ilhas costeiras que estiverem no domínio do estado, dos municípios ou de terceiros, excluídas aquelas sob domínio da União; 2. instituir microrregiões, “X” e “Y”, constituídas por agrupamentos de municípios limítrofes localizados no território estadual, para integrar a organização, o planejamento e a execução de funções públicas de interesse comum. Por fim, Fernando também apresentou proposta de resolução para dispor sobre a iniciativa popular no processo legislativo estadual. Considerando esse caso hipotético, de acordo com a Constituição Federal, é correto afirmar que",
+"alt": [
+"é constitucional o projeto de lei que pretende regulamentar o uso das áreas localizadas nas ilhas costeiras que estiverem no domínio do estado, dos municípios ou de terceiros, pois estão expressamente excluídas aquelas sob domínio da União.",
+"ainda que se trate de bem do estado, entende-se inconstitucional o projeto de lei que pretende regulamentar o uso das águas superficiais ou subterrâneas, fluentes, emergentes e em depósito, pois as decorrentes de obras da União não afetam a territorialidade e a dominialidade do bem.",
+"é constitucional o projeto de lei que pretende instituir as microrregiões, pois houve delimitação aos agrupamentos de municípios limítrofes localizados no território estadual.",
+"é constitucional dispor, por meio de resolução, sobre a iniciativa popular no processo legislativo estadual, pois a tramitação de projeto de lei dessa natureza tem início na assembleia legislativa.",
+"é inconstitucional a edição de medida provisória para regulamentar a exploração dos serviços locais de gás canalizado."
+],
+"c": 4,
+"com": "Art. 25, § 2º: é <b>vedada a medida provisória</b> para regulamentar os serviços locais de gás canalizado. As microrregiões exigem <b>lei complementar</b> (§ 3º), não lei ordinária; a iniciativa popular estadual é regulada por lei, não por resolução. Apostila, seção 2."
+},
+{
+"m": "fim",
+"a": "Estados, Municípios e repartição de competências",
+"t": "mc",
+"origem": "Consulplan – 2025 – Instituto Consulplan/TJ-RO/Analista Judiciário - Especialidade Administrador/2025",
+"nivel": "médio",
+"enun": "Um município situado em uma região de mata atlântica no Brasil, ao perceber o aumento da manipulação ambiental em áreas de preservação, decide regulamentar atividades de impacto ambiental dentro de seu território, elaborando normas próprias de fiscalização e licenciamento para empreendimentos que afetam diretamente a fauna e a flora locais. No entanto, alguns empresários do setor imobiliário contestaram a regulamentação municipal, alegando que apenas a União possui competência para legislar sobre o meio ambiente. Com base na situação hipotética descrita, conforme a interpretação da Constituição Federal de 1988 quanto às competências dos entes federativos para legislar sobre a proteção ambiental, assinale a afirmativa correta.",
+"alt": [
+"A competência para legislar sobre o meio ambiente é privativa dos Estados e da União, sendo permitida ao município apenas a função de fiscalização e execução de atividades administrativas.",
+"O município possui competência para legislar de forma complementar sobre meio ambiente, desde que tal regramento seja harmônico com a disciplina estabelecida pelos demais entes federados.",
+"O município não possui competência para legislar sobre o meio ambiente, pois tal competência é exclusiva da União, sendo inconstitucional qualquer regulamentação ambiental por parte dos municípios.",
+"Apenas a União e os Estados possuem competência legislativa concorrente em matéria ambiental, sendo vedado ao município qualquer elaboração normativa cuja matéria seja de conteúdo ambiental.",
+"O município possui competência privativa para legislar sobre o meio ambiente em seu território, com fundamento na predominância do interesse local, estabelecendo normas gerais que prevalecem sobre as da União e dos Estados."
+],
+"c": 1,
+"com": "STF (Tema 145): o Município pode legislar sobre meio ambiente no limite do seu interesse local, em harmonia com as normas federais e estaduais. Não é competência privativa de ninguém nem o Município fixa normas gerais. Apostila, seções 1 e 3."
+},
+{
+"m": "fim",
+"a": "Estados, Municípios e repartição de competências",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "Considere as seguintes hipóteses de intervenção federal: (1) para repelir invasão estrangeira; (2) para garantir o livre exercício do Poder Judiciário estadual; (3) para assegurar a observância dos princípios constitucionais sensíveis. Sobre o procedimento, é correto afirmar que",
+"alt": [
+"a hipótese 1 é decretada de ofício pelo Presidente; a 2 depende de requisição do STF; a 3 depende de provimento, pelo STF, de representação do Procurador-Geral da República.",
+"as três hipóteses dependem de prévia autorização do Senado Federal.",
+"a hipótese 1 depende de requisição do STF; a 2, de solicitação do Governador; a 3, de iniciativa do Congresso Nacional.",
+"nas três hipóteses o decreto é expedido pelo Presidente do Congresso Nacional.",
+"a hipótese 3 é decretada de ofício pelo Presidente, sem necessidade de provimento judicial."
+],
+"c": 0,
+"com": "Art. 34, II → espontânea (de ofício). Art. 34, IV, com Judiciário coagido → requisição do STF (art. 36, I). Art. 34, VII → provimento pelo STF de representação do PGR (art. 36, III). O decreto é sempre do Presidente. Apostila, seção 5."
+},
+{
+"m": "fim",
+"a": "Estados, Municípios e repartição de competências",
+"t": "as",
+"origem": "INSTITUTO MAIS/Prefeitura de Porto Ferreira-SP/2024 – 2024 – INSTITUTO MAIS/Prefeitura de Porto Ferreira-SP/2024",
+"nivel": "difícil",
+"enun": "Sobre a intervenção dos Estados nos Municípios, quando dispensada a apreciação pela Assembleia Legislativa, o decreto da intervenção no Município limitar-se-á a suspender a execução do ato impugnado, se essa medida bastar ao restabelecimento da normalidade, na seguinte hipótese, de acordo com a Constituição Federal: I. o Município deixar de pagar, sem motivo de força maior, por dois anos consecutivos, a dívida fundada. II. a União intervir para pôr termo a grave comprometimento da ordem pública ou assegurar a autonomia municipal. III. o Tribunal de Justiça der provimento a representação para assegurar a observância de princípios indicados na Constituição Estadual. IV. o Município não tiver sido aplicado o mínimo exigido da receita municipal na manutenção e É correto o que se afirma em",
+"alt": [
+"III, apenas.",
+"I e II, apenas.",
+"II e III, apenas.",
+"III e IV, apenas.",
+"I, II, III e IV."
+],
+"c": 0,
+"com": "Art. 36, § 3º: dispensa-se a apreciação da Assembleia (e o decreto só suspende o ato) quando o TJ dá provimento à representação do art. 35, IV. Dívida não paga e não aplicação do mínimo em ensino exigem apreciação; a União não intervém em Município de Estado. Apostila, seção 5."
+},
+{
+"m": "fim",
+"a": "Estados, Municípios e repartição de competências",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "Sobre a competência legislativa concorrente prevista no art. 24 da Constituição Federal, assinale a alternativa correta.",
+"alt": [
+"Inexistindo lei federal sobre normas gerais, os Estados exercem a competência legislativa plena, e a superveniência de lei federal suspende a eficácia da lei estadual no que lhe for contrário.",
+"Inexistindo lei federal sobre normas gerais, os Estados exercem a competência legislativa plena, e a superveniência de lei federal revoga a lei estadual no que lhe for contrário.",
+"A União, os Estados, o Distrito Federal e os Municípios legislam concorrentemente sobre direito tributário, financeiro e urbanístico.",
+"A União, no âmbito da legislação concorrente, pode editar normas específicas que excluem qualquer legislação estadual.",
+"A competência concorrente é de natureza administrativa e se exerce por meio de convênios entre os entes."
+],
+"c": 0,
+"com": "Art. 24, §§ 1º a 4º: União faz normas gerais; Estados suplementam; sem lei federal, competência plena; lei federal posterior <b>suspende</b> (não revoga) a estadual contrária. O Município não está no caput do art. 24. Apostila, seção 1."
+},
+{
+"m": "fim",
+"a": "Estados, Municípios e repartição de competências",
+"t": "as",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Analise as assertivas sobre o Distrito Federal e assinale a alternativa que aponta as corretas.<br>I. O Distrito Federal é vedado de se dividir em Municípios.<br>II. Ao Distrito Federal são atribuídas as competências legislativas reservadas aos Estados e aos Municípios.<br>III. Compete à União organizar e manter a polícia militar e o corpo de bombeiros militar do Distrito Federal.<br>IV. O Distrito Federal é regido por Constituição distrital aprovada por maioria simples da Câmara Legislativa.",
+"alt": [
+"Apenas II e III.",
+"Apenas II, III e IV.",
+"I, II, III e IV.",
+"Apenas I, II e III.",
+"Apenas I e IV."
+],
+"c": 3,
+"com": "I e II: art. 32, caput e § 1º. III: art. 21, XIV. IV está errada: o DF é regido por <b>lei orgânica</b>, votada em dois turnos com interstício de 10 dias e aprovada por <b>2/3</b> da Câmara Legislativa. Apostila, seção 4."
+},
+{
+"m": "fim",
+"a": "Estados, Municípios e repartição de competências",
+"t": "mc",
+"origem": "FUNDATEC/Prefeitura Porto Alegre/GCM-Guarda Civil Municipal/2025 – 2025 – FUNDATEC/Prefeitura Porto Alegre/GCM-Guarda Civil Municipal/2025",
+"nivel": "médio",
+"enun": "Atualmente, a cidade de Porto Alegre/RS está com mais de um milhão, trezentos e cinquenta mil habitantes, sendo que a quantidade de vereadores é proporcional à população. De acordo com a CRFB, qual é a quantidade de vereadores para essa faixa de habitantes?",
+"alt": [
+"20.",
+"25.",
+"30.",
+"37.",
+"40."
+],
+"c": 3,
+"com": "Art. 29, IV: Municípios de mais de 1.350.000 até 1.500.000 habitantes → <b>37 vereadores</b>. Apostila, seção 3."
+},
+{
+"m": "fim",
+"a": "Estados, Municípios e repartição de competências",
+"t": "mc",
+"origem": "FCC – 2025 – FCC/CGM-SP/Auditor de Controle Interno - Área de Especialização Geral/2025",
+"nivel": "médio",
+"enun": "Diante dos preceitos constitucionais aplicáveis à organização dos Municípios,",
+"alt": [
+"a iniciativa popular de projetos de lei de interesse específico do Município, da cidade ou de bairros, é exercida através de manifestação de, pelo menos, um por cento do eleitorado registrado na circunscrição municipal.",
+"o subsídio dos Vereadores será fixado pelas respectivas Câmaras Municipais em cada sessão legislativa para a seguinte, observados os critérios estabelecidos na respectiva Lei Orgânica e os limites máximos estabelecidos na Constituição estadual.",
+"o Prefeito não perderá o mandato, caso seja empossado em outro cargo na administração direta, em virtude de concurso público, mas ficará afastado do cargo, enquanto exercer o mandato, a exemplo do que previsto para o Governador estadual.",
+"a lei orgânica, obrigatória para Municípios com mais de 20 mil habitantes, é o instrumento básico da política de desenvolvimento e de expansão urbana, devendo ser votada em dois turnos, com o interstício mínimo de quinze dias, e aprovada por três quintos dos membros da Câmara Municipal.",
+"a inviolabilidade dos Vereadores por suas opiniões, palavras e votos, assim como as proibições e incompatibilidades, no exercício da vereança, são similares às estabelecidas na Constituição Federal para os membros do Congresso Nacional."
+],
+"c": 2,
+"com": "Prefeito empossado em cargo por <b>concurso público</b> não perde o mandato: fica afastado do cargo (art. 29, XIV, c/c art. 28, § 1º, e art. 38). Erros: iniciativa popular municipal = 5%; subsídio fixado em cada <b>legislatura</b>; lei orgânica para todos os Municípios, com 10 dias e 2/3 (o instrumento de política urbana é o plano diretor); a inviolabilidade do vereador é limitada à circunscrição do Município. Apostila, seção 3."
+},
+{
+"m": "fim",
+"a": "Estados, Municípios e repartição de competências",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2025 – MPE-RS",
+"nivel": "médio",
+"enun": "O Município Alfa atualmente possui uma população de 110 mil habitantes; destes, 65 mil são eleitores. À luz da Constituição Federal de 1988, a composição da Câmara Municipal de Vereadores do Município Alfa pode ter o máximo de",
+"alt": [
+"9 (nove) vereadores.",
+"13 (treze) vereadores.",
+"15 (quinze) vereadores.",
+"17 (dezessete) vereadores.",
+"19 (dezenove) vereadores."
+],
+"c": 3,
+"com": "O número de vereadores segue a <b>população</b> (110 mil habitantes), não o eleitorado: faixa de 80.001 a 120.000 → máximo de <b>17</b>. Apostila, seção 3."
+},
+{
+"m": "fim",
+"a": "Estados, Municípios e repartição de competências",
+"t": "mc",
+"origem": "FGV – 2024 – FGV/Prefeitura de São José dos Campos-SP/Analista em Gestão Municipal/2024",
+"nivel": "médio",
+"enun": "O Município Beta se notabilizou como importante polo turístico de uma região brasileira, fazendo que o ensino profissionalizante fosse direcionado ao atendimento dessa importante atividade econômica. Com o objetivo de realizar o aproveitamento dessa mão de obra especializada, de modo a alcançar o pleno emprego, foi editada a Lei no Y, dispondo que as sociedades empresárias, que admitissem pessoas residentes no Município Beta há mais de 5 (cinco) anos, receberiam benefícios fiscais. Irresignado com o teor da Lei no Y, Antônio consultou o seu advogado a respeito da compatibilidade desse diploma normativo com a Constituição da República, sendo-lhe corretamente informado que esse diploma normativo",
+"alt": [
+"afronta a competência concorrente da União e dos Estados para legislar sobre turismo.",
+"estabelece preferência indevida entre brasileiros, o que é vedado pela ordem constitucional.",
+"foi editado com base na competência do Município Beta para legislar sobre assuntos de interesse local.",
+"somente será considerada constitucional caso a sua edição tenha sido antecedida de prévio estudo de impacto financeiro.",
+"somente será considerado constitucional caso esteja lastreado nas normas gerais sobre interesse local editadas pela União."
+],
+"c": 1,
+"com": "Benefício fiscal condicionado a contratar residentes há mais de 5 anos no Município cria <b>preferência entre brasileiros</b>, vedada pelo art. 19, III. Não é caso de interesse local legítimo. Apostila, seção 3 (e art. 19, visto no bloco anterior)."
+},
+{
+"m": "fim",
+"a": "Estados, Municípios e repartição de competências",
+"t": "mc",
+"origem": "FCC – 2025 – FCC/CGM-SP/Auditor Área de Especialização Geral/2025",
+"nivel": "médio",
+"enun": "Nos termos da Constituição Federal e da jurisprudência do Supremo Tribunal Federal, lei municipal que disponha sobre o uso de linguagem neutra em instituições de ensino localizadas no Município será",
+"alt": [
+"constitucional, desde que se restrinja a instituições de ensino da rede pública municipal, por se tratar de aspecto inerente à capacidade de auto-organização do Município.",
+"inconstitucional, por violar competência privativa da União para legislar sobre diretrizes e bases da educação nacional.",
+"constitucional, por se tratar de exercício regular da competência legislativa do Município para legislar sobre interesse local.",
+"inconstitucional, por violar competência do Estado para suplementar legislação federal em matéria de educação.",
+"constitucional, por versar sobre matéria sujeita à competência comum da União, dos Estados, do Distrito Federal e dos Municípios."
+],
+"c": 1,
+"com": "O STF declarou inconstitucionais leis municipais e estaduais sobre linguagem neutra nas escolas por violarem a competência privativa da União para legislar sobre diretrizes e bases da educação (art. 22, XXIV). Apostila, seção 3 (quadro do STF)."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

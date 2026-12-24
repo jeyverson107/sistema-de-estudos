@@ -1,0 +1,410 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caderno – Constitucional 13, estado de defesa e de sítio (quiz da apostila)</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Questões – Constitucional 13</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">13 questões: 9 de provas reais (Instituto AOCP PM-DF 2023, IDECAN PM-BA 2025, FGV, Marinha e Cebraspe CBM-PA 2024) e 4 elaboradas. Médio e difícil.<br>Toque na alternativa para responder; ✂️ risca; 🎲 marque antes se for chute. No fim, 📋 Copiar resultado e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Direito Constitucional";
+const CONFIG = {"chave": "quiz_dc13_v1", "nome": "Caderno – Constitucional 13, estado de defesa e de sítio (quiz da apostila)", "assuntos": ["Estado de defesa e estado de sítio"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Constitucional 13", "subFinal": "13 questões: 9 de provas reais (Instituto AOCP PM-DF 2023, IDECAN PM-BA 2025, FGV, Marinha e Cebraspe CBM-PA 2024) e 4 elaboradas. Médio e difícil.", "dicaErro": "Volte à seção da apostila indicada no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Estado de defesa e estado de sítio",
+"t": "as",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "Analise as assertivas e assinale a alternativa que aponta as corretas.<br>I. Durante a vigência do estado de defesa ou do estado de sítio, a Constituição não pode ser emendada.<br>II. É vedada a incomunicabilidade do preso na vigência do estado de defesa.<br>III. Cessado o estado de sítio, cessam também seus efeitos, sem prejuízo da responsabilidade pelos ilícitos cometidos por seus executores ou agentes.<br>IV. O estado de defesa pode ser prorrogado sucessivamente, por períodos de 30 dias, enquanto persistirem as razões que o justificaram.",
+"alt": [
+"Apenas I e IV.",
+"Apenas II e III.",
+"Apenas II, III e IV.",
+"I, II, III e IV.",
+"Apenas I, II e III."
+],
+"c": 4,
+"com": "I: art. 60, § 1º. II: art. 136, § 3º, IV. III: art. 141. IV está errada: o estado de defesa só pode ser prorrogado <b>uma vez</b> (art. 136, § 2º); prorrogações sucessivas de 30 dias são do sítio por comoção grave. Seções 1 a 3."
+},
+{
+"m": "fim",
+"a": "Estado de defesa e estado de sítio",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Sobre o controle exercido pelo Congresso Nacional nas medidas de defesa do Estado, assinale a alternativa correta.",
+"alt": [
+"No estado de defesa, o Presidente decreta a medida e a submete ao Congresso em 24 horas; no estado de sítio, o Presidente precisa de autorização prévia do Congresso, por maioria absoluta.",
+"Em ambos os casos, o Presidente precisa de autorização prévia do Senado Federal.",
+"No estado de defesa, a autorização prévia é da Câmara dos Deputados; no estado de sítio, do Senado Federal.",
+"Em ambos os casos, o controle é apenas posterior, exercido pelo STF.",
+"No estado de sítio, o Presidente decreta e o Congresso ratifica no prazo de 10 dias."
+],
+"c": 0,
+"com": "Defesa: controle <b>posterior</b> (24 horas para submeter; maioria absoluta; 10 dias para decidir). Sítio: controle <b>prévio</b> (autorização por maioria absoluta). Ambos pelo <b>Congresso Nacional</b>. Seção 1."
+},
+{
+"m": "fim",
+"a": "Estado de defesa e estado de sítio",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "Durante um estado de sítio decretado por comoção grave de repercussão nacional, o executor da medida pretende adotar providências contra pessoas. Assinale a alternativa que contém medida NÃO autorizada pelo art. 139 da Constituição Federal.",
+"alt": [
+"Suspensão do direito de voto dos cidadãos residentes na área abrangida.",
+"Obrigação de permanência em localidade determinada.",
+"Busca e apreensão em domicílio.",
+"Requisição de bens.",
+"Detenção em edifício não destinado a acusados ou condenados por crimes comuns."
+],
+"c": 0,
+"com": "O art. 139 lista taxativamente as medidas no sítio por comoção (permanência em localidade, detenção em edifício especial, restrições às comunicações e à imprensa, suspensão da reunião, busca e apreensão domiciliar, intervenção em empresas de serviço público e requisição de bens). Suspensão de direitos políticos não está entre elas. Seção 3."
+},
+{
+"m": "fim",
+"a": "Estado de defesa e estado de sítio",
+"t": "mc",
+"origem": "IDECAN – 2025 – IDECAN/PM-BA/Oficial Auxiliar/2025",
+"nivel": "médio",
+"enun": "Fulcro, nas disposições presentes na Constituição Federal de 1988, especialmente sobre o tema “Do Estado de Defesa”, analise e assinale a alternativa correta.",
+"alt": [
+"É facultado ao decreto que instituir o estado de defesa determinar o tempo de sua duração, especificar as áreas a serem abrangidas e indicar, nos termos e limites da lei, as medidas coercitivas a vigorarem.",
+"O tempo de duração do estado de defesa não será superior a dez dias, podendo ser",
+"O Presidente da República pode, ouvidos o Conselho da República e o Conselho de Defesa Nacional, decretar estado de defesa para preservar ou prontamente restabelecer, em locais restritos e determinados, a ordem pública ou a paz social ameaçadas por grave e iminente",
+"Na vigência do estado de defesa a prisão ou detenção de qualquer pessoa não poderá ser superior a trinta dias, salvo quando autorizada pelo Poder Judiciário.",
+"Decretado o estado de defesa ou sua prorrogação, o Presidente da República, dentro de vinte e quatro dias, submeterá o ato com a respectiva justificação ao Congresso Nacional, que decidirá por maioria absoluta."
+],
+"c": 2,
+"com": "Art. 136, caput. Erros: o decreto <b>determinará</b> (não \"é facultado\") duração, áreas e medidas; o prazo é de até <b>30</b> dias; a prisão não passa de <b>10</b> dias sem autorização judicial; o ato é submetido em <b>24 horas</b>. Seções 1 e 2."
+},
+{
+"m": "fim",
+"a": "Estado de defesa e estado de sítio",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Em resposta a agressão armada estrangeira, foi decretado o estado de sítio. Quanto à duração da medida, é correto afirmar que",
+"alt": [
+"pode ser decretado por todo o tempo que perdurar a guerra ou a agressão armada estrangeira.",
+"não pode exceder 30 dias, prorrogáveis uma única vez.",
+"não pode exceder 60 dias, sem possibilidade de prorrogação.",
+"deve durar no máximo 10 dias, salvo autorização judicial.",
+"é de 30 dias, prorrogáveis enquanto houver autorização do Conselho de Defesa Nacional."
+],
+"c": 0,
+"com": "Art. 138, § 1º: no sítio por guerra ou agressão estrangeira (art. 137, II), a medida pode durar <b>todo o tempo</b> da guerra ou da agressão. No caso de comoção grave (I), são 30 dias por vez. Seção 1."
+},
+{
+"m": "fim",
+"a": "Estado de defesa e estado de sítio",
+"t": "mc",
+"origem": "FGV – 2025 – FGV/PC-MG/Perito Criminal - Área I/2025",
+"nivel": "médio",
+"enun": "Em razão de uma grande enchente que assolou determinada região do país, o que caracterizou grave ameaça à paz social no território atingido, o Presidente da República reuniu seus assessores diretos com o objetivo de verificar a medida passível de ser adotada para restabelecer a normalidade e em cuja vigência fosse admitida a restrição aos direitos individuais referidos na ordem constitucional. Considerando os balizamentos constitucionais, é correto afirmar que pode ser decretado",
+"alt": [
+"o estado de sítio.",
+"o estado de defesa.",
+"a intervenção federal.",
+"o estado de emergência.",
+"o estado de calamidade pública."
+],
+"c": 1,
+"com": "Calamidade de grandes proporções na natureza, em área determinada, que ameaça a paz social: <b>estado de defesa</b> (art. 136), que admite restrição de direitos. Estado de calamidade pública e de emergência não são medidas de defesa do Estado com restrição de direitos. Seção 1."
+},
+{
+"m": "fim",
+"a": "Estado de defesa e estado de sítio",
+"t": "mc",
+"origem": "Cebraspe – 2024 – CEBRASPE/CBM-PA/Soldado/2024",
+"nivel": "médio",
+"enun": "De acordo com a CF, a competência para autorizar o Presidente da República a decretar o estado de sítio, nos casos de declaração de estado de guerra, pertence",
+"alt": [
+"ao Conselho de Defesa Nacional.",
+"à Câmara dos Deputados.",
+"ao Congresso Nacional.",
+"ao Conselho da República.",
+"ao Senado Federal."
+],
+"c": 2,
+"com": "A autorização para o estado de sítio (inclusive por declaração de guerra) é do <b>Congresso Nacional</b> (arts. 49, IV, e 137); o Presidente decreta; os Conselhos apenas opinam. Seção 1."
+},
+{
+"m": "fim",
+"a": "Estado de defesa e estado de sítio",
+"t": "mc",
+"origem": "FGV – 2025 – FGV/TCE-RR/2025",
+"nivel": "difícil",
+"enun": "Considere a seguinte situação hipotética: em razão de grave e iminente instabilidade institucional ocorrida em determinada região do país, foi decretado o estado de defesa com estrita observância da sistemática vigente. No curso dessa medida de defesa do estado e das instituições democráticas, o interventor nomeado foi aconselhado, por seus assessores imediatos, a proceder à detenção de determinado grupo de pessoas, com o objetivo de apurar se estão, ou não, envolvidas na prática das condutas que ensejaram a decretação do estado de defesa. Após analisar a Constituição Federal de 1988, o interventor concluiu corretamente que",
+"alt": [
+"a medida alvitrada somente é compatível com o estado de sítio, não com o estado de defesa.",
+"embora possa decretar a prisão, a detenção alvitrada é incompatível com o Estado de Direito.",
+"a detenção, caso decretada, não pode ser superior a dez dias, salvo quando autorizada pela autoridade judiciária competente.",
+"a detenção, ressalvada a situação de flagrante delito, deve ser previamente comunicada à autoridade judiciária competente, que pode obstá-la caso a repute ilegal.",
+"deve ser observado o direito fundamental de que ninguém pode ser preso senão em flagrante delito ou por escrita e fundamentada da autoridade judiciária competente."
+],
+"c": 2,
+"com": "Art. 136, § 3º, III: no estado de defesa, a prisão ou detenção não pode passar de <b>10 dias</b>, salvo autorização judicial. A prisão é comunicada <b>imediatamente</b> ao juiz (não previamente), e a detenção é compatível com o estado de defesa. Seção 2."
+},
+{
+"m": "fim",
+"a": "Estado de defesa e estado de sítio",
+"t": "mc",
+"origem": "FGV – 2024 – FGV/TJ-SC/Oficial de Justiça/2024",
+"nivel": "médio",
+"enun": "Em razão de uma grave agitação popular de repercussão nacional, o presidente da República recebeu, de um assessor, a sugestão de que fosse adotada uma medida em defesa do Estado e das instituições democráticas, medida esta cuja execução seria acompanhada por uma comissão designada pela Mesa do Congresso Nacional. A medida alvitrada, na perspectiva constitucional, é:",
+"alt": [
+"o estado de sítio;",
+"o estado de defesa;",
+"a intervenção federal;",
+"o estado de necessidade constitucional;",
+"a operação de garantia da lei e da ordem."
+],
+"c": 0,
+"com": "Grave agitação popular de <b>repercussão nacional</b> (comoção grave) é hipótese de <b>estado de sítio</b> (art. 137, I). A Comissão do art. 140 acompanha tanto a defesa quanto o sítio, mas a abrangência nacional afasta o estado de defesa, que é para locais restritos. Seção 1."
+},
+{
+"m": "fim",
+"a": "Estado de defesa e estado de sítio",
+"t": "mc",
+"origem": "MARINHA/QT Marinha/Direito/2024 – 2024 – MARINHA/QT Marinha/Direito/2024",
+"nivel": "difícil",
+"enun": "Com relação às disposições de Defesa do Estado e das Instituições Democráticas na Constituição Federal de 1988, assinale a opção correta.",
+"alt": [
+"O decreto que instituir o Estado de Defesa poderá restringir o direito de reunião, salvo se exercido no seio das associações.",
+"A decretação do Estado de Defesa, de acordo com o disposto na Constituição Federal, autoriza a adoção das medidas de restrição ao direito de sigilo de comunicação telefônica.",
+"O tempo de duração do Estado de Defesa não será superior a 60 (sessenta) dias, podendo ser",
+"Na vigência do Estado de Defesa, a prisão ou detenção de qualquer pessoa não poderá ser superior a 10 (dez) dias, salvo quando autorizada pelo Congresso Nacional.",
+"Decretado o Estado de Defesa ou sua prorrogação, o Presidente da República, dentro de 48 (quarenta e oito) horas, submeterá o ato com a respectiva justificação ao Congresso Nacional, que decidirá por maioria absoluta."
+],
+"c": 1,
+"com": "Art. 136, § 1º, I, c: o estado de defesa pode restringir o sigilo de comunicação telegráfica e <b>telefônica</b>. Erros: a restrição à reunião vale ainda que exercida no seio das associações; prazo de 30 dias; prisão acima de 10 dias depende do <b>Judiciário</b>; submissão em <b>24 horas</b>. Seção 1."
+},
+{
+"m": "fim",
+"a": "Estado de defesa e estado de sítio",
+"t": "as",
+"origem": "Instituto AOCP – 2023 – AOCP/PM-DF/Soldado/2023",
+"nivel": "difícil",
+"enun": "Sobre a defesa do estado e das instituições democráticas, em conformidade com o disposto na Constituição Federal de 1988, informe se é verdadeiro (V) ou falso (F) o que se afirma a seguir e assinale a alternativa com a sequência correta. ( ) O decreto que instituir o estado de defesa não poderá indicar medidas de restrições aos direitos de reunião nem de sigilo de correspondência. ( ) Na vigência do estado de defesa a prisão ou detenção de qualquer pessoa não poderá ser superior a cinco dias, salvo quando autorizada pelo Poder Judiciário. ( ) As polícias militares e os corpos de bombeiros militares, forças auxiliares e reserva do Exército subordinam-se, juntamente com as polícias civis e as polícias penais estaduais e distrital, aos Governadores dos Estados, do Distrito Federal e dos Territórios. ( ) O estado de sítio, no caso de comoção grave de repercussão nacional ou ocorrência de fatos que comprovem a ineficácia de medida tomada durante o estado de defesa, não poderá ser decretado por mais de trinta dias, nem prorrogado, de cada vez, por prazo superior. ( ) A Mesa do Congresso Nacional, ouvidos os líderes partidários, designará Comissão composta de cinco de seus membros para acompanhar e fiscalizar a execução das medidas referentes ao estado de defesa e ao estado de sítio.",
+"alt": [
+"V – F – V – V – F.",
+"F – V – V – F – V.",
+"V – V – F – V – F.",
+"F – F – V – V – V.",
+"F – V – F – V – F."
+],
+"c": 3,
+"com": "1ª F: o decreto pode restringir reunião e sigilo de correspondência. 2ª F: o limite é de <b>10</b> dias. 3ª V: art. 144, § 6º. 4ª V: art. 138, § 1º. 5ª V: art. 140. Sequência F – F – V – V – V. Seções 1 a 3."
+},
+{
+"m": "fim",
+"a": "Estado de defesa e estado de sítio",
+"t": "mc",
+"origem": "FGV – 2025 – FGV/DPE-PE/2025",
+"nivel": "difícil",
+"enun": "Em razão de grave crise institucional que está em curso nos limites territoriais do Estado Alfa, ameaçando a ordem pública, os assessores imediatos do Presidente da República cogitaram da possibilidade de ser decretado o estado de sítio. Na situação descrita, caso o estado de sítio seja decretado com estrita observância da sistemática constitucional, é correto afirmar que",
+"alt": [
+"a medida foi decretada por todo o tempo em que perdurar a situação de anormalidade institucional.",
+"o respectivo decreto indicou as garantias constitucionais que ficarão suspensas durante a duração da medida.",
+"não é admitida a busca e apreensão domiciliar sem ordem judicial, ressalvada a hipótese de flagrante delito.",
+"a restrição aos direitos fundamentais, por determinação do executor, deve se restringir ao âmbito das liberdades de reunião e de comunicação.",
+"a opção de decretar o estado de defesa foi afastada, pois as medidas passíveis de serem adotadas seriam inaptas para o restabelecimento da normalidade institucional."
+],
+"c": 1,
+"com": "Art. 138: o decreto do sítio indica sua duração, as normas de execução e as <b>garantias constitucionais que ficarão suspensas</b>. No sítio por comoção cabe busca e apreensão domiciliar (art. 139, V); o prazo é de 30 dias por vez; as restrições vão além de reunião e comunicação. Seção 3."
+},
+{
+"m": "fim",
+"a": "Estado de defesa e estado de sítio",
+"t": "mc",
+"origem": "IDECAN – 2025 – IDECAN/PM-BA/Oficial Auxiliar/2025",
+"nivel": "médio",
+"enun": "Dentre as alternativas a seguir, nos ditames da Constituição Federal de 1988, quanto ao tema “Do Estado de Sítio”, assinale a que esteja correta.",
+"alt": [
+"O Presidente da República pode, ouvidos o Conselho da República e o Conselho de Defesa Nacional, solicitar ao Congresso Nacional autorização para decretar o estado de sítio nos casos de comoção grave de repercussão nacional ou ocorrência de fatos que comprovem a ineficácia de medida tomada durante o estado de defesa.",
+"O Presidente da República, ao solicitar autorização para decretar o estado de sítio ou sua prorrogação, não necessita relatar os motivos determinantes do pedido.",
+"É facultado constar no decreto do estado de sítio sua duração, as normas necessárias à sua execução e as garantias constitucionais que ficarão suspensas, e, depois de publicado, o Presidente da República designará o executor das medidas específicas e as áreas abrangidas.",
+"O Congresso Nacional permanecerá fechado até o término das medidas coercitivas.",
+"Solicitada autorização para decretar o estado de sítio durante o recesso parlamentar, o Presidente do Senado Federal, de imediato, convocará extraordinariamente o Congresso Nacional para se reunir dentro de trinta dias, a fim de apreciar o ato."
+],
+"c": 0,
+"com": "Art. 137, caput e I: ouvidos os dois Conselhos, o Presidente solicita autorização ao Congresso. Erros: deve relatar os motivos; o decreto <b>indicará</b> duração, normas e garantias suspensas; o Congresso permanece em funcionamento; a convocação no recesso é para <b>5 dias</b>. Seções 1 e 3."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

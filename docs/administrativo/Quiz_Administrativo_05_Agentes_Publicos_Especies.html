@@ -1,0 +1,444 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caderno – Administrativo 5, agentes públicos (quiz da apostila)</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Questões – Administrativo 5</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">15 questões: 9 de provas reais (8 do Instituto AOCP e 1 da FCC) e 6 elaboradas. Médio e difícil.<br>Toque na alternativa para responder; ✂️ risca; 🎲 marque antes se for chute. No fim, 📋 Copiar resultado e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Direito Administrativo";
+const CONFIG = {"chave": "quiz_adm05_v1", "nome": "Caderno – Administrativo 5, agentes públicos (quiz da apostila)", "assuntos": ["Agentes públicos: espécies, cargo, emprego, função"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Administrativo 5", "subFinal": "15 questões: 9 de provas reais (8 do Instituto AOCP e 1 da FCC) e 6 elaboradas. Médio e difícil.", "dicaErro": "Volte à seção da apostila indicada no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Agentes públicos: espécies, cargo, emprego, função",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2024 – TRIBUNAL REGIONAL FEDERAL (2ª REGIÃO)",
+"nivel": "médio",
+"enun": "Os Secretários e Ministros de Estado podem ser apontados como os responsáveis pela elaboração de diretrizes e decisões de governo, atuando no primeiro escalão em órgão de cúpula da Administração Pública. Nesse contexto, de acordo com a classificação doutrinária, é correto afirmar que tais agentes públicos podem ser enquadrados como",
+"alt": [
+"servidores públicos estatutários, com cargo de provimento efetivo.",
+"empregados públicos.",
+"agentes honoríficos.",
+"agentes políticos.",
+"agentes contratados em caráter temporário."
+],
+"c": 3,
+"com": "Ministros e Secretários de Estado, auxiliares imediatos dos Chefes do Executivo, são agentes políticos. Não são efetivos, empregados, honoríficos nem temporários. Apostila, seção 2."
+},
+{
+"m": "fim",
+"a": "Agentes públicos: espécies, cargo, emprego, função",
+"t": "mc",
+"origem": "FCC – 2015 – FCC/TRT-6/2015",
+"nivel": "médio",
+"enun": "O conceito de agente público NÃO é coincidente com o de agente político, cabendo destacar que",
+"alt": [
+"os particulares que atuam em colaboração com a Administração, embora no exercício de função estatal, não são considerados agentes públicos.",
+"todos aqueles que exercem função estatal em caráter transitório, sem vínculo com a Administração, não são considerados agentes públicos e sim agentes políticos.",
+"apenas os ocupantes de cargos, empregos e funções na Administração pública podem ser considerados agentes públicos.",
+"são exemplos de agentes políticos os Chefes do Executivo e seus auxiliares imediatos, assim entendidos Ministros e Secretários de Estado.",
+"os detentores de mandato eletivo são os únicos que se caracterizam como agentes políticos."
+],
+"c": 3,
+"com": "Agentes políticos incluem os Chefes do Executivo e seus auxiliares imediatos (Ministros e Secretários). Os particulares em colaboração são agentes públicos; quem exerce função transitória sem vínculo continua agente público (não vira agente político); o conceito de agente público vai além de cargo, emprego e função (inclui mandato e o particular em colaboração); os eleitos não são os únicos agentes políticos. Apostila, seções 1 e 2."
+},
+{
+"m": "fim",
+"a": "Agentes públicos: espécies, cargo, emprego, função",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Durante uma enchente, um comerciante, sem qualquer vínculo com o Estado, passa a ajudar uma guarnição do Corpo de Bombeiros a retirar moradores ilhados, a pedido do comandante da equipe. Na classificação de Maria Sylvia Zanella Di Pietro, esse comerciante, enquanto exerce a atividade, é",
+"alt": [
+"particular em colaboração com o Poder Público, na modalidade de gestor de negócios públicos.",
+"militar, pois atua sob o comando de um oficial do Corpo de Bombeiros.",
+"servidor público temporário, contratado para necessidade de excepcional interesse público.",
+"agente político, pois exerce função estatal relevante em situação de calamidade.",
+"empregado público, pois presta serviço com subordinação."
+],
+"c": 0,
+"com": "Sem vínculo de trabalho e de forma espontânea em situação de emergência, ele é <b>particular em colaboração</b> (gestor de negócio público). Não é militar (não integra a corporação), não foi contratado (não é temporário nem empregado) e não exerce função de governo. Apostila, seção 2.1 (exemplo do CBMPE)."
+},
+{
+"m": "fim",
+"a": "Agentes públicos: espécies, cargo, emprego, função",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2017 – POLÍCIA CIENTÍFICA DO ESTADO DO RIO GRANDE DO NORTE",
+"nivel": "médio",
+"enun": "Referente a cargos, empregos e funções públicas, assinale a alternativa correta.",
+"alt": [
+"A Constituição Federal não difere cargos de empregos públicos.",
+"Funções públicas são núcleos de encargos de trabalho permanentes a serem preenchidos por agentes contratados para desempenhá-los, sob relação trabalhista.",
+"Empregos públicos são plexos unitários de atribuições, criados por lei, correspondentes a encargos de direção, chefia ou assessoramento, a serem exercidos por titular de cargo efetivo, da confiança da autoridade que os preenche.",
+"Nas pessoas de Direito Privado da Administração Pública indireta, isto é, nas empresas públicas e sociedades de economia mista e fundações governamentais, tanto há servidores ocupantes de cargos quanto servidores ocupantes de empregos públicos.",
+"Cargos públicos são as mais simples e indivisíveis unidades de competência a serem expressadas por um agente, previstas em número certo, com denominação própria, retribuídas por pessoas jurídicas de direito público."
+],
+"c": 4,
+"com": "É o conceito de cargo de Celso Antônio Bandeira de Mello: menor unidade de competência, em número certo, com denominação própria, retribuída por pessoa de direito público. A CF distingue cargo e emprego; função pública não é \"núcleo permanente sob relação trabalhista\" (isso é emprego); o conceito com direção, chefia e assessoramento é o de função de confiança/cargo em comissão; nas estatais de direito privado só há empregos. Apostila, seção 3."
+},
+{
+"m": "fim",
+"a": "Agentes públicos: espécies, cargo, emprego, função",
+"t": "as",
+"origem": "Instituto AOCP – 2014 – INSTITUTO AOCP – UFS/2014",
+"nivel": "difícil",
+"enun": "Em relação aos cargos públicos, analise as assertivas e assinale a alternativa que aponta as corretas. I. a investidura em cargo ou emprego público depende de aprovação prévia em concurso público de provas ou de provas e títulos, de acordo com a natureza e a complexidade do cargo ou emprego, na forma prevista em lei, ressalvadas as nomeações para cargo em comissão declarado em lei de livre nomeação e exoneração. II. o prazo de validade do concurso público será de até dois anos, prorrogável uma vez, por igual período. III. a lei reservará percentual dos cargos e empregos públicos para as pessoas portadoras de deficiência e definirá os critérios de sua admissão. IV. a lei estabelecerá os casos de contratação por tempo determinado para atender a necessidade temporária de excepcional interesse público.",
+"alt": [
+"Apenas I e III.",
+"Apenas III e IV.",
+"Apenas II e III.",
+"Apenas I e IV.",
+"I, II, III e IV."
+],
+"c": 4,
+"com": "As quatro reproduzem a CF: art. 37, II (concurso, ressalvado o cargo em comissão), III (validade de até 2 anos, prorrogável uma vez por igual período), VIII (reserva para pessoas com deficiência) e IX (temporários). Apostila, seção 3."
+},
+{
+"m": "fim",
+"a": "Agentes públicos: espécies, cargo, emprego, função",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "Um município contrata, por prazo determinado e com base em lei local, agentes para combater um surto de dengue, em razão de necessidade temporária de excepcional interesse público. Sobre esses agentes, é correto afirmar que",
+"alt": [
+"exercem função pública, sem ocupar cargo ou emprego, sob regime jurídico-administrativo.",
+"ocupam cargos públicos efetivos e adquirem estabilidade após três anos.",
+"ocupam empregos públicos regidos pela CLT, com causas julgadas pela Justiça do Trabalho.",
+"são particulares em colaboração sem vínculo de trabalho com o Município.",
+"são agentes políticos, pois foram contratados por ato do Prefeito."
+],
+"c": 0,
+"com": "Temporários (art. 37, IX) exercem <b>função</b> pública, sem cargo nem emprego, com vínculo jurídico-administrativo (não CLT); o STF manda as causas para a Justiça comum. Não têm estabilidade nem são agentes políticos. Apostila, seção 3."
+},
+{
+"m": "fim",
+"a": "Agentes públicos: espécies, cargo, emprego, função",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2018 – POLÍCIA CIVIL DO ESTADO DO ESPÍRITO SANTO",
+"nivel": "médio",
+"enun": "Referente aos poderes e deveres dos agentes públicos, bem como a sua utilização, assinale a alternativa INCORRETA.",
+"alt": [
+"De acordo com a doutrina majoritária, no poder, a ilegalidade atua como gênero do qual o abuso de poder é espécie.",
+"O comportamento abusivo de autoridades públicas pode ser eficazmente combatido pelo instrumento do controle, seja qual for o Poder estatal em que seja exercido.",
+"A invalidação da conduta abusiva pode dar-se na própria esfera administrativa (autotutela) ou através de ação judicial, inclusive por mandado de segurança (art. 5º, LXIX, CF). Por outro lado, o abuso de poder constitui, em certas circunstâncias, ilícito penal, como dispõe a Lei nº 4.898/1965, que estabelece sanções para o agente da conduta abusiva.",
+"Nem toda ilegalidade decorre de conduta abusiva; mas todo abuso se reveste de ilegalidade.",
+"No âmbito do direito público, os poderes administrativos são outorgados aos agentes do Poder Público e lhes permitem atuação voltada aos interesses da coletividade. Desse modo, as prerrogativas públicas constituem poderes para o agente público, como o poder de expressar inércia perante a execução de algum ato administrativo."
+],
+"c": 4,
+"com": "A INCORRETA é a última: a inércia não é prerrogativa; o poder administrativo é <b>poder-dever</b> e não admite omissão quando a lei manda agir. As outras estão certas (abuso como espécie de ilegalidade; controle; invalidação por autotutela ou ação judicial; abuso como ilícito penal). Obs.: a Lei 4.898/1965 citada foi revogada pela Lei 13.869/2019 (nova Lei de Abuso de Autoridade), o que não muda a resposta. Apostila, seção 4."
+},
+{
+"m": "fim",
+"a": "Agentes públicos: espécies, cargo, emprego, função",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2024 – DEPARTAMENTO ESTADUAL DE TRÂNSITO DO ACRE",
+"nivel": "médio",
+"enun": "<b>De acordo com a Constituição Federal, existem quatro categorias de agentes públicos: agentes políticos, servidores públicos, militares e particulares em colaboração com o Poder Público. Com base nisso, assinale a alternativa correta.</b>",
+"alt": [
+"O agente político é aquele investido em seu cargo por meio de nomeação ou indicação, cuja competência advém de lei específica, como os assessores legislativos.",
+"São servidores públicos os investidos em seu cargo por meio de concurso público, de forma exclusiva, com caráter efetivo e de regime estatutário.",
+"Os militares abrangem as pessoas físicas que prestam serviços às Forças Armadas e às Polícias Militares, com exclusão dos Corpos de Bombeiros e Polícias Civis.",
+"São servidores públicos, em sentido amplo, as pessoas físicas que prestam serviços ao Estado e às entidades da Administração Indireta, com vínculo de trabalho e mediante remuneração paga pelos cofres públicos.",
+"Os particulares em colaboração com o Poder Público são as pessoas físicas que prestam serviços ao Estado, com vínculo empregatício e remuneração."
+],
+"c": 3,
+"com": "Servidores públicos em sentido amplo: prestam serviço ao Estado e à Adm. indireta com vínculo de trabalho e remuneração pública. Agente político não é o assessor nomeado; servidor não é só o concursado estatutário (há celetistas e temporários); os Corpos de Bombeiros são militares; particulares em colaboração não têm vínculo empregatício. Apostila, seção 2.1."
+},
+{
+"m": "fim",
+"a": "Agentes públicos: espécies, cargo, emprego, função",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2018 – POLÍCIA CIVIL DO ESTADO DO ESPÍRITO SANTO",
+"nivel": "médio",
+"enun": "Dentro da classificação dos Agentes Públicos, os Concessionários Públicos e os Mesários Eleitorais são considerados, respectivamente:",
+"alt": [
+"Agentes Delegados e Agentes Políticos.",
+"Agentes Administrativos e Agentes Políticos.",
+"Agentes Credenciados e Agentes Honoríficos.",
+"Agentes Delegados e Agentes Honoríficos.",
+"Agentes Honoríficos e Agentes Credenciados."
+],
+"c": 3,
+"com": "Na classificação de Hely: concessionário de serviço público = <b>agente delegado</b>; mesário eleitoral = <b>agente honorífico</b> (serviço transitório, sem vínculo, em geral sem remuneração). Apostila, seção 2.2."
+},
+{
+"m": "fim",
+"a": "Agentes públicos: espécies, cargo, emprego, função",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Sobre o conceito de agente público, assinale a alternativa INCORRETA.",
+"alt": [
+"A empresa concessionária de transporte coletivo é, ela própria, agente público, por prestar serviço público.",
+"O agente público pode exercer a função transitoriamente e sem remuneração.",
+"O mesário convocado pela Justiça Eleitoral é agente público.",
+"O agente político é espécie do gênero agente público.",
+"O empregado de sociedade de economia mista é agente público."
+],
+"c": 0,
+"com": "Agente público é sempre <b>pessoa física</b>; a concessionária (pessoa jurídica) é delegatária do serviço. As demais estão de acordo com o art. 2º da Lei 8.429/1992 e com a doutrina. Apostila, seção 1."
+},
+{
+"m": "fim",
+"a": "Agentes públicos: espécies, cargo, emprego, função",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Assinale a alternativa que associa corretamente o agente à categoria da classificação de Di Pietro.",
+"alt": [
+"Soldado do Corpo de Bombeiros Militar de Pernambuco – militar.",
+"Delegado de Polícia Civil – militar.",
+"Jurado convocado para o Tribunal do Júri – servidor público.",
+"Secretário Estadual de Defesa Social – servidor público temporário.",
+"Tabelião de cartório extrajudicial – agente político."
+],
+"c": 0,
+"com": "Bombeiro militar é <b>militar</b> (CF, art. 42). Delegado de Polícia Civil é servidor público (civil); jurado é particular em colaboração (por requisição); Secretário de Estado é agente político; tabelião é particular em colaboração por delegação (art. 236). Apostila, seções 2.1 e 5."
+},
+{
+"m": "fim",
+"a": "Agentes públicos: espécies, cargo, emprego, função",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2017 – CÂMARA MUNICIPAL DE MARINGÁ (PR)",
+"nivel": "difícil",
+"enun": "Segundo Maria Sylvia Zanella Di Pietro, os agentes públicos se dividem em quatro categoria. Assinale a alternativa que NÃO apresenta uma dessas categorias",
+"alt": [
+"agentes políticos.",
+"servidores públicos.",
+"militares.",
+"particulares em colaboração com o poder público.",
+"agentes honoríficos."
+],
+"c": 4,
+"com": "Di Pietro divide em quatro: agentes políticos, servidores públicos, <b>militares</b> e particulares em colaboração. \"Agentes honoríficos\" é espécie da classificação de Hely Lopes Meirelles. Apostila, seção 2.1."
+},
+{
+"m": "fim",
+"a": "Agentes públicos: espécies, cargo, emprego, função",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Sobre cargo em comissão e função de confiança, conforme a Constituição Federal, assinale a alternativa correta.",
+"alt": [
+"As funções de confiança são exercidas exclusivamente por servidores ocupantes de cargo efetivo, e ambos se destinam apenas a atribuições de direção, chefia e assessoramento.",
+"Os cargos em comissão são exercidos exclusivamente por servidores ocupantes de cargo efetivo.",
+"As funções de confiança podem ser atribuídas a qualquer pessoa, independentemente de vínculo com a Administração.",
+"Os cargos em comissão podem ser criados para atribuições técnicas e burocráticas do dia a dia da repartição.",
+"Função de confiança e cargo em comissão dependem de prévia aprovação em concurso público."
+],
+"c": 0,
+"com": "Art. 37, V: função de confiança só para <b>efetivo</b>; cargo em comissão aberto, respeitado o percentual mínimo de servidores de carreira; ambos só para direção, chefia e assessoramento (STF, Tema 1.010). Nenhum dos dois exige concurso específico (art. 37, II, ressalva). Apostila, seção 3."
+},
+{
+"m": "fim",
+"a": "Agentes públicos: espécies, cargo, emprego, função",
+"t": "as",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "Analise as assertivas sobre os deveres dos agentes públicos e assinale a alternativa que aponta as corretas.<br>I. O poder administrativo é irrenunciável: a autoridade competente que se omite quando a lei determina a sua atuação pode ser responsabilizada.<br>II. O dever de prestar contas alcança qualquer pessoa física ou jurídica, pública ou privada, que gerencie dinheiros, bens ou valores públicos.<br>III. As prerrogativas do cargo acompanham a pessoa do agente mesmo fora do exercício das funções.<br>IV. A eficiência é princípio expresso da Administração desde a Emenda Constitucional nº 19/1998.",
+"alt": [
+"I, II, III e IV.",
+"Apenas I, II e IV.",
+"Apenas I e III.",
+"Apenas II e III.",
+"Apenas II, III e IV."
+],
+"c": 1,
+"com": "I: poder-dever de agir. II: CF, art. 70, parágrafo único. IV: EC 19/1998 incluiu a eficiência no art. 37, caput. III está errada: prerrogativa é do <b>cargo</b>, para o exercício da função, e não da pessoa. Apostila, seção 4."
+},
+{
+"m": "fim",
+"a": "Agentes públicos: espécies, cargo, emprego, função",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2018 – TRIBUNAL REGIONAL DO TRABALHO DO RIO DE JANEIRO (1ª REGIÃO)",
+"nivel": "médio",
+"enun": "No tocante à classificação dos agentes públicos, segundo jurisprudência do Supremo Tribunal Federal, os membros da Magistratura enquadram-se na espécie",
+"alt": [
+"agentes políticos.",
+"agentes delegados.",
+"agentes credenciados.",
+"agentes honoríficos.",
+"particulares em colaboração com o Poder Público."
+],
+"c": 0,
+"com": "O STF (RE 228.977) classificou os magistrados como agentes políticos, pela independência funcional e pela origem constitucional de suas atribuições. Apostila, seção 2.1."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

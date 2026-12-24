@@ -1,0 +1,444 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caderno – Matemática 3, geometria plana e espacial (quiz da apostila)</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Questões – Matemática 3</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">15 questões: 13 de provas reais (12 do Instituto AOCP, inclusive CBM-PE 2024, e 1 da IDECAN) e 2 elaboradas.<br>Toque na alternativa para responder; ✂️ risca; 🎲 marque antes se for chute. No fim, 📋 Copiar resultado e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Matemática";
+const CONFIG = {"chave": "quiz_mat03_v1", "nome": "Caderno – Matemática 3, geometria plana e espacial (quiz da apostila)", "assuntos": ["geometria plana e espacial"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Matemática 3", "subFinal": "15 questões: 13 de provas reais (12 do Instituto AOCP, inclusive CBM-PE 2024, e 1 da IDECAN) e 2 elaboradas.", "dicaErro": "Volte à seção da apostila indicada no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "geometria plana e espacial",
+"t": "mc",
+"origem": "Instituto AOCP – 2022 – Inst. AOCP/ISS-PINHAIS/2022",
+"nivel": "médio",
+"enun": "Em uma das rotatórias do novo projeto urbanístico de Pinhais, será construído um jardim no formato de hexágono regular. Sabendo que essa rotatória tem diâmetro de 12 metros e que o jardim será um hexágono inscrito nessa circunferência, qual será a área do jardim?",
+"alt": [
+"36√3 m²",
+"72√3 m²",
+"54√2 m²",
+"36√2 m²",
+"54√3 m²"
+],
+"c": 4,
+"com": "Diâmetro 12 → r = 6 = lado do hexágono. A = 6 × (36√3/4) = 6 × 9√3 = <b>54√3 m²</b>. Seção 3 (hexágono inscrito)."
+},
+{
+"m": "fim",
+"a": "geometria plana e espacial",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2025 – SECRETARIA DE ESTADO DE EDUCAÇÃO DO RIO GRANDE DO SUL",
+"nivel": "médio",
+"enun": "Considere um terreno que é formado por duas partes: uma tem formato de quadrado e a outra é um triângulo retângulo anexado a um dos lados desse quadrado. O lado do quadrado mede 6 cm. Sabe-se que a hipotenusa do triângulo retângulo anexado mede 10 cm, e um de seus catetos coincide com o lado do quadrado. Considerando o exposto, é correto afirmar que a área total desse terreno é",
+"alt": [
+"48 cm².",
+"52 cm².",
+"56 cm².",
+"60 cm².",
+"64 cm²."
+],
+"c": 3,
+"com": "Triângulo com hipotenusa 10 e cateto 6 → outro cateto 8 (6-8-10). Área: quadrado 36 + triângulo 6 × 8/2 = 24 → <b>60 cm²</b>. Seção 2 (Pitágoras)."
+},
+{
+"m": "fim",
+"a": "geometria plana e espacial",
+"t": "mc",
+"origem": "AOCP – 2009 – INSTITUTO NACIONAL DE EDUCAÇÃO DE SURDOS",
+"nivel": "difícil",
+"enun": "Sabe-se que o segmento que une os pontos médios dos lados não paralelos de um trapézio é a média aritmética das bases. Considerando o trapézio ABCD em que as bases medem AB = 31 cm e DC = 10 cm, então as medidas dos segmentos que unem os pontos que dividem os lados não paralelos em três segmentos congruentes e que são paralelos às bases, medem",
+"alt": [
+"15 cm e 26 cm.",
+"15,75 cm e 25,25 cm.",
+"17 cm e 24 cm.",
+"18 cm e 23 cm.",
+"18,25 cm e 22,75 cm."
+],
+"c": 2,
+"com": "B − b = 31 − 10 = 21; dividindo os lados em três partes, cada paralela aumenta 21/3 = 7: 10 + 7 = <b>17 cm</b> e 10 + 14 = <b>24 cm</b>. Seção 2 (base média generalizada)."
+},
+{
+"m": "fim",
+"a": "geometria plana e espacial",
+"t": "mc",
+"origem": "Instituto AOCP – 2021 – AOCP/PREF. TERESÓPOLIS/2021",
+"nivel": "médio",
+"enun": "Em um plano, considere duas retas r e s, distintas e paralelas entre si, e uma reta t transversal à reta r e à reta s, determinando ângulos em suas intersecções. Em relação aos ângulos determinados por essas três retas, é correto afirmar que",
+"alt": [
+"no total, são determinados 10 ângulos nas intersecções dessas três retas.",
+"os pares de ângulos que estão entre as retas r e s e estão em posições alternadas em relação à reta t são denominados ângulos alternos externos.",
+"os pares de ângulos que não estão entres as retas r e s e estão em posições alternadas em relação à reta t são denominados ângulos alternos internos.",
+"os pares de ângulos que estão entre as retas r e s e estão do mesmo lado em relação à reta t são denominados ângulos colaterais internos.",
+"os pares de ângulos que não estão entre as retas r e s e estão do mesmo lado em relação à reta t são denominados ângulos alternos."
+],
+"c": 3,
+"com": "Entre as paralelas e do mesmo lado da transversal: colaterais internos (somam 180°). São 8 ângulos, não 10; entre as paralelas e em lados alternados ficam os alternos <b>internos</b>; fora das paralelas e alternados, os alternos <b>externos</b>. Seção 1."
+},
+{
+"m": "fim",
+"a": "geometria plana e espacial",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2025 – SECRETARIA DE ESTADO DE EDUCAÇÃO DO RIO GRANDE DO SUL",
+"nivel": "médio",
+"enun": "Uma empresa de embalagens está projetando dois novos recipientes para líquidos: um cilindro e um cone. O cilindro tem raio da base de 3 cm e altura de 10 cm. O cone tem o mesmo raio da base do cilindro (3 cm) e uma altura de 10 cm. Considerando π ≈ 3,14, qual é a diferença entre o volume do cilindro e o volume do cone?",
+"alt": [
+"188,4 cm³.",
+"282,6 cm³.",
+"376,8 cm³.",
+"471,0 cm³.",
+"565,2 cm³."
+],
+"c": 0,
+"com": "Cilindro: 3,14 × 9 × 10 = 282,6 cm³. Cone: 1/3 disso = 94,2 cm³. Diferença: <b>188,4 cm³</b> (= 2/3 do cilindro). Kit: \"pontudo divide por 3\"."
+},
+{
+"m": "fim",
+"a": "geometria plana e espacial",
+"t": "mc",
+"origem": "Instituto AOCP – 2022 – AOCP/CM BAURU/2022",
+"nivel": "médio",
+"enun": "João, servidor da Câmara, possui um sítio que usa para descanso aos fins de semana. Ele pretende construir um galinheiro no sítio. Para isso, deseja utilizar um rolo com 200 metros de tela que ele já possui. Se a forma que João escolheu é a retangular e ele usará a tela em todos os lados do retângulo, qual é a área máxima que o galinheiro pode ter?",
+"alt": [
+"1.600 m²",
+"2.000 m²",
+"2.400 m²",
+"2.500 m²",
+"2.700 m²"
+],
+"c": 3,
+"com": "Perímetro 200 m: o retângulo de área máxima é o quadrado de lado 50 m → <b>2.500 m²</b>. Seção 3 (área máxima)."
+},
+{
+"m": "fim",
+"a": "geometria plana e espacial",
+"t": "mc",
+"origem": "Instituto AOCP – 2022 – Inst. AOCP/PM-ES/2022",
+"nivel": "médio",
+"enun": "A caixa de guerra é um instrumento de percussão no formato de um cilindro. Sabe-se que a altura desse cilindro mede a metade do raio da parte superior da caixa de guerra e que a área lateral equivale a 144π cm². Assinale a alternativa que apresenta a área da parte superior desse cilindro.",
+"alt": [
+"136π cm².",
+"144π cm².",
+"96π cm².",
+"108π cm².",
+"196π cm²."
+],
+"c": 1,
+"com": "h = r/2. Área lateral = 2πrh = 2πr·(r/2) = πr² = 144π. A parte superior é o círculo de área πr² = <b>144π cm²</b>. Kit (cilindro)."
+},
+{
+"m": "fim",
+"a": "geometria plana e espacial",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2024 – CORPO DE BOMBEIROS MILITAR DO ESTADO DE PERNAMBUCO",
+"nivel": "médio",
+"enun": "Certa quantidade 𝑸 de óleo vegetal está acondicionada em um reservatório cilíndrico 𝑪₁ cuja base circular tem raio igual a 𝑹. Sabe-se que a altura da coluna de óleo que ocupa o reservatório é igual a 8 m. Por conta de uma manutenção nesse reservatório, todo o óleo vegetal deve ser transferido do reservatório 𝑪₁ para o reservatório 𝑪₂, também cilíndrico, inicialmente vazio, cuja base circular tem raio igual a 𝟐, 𝟓𝑹. Nesse contexto, considerando a transferência de todo conteúdo de 𝑪₁ para 𝑪₂, a altura ocupada pelo óleo vegetal em 𝑪₂, em metros, é igual a",
+"alt": [
+"0,98.",
+"1,08.",
+"1,18.",
+"1,28.",
+"1,38."
+],
+"c": 3,
+"com": "Volume constante: πR²·8 = π(2,5R)²·h → 8 = 6,25h → h = <b>1,28 m</b>. Seção 4 (transferência de líquido)."
+},
+{
+"m": "fim",
+"a": "geometria plana e espacial",
+"t": "as",
+"origem": "IDECAN – 2022 – IDECAN/IBGE/2022",
+"nivel": "médio",
+"enun": "Considere as seguintes afirmações abaixo: I. A soma dos ângulos internos de um triângulo é sempre igual a 180°. II. Em todo triângulo, qualquer ângulo externo é igual à soma dos dois ângulos internos não adjacentes a ele. III. Em todo triângulo, cada lado é menor que a soma dos outros dois. Assinale o item correto:",
+"alt": [
+"Somente I está correta.",
+"Somente II está correta.",
+"Somente I e II estão corretas.",
+"Somente II e III estão corretas",
+"Todas as afirmações estão corretas."
+],
+"c": 4,
+"com": "As três são propriedades do triângulo: soma 180°; ângulo externo = soma dos internos não adjacentes; desigualdade triangular. Seção 1."
+},
+{
+"m": "fim",
+"a": "geometria plana e espacial",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "Um mapa de uma área de risco foi desenhado na escala 1 : 2.000. Nele, um terreno retangular mede 3 cm por 2 cm. A área real desse terreno é de",
+"alt": [
+"2.400 m².",
+"120 m².",
+"24.000 m².",
+"240 m².",
+"1.200 m²."
+],
+"c": 0,
+"com": "Real: 3 cm × 2.000 = 6.000 cm = 60 m; 2 cm × 2.000 = 4.000 cm = 40 m. Área = 60 × 40 = <b>2.400 m²</b>. (Ou: 6 cm² × 2.000² = 24.000.000 cm² = 2.400 m².) 120 m² e 240 m² vêm de multiplicar a área só por 2.000, sem elevar ao quadrado. Seção 4 (escalas)."
+},
+{
+"m": "fim",
+"a": "geometria plana e espacial",
+"t": "mc",
+"origem": "Instituto AOCP – 2022 – Inst. AOCP/CBM-PA/2022",
+"nivel": "médio",
+"enun": "A respeito dos entes da geometria plana e espacial, é correto afirmar que",
+"alt": [
+"a mediatriz é a reta que divide um ângulo ao meio.",
+"a mediana de uma circunferência é tangente à circunferência e forma um ângulo reto com o diâmetro.",
+"a bissetriz divide um triângulo em dois triângulos de mesma área.",
+"a circunferência é o lugar geométrico de todos os pontos equidistantes dos extremos de um segmento.",
+"em um triângulo equilátero, a mediana e a bissetriz de um mesmo ângulo coincidem."
+],
+"c": 4,
+"com": "No equilátero, mediana, bissetriz, altura e mediatriz relativas ao mesmo vértice coincidem. Mediatriz não divide ângulo (isso é bissetriz); \"mediana de uma circunferência\" não existe; quem divide em áreas iguais é a mediana; o lugar dos pontos equidistantes dos extremos de um segmento é a mediatriz. Seção 1."
+},
+{
+"m": "fim",
+"a": "geometria plana e espacial",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2023 – PREFEITURA DE VITÓRIA DA CONQUISTA (BA)",
+"nivel": "médio",
+"enun": "Um círculo está inscrito em um quadrado com um perímetro de 48 metros. Assinale a alternativa que apresenta a diferença entre a área do quadrado e a área do círculo, em metros quadrados.",
+"alt": [
+"2 × (144 −18π)",
+"36 × (1 −π)",
+"36 × (4 −π)",
+"2 × (72 −6π)",
+"3 × (24 −12π)"
+],
+"c": 2,
+"com": "Perímetro 48 → lado 12; círculo inscrito tem raio 6. Diferença: 144 − 36π = <b>36 × (4 − π)</b>. Kit de cálculo."
+},
+{
+"m": "fim",
+"a": "geometria plana e espacial",
+"t": "mc",
+"origem": "AOCP – 2026 – SECRETARIA DE ESTADO DE SAÚDE DE SANTA CATARINA",
+"nivel": "médio",
+"enun": "Em uma obra, foi requerida a construção de uma caixa d’água com diâmetro útil de 4 metros e altura útil total de 10 metros. O volume total dessa caixa d’água, considerando as medidas úteis, é de<br>(Dado: considerar π = 3,14.)",
+"alt": [
+"13,0 m³.",
+"58,2 m³.",
+"125,6 m³.",
+"251,2 m³.",
+"502,4 m³."
+],
+"c": 2,
+"com": "r = 2 m (metade do diâmetro). V = πr²h = 3,14 × 4 × 10 = <b>125,6 m³</b>. 502,4 sai de usar o diâmetro (4) como raio. Seção 4 (caixa d'água)."
+},
+{
+"m": "fim",
+"a": "geometria plana e espacial",
+"t": "mc",
+"origem": "Instituto AOCP – 2022 – INST. AOCP/PREF. PINHAIS/2022",
+"nivel": "médio",
+"enun": "Uma fonte de águas será instalada na praça da igreja matriz de Pinhais. Ela terá o formato de uma coroa circular, com o raio maior medindo 12 m e o raio menor medindo 10 m. Considerando π = 3, qual é a área molhada dessa fonte de águas?",
+"alt": [
+"44 m².",
+"72 m².",
+"94 m².",
+"104 m².",
+"132 m²."
+],
+"c": 4,
+"com": "Coroa circular: A = π(R² − r²) = 3 × (144 − 100) = 3 × 44 = <b>132 m²</b>. 44 é só a diferença dos quadrados, sem multiplicar por π. Kit de cálculo."
+},
+{
+"m": "fim",
+"a": "geometria plana e espacial",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "Um reservatório esférico de gás tem raio interno de 3 m. Se for substituído por outro esférico com o dobro do raio, a capacidade do novo reservatório, em relação ao antigo, será",
+"alt": [
+"8 vezes maior, chegando a cerca de 904 m³ (use π = 3,14).",
+"2 vezes maior, chegando a cerca de 226 m³ (use π = 3,14).",
+"4 vezes maior, chegando a cerca de 452 m³ (use π = 3,14).",
+"6 vezes maior, chegando a cerca de 678 m³ (use π = 3,14).",
+"16 vezes maior, chegando a cerca de 1.808 m³ (use π = 3,14)."
+],
+"c": 0,
+"com": "V = 4πr³/3. Antigo: 4 × 3,14 × 27/3 = 113,04 m³. Dobrando o raio, o volume é multiplicado por 2³ = <b>8</b>: ≈ 904 m³. Revisão relâmpago (raio dobra → volume da esfera × 8)."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

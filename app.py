@@ -3641,7 +3641,7 @@ def gemini_texto(prompt):
             _t.sleep(_espera)
         try:
             r = _req.post(f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
-                          params={"key": chave}, timeout=90,
+                          headers={"x-goog-api-key": chave}, timeout=90,  # 24/12/2026: chave no cabeçalho, não na URL
                           json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.3}})
         except _req.exceptions.RequestException:
             r = None

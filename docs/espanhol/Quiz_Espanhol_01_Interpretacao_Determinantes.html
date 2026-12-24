@@ -1,0 +1,444 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caderno – Espanhol 1, interpretação e determinantes (quiz da apostila)</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Questões – Espanhol 1</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">15 questões: 7 de provas reais (Instituto AOCP PM-PE 2024 e CBM-PE 2024, AOCP 2015/2018, ESFCEX) e 8 elaboradas. Médio e difícil.<br>Toque na alternativa para responder; ✂️ risca; 🎲 marque antes se for chute. No fim, 📋 Copiar resultado e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Língua Estrangeira";
+const CONFIG = {"chave": "quiz_esp01_v1", "nome": "Caderno – Espanhol 1, interpretação e determinantes (quiz da apostila)", "assuntos": ["Espanhol: interpretação de textos e determinantes"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Espanhol 1", "subFinal": "15 questões: 7 de provas reais (Instituto AOCP PM-PE 2024 e CBM-PE 2024, AOCP 2015/2018, ESFCEX) e 8 elaboradas. Médio e difícil.", "dicaErro": "Volte à seção da apostila indicada no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Espanhol: interpretação de textos e determinantes",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2015 – PREFEITURA DE ANGRA DOS REIS (RJ)",
+"nivel": "médio",
+"enun": "Los números 1006, 524 y 2866 corresponden en letra respectivamente a",
+"alt": [
+"mil y seis / Quinientos veinticuatro / Dos mil, ochocientos y sesenta y seis.",
+"mil seis / Quinientos veinticuatro / Dos mil, ochocientos sesenta y seis.",
+"mil seis / Quinientos y veinticuatro / Dos mil, ochocientos  sesenta seis.",
+"mil y seis / Quinientas y veinticuatro / Dos mil, y ochocientos y sesenta seis.",
+"mil y seis / Quinientos veinticuatro / Dos mil, y ochocientos y sesenta y seis."
+],
+"c": 1,
+"com": "Mil seis (sem \"y\"); quinientos veinticuatro; dos mil ochocientos sesenta y seis. O \"y\" só aparece entre a dezena e a unidade (sesenta y seis). Apostila, seção 5."
+},
+{
+"m": "fim",
+"a": "Espanhol: interpretação de textos e determinantes",
+"t": "as",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "Analise as frases e assinale a alternativa que indica as corretas.<br>I. Ayer encontré a un compañero mío en la estación.<br>II. Estes cascos son de la segunda guarnición.<br>III. Ningún bombero se quedó en el cuartel.<br>IV. Me dio un otro equipo de protección.",
+"alt": [
+"Apenas I, II e III.",
+"Apenas I e IV.",
+"I, II, III e IV.",
+"Apenas I e III.",
+"Apenas II e IV."
+],
+"c": 3,
+"com": "I: possessivo tônico depois do nome (un compañero mío). III: apócope (ningún bombero). II erra o demonstrativo (estos, não \"estes\"); IV erra o indefinido (otro equipo, sem \"un\"). Apostila, seções 3, 4 e 6."
+},
+{
+"m": "fim",
+"a": "Espanhol: interpretação de textos e determinantes",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "En la frase \"No te imaginas <u>lo</u> cansados que llegamos después del incendio\", el término subrayado",
+"alt": [
+"es artículo neutro que, junto al adjetivo y a \"que\", expresa intensidad.",
+"es pronombre complemento directo que se refiere a \"incendio\".",
+"es artículo masculino que concuerda con \"cansados\".",
+"es pronombre personal sujeto de la oración.",
+"es contracción de la preposición \"a\" con el artículo \"el\"."
+],
+"c": 0,
+"com": "\"Lo + adjetivo + que\" = valor intensificador (o quanto chegamos cansados). O artigo neutro não concorda em gênero e número; não há contração nem pronome objeto aqui. Apostila, seção 2."
+},
+{
+"m": "fim",
+"a": "Espanhol: interpretação de textos e determinantes",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "En la frase \"El teniente, <u>cuyas</u> órdenes todos respetan, coordinó el rescate\", el término subrayado",
+"alt": [
+"es pronombre relativo posesivo y concuerda con \"órdenes\".",
+"es pronombre interrogativo y debería llevar tilde.",
+"concuerda con \"teniente\" y por eso debería ser \"cuyo\".",
+"es artículo indefinido femenino plural.",
+"es conjunción que introduce una oración concesiva."
+],
+"c": 0,
+"com": "\"Cuyo\" é relativo com ideia de posse e concorda com a coisa possuída (órdenes, feminino plural), não com o possuidor. Não há pergunta, logo sem acento. Apostila, seção 6."
+},
+{
+"m": "fim",
+"a": "Espanhol: interpretação de textos e determinantes",
+"t": "mc",
+"origem": "ESFCEX / 2017-2018 – 2017 – ESFCEX / 2017-2018",
+"nivel": "médio",
+"enun": "28 Decida cuál es la alternativa correcta donde la eufonía del artículo determinante está correctamente empleado:",
+"alt": [
+"Los jóvenes y mayores refugiados sienten el peso de la atrocidad del viaje.",
+"La llegada al puerto produjo apatía general entre los mayores y jóvenes.",
+"La ansiedad y el hambre por vivir en paz es la tónica entre los refugiados.",
+"Todos jóvenes y mayores son afectados por y la inseguridad del viaje.",
+"Llegar a Europa suena a los refugiados como a cuentos de las hadas."
+],
+"c": 2,
+"com": "\"El hambre\": substantivo feminino com A tônica leva <b>el</b> por eufonia. As outras trazem erros de construção ou de artigo (\"Todos jóvenes\", \"por y la\", \"a cuentos de las hadas\"). Apostila, seção 2."
+},
+{
+"m": "fim",
+"a": "Espanhol: interpretação de textos e determinantes",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Assinale a alternativa em que o artigo foi empregado conforme o uso do espanhol.",
+"alt": [
+"La reunión será el lunes a las ocho.",
+"La reunión será en el lunes a ocho horas.",
+"La reunión será el lunes a los ocho.",
+"La reunión será lunes en las ocho.",
+"La reunión será el lunes a la ocho."
+],
+"c": 0,
+"com": "Dia da semana com artigo para dizer quando (el lunes) e hora com artigo feminino plural (a las ocho; só \"a la una\" no singular). Apostila, seção 2."
+},
+{
+"m": "fim",
+"a": "Espanhol: interpretação de textos e determinantes",
+"t": "mc",
+"origem": "AOCP – 2018 – PROFESSOR (SED SC)",
+"nivel": "médio",
+"enun": "<b>“...diminuirá um 60 por ciento...”.  Assinale a alternativa correta quanto à escrita do numeral destacado.</b>",
+"alt": [
+"Sessenta.",
+"Secenta.",
+"Cessenta.",
+"Seiscenta.",
+"Sesenta."
+],
+"c": 4,
+"com": "Em espanhol, 60 = <b>sesenta</b> (com S simples). \"Sessenta\" é português. Apostila, seção 5."
+},
+{
+"m": "fim",
+"a": "Espanhol: interpretação de textos e determinantes",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Assinale a alternativa correta quanto ao uso do acento nos interrogativos.",
+"alt": [
+"El capitán preguntó dónde estaba la manguera.",
+"El capitán preguntó donde estaba la manguera.",
+"¿Que hora es?",
+"No sé cuando llega la ambulancia.",
+"¿Quien llamó a la central?"
+],
+"c": 0,
+"com": "Interrogativo leva acento também na pergunta indireta: preguntó <b>dónde</b>; no sé <b>cuándo</b>; ¿<b>qué</b> hora?; ¿<b>quién</b>? Apostila, seção 6."
+},
+{
+"m": "fim",
+"a": "Espanhol: interpretação de textos e determinantes",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Assinale a alternativa em que a grafia do número está correta.",
+"alt": [
+"150 – ciento cincuenta",
+"101 – ciento y uno",
+"500 – cincocientos",
+"70 – sesenta",
+"100 soldados – ciento soldados"
+],
+"c": 0,
+"com": "150 = ciento cincuenta (sem \"y\"). 101 = ciento uno; 500 = quinientos; 70 = setenta; 100 diante de substantivo = cien. Apostila, seção 5."
+},
+{
+"m": "fim",
+"a": "Espanhol: interpretação de textos e determinantes",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Leia o trecho: \"<i>Todavía no hay datos oficiales, pero los bomberos creen que el incendio empezó en la cocina del restaurante.</i>\" De acuerdo con el fragmento,",
+"alt": [
+"la causa del incendio aún no ha sido confirmada oficialmente.",
+"los datos oficiales confirman que el fuego empezó en la cocina.",
+"los bomberos ya descartaron la cocina como origen del fuego.",
+"el restaurante todavía funciona normalmente.",
+"no se sabe dónde está el restaurante."
+],
+"c": 0,
+"com": "\"Todavía no\" = ainda não: não há dados oficiais, só a hipótese dos bombeiros. A segunda alternativa transforma hipótese em fato; \"todavía\" não é \"toda via\" nem indica que o restaurante funciona. Apostila, seção 1 (falsos amigos e hipótese × fato)."
+},
+{
+"m": "fim",
+"a": "Espanhol: interpretação de textos e determinantes",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2015 – PREFEITURA DE ANGRA DOS REIS (RJ)",
+"nivel": "médio",
+"enun": "¡Nadie contaba tantas buenas historias, como Lucía! Es correcto decir que el término “nadie”, es",
+"alt": [
+"una preposición.",
+"un adverbio de negación.",
+"un pronombre indefinido.",
+"una conjunción coordinada adversativa.",
+"un sustantivo común."
+],
+"c": 2,
+"com": "\"Nadie\" (ninguém) é <b>pronome indefinido</b>. Advérbio de negação seria \"no\" ou \"nunca\". Apostila, seção 6."
+},
+{
+"m": "fim",
+"a": "Espanhol: interpretação de textos e determinantes",
+"t": "mc",
+"origem": "ESFCEX / 2017-2018 – 2017 – ESFCEX / 2017-2018",
+"nivel": "médio",
+"enun": "29 Marque la frase que admiten la contracción al:",
+"alt": [
+"Iremos rápidamente __________ aduna para recibir los refugiados.",
+"Las señoras mayores subían __________ tranvía con dificultad.",
+"Los transeúntes iban __________ ayudar a los niños.",
+"Después de la llegada los refugiados iban __________ ducharse.",
+"Es bueno que ayudemos __________ todos generosidad."
+],
+"c": 1,
+"com": "\"Subían <b>al</b> tranvía\": a + el (tranvía é masculino). Nas demais, o termo seguinte é feminino (a la aduana), verbo no infinitivo (iban a ayudar, iban a ducharse) ou \"a todos\"; não há artigo \"el\" para contrair. Apostila, seção 2."
+},
+{
+"m": "fim",
+"a": "Espanhol: interpretação de textos e determinantes",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2024 – CORPO DE BOMBEIROS MILITAR DO ESTADO DE PERNAMBUCO",
+"nivel": "médio",
+"enun": "<b>SE BUSCAN INGENIEROS EN ESPAÑA: LA PROPORCIÓN DE MATRICULADOS DISMINUYE PESE A QUE ES UNA DE LAS RAMAS CON MÁS SALIDAS LABORALES</b><br>España busca ingenieros. En los últimos años, la proporción de matriculados en disciplinas relacionadas con la ingeniería ha ido descendiendo considerablemente respecto a otras carreras, incluso aunque se trata de una de las ramas con mejores salidas laborales. El sector, todavía altamente masculinizado, vive ahora una carencia de profesionales y los expertos calculan que de aquí a diez años la economía española necesitará, como mínimo, 200.000 nuevos ingenieros.<br>En su último informe, la Fundación Conocimiento y Desarrollo (Fundación CYD) alerta de una \"preocupante\" menor especialización en ámbitos de estudio ligados a las STEM (ciencias, matemáticas, estadística, tecnologías de la información y comunicación, ingeniería, industria y construcción) en comparación con la Unión Europea (UE). \"Esta situación se agrava al observar que la proporción de matriculados en ingenierías está disminuyendo en los últimos cursos. Las mejores perspectivas laborales que ofrecen estos estudios en relación con otros parecen no ser reclamo suficiente para atraer a los estudiantes a titulaciones de esta rama\", detalla la investigación.<br>Una de las hipótesis que baraja la fundación para explicar esa tendencia es que, quizás, los estudiantes universitarios \"no disponen de suficiente información a la hora de escoger una carrera universitaria, especialmente sobre inserción laboral\". También puede ser -apunta- que, a pesar de disponer de esa información, tengan \"otras prioridades\" (vocación, facilidad de estudios, preferencia personal) a la hora de elegir la carrera.<br>Según datos de 2020 y 2021, en España hay más de un millón y medio de alumnos matriculados en estudios de grado en las universidades. Prácticamente la mitad están concentrados en carreras de negocios, derecho, salud, ciencias sociales, periodismo o documentación. En cambio, solo un 12% está matriculado en grados de ingeniería, industria y construcción. Se trata, de hecho, del ámbito que ha experimentado un cambio más sustancial en los últimos cinco años, pues ha bajado hasta dos puntos esa proporción de alumnos.<br>[…]<br>En el Observatorio de la Ingeniería de España (OIE) publicaron hace unos meses un estudio en el que aseguraban que la economía española necesitará incorporar al menos 200.000 nuevos ingenieros en los próximos diez años. \"En general, cuando hablamos con grandes y medianas empresas, todos se quejan de que no encuentran los perfiles adecuados. De alguna manera, estas necesidades profesionales no cubiertas tienen que ver con el decrecimiento de las vocaciones\", asevera Pérez de Vargas.<br>[…]<br>Adaptado de: https://www.20minutos.es/noticia/5104348/0/se-buscan-ingenieros-en-espana-la-proporcion-de-matriculados-disminuye-pese-a-que-es-una-de-las-ramas-con-mas-salidas-laborales/. Accedido el: 09 nov. 2023.<br>De acuerdo con los aspectos gramaticales del español y llevando en consideración el fragmento a continuación, lee las alternativas y contesta lo que se pide.<br>“Se trata, de hecho, del ámbito que ha experimentado un cambio más sustancial en los últimos cinco años, pues ha bajado hasta dos puntos esa proporción de alumnos.”<br>I. “del” es una contracción que existe en español, formada por la unión entre preposición “de” y artículo “el”.<br>II. “ha experimentado” y “ha bajado” son verbos conjugados en Pretérito Perfecto Compuesto de Indicativo en tercera persona singular.<br>III. “ámbito” y “últimos” según la regla de acentuación llevan tilde, pues son clasificadas como palabras esdrújulas.<br>IV. “de hecho” es una conjunción compuesta por el artículo DE más el verbo HACER conjugado en Presente de Indicativo y significa FOI FEITO en portugués.<br>Señala la alternativa que corresponda a las alternativas verdaderas.",
+"alt": [
+"I, III y IV.",
+"II y III.",
+"I y II.",
+"I, II, IV.",
+"I, II y III."
+],
+"c": 4,
+"com": "I: del = de + el. II: \"ha experimentado\" e \"ha bajado\" = pretérito perfecto compuesto, 3ª pessoa do singular. III: ámbito e últimos são esdrújulas (sílaba tônica antepenúltima), sempre acentuadas. IV está errada: \"de hecho\" é locução adverbial que significa <b>de fato</b>; \"de\" é preposição, não artigo. Apostila, seções 2 e 7."
+},
+{
+"m": "fim",
+"a": "Espanhol: interpretação de textos e determinantes",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Assinale a alternativa em que o emprego do artigo está de acuerdo con la norma del español.",
+"alt": [
+"El agua del pozo está muy fría.",
+"Los aguas del río subieron por la noche.",
+"El agua del pozo está muy frío.",
+"La águila sobrevolaba el cuartel.",
+"Lo agua de la cisterna se acabó."
+],
+"c": 0,
+"com": "\"El agua\" (eufonia) com adjetivo feminino (fría). Plural: las aguas; \"el águila\" (A tônica); \"lo\" nunca acompanha substantivo. Apostila, seção 2."
+},
+{
+"m": "fim",
+"a": "Espanhol: interpretação de textos e determinantes",
+"t": "mc",
+"origem": "AOCP – 2024 – POLÍCIA MILITAR DO ESTADO DE PERNAMBUCO",
+"nivel": "difícil",
+"enun": "<b>Texto 1</b><br><b></b><br><b>AVENTURAS CERCANAS</b><br><b></b><br><b>YOGA Y MEDITACIÓN EN LA SIERRA DE MADRID ELENA MORO - Madrid</b><br>Actualizado Miércoles, 29 noviembre 2023<br>Camine, descubra parajes recónditos y practique posturas de hatha yoga combinadas con la danza y la introspección<br>«Os invito a coger aire por la nariz, relajados, dejando que la <b>caja</b> torácica se abra y exhalando por la boca en forma de suspiro, repetid un par de veces a vuestro ritmo. Ahora vamos a separar las piernas y flexionar las rodillas, llevando las manos a los <b>muslos</b> y manteniendo los codos <b>estirados</b>…». Laura, la profesora de Yoga Layn, nos va guiando en esta rutina de ejercicio que estamos practicando en mitad del campo. Podemos sentir plenamente cómo entra el oxígeno limpio a nuestros pulmones y cómo los sonidos de la naturaleza nos ayudan a relajarnos y a conectar con la tierra. «Y vamos a <b>empujar</b> una pierna y mirar al lado contrario llevando la espalda en una pequeña torsión...». Su <b>cálida</b> voz continúa dando instrucciones y nos transmite calma y serenidad, más que necesaria después de una semana estresante en nuestro día a día.<br>[…]<br>«Yo hago un yoga un poco atípico, no es convencional, de hecho, yo lo llamo 'yoga y movimiento' porque abarco otras herramientas de movilidad distintas al yoga. No me gustan las posturas complicadas, inaccesibles, me parece que son más lesivas porque el cuerpo occidental tampoco está preparado para la mayoría de posturas sin una formación, ya que requieren un entrenamiento exhaustivo.  Mi yoga se trata de darle toda la movilidad que puedas a tu cuerpo, puedes tener conocimientos de yoga o no, porque lo que se va a trabajar es la movilidad funcional, movimientos que hacemos en nuestro día a día. Por ejemplo, agacharse y subir, hacer una rotación entera con el brazo en busca de toda la amplitud...  Movimientos comunes que desafortunadamente no lo son tanto, porque estamos sentados todo el día. Todos esos movimientos que nos permitan darle más opciones y variedad al cuerpo e intentar ser cada vez más ágiles y flexibles. En mis clases mezclo posturas básicas de yoga con todo este tipo de movimientos». En sus sesiones, Laura trabaja la estabilidad y la movilidad, la salud postural, la fuerza desde el core (centro del cuerpo) y la atención, respiración y meditación.<br>Clases que imparte en salas cerradas o en encuentros al aire libre, como esta actividad de Yoga, Movimiento y Filosofía, que consiste en caminar hasta un espacio tranquilo y bonito por su paisaje, apartado de los lugares más transitados por otros senderistas. [ … ] «El yoga no se suele practicar en estos espacios naturales privilegiados, y practicarlo al aire libre te conecta también con el oxígeno, con la naturaleza, con tu entorno y al mismo tiempo con tu interior», explica Laura.<br>Adaptado de: https://www.elmundo.es/madrid/2023/11/18/6557a964fc6c83c9458 b4588.html. Accedido el: 30 nov. 2023.<br>De acuerdo con el Texto 1, es correcto afirmar que Laura",
+"alt": [
+"da clases de yoga que, según ella, no es el que normalmente es impartido, este también se mezcla con estrategias de movimientos distintas al yoga.",
+"usa sitios cerrados para las clases de yoga, así consigue encontrar el silencio y la tranquilidad que desea para una buena clase.",
+"busca trabajar, en las clases, la movilidad que el cuerpo del alumno está acostumbrado en su día a día, pero ya tiene que tener conocimientos básicos de yoga.",
+"enfoca más en sus clases la parte central del cuerpo, denominado por ella de core.",
+"llama la atención para el yoga en el suelo, conocido como Yoga Layn, que hace que nos conectemos a la naturaleza y también a nuestro interior."
+],
+"c": 0,
+"com": "Laura diz que faz um yoga \"atípico, no convencional\" e que mistura posturas básicas de yoga com <b>outras ferramentas de movilidad</b>. As erradas: ela dá aulas em salas fechadas <b>e</b> ao ar livre; o aluno pode ter ou não conhecimentos de yoga; o core é só um dos pontos trabalhados; Yoga Layn é o nome da escola, não \"yoga no chão\". Apostila, seção 1 (compare palavra por palavra)."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

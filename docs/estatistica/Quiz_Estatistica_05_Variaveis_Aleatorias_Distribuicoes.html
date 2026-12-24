@@ -1,0 +1,444 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caderno – Estatística 5, variáveis aleatórias e distribuições (quiz da apostila)</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Questões – Estatística 5</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">15 questões: 8 de provas reais do Instituto AOCP (uma do CBM-PE 2024) e 7 elaboradas. Médio e difícil.<br>Toque na alternativa para responder; ✂️ risca; 🎲 marque antes se for chute. No fim, 📋 Copiar resultado e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Estatística";
+const CONFIG = {"chave": "quiz_est05_v1", "nome": "Caderno – Estatística 5, variáveis aleatórias e distribuições (quiz da apostila)", "assuntos": ["variáveis aleatórias e distribuições"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Estatística 5", "subFinal": "15 questões: 8 de provas reais do Instituto AOCP (uma do CBM-PE 2024) e 7 elaboradas. Médio e difícil.", "dicaErro": "Volte à seção da apostila indicada no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "variáveis aleatórias e distribuições",
+"t": "mc",
+"origem": "AOCP – 2015 – HOSPITAL ESCOLA DA UNIVERSIDADE FEDERAL DE SÃO CARLOS (SP)",
+"nivel": "difícil",
+"enun": "Seja E um experimento aleatório e Ω um espaço amostral associado ao experimento E. Seja X uma função que associa cada ponto e  Ω um número real x  R, ou seja X(e) = x. A função X é chamada variável aleatória se e somente se",
+"alt": [
+"o evento (X ≤ x) tiver probabilidade definida para todo Inteiro x.",
+"o evento (X ≥ x) tiver probabilidade definida para todo Inteiros x.",
+"o evento (X ≤ x) tiver probabilidade definida para todo real x.",
+"o evento (X ≥ x) tiver probabilidade definida para todo real x.",
+"o evento (X = x) tiver probabilidade definida para todo real x."
+],
+"c": 2,
+"com": "Definição formal: X é variável aleatória quando o evento (X ≤ x) tem probabilidade definida para <b>todo x real</b> (não só inteiros). É a base da função de distribuição F(x) = P(X ≤ x). Apostila, seção 1."
+},
+{
+"m": "fim",
+"a": "variáveis aleatórias e distribuições",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "A variável X, número de ocorrências atendidas por uma guarnição em um turno, tem a seguinte distribuição: P(X = 0) = 0,1; P(X = 1) = 0,3; P(X = 2) = k; P(X = 3) = 0,2. O valor esperado e a variância de X são, respectivamente,",
+"alt": [
+"1,7 e 0,81.",
+"1,7 e 3,70.",
+"1,5 e 0,81.",
+"1,7 e 0,90.",
+"2,0 e 1,00."
+],
+"c": 0,
+"com": "<b>Passo 1</b> – soma = 1 → k = 1 − 0,6 = 0,4.<br><b>Passo 2</b> – E(X) = 0 + 0,3 + 0,8 + 0,6 = <b>1,7</b>.<br><b>Passo 3</b> – E(X<super>2</super>) = 0 + 0,3 + 1,6 + 1,8 = 3,7.<br><b>Passo 4</b> – Var = 3,7 − 1,7<super>2</super> = 3,7 − 2,89 = <b>0,81</b>.<br>Erros: 3,70 é E(X<super>2</super>), não a variância; 1,5 esquece o k. Mesmo roteiro do exemplo da seção 2."
+},
+{
+"m": "fim",
+"a": "variáveis aleatórias e distribuições",
+"t": "mc",
+"origem": "AOCP – 2015 – HOSPITAL ESCOLA DA UNIVERSIDADE FEDERAL DE SÃO CARLOS (SP)",
+"nivel": "médio",
+"enun": "Dado X~b (15, 0,4), encontre o valor de P(X ≥ 5); e E(X)",
+"alt": [
+"P(X ≥ 5)= 0,78 e E(X)= 9",
+"P(X ≥ 5)=0,21; E(X)= 0,4",
+"P(X ≥ 5)=0,21; E(X)= 6",
+"P(X ≥ 5)=0,21 ; E(X)= 9",
+"P(X ≥ 5)=0,78 ; E(X)= 6"
+],
+"c": 4,
+"com": "Binomial n = 15, p = 0,4. <b>Passo 1</b> – E(X) = np = <b>6</b>. <b>Passo 2</b> – P(X ≥ 5) = 1 − P(X ≤ 4) ≈ 1 − 0,22 = <b>0,78</b> (valor de tabela binomial). Pegadinha: 0,21 seria a cauda inferior, e E(X) = 9 seria nq. Seção 3."
+},
+{
+"m": "fim",
+"a": "variáveis aleatórias e distribuições",
+"t": "mc",
+"origem": "AOCP – 2017 – POLÍCIA PENAL DO ESTADO DO PARÁ",
+"nivel": "médio",
+"enun": "Suponha que a probabilidade de um assalto com vítima seja p=0,4. Sendo X o número de assaltos com vítima em um total de 7 assaltos. Considerando as informações apresentadas, qual é a probabilidade de que não haja vítima nesses 7 assaltos e qual é a média e a variância da variável aleatória X?",
+"alt": [
+"0,028; 2,8 e 0,0343, respectivamente.",
+"0,028; 0,24 e 0,0343, respectivamente.",
+"0,0016; 0,24 e 0,0343, respectivamente.",
+"0,0016; 2,8 e 1,68, respectivamente.",
+"0,028; 2,8 e 1,68, respectivamente."
+],
+"c": 4,
+"com": "Binomial n = 7, p = 0,4, q = 0,6. <b>Passo 1</b> – nenhuma vítima: q<super>7</super> = 0,6<super>7</super> ≈ <b>0,028</b>. <b>Passo 2</b> – média np = 7 × 0,4 = <b>2,8</b>. <b>Passo 3</b> – variância npq = 7 × 0,4 × 0,6 = <b>1,68</b>. Erro: 0,0016 é 0,4<super>7</super> (usar p no lugar de q). Seção 3."
+},
+{
+"m": "fim",
+"a": "variáveis aleatórias e distribuições",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Em uma vistoria, sabe-se que 10% dos hidrantes de uma cidade apresentam defeito. Se 5 hidrantes forem vistoriados ao acaso, de forma independente, a probabilidade de exatamente um apresentar defeito é de, aproximadamente,",
+"alt": [
+"0,328.",
+"0,100.",
+"0,066.",
+"0,410.",
+"0,500."
+],
+"c": 0,
+"com": "Binomial n = 5, p = 0,1. P(X = 1) = C(5,1) × 0,1 × 0,9<super>4</super> = 5 × 0,1 × 0,6561 = <b>0,328</b>. Erros: 0,066 esquece o C(5,1); 0,410 é P(X ≥ 1) = 1 − 0,9<super>5</super>; 0,500 é np, a média. Seção 3."
+},
+{
+"m": "fim",
+"a": "variáveis aleatórias e distribuições",
+"t": "mc",
+"origem": "AOCP – 2016 – INSTITUTO FEDERAL DA BAHIA",
+"nivel": "médio",
+"enun": "Seja X uma variável aleatória com distribuição Normal com média µ e variância σ² . Então a esperança matemática e a variância da função Y = a + bX com a e b ∈ R são, respectivamente,",
+"alt": [
+"E(Y) = a + b e V(Y) = b² .",
+"E(Y) = a e V(Y) = b².",
+"E(Y) = bµ e V(Y) = σ² .",
+"E(Y) = a + bµ e V(Y) = b² σ² .",
+"E(Y) = a² e V(Y) = σ² ."
+],
+"c": 3,
+"com": "E(a + bX) = a + bμ e Var(a + bX) = b<super>2</super>σ<super>2</super>: a constante a desloca a média e não altera a variância; b multiplica a média e entra ao quadrado na variância. Kit de cálculo e seção 2."
+},
+{
+"m": "fim",
+"a": "variáveis aleatórias e distribuições",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Em um teste físico, o tempo X de uma corrida segue distribuição normal com média 12 minutos e desvio-padrão 1,5 minuto. Considerando P(0 < Z < 2) = 0,4772, a probabilidade de um candidato levar mais de 15 minutos é de, aproximadamente,",
+"alt": [
+"2,28%.",
+"47,72%.",
+"4,56%.",
+"97,72%.",
+"15,87%."
+],
+"c": 0,
+"com": "<b>Passo 1</b> – z = (15 − 12)/1,5 = 2. <b>Passo 2</b> – P(X > 15) = 0,5 − 0,4772 = 0,0228 = <b>2,28%</b>. Erros: 47,72% é a área entre a média e 15; 4,56% são as duas caudas; 97,72% é P(X &lt; 15); 15,87% seria z = 1. Seção 5."
+},
+{
+"m": "fim",
+"a": "variáveis aleatórias e distribuições",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2022 – CORPO DE BOMBEIROS MILITAR DO ESTADO DO PARÁ",
+"nivel": "médio",
+"enun": "De acordo com o disposto a seguir, preencha as lacunas e assinale a alternativa com a sequência correta.<br>No universo estatístico, muitas vezes, há o interesse em classificar as variáveis entre qualitativas ou quantitativas, considerando a possibilidade de subdividi-las em variáveis contínuas ou discretas. A seguir, são listadas algumas variáveis:<br>• Número de bombeiros em um batalhão.<br>• Cor predominante dos cabelos.<br>• Idade em anos.<br>• Tempo gasto entre dois referenciais.<br>• Gostar de azeitona.<br>• Altura.<br>• Temperatura.<br>Entre as variáveis citadas, __________ podem ser classificadas como variáveis contínuas e ________ como variáveis discretas.",
+"alt": [
+"5 / 2",
+"2 / 5",
+"2 / 3",
+"3 / 2",
+"4 / 3"
+],
+"c": 3,
+"com": "Contínuas (medidas): tempo, altura e temperatura → <b>3</b>. Discretas (contagens): número de bombeiros e idade em anos → <b>2</b>. Cor do cabelo e gostar de azeitona são qualitativas. Apostila, seção 1."
+},
+{
+"m": "fim",
+"a": "variáveis aleatórias e distribuições",
+"t": "as",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "Analise as assertivas sobre variáveis aleatórias e assinale a alternativa que aponta as corretas.<br>I. Se X é contínua, P(X = 5) = 0, ainda que 5 pertença ao intervalo de valores possíveis.<br>II. Se X e Y são independentes, Var(X − Y) = Var(X) + Var(Y).<br>III. Se Y = 4 − 2X e Var(X) = 3, então Var(Y) = −6.<br>IV. A função densidade de uma variável contínua pode assumir valores maiores do que 1.",
+"alt": [
+"Apenas II e III.",
+"Apenas I e IV.",
+"I, II, III e IV.",
+"Apenas I, II e IV.",
+"Apenas I e III."
+],
+"c": 3,
+"com": "I: probabilidade em ponto é zero (área nula). II: as variâncias se somam também na diferença. IV: o que não passa de 1 é a área, não a altura da densidade. III está errada: Var(Y) = (−2)<super>2</super> × 3 = <b>12</b>; variância nunca é negativa. Seções 1 e 2."
+},
+{
+"m": "fim",
+"a": "variáveis aleatórias e distribuições",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Sobre a distribuição normal, assinale a alternativa INCORRETA.",
+"alt": [
+"Por ser simétrica, a distribuição normal tem média maior que a mediana, que por sua vez é maior que a moda.",
+"A curva é simétrica em torno da média e tem forma de sino.",
+"A variável padronizada Z = (X − μ)/σ tem média zero e desvio-padrão igual a um.",
+"A área total sob a curva é igual a 1, e cerca de 68% dos valores estão a menos de um desvio-padrão da média.",
+"Na notação X ~ N(μ, σ²), o segundo parâmetro representa a variância."
+],
+"c": 0,
+"com": "Na normal, a simetria faz <b>média = mediana = moda</b>; a ordem média > mediana > moda é típica da assimetria positiva. As demais afirmações estão corretas. Seção 5."
+},
+{
+"m": "fim",
+"a": "variáveis aleatórias e distribuições",
+"t": "mc",
+"origem": "AOCP – 2016 – EMPRESA BRASILEIRA DE SERVIÇOS HOSPITALARES",
+"nivel": "médio",
+"enun": "A ocorrência de chamadas telefônicas em determinado ramal de um escritório administrativo é uma variável aleatória X que segue a distribuição de Poisson com uma média de 5 chamadas por período de trabalho de 4 horas. Então, o modelo da função de probabilidade correspondente é",
+"alt": [
+"P(X = x) = 5ˣ · 4¹⁻ˣ, para x = 0, 1",
+"P(X = x) = 5 · e⁻⁵ˣ, para x > 0",
+"P(X = x) = 5x, para x = 0, 1, 2, ...",
+"P(X = x) = (5ˣ · e⁻⁵)/x!, para x = 0, 1, 2, ...",
+"P(X = x) = (5/4) · x, para x = 0, 1, 2, ..."
+],
+"c": 3,
+"com": "Poisson com λ = 5 (média do mesmo período de 4 horas): P(X = x) = 5<super>x</super>·e<super>−5</super>/x!, para x = 0, 1, 2, ... (valores inteiros sem limite superior). As demais fórmulas não somam 1 ou não são de contagem. Kit de cálculo."
+},
+{
+"m": "fim",
+"a": "variáveis aleatórias e distribuições",
+"t": "mc",
+"origem": "AOCP – 2014 – HOSPITAL UNIVERSITÁRIO LAURO WANDERLEY DA UNIVERSIDADE FEDERAL DA PARAÍBA",
+"nivel": "médio",
+"enun": "Em uma fábrica de anéis de borracha para panelas de pressão, o inspetor de qualidade extrai uma amostra aleatória de 10 borrachas. De acordo com os padrões de produção, espera-se um total de 20% de borrachas defeituosas. Qual é a probabilidade de que não mais do que 2 borrachas extraídas sejam defeituosas? Se X denotar a variável “número de borrachas defeituosas em 10 extrações independentes e aleatórias”. Qual é o valor esperado de X? Qual é a variância de X?",
+"alt": [
+"0,678; 6,778; 2,55",
+"0,678; 2; 1,60",
+"0,671; 6,710; 2,21",
+"0,671; 0,200; 1,60",
+"0,671; 6,778; 2,55"
+],
+"c": 1,
+"com": "Binomial n = 10, p = 0,2, q = 0,8. <b>Passo 1</b> – P(X ≤ 2) = P(0) + P(1) + P(2) = 0,1074 + 0,2684 + 0,3020 ≈ <b>0,678</b>. <b>Passo 2</b> – E(X) = 10 × 0,2 = <b>2</b>. <b>Passo 3</b> – Var = 10 × 0,2 × 0,8 = <b>1,60</b>. Seção 3."
+},
+{
+"m": "fim",
+"a": "variáveis aleatórias e distribuições",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "O número de incêndios em vegetação atendidos por um grupamento segue distribuição de Poisson com média de 4 incêndios por semana. Considerando e<super>−2</super> ≈ 0,135, a probabilidade de nenhum incêndio em um período de meia semana e a variância do número de incêndios em meia semana são, respectivamente,",
+"alt": [
+"0,135 e 2.",
+"0,135 e 4.",
+"0,018 e 4.",
+"0,270 e √2.",
+"0,018 e 2."
+],
+"c": 0,
+"com": "<b>Passo 1</b> – ajuste o intervalo: meia semana → λ = 4/2 = 2. <b>Passo 2</b> – P(X = 0) = e<super>−2</super> ≈ <b>0,135</b>. <b>Passo 3</b> – na Poisson variância = λ = <b>2</b>. Erros: manter λ = 4 (e<super>−4</super> ≈ 0,018); √2 é o desvio-padrão. Seção 4 (atenção)."
+},
+{
+"m": "fim",
+"a": "variáveis aleatórias e distribuições",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "O tempo de deslocamento de viaturas até as ocorrências tem distribuição aproximadamente normal, com média de 10 minutos e variância de 4 minutos ao quadrado. Pela regra empírica, a porcentagem aproximada de deslocamentos entre 6 e 14 minutos é de",
+"alt": [
+"95%.",
+"68%.",
+"99,7%.",
+"50%.",
+"47,5%."
+],
+"c": 0,
+"com": "σ = √4 = 2. O intervalo 6 a 14 é μ ± 4 = μ ± <b>2σ</b> → cerca de <b>95%</b>. Quem usa σ = 4 (a variância) acha 1σ e marca 68%. 47,5% é só metade do intervalo. Kit de cálculo (68–95–99,7)."
+},
+{
+"m": "fim",
+"a": "variáveis aleatórias e distribuições",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2024 – CORPO DE BOMBEIROS MILITAR DO ESTADO DE PERNAMBUCO",
+"nivel": "médio",
+"enun": "O número de chamadas telefônicas, X, que chegam à Central de Atendimento de uma equipe do Corpo de Bombeiros, em determinado período de tempo, solicitando auxílio segue a distribuição de Poisson com parâmetro 𝛉 = 2. Então, é correto afirmar que a probabilidade de ocorrer pelo menos 2 chamadas no período, a média 𝛍 e o desvio-padrão 𝛔 da variável aleatória X são, respectivamente:",
+"alt": [
+"P(X ≥ 2) = 0,406006, μ = 2 e σ = 2.",
+"P(X< 2) = 0,406006, μ = 1,414 e σ = 2.",
+"P(X ≥ 2) = 0,593994, μ = 2 e σ = 1,41421.",
+"P(X ≥ 2) = 0,614915, μ = 2 e σ = 2.",
+"P(X = 2) = 0,270671, μ = 1,414 e σ = 2."
+],
+"c": 2,
+"com": "<b>Passo 1</b> – P(X ≥ 2) = 1 − [P(0) + P(1)] = 1 − (e<super>−2</super> + 2e<super>−2</super>) = 1 − 3 × 0,135335 = 1 − 0,406006 = <b>0,593994</b>.<br><b>Passo 2</b> – μ = θ = 2; σ = √2 ≈ <b>1,41421</b>.<br>Erros: 0,406006 é P(X &lt; 2); σ = 2 confunde desvio-padrão com variância. Mesmo roteiro do exemplo da seção 4."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caderno – Matemática 5, trigonometria, geometria analítica e sistemas (quiz da apostila)</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Questões – Matemática 5</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">13 questões: 9 de provas reais do Instituto AOCP (inclusive CBM-PE 2024) e 4 elaboradas. Médio e difícil.<br>Toque na alternativa para responder; ✂️ risca; 🎲 marque antes se for chute. No fim, 📋 Copiar resultado e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Matemática";
+const CONFIG = {"chave": "quiz_mat05_v1", "nome": "Caderno – Matemática 5, trigonometria, geometria analítica e sistemas (quiz da apostila)", "assuntos": ["trigonometria, geometria analítica e sistemas"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Matemática 5", "subFinal": "13 questões: 9 de provas reais do Instituto AOCP (inclusive CBM-PE 2024) e 4 elaboradas. Médio e difícil.", "dicaErro": "Volte à seção da apostila indicada no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "trigonometria, geometria analítica e sistemas",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2025 – SECRETARIA DE ESTADO DE EDUCAÇÃO DO RIO GRANDE DO SUL",
+"nivel": "médio",
+"enun": "Considere o seguinte sistema de equações lineares:<br>𝐱 + 𝟐𝐲 − 𝐳 = 𝟓<br>𝟐𝐱 − 𝐲 + 𝟑𝐳 = 𝟎<br>𝐱 − 𝟑𝐲 + 𝟐𝐳 <b>= −7</b><br>Qual é o valor de x⋅y⋅z para a solução (x,y,z) desse sistema?",
+"alt": [
+"-6.",
+"6.",
+"-3.",
+"3.",
+"0."
+],
+"c": 4,
+"com": "<b>Passo 1</b> – da 1ª: x = 5 − 2y + z. <b>Passo 2</b> – na 2ª: 10 − 5y + 5z = 0 → z = y − 2. <b>Passo 3</b> – na 3ª: 5 − 5y + 3z = −7 → 5 − 5y + 3y − 6 = −7 → y = 3; z = 1; x = 5 − 6 + 1 = 0. <b>Resposta:</b> x·y·z = 0. Seção 3."
+},
+{
+"m": "fim",
+"a": "trigonometria, geometria analítica e sistemas",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2026 – UNIVERSIDADE FEDERAL DO ESTADO DO RIO DE JANEIRO",
+"nivel": "médio",
+"enun": "Um técnico precisa organizar 85 processos em duas pilhas sobre a mesa. A primeira pilha deve ter 15 processos a mais que a segunda pilha. Quantos processos haverá na primeira pilha?",
+"alt": [
+"55.",
+"50.",
+"45.",
+"40.",
+"35."
+],
+"c": 1,
+"com": "<b>Passo 1</b> – segunda pilha = y; primeira = y + 15. <b>Passo 2</b> – y + 15 + y = 85 → 2y = 70 → y = 35. <b>Resposta:</b> primeira pilha = 50. Quem marca 35 deu a segunda pilha. Seção 3."
+},
+{
+"m": "fim",
+"a": "trigonometria, geometria analítica e sistemas",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "Sobre a função f(x) = 3 + 2·sen(4x), definida nos reais, é correto afirmar que sua imagem e seu período são, respectivamente,",
+"alt": [
+"[1, 5] e π/2.",
+"[−2, 2] e π/2.",
+"[1, 5] e 8π.",
+"[3, 5] e 2π.",
+"[−1, 5] e 4π."
+],
+"c": 0,
+"com": "Imagem: 3 ± 2 → [1, 5]. Período: 2π/4 = π/2. Erros: ignorar o deslocamento 3; multiplicar 2π por 4; confundir amplitude com imagem. Kit."
+},
+{
+"m": "fim",
+"a": "trigonometria, geometria analítica e sistemas",
+"t": "mc",
+"origem": "AOCP – 2026 – SECRETARIA DE ESTADO DE SAÚDE DE SANTA CATARINA",
+"nivel": "médio",
+"enun": "Se x e y são soluções do sistema de equações do primeiro grau formado por 2x − 5y = 12 e x + 2y = 15, é correto afirmar que o resultado de (x + 8y)/(x − y) é igual a",
+"alt": [
+"– 3.",
+"– 1.",
+"3.",
+"6.",
+"9."
+],
+"c": 2,
+"com": "<b>Passo 1</b> – da 2ª: x = 15 − 2y. <b>Passo 2</b> – na 1ª: 2(15 − 2y) − 5y = 12 → 30 − 9y = 12 → y = 2; x = 11. <b>Passo 3</b> – (11 + 16)/(11 − 2) = 27/9 = 3. Seção 3."
+},
+{
+"m": "fim",
+"a": "trigonometria, geometria analítica e sistemas",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "O valor da expressão sen 150° + cos 240° + tg 315° é",
+"alt": [
+"−1",
+"0",
+"1",
+"−2",
+"1/2"
+],
+"c": 0,
+"com": "sen 150° = sen 30° = 1/2 (2º quadrante, seno positivo); cos 240° = −cos 60° = −1/2 (3º quadrante); tg 315° = −tg 45° = −1 (4º quadrante). Soma: 1/2 − 1/2 − 1 = −1. Exemplo da seção 1."
+},
+{
+"m": "fim",
+"a": "trigonometria, geometria analítica e sistemas",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2025 – SECRETARIA DE ESTADO DE EDUCAÇÃO DO RIO GRANDE DO SUL",
+"nivel": "médio",
+"enun": "Considere um triângulo retângulo ABC, em que o ângulo reto está em C. Sabendo que cos(A) = 4/5 e que o lado oposto ao ângulo A (cateto BC) mede 12 unidades de comprimento, qual é o comprimento da hipotenusa AB?",
+"alt": [
+"15 unidades.",
+"16 unidades.",
+"20 unidades.",
+"24 unidades.",
+"25 unidades."
+],
+"c": 2,
+"com": "<b>Passo 1</b> – sen A = √(1 − 16/25) = 3/5. <b>Passo 2</b> – sen A = oposto/hipotenusa → 3/5 = 12/AB → AB = 20. Quem usa o cosseno com o cateto oposto chega a 15. Seção 1."
+},
+{
+"m": "fim",
+"a": "trigonometria, geometria analítica e sistemas",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2025 – SECRETARIA DE ESTADO DE EDUCAÇÃO DO RIO GRANDE DO SUL",
+"nivel": "médio",
+"enun": "No plano cartesiano, um ponto P está localizado nas coordenadas (3, -2). Esse ponto P é submetido a uma translação definida pelo vetor v = (−5,4). Assim, é correto afirmar que as novas coordenadas do ponto P após essa translação são",
+"alt": [
+"(8, -6).",
+"(-2, 2).",
+"(2, -2).",
+"(-8, 6).",
+"(8, 2)."
+],
+"c": 1,
+"com": "Translação: some o vetor ao ponto. (3 + (−5), −2 + 4) = (−2, 2). Quem subtrai chega a (8, −6). Seção 2."
+},
+{
+"m": "fim",
+"a": "trigonometria, geometria analítica e sistemas",
+"t": "mc",
+"origem": "AOCP – 2008 – ELETROSUL CENTRAIS ELÉTRICAS",
+"nivel": "difícil",
+"enun": "Dois digitadores, A e B, se alternam na preparação de um relatório de 300 laudas. B trabalha 5 horas a mais do que A. Se B tivesse trabalhado o mesmo número de horas trabalhadas por A, teria digitado 120 laudas; se A tivesse trabalhado o mesmo número de horas que B trabalhou, teria digitado 180 laudas. Nessas condições, assinale a alternativa correta.",
+"alt": [
+"A digitou 140 laudas e B 160 laudas.",
+"A e B digitaram o mesmo número de laudas por hora.",
+"A digitou 130 laudas e B 170 laudas.",
+"O tempo de integralização do trabalho por A e B foi de 15 horas.",
+"B trabalhou o dobro do tempo trabalhado por A."
+],
+"c": 1,
+"com": "Seja a o tempo de A (B trabalhou a + 5), p e q as laudas por hora de A e B. <b>Passo 1</b> – q·a = 120 e p(a + 5) = 180. <b>Passo 2</b> – p·a + q(a + 5) = 300. Com t = a/(a + 5): 180t + 120/t = 300 → 3t<super>2</super> − 5t + 2 = 0 → t = 2/3 (t = 1 é impossível). <b>Passo 3</b> – a = 10 h e B = 15 h; p = 180/15 = 12 e q = 120/10 = 12. Mesma produtividade. (A digitou 120 e B 180; total de 25 h.)"
+},
+{
+"m": "fim",
+"a": "trigonometria, geometria analítica e sistemas",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2024 – CORPO DE BOMBEIROS MILITAR DO ESTADO DE PERNAMBUCO",
+"nivel": "difícil",
+"enun": "Considerando a reta 𝒓, que passa na origem do plano cartesiano, e a circunferência 𝝀, que tangencia o eixo das abscissas em (1, 0) e o eixo das ordenadas em (0, 1), determine o intervalo em que deve estar o coeficiente angular de 𝒓 para que se tenha 𝒓 ∩ 𝝀 = ∅.",
+"alt": [
+"[0, 1]",
+"[−1, 0]",
+"[1, +∞[",
+"]−1, 1[",
+"]−∞, 0["
+],
+"c": 4,
+"com": "<b>Passo 1</b> – a circunferência tangente aos eixos em (1, 0) e (0, 1) tem centro (1, 1) e raio 1. <b>Passo 2</b> – r: y = mx → mx − y = 0. <b>Passo 3</b> – para não haver interseção, d &gt; r: |m − 1|/√(m<super>2</super> + 1) &gt; 1 → (m − 1)<super>2</super> &gt; m<super>2</super> + 1 → −2m &gt; 0 → m &lt; 0. <b>Resposta:</b> ]−∞, 0[. Kit (distância ponto–reta)."
+},
+{
+"m": "fim",
+"a": "trigonometria, geometria analítica e sistemas",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2024 – CORPO DE BOMBEIROS MILITAR DO ESTADO DE PERNAMBUCO",
+"nivel": "médio",
+"enun": "Considere a reta 𝒓, cuja equação pode ser caracterizada por 𝟑𝒙 −𝒚 = 𝟐 , e a reta 𝒔, que sabemos ser perpendicular à reta 𝒓, passando pelo ponto (−𝟏, 𝟓). Com tais características, a reta 𝒔 interceptará o eixo das ordenadas no ponto",
+"alt": [
+"(0, 16/3).",
+"(0, 14/3).",
+"(16/3,0).",
+"(14/3,0).",
+"(0,0)."
+],
+"c": 1,
+"com": "<b>Passo 1</b> – r: y = 3x − 2 → m = 3. <b>Passo 2</b> – s ⟂ r: m = −1/3. <b>Passo 3</b> – y − 5 = −1/3 (x + 1). <b>Passo 4</b> – x = 0: y = 5 − 1/3 = 14/3 → (0, 14/3). Mesmo roteiro do exemplo da seção 2; o ponto no eixo das ordenadas tem x = 0."
+},
+{
+"m": "fim",
+"a": "trigonometria, geometria analítica e sistemas",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2025 – SECRETARIA DE ESTADO DE EDUCAÇÃO DO RIO GRANDE DO SUL",
+"nivel": "médio",
+"enun": "Sabendo que sen(θ) = 3/5 e que θ é um ângulo agudo (ou seja, 0 &lt; θ &lt; π/2), qual é o valor da expressão 1/cos(θ) + tan(θ)?",
+"alt": [
+"-1.",
+"0.",
+"1.",
+"2.",
+"3."
+],
+"c": 3,
+"com": "<b>Passo 1</b> – cos θ = √(1 − 9/25) = 4/5 (ângulo agudo, positivo). <b>Passo 2</b> – 1/cos θ = 5/4; tg θ = (3/5)/(4/5) = 3/4. <b>Passo 3</b> – 5/4 + 3/4 = 2. Kit (relação fundamental)."
+},
+{
+"m": "fim",
+"a": "trigonometria, geometria analítica e sistemas",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Uma viatura está no ponto A(1, 2) e um incêndio foi localizado no ponto B(7, 10), em um mapa cujas coordenadas estão em quilômetros. A distância em linha reta entre A e B e o ponto médio do segmento AB são, respectivamente,",
+"alt": [
+"10 km e (4, 6).",
+"14 km e (4, 6).",
+"10 km e (3, 4).",
+"100 km e (8, 12).",
+"√14 km e (6, 8)."
+],
+"c": 0,
+"com": "<b>Passo 1</b> – Δx = 6, Δy = 8 → d = √(36 + 64) = 10 km. <b>Passo 2</b> – ponto médio: ((1 + 7)/2, (2 + 10)/2) = (4, 6). Quem soma 6 + 8 chega a 14; quem esquece a raiz, a 100. Kit."
+},
+{
+"m": "fim",
+"a": "trigonometria, geometria analítica e sistemas",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "O centro e o raio da circunferência de equação x<sup>2</sup> + y<sup>2</sup> − 6x + 4y − 12 = 0 são, respectivamente,",
+"alt": [
+"(3, −2) e 5.",
+"(−3, 2) e 5.",
+"(3, −2) e 25.",
+"(6, −4) e 12.",
+"(3, −2) e √12."
+],
+"c": 0,
+"com": "<b>Passo 1</b> – (x<super>2</super> − 6x + 9) + (y<super>2</super> + 4y + 4) = 12 + 9 + 4. <b>Passo 2</b> – (x − 3)<super>2</super> + (y + 2)<super>2</super> = 25 → centro (3, −2), raio 5. Erros: sinais trocados no centro; dar r<super>2</super> como raio; esquecer de somar os quadrados completados. Exemplo da seção 2."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caderno – Química 3, ligações e funções inorgânicas (quiz da apostila)</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Questões – Química 3</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">16 questões: 13 de provas reais do Instituto AOCP (2009 a 2026, inclusive Polícia Científica de PE 2024) e 3 elaboradas. Médio e difícil.<br>Toque na alternativa para responder; ✂️ risca; 🎲 marque antes se for chute. No fim, 📋 Copiar resultado e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Química";
+const CONFIG = {"chave": "quiz_qui03_v1", "nome": "Caderno – Química 3, ligações e funções inorgânicas (quiz da apostila)", "assuntos": ["ligações e funções inorgânicas"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Química 3", "subFinal": "16 questões: 13 de provas reais do Instituto AOCP (2009 a 2026, inclusive Polícia Científica de PE 2024) e 3 elaboradas. Médio e difícil.", "dicaErro": "Volte à seção da apostila indicada no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "ligações e funções inorgânicas",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2026 – UNIVERSIDADE FEDERAL DO ESTADO DO RIO DE JANEIRO",
+"nivel": "médio",
+"enun": "As forças intermoleculares correspondem às interações que ocorrem entre as moléculas de uma mesma substância ou entre moléculas de diferentes substâncias e são responsáveis por inúmeras das propriedades físicas. As alternativas a seguir contêm um soluto que interage com um solvente formando uma solução. A respeito das forças intermoleculares, assinale a alternativa que apresenta o par soluto-solvente que interage entre si por ligações de hidrogênio.",
+"alt": [
+"I₂ em água.",
+"Íon Na⁺ em água.",
+"CH₃NH₂ em metanol.",
+"CH₃F em hexano.",
+"CH₃Br em éter dietílico."
+],
+"c": 2,
+"com": "Ligação de hidrogênio exige H ligado a F, O ou N nas duas moléculas: metilamina (N–H) e metanol (O–H). I<sub>2</sub> em água: dipolo induzido; Na<super>+</super> em água: íon-dipolo; CH<sub>3</sub>F em hexano e CH<sub>3</sub>Br em éter: o H está ligado ao C, não a F/O/N. Apostila, seção 2."
+},
+{
+"m": "fim",
+"a": "ligações e funções inorgânicas",
+"t": "mc",
+"origem": "Instituto AOCP – 2016 – AOCP - Professor de Ensino Básico/Química - IF/BA - 2016",
+"nivel": "médio",
+"enun": "Qual dos compostos a seguir NÃO é formado por ligações iônicas?",
+"alt": [
+"NH4Cℓ",
+"Fe2(SO4)3",
+"Aℓ2O3",
+"SF4",
+"KMnO4"
+],
+"c": 3,
+"com": "SF<sub>4</sub> é formado só por ametais: ligação covalente. NH<sub>4</sub>Cl, Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>, Al<sub>2</sub>O<sub>3</sub> e KMnO<sub>4</sub> são compostos iônicos. Apostila, seção 1 (pegadinha do NH<sub>4</sub>Cl)."
+},
+{
+"m": "fim",
+"a": "ligações e funções inorgânicas",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2024 – POLÍCIA CIENTÍFICA DO ESTADO DE PERNAMBUCO",
+"nivel": "médio",
+"enun": "Considerando os equilíbrios descritos a seguir, assinale a alternativa que aponta os equilíbrios nos quais a água (H₂O) comporta-se como uma base de Brønsted-Lowry.<br>I. HOCl₍ₐq₎ + H₂O₍ₗ₎ ⇌ H₃O⁺ ₍ₐq₎ + OCl⁻ ₍ₐq₎<br>II. HONH₂₍ₐq₎ + H₂O₍ₗ₎ ⇌ HONH₃⁺₍ₐq₎ + OH⁻ ₍ₐq₎<br>III. NH₄⁺ ₍ₐq₎ + H₂O₍ₗ₎ ⇌ NH₃₍ₐq₎ + H₃O⁺ ₍ₐq₎<br>IV. CO₃²⁻₍ₐq₎ + H₃O⁺₍ₐq₎ ⇌ HCO₃⁻₍ₐq₎ + H₂O₍ₗ₎",
+"alt": [
+"Apenas I, III e IV.",
+"Apenas I, II e III.",
+"Apenas II, III e IV.",
+"Apenas I e III.",
+"Apenas III e IV."
+],
+"c": 0,
+"com": "Base de Brönsted recebe H<super>+</super>. I: a água recebe o H<super>+</super> do HOCl. III: recebe o H<super>+</super> do NH<sub>4</sub><super>+</super>. IV: a água aparece como a base conjugada do H<sub>3</sub>O<super>+</super> (par H<sub>3</sub>O<super>+</super>/H<sub>2</sub>O). Em II a água <b>doa</b> H<super>+</super> (age como ácido). Apostila, seção 3."
+},
+{
+"m": "fim",
+"a": "ligações e funções inorgânicas",
+"t": "mc",
+"origem": "Instituto AOCP – 2018 – AOCP - Perito Criminal-Químico – ITEP-RN - 2018",
+"nivel": "médio",
+"enun": "A ligação química presente no brometo de prata é",
+"alt": [
+"covalente polar",
+"dativa",
+"iônica",
+"covalente apolar",
+"metálica"
+],
+"c": 2,
+"com": "AgBr: metal (prata) + ametal (bromo) → ligação iônica (é como os livros de ensino médio e a banca classificam). Apostila, seção 1."
+},
+{
+"m": "fim",
+"a": "ligações e funções inorgânicas",
+"t": "mc",
+"origem": "Instituto AOCP – 2009 – AOCP - Técnico (IF PA) - 2009",
+"nivel": "médio",
+"enun": "Assinale a alternativa correta.",
+"alt": [
+"No fluoreto de cálcio a ligação é iônica.",
+"A geometria molecular do dióxido de carbono é angular.",
+"O tetracloreto de carbono é uma molécula polar.",
+"No gás hidrogênio a ligação é covalente polar.",
+"O metano é um composto polar e apresenta geometria molecular tetraédrica."
+],
+"c": 0,
+"com": "CaF<sub>2</sub>: metal + ametal → iônica. CO<sub>2</sub> é linear; CCl<sub>4</sub> é apolar (tetraédrico); H<sub>2</sub> tem ligação covalente apolar; o metano é apolar. Apostila, seção 1."
+},
+{
+"m": "fim",
+"a": "ligações e funções inorgânicas",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2026 – UNIVERSIDADE FEDERAL DO ESTADO DO RIO DE JANEIRO",
+"nivel": "médio",
+"enun": "Ao preparar uma aula de química experimental, o técnico do laboratório teve que separar os seguintes reagentes: cromato de prata, hipoclorito de cálcio, óxido de cromo (III) e ácido clórico. Considerando essas substâncias, assinale a alternativa que apresenta a fórmula química de cada uma, respectivamente.",
+"alt": [
+"Ag₂CrO₃; Ca₂(ClO); Cr₂O₃; HClO₃.",
+"Ag₂CrO₄; Ca₂(ClO); Cr₃O₂; HClO₃.",
+"AgCrO₄; Ca(ClO)₂; Cr₂O₃; HClO₄.",
+"Ag₂CrO₄; Ca(ClO); Cr₂O₃; HClO₂.",
+"Ag₂CrO₄; Ca(ClO)₂; Cr₂O₃; HClO₃."
+],
+"c": 4,
+"com": "Cromato = CrO<sub>4</sub><super>2−</super> → Ag<sub>2</sub>CrO<sub>4</sub>; hipoclorito = ClO<super>−</super> → Ca(ClO)<sub>2</sub>; óxido de cromo (III) → Cr<sub>2</sub>O<sub>3</sub>; ácido clórico → HClO<sub>3</sub> (clórico = Cl +5). Erros: CrO<sub>3</sub> seria outro ânion; HClO<sub>4</sub> é perclórico; HClO<sub>2</sub> é cloroso. Apostila, seção 4."
+},
+{
+"m": "fim",
+"a": "ligações e funções inorgânicas",
+"t": "mc",
+"origem": "Instituto AOCP – 2013 – Instituto AOCP - Professor (IBC)/Química/2013",
+"nivel": "médio",
+"enun": "Em relação aos compostos a seguir, assinale a alternativa que apresenta o número de oxidação do elemento químico enxofre nas seguintes espécies químicas. H2SO4, S2-, SO3, H2S",
+"alt": [
+"+4, 0, +6, -2.",
+"+6, -2, +6, -2.",
+"+4, -2, +4, -1.",
+"+3, 0, +4, +2.",
+"+6, -1, +3, -2"
+],
+"c": 1,
+"com": "H<sub>2</sub>SO<sub>4</sub>: 2 + x − 8 = 0 → +6. S<super>2−</super>: −2 (íon simples). SO<sub>3</sub>: x − 6 = 0 → +6. H<sub>2</sub>S: 2 + x = 0 → −2. Kit de cálculo (regras do Nox)."
+},
+{
+"m": "fim",
+"a": "ligações e funções inorgânicas",
+"t": "mc",
+"origem": "Instituto AOCP – 2023 – Instituto AOCP - Técnico - IF MA - 2023",
+"nivel": "médio",
+"enun": "A realização de um experimento sobre a reação entre metais alcalinos e água, em contato com o ar, provocou deslumbre, nos alunos presentes na aula de laboratório, pelos efeitos visuais causados. O sódio com a água produz gás hidrogênio e soda cáustica. Sobre o experimento em questão e o tipo de reação, é correto afirmar que",
+"alt": [
+"a reação é endotérmica e ocorre pela característica pouco inflamável do hidrogênio em contato com o oxigênio.",
+"a reação de formação do gás hidrogênio por meio do sódio metálico com água é uma reação de simples troca ou deslocamento.",
+"a formação de gás e a emissão de calor são evidências de um fenômeno físico e não de uma reação química.",
+"visto que em contato com o ar ocorre uma reação não explosiva, o sódio metálico pode ser armazenado em frascos simples, sem restrições de locais.",
+"ao adicionar gotas de fenolftaleína à solução final, espera-se a cor rosa, já que o meio será ácido pela presença de NaOH."
+],
+"c": 1,
+"com": "2 Na + 2 H<sub>2</sub>O → 2 NaOH + H<sub>2</sub>: o sódio desloca o hidrogênio da água (simples troca). É exotérmica e química; o H<sub>2</sub> é muito inflamável; o sódio exige armazenamento especial (sob querosene); o meio fica <b>básico</b> (NaOH), e a fenolftaleína fica rosa por isso, não por ser ácido."
+},
+{
+"m": "fim",
+"a": "ligações e funções inorgânicas",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2025 – SECRETARIA DE ESTADO DE EDUCAÇÃO DO RIO GRANDE DO SUL",
+"nivel": "médio",
+"enun": "Os antiácidos estomacais têm a função de neutralizar o excesso de ácido clorídrico presente em nosso estômago. Sabendo que o princípio ativo de um antiácido é o hidróxido de alumínio, o qual reage completamente com o ácido clorídrico, e considerando a equação química que representa essa reação, assinale a alternativa que apresenta a soma dos menores coeficientes inteiros que fazem o correto balanceamento da equação.",
+"alt": [
+"6.",
+"7.",
+"8.",
+"9.",
+"11."
+],
+"c": 2,
+"com": "Al(OH)<sub>3</sub> + 3 HCl → AlCl<sub>3</sub> + 3 H<sub>2</sub>O. Soma: 1 + 3 + 1 + 3 = <b>8</b>. Mesmo roteiro do exemplo do leite de magnésia (seção 6)."
+},
+{
+"m": "fim",
+"a": "ligações e funções inorgânicas",
+"t": "as",
+"origem": "Instituto AOCP – 2018 – Instituto AOCP - Técnico Universitário (UEFS)/Técnica/Química/2018",
+"nivel": "médio",
+"enun": "Relacione as forças intermoleculares com a sua ocorrência e assinale a alternativa com a sequência correta. 1. Forças de London. 2. Ligação de hidrogênio. 3. Dipolo-dipolo. ( ) H2S ( ) NH3 ( ) I2",
+"alt": [
+"1 – 3 – 2.",
+"1 – 2 – 3.",
+"3 – 2 – 1.",
+"3 – 1 – 2.",
+"2 – 3 – 1."
+],
+"c": 2,
+"com": "H<sub>2</sub>S: polar, sem H ligado a F/O/N → dipolo-dipolo (3). NH<sub>3</sub>: H ligado a N → ligação de hidrogênio (2). I<sub>2</sub>: apolar → London (1). Sequência 3 – 2 – 1. Apostila, seção 2."
+},
+{
+"m": "fim",
+"a": "ligações e funções inorgânicas",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2024 – POLÍCIA CIENTÍFICA DO ESTADO DE PERNAMBUCO",
+"nivel": "médio",
+"enun": "Acerca da nomenclatura de substâncias inorgânicas e suas fórmulas químicas, assinale a alternativa que relaciona corretamente a fórmula química e o nome da respectiva substância inorgânica.",
+"alt": [
+"HClO – ácido cloroso.",
+"Fe(OH)₃ – hidróxido férrico.",
+"H₄P₂O₇ – ácido ortofosfórico.",
+"KNO₂ – nitrato de potássio.",
+"CuO – óxido de cobre (I)."
+],
+"c": 1,
+"com": "Fe(OH)<sub>3</sub>: ferro +3 (maior Nox) = férrico. HClO é hipocloroso; H<sub>4</sub>P<sub>2</sub>O<sub>7</sub> é pirofosfórico; KNO<sub>2</sub> é nitrito; CuO é óxido de cobre (II). Apostila, seção 4."
+},
+{
+"m": "fim",
+"a": "ligações e funções inorgânicas",
+"t": "mc",
+"origem": "Instituto AOCP – 2019 – Instituto AOCP - UFPB - Técnico de Laboratório - 2019",
+"nivel": "médio",
+"enun": "Uma reação entre o hidróxido de cálcio e ácido clorídrico resultará na obtenção de cloreto de cálcio e água, como se evidencia a seguir: Ca(OH)2 + HCI → CaCl2 + H2O Com base nessa reação química, é correto afirmar que Alternativas:",
+"alt": [
+"os coeficientes estequiométricos da reação são 1:2:1:2.",
+"o cloro sofre redução, logo se comporta como agente oxidante.",
+"o cálcio sofre oxidação. O cátion Ca2+ se oxida para Ca+.",
+"a soma do número de elétrons envolvido nessa reação é 2.",
+"o cálcio atua como agente redutor, perdendo 2 elétrons."
+],
+"c": 0,
+"com": "Ca(OH)<sub>2</sub> + 2 HCl → CaCl<sub>2</sub> + 2 H<sub>2</sub>O: 1 : 2 : 1 : 2. É neutralização: nenhum Nox muda, então as alternativas que falam em oxidação, redução e elétrons estão erradas. Apostila, seção 6."
+},
+{
+"m": "fim",
+"a": "ligações e funções inorgânicas",
+"t": "mc",
+"origem": "Instituto AOCP – 2015 – AOCP - Analista Biomédico - FUNDASUS - 2015",
+"nivel": "médio",
+"enun": "Assinale a alternativa correta segundo o equilíbrio ácido-base.",
+"alt": [
+"Tampão é qualquer substância que pode irreversivelmente se ligar aos íons hidrogênio.",
+"Segundo Arrhenius, ácido é toda substância que em solução aquosa libera cátion o íon hidrogênio.",
+"Segundo Bronsted e Lowry, ácido é um doador de nêutrons, uma substância que pode transferir um nêutron para outro.",
+"A água funciona somente como ácido no equilíbrio ácido-base.",
+"Segundo Arrhenius, base é toda substância que é um receptor de prótons."
+],
+"c": 1,
+"com": "Arrhenius: ácido libera H<super>+</super> em água. Tampão resiste à variação de pH (não liga H<super>+</super> irreversivelmente); Brönsted fala em <b>próton</b>, não nêutron; a água é anfótera; receber próton é base de Brönsted, não de Arrhenius. Apostila, seção 3."
+},
+{
+"m": "fim",
+"a": "ligações e funções inorgânicas",
+"t": "as",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Sobre os óxidos presentes em situações de atendimento do Corpo de Bombeiros, analise as assertivas e assinale a alternativa que aponta as corretas.<br>I. O monóxido de carbono (CO) é um óxido neutro.<br>II. A cal virgem (CaO) é um óxido básico que, em contato com a água, forma hidróxido de cálcio com grande liberação de calor.<br>III. O dióxido de carbono (CO<sub>2</sub>) é um óxido básico, por isso é usado como agente extintor.<br>IV. O dióxido de enxofre (SO<sub>2</sub>) liberado na queima de combustíveis é um óxido ácido e contribui para a chuva ácida.",
+"alt": [
+"Apenas II, III e IV.",
+"I, II, III e IV.",
+"Apenas I, II e IV.",
+"Apenas I e III.",
+"Apenas II e III."
+],
+"c": 2,
+"com": "I: CO é neutro. II: CaO + H<sub>2</sub>O → Ca(OH)<sub>2</sub>, muito exotérmica. IV: SO<sub>2</sub> + água → ácido (chuva ácida). III está errada: o CO<sub>2</sub> é óxido <b>ácido</b> (forma H<sub>2</sub>CO<sub>3</sub>); extingue o fogo por abafamento, não por ser básico. Apostila, seção 5."
+},
+{
+"m": "fim",
+"a": "ligações e funções inorgânicas",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "O pó químico seco mais comum nos extintores BC é o bicarbonato de sódio, NaHCO<sub>3</sub>. Sobre essa substância, é correto afirmar que",
+"alt": [
+"é um sal ácido (hidrogenocarbonato de sódio), em que o carbono tem Nox +4.",
+"é uma base de Arrhenius, pois libera OH<super>−</super> diretamente ao se dissolver.",
+"é um óxido básico, por conter metal e oxigênio.",
+"é um ácido de Arrhenius, pois libera como único cátion o H<super>+</super>.",
+"é um sal neutro, em que o carbono tem Nox +2."
+],
+"c": 0,
+"com": "NaHCO<sub>3</sub> é sal (cátion Na<super>+</super>, ânion HCO<sub>3</sub><super>−</super>) que ainda tem um H ionizável: <b>sal ácido</b> (hidrogenocarbonato). Nox do C: +1 + 1 + x − 6 = 0 → <b>+4</b>. Não é óxido (tem mais de dois elementos) nem ácido de Arrhenius (o cátion principal é o Na<super>+</super>). Kit de cálculo e seção 4."
+},
+{
+"m": "fim",
+"a": "ligações e funções inorgânicas",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "Na reação BF<sub>3</sub> + NH<sub>3</sub> → F<sub>3</sub>B–NH<sub>3</sub>, o trifluoreto de boro e a amônia atuam, respectivamente, como",
+"alt": [
+"ácido e base de Lewis, pois o BF<sub>3</sub> recebe o par de elétrons doado pela amônia.",
+"base e ácido de Lewis, pois o BF<sub>3</sub> doa um par de elétrons à amônia.",
+"ácido e base de Arrhenius, pois o BF<sub>3</sub> libera H<super>+</super> em água.",
+"ácido e base de Brönsted-Lowry, pois a amônia recebe um próton do BF<sub>3</sub>.",
+"sal e óxido, pois a reação é uma neutralização com formação de água."
+],
+"c": 0,
+"com": "Não há H<super>+</super> envolvido (BF<sub>3</sub> não tem hidrogênio), então só a teoria de <b>Lewis</b> explica: o boro, com orbital vazio, <b>recebe</b> o par livre do nitrogênio (ligação dativa). Não se forma água. Apostila, seção 3."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

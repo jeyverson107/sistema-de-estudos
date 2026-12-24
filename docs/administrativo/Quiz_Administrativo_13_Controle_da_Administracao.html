@@ -1,0 +1,444 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caderno – Administrativo 13, controle da administração (quiz da apostila)</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Questões – Administrativo 13</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">15 questões: 12 de provas reais (11 do Instituto AOCP e 1 da FCC) e 3 elaboradas. Médio e difícil.<br>Toque na alternativa para responder; ✂️ risca; 🎲 marque antes se for chute. No fim, 📋 Copiar resultado e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Direito Administrativo";
+const CONFIG = {"chave": "quiz_adm13_v1", "nome": "Caderno – Administrativo 13, controle da administração (quiz da apostila)", "assuntos": ["Controle da administração"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Administrativo 13", "subFinal": "15 questões: 12 de provas reais (11 do Instituto AOCP e 1 da FCC) e 3 elaboradas. Médio e difícil.", "dicaErro": "Volte à seção da apostila indicada no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "Controle da administração",
+"t": "mc",
+"origem": "AOCP – 2026 – SECRETARIA DE ESTADO DE SAÚDE DE SANTA CATARINA",
+"nivel": "médio",
+"enun": "O Tribunal de Contas possui competências constitucionais e legais relacionadas ao acompanhamento e à fiscalização da atuação administrativa, especialmente quanto à gestão dos recursos públicos. Considerando suas atribuições institucionais, assinale a alternativa correta.",
+"alt": [
+"O Tribunal de Contas tem como objetivo a verificação técnica dos dispêndios e investimentos da Administração Pública, sem interferir no mérito administrativo.",
+"O Tribunal de Contas tem a responsabilidade de realizar o controle interno dos atos da Administração Pública, para a afastar a análise subjetiva dos atos administrativos.",
+"O Tribunal de Contas tem a prerrogativa de aplicar sanções penais decorrentes de irregularidades verificadas na gestão dos recursos públicos.",
+"O Tribunal de Contas realiza controle político dos atos administrativos, opinando sobre a conveniência e a oportunidade das decisões do Executivo.",
+"A Administração Pública pode dispensar o controle exercido pelo Tribunal de Contas, ou seja, vigiar e controlar atos da administração que envolvam o erário."
+],
+"c": 0,
+"com": "O TC faz verificação técnica da gestão dos recursos, sem interferir no mérito administrativo. Erros: faz controle <b>externo</b>; não aplica sanção penal; não é controle político de conveniência; a Administração não pode dispensá-lo. Seção 3."
+},
+{
+"m": "fim",
+"a": "Controle da administração",
+"t": "mc",
+"origem": "Instituto AOCP – 2018 – AOCP – TRT RJ/2018",
+"nivel": "difícil",
+"enun": "A respeito do controle da Administração Pública, assinale a alternativa correta.",
+"alt": [
+"No processo de revisão, no âmbito da Administração Federal, é admitida a reformatio in pejus, desde que haja a possibilidade de manifestação prévia do recorrente.",
+"Contra omissão ou ato da administração pública, o uso da reclamação só será admitido após o esgotamento da segunda instância administrativa.",
+"O sistema francês é marcado pela dualidade de jurisdição, tendo em vista que, ao lado do Poder Judiciário, o ordenamento contempla uma Justiça Administrativa competente para dirimir conflitos de interesse envolvendo a Administração Pública.",
+"O controle ministerial exercido pelos Ministérios sobre os órgãos de sua estrutura administrativa caracteriza controle interno por vinculação.",
+"É constitucional a exigência de depósito ou arrolamento prévio de dinheiros ou bens para admissibilidade de recurso administrativo."
+],
+"c": 2,
+"com": "O sistema francês tem dualidade de jurisdição (Judiciário e contencioso administrativo). Erros: a revisão não pode agravar a sanção (art. 65); a reclamação não exige esgotar instâncias; controle de ministério sobre seus órgãos é hierárquico; depósito prévio é inconstitucional (SV 21). Seções 2 e 4."
+},
+{
+"m": "fim",
+"a": "Controle da administração",
+"t": "as",
+"origem": "AOCP – 2021 – MINISTÉRIO PÚBLICO DO ESTADO DO RIO GRANDE DO SUL",
+"nivel": "difícil",
+"enun": "Sobre o controle da Administração Pública, informe se é verdadeiro ( V ) ou falso ( F ) o que se afirma a seguir e assinale a alternativa com a sequência correta.<br>(   ) Pelo entendimento do STF, a Administração Pública pode declarar a nulidade de seus próprios atos.<br>(   ) O Congresso Nacional, com auxílio do Tribunal de Contas, exerce o controle interno, ao qual compete, entre outras atribuições, apreciar as contas prestadas anualmente pelo Presidente da República.<br>(   ) Os Poderes Legislativo, Executivo e Judiciário devem manter, de forma integrada, sistema de controle com a finalidade de exercer o controle das operações de crédito, avais e garantias, bem como dos direitos e haveres da União.<br>(   ) Caberá reclamação administrativa ao STF no caso de decisão proferida pela Administração que contrarie súmula vinculante.<br>(   ) De acordo com entendimento do STJ e do STF, é legítima a exigência de depósito prévio como pressuposto de admissibilidade de recurso administrativo quando a parte não demonstrar a hipossuficiência.",
+"alt": [
+"V – F – V – V – F",
+"V – F – V – V – V.",
+"F – V – V – V – F.",
+"V – F – F – V – V",
+"V – V – V – F – V."
+],
+"c": 0,
+"com": "V – Súmulas 346 e 473. F – apreciar as contas do Presidente é controle <b>externo</b> (art. 71, I). V – art. 74, III. V – reclamação ao STF contra ato que contraria súmula vinculante (art. 103-A, § 3º). F – SV 21. Sequência V–F–V–V–F. Seções 2 e 3."
+},
+{
+"m": "fim",
+"a": "Controle da administração",
+"t": "mc",
+"origem": "Instituto AOCP – 2012 – AOCP – TCE PA/2012",
+"nivel": "médio",
+"enun": "Acerca do Controle da Administração Pública, assinale a alternativa que apresenta um mecanismo de controle do Poder Judiciário.",
+"alt": [
+"Tribunal de Contas fazendo controle concentrado das leis.",
+"Comissão Parlamentar de Inquérito (CPI) quando investiga e aplica sanções aos agentes políticos.",
+"Sustação dos atos normativos do poder executivo que exorbitem da função de regulamentar, a qual é função exclusiva do Poder Judiciário.",
+"Julgamento de Ação Civil Pública.",
+"Nomeação de dirigentes para a Administração Indireta."
+],
+"c": 3,
+"com": "O julgamento de ação civil pública é controle judicial. TC não faz controle concentrado; CPI não aplica sanções; sustar ato normativo exorbitante é do Congresso; nomear dirigentes é ato do Executivo. Seção 4."
+},
+{
+"m": "fim",
+"a": "Controle da administração",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2019 – UNIVERSIDADE FEDERAL DA PARAÍBA",
+"nivel": "médio",
+"enun": "Em termos de administração pública direta, o controle da administração decorre da",
+"alt": [
+"vinculação administrativa.",
+"entidade descentralizada.",
+"subordinação hierárquica.",
+"compreensão autoritária.",
+"descentralização política."
+],
+"c": 2,
+"com": "Na administração direta, o controle decorre da <b>subordinação hierárquica</b>. A vinculação (tutela) é o controle sobre entidades da indireta. Seção 1."
+},
+{
+"m": "fim",
+"a": "Controle da administração",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "Um servidor punido com suspensão interpôs recurso administrativo, regido pela Lei nº 9.784/1999. Anos depois, pediu a revisão do processo com base em fatos novos. Assinale a alternativa correta.",
+"alt": [
+"No julgamento do recurso, a sanção poderia ser agravada, desde que o servidor fosse previamente cientificado para formular alegações; na revisão, não poderá resultar agravamento da sanção.",
+"Nem no recurso nem na revisão a sanção poderá ser agravada.",
+"Na revisão, a sanção pode ser agravada se os fatos novos revelarem conduta mais grave.",
+"O recurso só poderia ser conhecido mediante depósito prévio do valor de eventual multa.",
+"A revisão só pode ser requerida no prazo de dez dias, contados da ciência da decisão."
+],
+"c": 0,
+"com": "Art. 64, parágrafo único (reformatio in pejus no recurso, com ciência prévia) e art. 65, parágrafo único (revisão sem agravamento). A revisão cabe a qualquer tempo; depósito prévio é inconstitucional (SV 21). Seção 2."
+},
+{
+"m": "fim",
+"a": "Controle da administração",
+"t": "mc",
+"origem": "Instituto AOCP – 2019 – AOCP – PC ES/2019",
+"nivel": "médio",
+"enun": "Assinale a alternativa que apresenta um exemplo de instrumento de controle jurisdicional da Administração Pública.",
+"alt": [
+"Reclamação Administrativa.",
+"Comissão Parlamentar de Inquérito.",
+"Pedido de Informação.",
+"Recurso Administrativo.",
+"Mandado de Segurança."
+],
+"c": 4,
+"com": "Mandado de segurança é ação judicial: controle jurisdicional. Reclamação, pedido de informação e recurso administrativo são controle administrativo; CPI é controle legislativo. Seção 4."
+},
+{
+"m": "fim",
+"a": "Controle da administração",
+"t": "mc",
+"origem": "AOCP – 2011 – PREFEITURA DE ORTIGUEIRA (PR)",
+"nivel": "médio",
+"enun": "O Controle Legislativo, aquele realizado junto à Administração Pública, é praticado através de quais tipos de controle?",
+"alt": [
+"Próprios e impróprios.",
+"Recursos hierárquicos e reformatio in pejus.",
+"Financeiro e político.",
+"Ouvidoria e representação.",
+"Recursos administrativos e fiscalização hierárquica."
+],
+"c": 2,
+"com": "O controle legislativo divide-se em <b>político</b> e <b>financeiro</b> (este com o auxílio do Tribunal de Contas). Seção 3."
+},
+{
+"m": "fim",
+"a": "Controle da administração",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2018 – POLÍCIA CIVIL DO ESTADO DO ESPÍRITO SANTO",
+"nivel": "médio",
+"enun": "Sobre o Controle Legislativo, é correto afirmar que",
+"alt": [
+"possui seu fundamento de maneira eminentemente constitucional.",
+"é aquele que espelha o desejo daqueles que o executam levando em consideração a prerrogativa de fiscalizar a Administração Pública sob os critérios financeiros.",
+"é aquele que examina a legalidade dos atos e leis de maneira distanciada dos interesses políticos.",
+"o Poder Legislativo incide especificamente sobre a atividade administrativa do Estado, seja qual for o Poder onde esteja sendo desempenhada.",
+"assegura o seu controle em um julgamento em que o único fator de motivação é a lei ou a Constituição, justamente por ser o legislativo um Poder equidistante do interesse das pessoas públicas e privadas."
+],
+"c": 0,
+"com": "O controle do Legislativo sobre a Administração só existe nos casos previstos na Constituição: seu fundamento é eminentemente constitucional. Ele tem também natureza política (não é neutro nem só financeiro). Seção 3."
+},
+{
+"m": "fim",
+"a": "Controle da administração",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "Nos processos perante o Tribunal de Contas da União, nos termos da Súmula Vinculante nº 3,",
+"alt": [
+"asseguram-se o contraditório e a ampla defesa quando da decisão puder resultar anulação ou revogação de ato que beneficie o interessado, excetuada a apreciação da legalidade do ato de concessão inicial de aposentadoria, reforma e pensão.",
+"o contraditório e a ampla defesa são dispensados em todos os processos, por se tratar de controle técnico.",
+"o contraditório é obrigatório inclusive na apreciação da legalidade do ato de concessão inicial de aposentadoria.",
+"o contraditório só é assegurado quando o interessado for servidor efetivo estável.",
+"a ampla defesa só é exigida nos processos de tomada de contas especial instaurados pelo Congresso."
+],
+"c": 0,
+"com": "Texto da SV 3. A exceção é o registro do ato inicial de aposentadoria, reforma e pensão (ato complexo, que só se aperfeiçoa com o registro), observado o prazo de 5 anos fixado pelo STF. Seção 3."
+},
+{
+"m": "fim",
+"a": "Controle da administração",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Sobre as competências do Tribunal de Contas da União previstas no art. 71 da Constituição Federal, assinale a alternativa correta.",
+"alt": [
+"Aprecia as contas prestadas anualmente pelo Presidente da República, mediante parecer prévio a ser elaborado em sessenta dias, cabendo o julgamento ao Congresso Nacional.",
+"Julga as contas prestadas anualmente pelo Presidente da República, em caráter definitivo.",
+"Susta diretamente os contratos administrativos ilegais, comunicando a decisão ao Congresso Nacional.",
+"Aprecia, para fins de registro, a legalidade das nomeações para cargos de provimento em comissão.",
+"Suas decisões que imputem débito ou multa dependem de homologação judicial para ter eficácia executiva."
+],
+"c": 0,
+"com": "Art. 71, I e art. 49, IX. Erros: o TC não julga as contas do Presidente; contrato é sustado pelo Congresso (§ 1º); cargos em comissão estão excluídos do registro (III); decisões com débito ou multa já são título executivo (§ 3º). Seção 3."
+},
+{
+"m": "fim",
+"a": "Controle da administração",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2018 – POLÍCIA CIVIL DO ESTADO DO ESPÍRITO SANTO",
+"nivel": "médio",
+"enun": "Assinale a alternativa correta acerca do controle e da fiscalização da administração.",
+"alt": [
+"A competência do sistema de controle interno nos poderes da União restringe-se ao exercício do controle sobre entidades da administração pública direta, indireta, fundacional e autárquica.",
+"O controle judicial se sobrepõe ao controle administrativo.",
+"Os órgãos do Poder Executivo, assim como os órgãos dos demais Poderes quando realizarem função administrativa, sujeita-se-ão ao controle interno e externo.",
+"O controle administrativo, que consiste no acompanhamento e na fiscalização do ato administrativo por parte da própria    estrutura organizacional, configura-se como controle de natureza interna, privativo do Poder Executivo.",
+"O controle externo no Brasil é exercido a priori e a posteriori, mas não de forma concomitante."
+],
+"c": 2,
+"com": "Todos os Poderes, ao exercer função administrativa, sujeitam-se a controle interno e externo. Erros: o controle interno também alcança a aplicação de recursos por entidades privadas (art. 74, II); não há sobreposição genérica do judicial; o controle administrativo não é privativo do Executivo; o controle externo também pode ser concomitante. Seção 1."
+},
+{
+"m": "fim",
+"a": "Controle da administração",
+"t": "as",
+"origem": "INSTITUTO AOCP – 2025 – MINISTÉRIO PÚBLICO DO ESTADO DO MARANHÃO",
+"nivel": "difícil",
+"enun": "A respeito do controle judicial da Administração Pública, informe se é verdadeiro (V) ou falso (F) o que se afirma a seguir e assinale a alternativa com a sequência correta.<br>(  ) A impetração de Habeas Data é meio adequado para a obtenção, pelo próprio contribuinte, dos dados relativos ao pagamento de tributos constantes de sistemas informatizados de apoio à arrecadação dos órgãos da administração fazendária dos Estados.<br>(  ) A competência do Ministério Público para a propositura de Ação Civil Pública está relacionada à tutela da coletividade, razão pela qual o STF entendeu não haver legitimidade do Parquet no manejo desse tipo de ação com vistas a anular ato administrativo de aposentadoria.<br>(  ) A legitimidade para manejo da ação de improbidade administrativa com o objetivo de assegurar a proteção do patrimônio público é concorrente entre o Ministério Público e a Fazenda Pública interessada, sem prejuízo da atribuição exclusiva do Parquet para formalizar acordo de não persecução civil.",
+"alt": [
+"V - V - F.",
+"F - V - F.",
+"V - F - F.",
+"F - V - V.",
+"F - F - V."
+],
+"c": 2,
+"com": "V – o STF admite habeas data para o contribuinte obter seus dados na administração fazendária. F – o STF reconheceu a legitimidade do MP para ACP que busca anular aposentadoria. F – a legitimidade para a improbidade é concorrente, e o STF afastou a exclusividade do MP também para o acordo de não persecução civil (ADIs 7.042 e 7.043). Sequência V–F–F. Seção 4."
+},
+{
+"m": "fim",
+"a": "Controle da administração",
+"t": "as",
+"origem": "FCC – 2017 – FCC – TRT 24ª Região (MS)/2017",
+"nivel": "difícil",
+"enun": "Considere duas situações hipotéticas: I. o Congresso Nacional decide apurar a legalidade de ato administrativo praticado pelo presidente de autarquia federal; II. o Congresso Nacional anulou ato normativo do Poder Executivo que exorbitou do poder regulamentar. No que concerne ao controle legislativo, especificamente ao controle político exercido pelo Poder Legislativo sobre a Administração pública,",
+"alt": [
+"ambas as hipóteses estão corretas.",
+"ambas as hipóteses estão incorretas, pois extrapolam os limites do controle legislativo exercido sobre os atos da Administração pública.",
+"está correta apenas a primeira hipótese; no item II, cabe ao Congresso tão somente sustar atos normativos do Executivo que exorbitem do poder regulamentar.",
+"está correta apenas a segunda hipótese; no item I, compete exclusivamente ao Congresso Nacional fiscalizar e controlar, diretamente, ou por qualquer das Casas, os atos do Poder Executivo, não abrangendo, no entanto, a administração indireta.",
+"ambas as hipóteses estão incorretas, pois foram citadas atribuições exclusivas do Senado Federal no exercício do controle legislativo."
+],
+"c": 2,
+"com": "I – correto: o Congresso fiscaliza os atos do Executivo, incluídos os da administração indireta (art. 49, X). II – errado: o Congresso <b>susta</b> (não anula) atos normativos que exorbitem do poder regulamentar (art. 49, V). Seção 3."
+},
+{
+"m": "fim",
+"a": "Controle da administração",
+"t": "as",
+"origem": "AOCP – 2011 – PREFEITURA DE ORTIGUEIRA (PR)",
+"nivel": "médio",
+"enun": "<b>Em relação ao controle da administração pública e as medidas judiciais que poderão ser utilizadas para permitir o melhor controle dos atos da Administração Pública, analise as assertivas e assinale a alternativa que aponta a(s) correta(s).</b><br><b></b><br><b>I. Ação popular.</b><br><b>II. Interna corporis.</b><br><b>III. Habeas corpus e habeas data.</b><br><b>IV. Mandado de injunção.</b>",
+"alt": [
+"I, II, III e IV.",
+"Apenas II e III.",
+"Apenas I.",
+"Apenas I, III e IV.",
+"Apenas II."
+],
+"c": 3,
+"com": "Ação popular, habeas corpus, habeas data e mandado de injunção são medidas judiciais de controle. <i>Interna corporis</i> designa atos internos do Legislativo, que em regra escapam ao controle judicial. Seção 4."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

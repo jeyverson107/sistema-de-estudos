@@ -394,7 +394,7 @@ def aba_plano(dados, repo, token, perfil):
     plano = dados.get("plano_semanal") or {}
     treinos = plano.get("treinos") or []
     if not treinos:
-        st.info("Ainda não há plano de treino. Monte o primeiro no app do TAF.")
+        st.info("Ainda não há plano de treino. Comece pelo plano de adaptação na aba 🎯 Treino de hoje.")
         return
     st.info(f"Semana nº {plano.get('ciclo_id', 1)} | Criada em: {plano.get('criado_em') or '—'}")
     if plano.get("gerado_por_ia"):
@@ -485,8 +485,11 @@ def editais_globais(token):
 def contexto(dados, token):
     """(provas_ativas, sexo, config) — igual ao app do TAF."""
     sexo = (dados.get("perfil_fisico") or {}).get("sexo")
-    cfg = dados.get("config_treino") or {}
+    cfg = dict(dados.get("config_treino") or {})
     edital, cargo = dados.get("edital_ativo"), dados.get("cargo_ativo")
+    periodo = B.PERIODO_TAF.get(edital)
+    if periodo and not cfg.get("data_taf"):
+        cfg["data_taf"] = periodo["inicio"]  # igual ao app do TAF: sem data, vale o 1º dia do período do edital
     provas = []
     if edital and cargo:
         entrada = B.normalizar_edital(editais_globais(token).get(edital, {}))
@@ -582,7 +585,7 @@ def aba_evolucao(dados, repo, token, perfil):
         return
     with ab_prov:
         if not provas:
-            st.info("Ative um edital/cargo com índices cadastrados (no app do TAF, por enquanto) para comparar com as metas.")
+            st.info("Ative um edital/cargo com índices cadastrados na aba 👤 Perfil e edital para comparar com as metas.")
         else:
             st.subheader("🎯 Você x Índices do Edital")
             df_prov = B.linhas_por_prova(hist, provas)
@@ -1227,9 +1230,9 @@ def aba_ia(dados, provas, sexo, cfg, repo, token, perfil, ia):
         perfil_f = dados.get("perfil_fisico") or {}
         ctx = B.contexto_ia_disponivel(dados, editais_globais(token))
         if not B.perfil_fisico_completo(perfil_f):
-            st.warning("Preencha seu **Perfil Físico** (no app do TAF, por enquanto) antes de gerar um treino.")
+            st.warning("Preencha seu **Perfil Físico** na aba 👤 Perfil e edital antes de gerar um treino.")
         elif not ctx:
-            st.info("Você ainda não tem um edital/cargo ativo. Defina no app do TAF, por enquanto.")
+            st.info("Você ainda não tem um edital/cargo ativo. Defina na aba 👤 Perfil e edital.")
         else:
             edital, cargo, descricao, _ = ctx
             st.caption(f"Baseado em: **{edital}**, cargo **{cargo}** · {cfg.get('dias_por_semana', 3)} dias/semana · "
@@ -1262,6 +1265,296 @@ def aba_ia(dados, provas, sexo, cfg, repo, token, perfil, ia):
                             st.rerun()
                         st.error(f"NÃO foi salvo: {erro}.")
 
+# ----------------------------------------------------------------------------- etapa 6: perfil, preferências e editais
+def _gravar_editais(token, mudar, mensagem):
+    """Relê o banco de editais (compartilhado por todos os perfis), aplica `mudar(editais)` e grava. Até 2 tentativas."""
+    url = f"https://api.github.com/repos/{CODE_REPO}/contents/editais_globais.json"
+    erro = None
+    for _ in range(2):
+        try:
+            r = requests.get(url, headers=_cab(token), timeout=15)
+        except Exception as e:
+            return False, f"falha de rede ao ler os editais ({e})"
+        if r.status_code == 200:
+            sha = r.json()["sha"]
+            atuais = json.loads(base64.b64decode(r.json()["content"]).decode("utf-8")) or {}
+        elif r.status_code == 404:
+            sha, atuais = None, {}
+        else:
+            return False, f"erro {r.status_code} ao ler os editais"
+        if B.NOME_EDITAL_2026 not in atuais:
+            atuais[B.NOME_EDITAL_2026] = json.loads(json.dumps(B.EDITAL_CBMPE_2026))
+        erro = mudar(atuais)
+        if erro:
+            return False, erro
+        corpo = {"message": mensagem,
+                 "content": base64.b64encode(json.dumps(atuais, ensure_ascii=False, indent=2).encode("utf-8")).decode()}
+        if sha:
+            corpo["sha"] = sha
+        try:
+            w = requests.put(url, headers=_cab(token), json=corpo, timeout=20)
+        except Exception as e:
+            return False, f"falha de rede ao salvar os editais ({e})"
+        if w.status_code in (200, 201):
+            editais_globais.clear()
+            return True, None
+        if w.status_code not in (409, 422):
+            if w.status_code in (401, 403, 404):
+                return False, ("o token do app de estudos não tem permissão para gravar os editais no repositório "
+                               "taf-cbmpe. Edite os editais pelo app do TAF, ou peça ao Claude para ajustar o token")
+            return False, f"erro {w.status_code} ao salvar os editais"
+        erro = "os editais mudaram enquanto você editava. Toque em 🔄 Recarregar"
+    return False, erro
+
+def aba_perfil(dados, repo, token, perfil, ia):
+    st.caption("Estas informações alimentam a IA e os índices do edital. Ficam no mesmo arquivo do app do TAF.")
+    # ---- perfil físico ----
+    pa = dados.get("perfil_fisico") or {}
+    ok_perfil = B.perfil_fisico_completo(pa)
+    with st.expander("👤 Meu Perfil Físico", expanded=not ok_perfil):
+        if not ok_perfil:
+            st.warning("Preencha para a IA conseguir montar um treino adequado ao seu nível.")
+        st.caption("Estas informações não substituem uma avaliação médica. Consulte um profissional antes de iniciar "
+                   "qualquer programa de exercícios. O edital exige atestado de cardiologista para o TAF.")
+        with st.form("tf_form_perfil"):
+            idade = st.number_input("Idade", min_value=14, max_value=90, value=int(pa.get("idade") or 25))
+            op_sexo = ["Prefiro não informar", "Masculino", "Feminino"]
+            sexo = st.selectbox("Sexo (o edital tem índices diferentes por sexo)", op_sexo,
+                                index=op_sexo.index(pa["sexo"]) if pa.get("sexo") in op_sexo else 0)
+            c1, c2 = st.columns(2)
+            altura_cm = c1.number_input("Altura (cm)", min_value=100.0, max_value=230.0,
+                                        value=float(pa.get("altura_cm") or 170.0), step=1.0)
+            peso_kg = c2.number_input("Peso (kg)", min_value=30.0, max_value=250.0, value=float(pa.get("peso_kg") or 75.0),
+                                      step=0.5)
+            op_nivel = ["Sedentário(a) — não pratico exercícios", "Iniciante — comecei a treinar há pouco tempo",
+                        "Intermediário(a) — treino com regularidade", "Avançado(a) — treino pesado/frequente"]
+            nivel = st.selectbox("Nível de atividade física atual", op_nivel,
+                                 index=op_nivel.index(pa["nivel_atividade"]) if pa.get("nivel_atividade") in op_nivel else 0)
+            corre = st.checkbox("Já consigo correr sem parar por pelo menos alguns minutos", value=pa.get("pratica_corrida", False))
+            c3, c4 = st.columns(2)
+            cm = c3.number_input("Se sim, ~quantos metros", min_value=0, value=int(pa.get("corrida_atual_distancia_m") or 0), step=100)
+            cmin = c4.number_input("Em ~quantos minutos", min_value=0, value=int((pa.get("corrida_atual_tempo_seg") or 0) // 60), step=1)
+            restr = st.text_area("Lesões, dores ou restrições médicas (opcional, mas importante)", value=pa.get("restricoes_saude", ""))
+            if st.form_submit_button("💾 Salvar Perfil Físico"):
+                novo = {"idade": idade, "sexo": sexo, "altura_cm": altura_cm, "peso_kg": peso_kg, "nivel_atividade": nivel,
+                        "pratica_corrida": corre, "corrida_atual_distancia_m": cm or None,
+                        "corrida_atual_tempo_seg": (cmin * 60) if cmin else None, "restricoes_saude": restr.strip(),
+                        "atualizado_em": datetime.datetime.now().isoformat(timespec="seconds")}
+                ok, erro = atualizar(repo, token, perfil, lambda d: d.update(perfil_fisico=novo),
+                                     f"Perfil físico de {perfil} (app de estudos)")
+                if ok:
+                    st.session_state["tf_msg"] = "Perfil físico salvo!"
+                    st.rerun()
+                st.error(f"NÃO foi salvo: {erro}.")
+    # ---- preferências ----
+    cfg = dict(dados.get("config_treino") or {"dias_por_semana": 3, "incluir_natacao": False, "data_taf": None, "observacoes": ""})
+    periodo = B.PERIODO_TAF.get(dados.get("edital_ativo"))
+    if periodo and not cfg.get("data_taf"):
+        cfg["data_taf"] = periodo["inicio"]  # igual ao app do TAF: sem data, vale o 1º dia do período do edital
+    with st.expander("⚙️ Preferências de Treino"):
+        with st.form("tf_form_cfg"):
+            dias = st.slider("Dias de treino por semana", 2, 6, int(cfg.get("dias_por_semana", 3)))
+            nat = st.checkbox("Incluir natação no plano", value=bool(cfg.get("incluir_natacao", False)),
+                              help="Deixe desligado enquanto não tiver acesso a piscina. Ligue quando puder treinar natação.")
+            tem_data = st.checkbox("Já sei a data do TAF", value=bool(cfg.get("data_taf")))
+            d0 = datetime.date.fromisoformat(cfg["data_taf"]) if cfg.get("data_taf") else datetime.date.today() + datetime.timedelta(days=180)
+            data_taf = st.date_input("Data do TAF", value=d0, format="DD/MM/YYYY")
+            if periodo:
+                ini_p, fim_p = (datetime.date.fromisoformat(periodo[k]) for k in ("inicio", "fim"))
+                st.caption(f"Pelo cronograma do edital (Anexo I), o TAF será entre {ini_p:%d/%m/%Y} e {fim_p:%d/%m/%Y}. "
+                           f"O app usa o 1º dia ({ini_p:%d/%m/%Y}) — mude só se sair a sua convocação com outra data.")
+            obs = st.text_area("Observações para a IA (ex.: horários, onde treina, equipamentos)", value=cfg.get("observacoes", ""))
+            if st.form_submit_button("💾 Salvar Preferências"):
+                novo = {"dias_por_semana": dias, "incluir_natacao": nat, "data_taf": data_taf.isoformat() if tem_data else None,
+                        "observacoes": obs.strip()}
+                ok, erro = atualizar(repo, token, perfil, lambda d: d.update(config_treino=novo),
+                                     f"Preferências de treino de {perfil} (app de estudos)")
+                if ok:
+                    st.session_state["tf_msg"] = "Preferências salvas! Elas valem a partir do próximo treino gerado."
+                    st.rerun()
+                st.error(f"NÃO foi salvo: {erro}.")
+    # ---- editais e cargos ----
+    st.subheader("📄 Editais & Cargos")
+    eg = editais_globais(token)
+    lista = list(eg.keys())
+    padrao = lista.index(dados["edital_ativo"]) if dados.get("edital_ativo") in lista else (
+        lista.index(B.NOME_EDITAL_2026) if B.NOME_EDITAL_2026 in lista else 0)
+    edital_sel = st.selectbox("Escolha o Edital/Concurso:", lista, index=padrao, key="tf_edital_sel")
+    entrada = B.normalizar_edital(eg[edital_sel])
+    meta_ed = entrada["_meta"]
+    cargos = list(entrada["cargos"].keys())
+    if not cargos:
+        st.warning("Este edital não tem cargos cadastrados.")
+    else:
+        idx_c = cargos.index(dados["cargo_ativo"]) if dados.get("cargo_ativo") in cargos else 0
+        cargo_sel = st.selectbox("Escolha o Cargo:", cargos, index=idx_c, key="tf_cargo_sel")
+        st.markdown(f"**📌 TAF para {cargo_sel} ({edital_sel})**")
+        st.info(entrada["cargos"][cargo_sel])
+        if edital_sel == B.NOME_EDITAL_2026:
+            with st.expander("⚠️ Regras do edital que mais eliminam candidatos"):
+                for r in B.REGRAS_IMPORTANTES_2026:
+                    st.markdown(f"- {r}")
+        rodape = f"📥 Cadastrado por **{meta_ed.get('criado_por', 'desconhecido')}**"
+        if meta_ed.get("criado_em"):
+            rodape += f" em {meta_ed['criado_em']}"
+        if meta_ed.get("atualizado_em"):
+            rodape += f" · Última atualização por **{meta_ed.get('atualizado_por')}** em {meta_ed['atualizado_em']}"
+        if meta_ed.get("arquivo_origem"):
+            rodape += f" · Fonte: {meta_ed['arquivo_origem']}"
+        st.caption(rodape)
+        if dados.get("edital_ativo") == edital_sel and dados.get("cargo_ativo") == cargo_sel:
+            st.success("✅ Este é o seu cargo ativo.")
+        elif st.button("🚀 Definir como Meu Cargo Ativo", type="primary", key="tf_ativar_cargo"):
+            ok, erro = atualizar(repo, token, perfil, lambda d: d.update(edital_ativo=edital_sel, cargo_ativo=cargo_sel),
+                                 f"Cargo ativo de {perfil} (app de estudos)")
+            if ok:
+                st.session_state["tf_msg"] = f"Cargo '{cargo_sel}' ({edital_sel}) ativado!"
+                st.rerun()
+            st.error(f"NÃO foi salvo: {erro}.")
+    # provas e índices
+    provas_ed = entrada.get("provas", [])
+    st.markdown(f"**📏 Provas e índices — {edital_sel}**")
+    st.caption("Tempos no formato 12:36 ou 11.40 (segundos); distâncias em metros (1,70). Confira sempre no edital oficial.")
+    def _txt(p, v):
+        return "" if v is None else (B.fmt_tempo(v) if p.get("tipo_medida") == "tempo" else str(v))
+    linhas = [{"nome": p.get("nome"), "sexo": p.get("sexo", "ambos"), "tipo_medida": p.get("tipo_medida", "repeticoes"),
+               "melhor": p.get("melhor", "maior"), "meta_masc": _txt(p, p.get("meta_masc")), "meta_fem": _txt(p, p.get("meta_fem")),
+               "natacao": bool(p.get("natacao")), "observacao": p.get("observacao", ""), "id": p.get("id")} for p in provas_ed]
+    if not st.toggle("✏️ Editar provas/índices deste edital", key="tf_editar_provas"):
+        if not linhas:
+            st.info("Nenhuma prova cadastrada para este edital. Ative a edição para cadastrar.")
+        else:
+            st.dataframe([{"Prova": l["nome"], "Sexo": l["sexo"], "Índice masc.": l["meta_masc"], "Índice fem.": l["meta_fem"],
+                           "Regras": l["observacao"]} for l in linhas], hide_index=True, width="stretch")
+    else:
+        st.warning("Atenção: o banco de editais é compartilhado por todos os perfis do app do TAF.")
+        editado = st.data_editor(linhas, key=f"tf_ed_provas_{edital_sel}", num_rows="dynamic", hide_index=True,
+                                 width="stretch", column_config={
+            "nome": st.column_config.TextColumn("Prova", required=True),
+            "sexo": st.column_config.SelectboxColumn("Vale para", options=["ambos", "M", "F"], required=True),
+            "tipo_medida": st.column_config.SelectboxColumn("Medida", options=["repeticoes", "tempo", "distancia"], required=True),
+            "melhor": st.column_config.SelectboxColumn("Melhor quando", options=["maior", "menor"], required=True),
+            "meta_masc": st.column_config.TextColumn("Índice masc."), "meta_fem": st.column_config.TextColumn("Índice fem."),
+            "natacao": st.column_config.CheckboxColumn("É natação?"),
+            "observacao": st.column_config.TextColumn("Regras/observações"), "id": None})
+        if st.button("💾 Salvar provas deste edital", key="tf_salvar_provas"):
+            novas, erros, usados = [], [], set()
+            for r in editado:
+                nome = str(r.get("nome") or "").strip()
+                if not nome:
+                    continue
+                base_p = {"tipo_medida": r["tipo_medida"]}
+                tm_, tf_ = str(r.get("meta_masc") or "").strip(), str(r.get("meta_fem") or "").strip()
+                mm = B.parse_valor(base_p, tm_) if tm_ else None
+                mf = B.parse_valor(base_p, tf_) if tf_ else None
+                if tm_ and mm is None:
+                    erros.append(f"{nome}: índice masculino inválido")
+                if tf_ and mf is None:
+                    erros.append(f"{nome}: índice feminino inválido")
+                pid = r["id"] if isinstance(r.get("id"), str) and r["id"] else B.slug(nome)
+                while pid in usados:
+                    pid += "_2"
+                usados.add(pid)
+                antigo = next((p for p in provas_ed if p.get("id") == pid), {})
+                novas.append({**antigo, "id": pid, "nome": nome, "sexo": r["sexo"], "tipo_medida": r["tipo_medida"],
+                              "melhor": r["melhor"], "meta_masc": mm, "meta_fem": mf, "natacao": bool(r.get("natacao")),
+                              "observacao": str(r.get("observacao") or "")})
+            if erros:
+                st.error("Corrija antes de salvar: " + "; ".join(erros))
+            else:
+                def mudar(eds):
+                    ent = B.normalizar_edital(eds.get(edital_sel, {}))
+                    ent["provas"] = novas
+                    ent["_meta"]["atualizado_por"] = perfil
+                    ent["_meta"]["atualizado_em"] = datetime.datetime.now().isoformat(timespec="seconds")
+                    eds[edital_sel] = ent
+                    return None
+                ok, erro = _gravar_editais(token, mudar, "Atualiza repositório global de editais")
+                if ok:
+                    st.session_state["tf_msg"] = "Provas salvas!"
+                    st.rerun()
+                st.error(f"NÃO foi salvo: {erro}.")
+    # excluir edital
+    chave = f"tf_conf_exc_{edital_sel}"
+    if not st.session_state.get(chave):
+        if st.button(f"🗑️ Excluir '{edital_sel}'", key="tf_exc_edital"):
+            st.session_state[chave] = True
+            st.rerun()
+    else:
+        st.warning(f"Excluir **{edital_sel}** para TODOS os usuários do app do TAF?")
+        c_s, c_n = st.columns(2)
+        if c_s.button("✅ Sim", key="tf_exc_sim"):
+            st.session_state[chave] = False
+            ok, erro = _gravar_editais(token, lambda eds: eds.pop(edital_sel, None) and None,
+                                       "Atualiza repositório global de editais")
+            if ok:
+                st.rerun()
+            st.error(f"NÃO foi excluído: {erro}.")
+        if c_n.button("↩️ Não", key="tf_exc_nao"):
+            st.session_state[chave] = False
+            st.rerun()
+    # cadastrar por PDF
+    with st.expander("➕ Cadastrar/substituir edital a partir do PDF"):
+        nome_ed = st.text_input("Nome/Sigla do Concurso (ex: PCPE 2027):", value="", key="tf_novo_ed").strip().upper()
+        pdf = st.file_uploader("PDF do edital:", type=["pdf"], key="tf_pdf_ed")
+        if nome_ed and nome_ed in eg:
+            st.warning(f"Já existe '{nome_ed}'. Processar vai SUBSTITUIR cargos e provas dele.")
+        if pdf and not ia:
+            st.error("GEMINI_API_KEY não configurada — não é possível ler o PDF.")
+        if pdf and nome_ed and ia and st.button("🔍 Processar Edital", key="tf_proc_ed"):
+            with st.spinner("Lendo o PDF inteiro e extraindo o TAF..."):
+                try:
+                    import pypdf
+                    texto = "\n".join(p.extract_text() or "" for p in pypdf.PdfReader(pdf).pages)
+                    prompt = f"""
+                    Analise o edital a seguir e extraia o Teste/Exame de Aptidão Física (TAF).
+                    Retorne ESTRITAMENTE um JSON válido no formato:
+                    {{
+                      "cargos": {{"Nome do cargo": "Resumo do TAF para este cargo, citando o item do edital"}},
+                      "provas": [
+                        {{"nome": "Corrida de 2.400 m", "sexo": "ambos", "tipo_medida": "tempo", "melhor": "menor",
+                          "meta_masc": 756, "meta_fem": 889, "natacao": false, "observacao": "regras principais e item"}}
+                      ]
+                    }}
+                    Regras: "sexo" é "ambos", "M" ou "F" (use M/F quando a prova só existir para um sexo);
+                    "tipo_medida" é "repeticoes", "tempo" (valores em SEGUNDOS) ou "distancia" (valores em METROS);
+                    "melhor" é "maior" ou "menor". Copie os índices EXATAMENTE como estão no edital;
+                    se um índice não constar, use null. Não invente nada.
+
+                    Texto do Edital:
+                    {texto[:400000]}
+                    """
+                    est = B._extrair_json(ia(prompt))
+                    cargos_m = est.get("cargos") or {}
+                    provas_ia = [{"id": B.slug(p["nome"]), "nome": p["nome"],
+                                  "sexo": p.get("sexo") if p.get("sexo") in ("ambos", "M", "F") else "ambos",
+                                  "tipo_medida": p.get("tipo_medida") if p.get("tipo_medida") in ("repeticoes", "tempo", "distancia") else "repeticoes",
+                                  "melhor": p.get("melhor") if p.get("melhor") in ("maior", "menor") else "maior",
+                                  "meta_masc": p.get("meta_masc"), "meta_fem": p.get("meta_fem"),
+                                  "natacao": bool(p.get("natacao")), "observacao": p.get("observacao", "")}
+                                 for p in (est.get("provas") or []) if p.get("nome")]
+                    if not cargos_m:
+                        st.error("A IA não encontrou cargos neste edital. Verifique se o PDF tem texto selecionável.")
+                    else:
+                        agora = datetime.datetime.now().isoformat(timespec="seconds")
+
+                        def mudar(eds):
+                            ex = eds.get(nome_ed)
+                            meta_n = B.normalizar_edital(ex)["_meta"] if ex else {"criado_por": perfil, "criado_em": agora}
+                            meta_n.update({"atualizado_por": perfil, "atualizado_em": agora, "arquivo_origem": pdf.name})
+                            eds[nome_ed] = {"_meta": meta_n, "cargos": cargos_m, "provas": provas_ia}
+                            return None
+                        ok, erro = _gravar_editais(token, mudar, "Atualiza repositório global de editais")
+                        if ok:
+                            st.session_state["tf_msg"] = (f"Edital '{nome_ed}' salvo! Confira os índices extraídos pela IA "
+                                                          "na tabela de provas.")
+                            st.rerun()
+                        st.error(f"NÃO foi salvo: {erro}.")
+                except json.JSONDecodeError:
+                    st.error("A IA não retornou um JSON válido. Tente novamente ou verifique se o PDF tem texto selecionável.")
+                except Exception as e:
+                    st.error(f"Erro ao processar o edital: {e}")
+
 # ----------------------------------------------------------------------------- página 🏃 Treino
 def pagina_treino(repo, token, perfil, tipo_dia, hoje, ia=None):
     st.header("🏃 Treino")
@@ -1278,8 +1571,10 @@ def pagina_treino(repo, token, perfil, tipo_dia, hoje, ia=None):
         st.warning(f"Não consegui ler o treino: {erro}.")
         return
     provas, sexo, cfg = contexto(dados, token)
-    aba_hoje, aba_plano_, aba_ia_, aba_evo, aba_med = st.tabs(["🎯 Treino de hoje", "📅 Plano da semana", "🤖 IA",
-                                                               "📊 Evolução", "⚖️ Medidas"])
+    aba_hoje, aba_plano_, aba_ia_, aba_evo, aba_med, aba_perf = st.tabs(
+        ["🎯 Treino de hoje", "📅 Plano da semana", "🤖 IA", "📊 Evolução", "⚖️ Medidas", "👤 Perfil e edital"])
+    with aba_perf:
+        aba_perfil(dados, repo, token, perfil, ia)
     with aba_ia_:
         aba_ia(dados, provas, sexo, cfg, repo, token, perfil, ia)
     with aba_evo:
@@ -1314,7 +1609,18 @@ def pagina_treino(repo, token, perfil, tipo_dia, hoje, ia=None):
             if r["total"]:
                 botoes_nova_semana(repo, token, perfil, ia, token)
             else:
-                st.info("Ainda não há plano de treino. Monte o primeiro no app do TAF.")
+                st.info("Ainda não há plano de treino. Comece pelo plano de adaptação (3 treinos leves) ou gere um "
+                        "treino na aba 🤖 IA.")
+                if st.button("▶️ Começar com o plano de adaptação", key="tf_plano_padrao"):
+                    def mudar(d):
+                        if (d.get("plano_semanal") or {}).get("treinos"):
+                            return None
+                        d["plano_semanal"] = B.plano_padrao()
+                        return None
+                    ok, erro = atualizar(repo, token, perfil, mudar, f"Plano inicial de {perfil} (app de estudos)")
+                    if ok:
+                        st.rerun()
+                    st.error(f"NÃO foi criado: {erro}.")
             return
         treino_id = p.get("id", r["feitos"] + 1)
         ck = f"{r['semana']}_{treino_id}"

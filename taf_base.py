@@ -839,3 +839,8 @@ def eh_abdominal(ex):
     n = sem_acento(ex.get("nome", ""))
     return (ex.get("prova_id") == "flexao_abdominal"
             or ("abdominal" in n and "remador" not in n and tipo_registro(ex) == "forca"))
+
+# ---- acrescentado em 25/12/2026 (etapa 6): copiado do app do TAF sem alteração.
+def slug(txt: str) -> str:
+    s = re.sub(r"[^a-z0-9]+", "_", sem_acento(txt)).strip("_")
+    return s or "prova"

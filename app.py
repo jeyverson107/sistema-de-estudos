@@ -6,6 +6,7 @@ import time
 import math
 import os
 from zoneinfo import ZoneInfo
+import taf_modulo  # NOVO (25/12/2026): treino do TAF
 import edital_cfo  # NOVO (21/11/2026): itens do edital e avanço por matéria
 import importlib
 # NOVO (24/11/2026): o servidor guarda o módulo antigo na memória quando o app é atualizado;
@@ -4222,39 +4223,14 @@ def _taf_cfg():
         pass
     return None
 
-@st.cache_data(ttl=300, show_spinner=False)
 def _taf_ler(repo, token, perfil):
-    """(dados, erro). Lê dados_<perfil>.json do repositório de dados do TAF."""
-    try:
-        r = _req.get(f"https://api.github.com/repos/{repo}/contents/dados_{perfil}.json", timeout=15,
-                     headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
-    except Exception as e:
-        return None, f"falha de rede ao ler o TAF ({e})"
-    if r.status_code == 404:
-        return None, f"não achei o perfil “{perfil}” no app do TAF. Confira o nome (o mesmo que você digita para entrar lá)"
-    if r.status_code != 200:
-        return None, f"erro {r.status_code} ao ler o TAF. Confira o token e o repositório nos Secrets"
-    try:
-        return _json_esc.loads(_b64.b64decode(r.json()["content"]).decode("utf-8")), None
-    except Exception as e:
-        return None, f"o arquivo do TAF veio num formato inesperado ({e})"
+    return taf_modulo.ler(repo, token, perfil)
 
 def taf_resumo_do_dia(dados, tipo_dia, hoje):
-    """Decide o que mostrar no quadro. Função pura (sem tela), para poder testar."""
-    plano = (dados or {}).get("plano_semanal") or {}
-    treinos = plano.get("treinos") or []
-    feitos = [t for t in treinos if t.get("concluido")]
-    feito_hoje = [t for t in feitos if t.get("data_conclusao") == hoje.isoformat()]
-    pend = next((t for t in treinos if not t.get("concluido")), None)
-    conselho = {
-        "servico": "🚓 Dia de serviço: **sem treino**. Se o posto permitir, só alongamento e mobilidade leve.",
-        "pos": "😴 Pós-serviço: descanse primeiro. Se dormiu bem, faça o treino abaixo em ritmo leve; se não, "
-               "deixe para amanhã — o plano é em sequência, nada se perde.",
-        "livre": "📚 Dia livre: **dia de treinar**. Encaixe o treino antes ou depois do bloco de estudo mais pesado.",
-        "folga": "🛌 Dia sem estudo: ótimo dia para treinar com calma.",
-    }.get(tipo_dia, "Faça o próximo treino do seu plano quando puder.")
-    return {"semana": plano.get("ciclo_id", 1), "total": len(treinos), "feitos": len(feitos),
-            "feito_hoje": feito_hoje, "pendente": pend, "conselho": conselho}
+    return taf_modulo.resumo_do_dia(dados, tipo_dia, hoje)
+
+def _ir_para_treino():
+    st.session_state["menu_nav"] = "🏃 Treino"
 
 def quadro_treino_hoje(cfg_esc):
     cfg_taf = _taf_cfg()
@@ -4295,8 +4271,8 @@ def quadro_treino_hoje(cfg_esc):
                 st.caption(f"Próximo treino (para o próximo dia livre): {p.get('dia_nome', '')}")
             elif not p and r["total"]:
                 st.info("🎉 Semana de treino concluída. Monte a próxima no app do TAF.")
-            st.caption("Por enquanto, registre o treino no app do TAF (a etapa 2 traz o registro para cá). "
-                       "Este quadro se atualiza a cada 5 minutos.")
+            if p and not r["feito_hoje"]:
+                st.button("📝 Registrar o treino", key="taf_ir", on_click=_ir_para_treino, type="primary")
         with st.expander("⚙️ Trocar o perfil do TAF"):
             st.caption(f"Perfil ligado: **{perfil}**")
             if st.button("Desligar este perfil", key="taf_perfil_off"):
@@ -4481,8 +4457,9 @@ menu = st.sidebar.radio("Navegação", [
     "📊 Desempenho",
     "📚 Já estudados",
     "📖 Apostilas",
+    *(["🏃 Treino"] if _taf_cfg() else []),
     "⚙️ Gerenciador"
-])
+], key="menu_nav")
 if _usuario():
     with st.sidebar:
         st.markdown("---")
@@ -6813,6 +6790,22 @@ elif menu == "📖 Apostilas":
     _pg_apostilas()
 elif menu == "📚 Já estudados":
     _pg_estudados()
+elif menu == "🏃 Treino":
+    _cfg_t = _taf_cfg()
+    _perfil_t = get_config("taf_perfil", "").strip()
+    if not _perfil_t:
+        st.header("🏃 Treino")
+        st.info("Ligue seu perfil do TAF no quadro 🏃 Treino de hoje, na tela 📅 Hoje.")
+    else:
+        _tipo_t = None
+        try:
+            _mt = conn.execute("SELECT id FROM metas WHERE nome = ?", (CRONO_META_NOME,)).fetchone()
+            _ce = ler_escala(_mt[0]) if _mt else None
+            if _ce and _ce.get("ativa"):
+                _tipo_t = tipo_do_dia(_ce, hoje_local())
+        except Exception:
+            _tipo_t = None
+        taf_modulo.pagina_treino(_cfg_t[1], _cfg_t[0], _perfil_t, _tipo_t, hoje_local())
 elif menu == "⚙️ Gerenciador":
     st.header("⚙️ Gerenciador")
     _sec = st.radio("Seção", ["🛠️ Ferramentas e dados", "🧭 Planejar concurso novo"], horizontal=True,

@@ -4206,6 +4206,104 @@ def _fmt_h(minutos):
     h, m = divmod(int(minutos), 60)
     return f"{h}h{m:02d}" if m else f"{h}h"
 
+# -----------------------------------------------------------------------------
+# NOVO (25/12/2026): 🏃 Treino de hoje (TAF) na tela Hoje — ETAPA 1 da junção com o app do TAF.
+# Só LÊ o plano de treino que o app do TAF guarda no GitHub (mesmo arquivo dados_<perfil>.json),
+# então os dois apps mostram sempre a mesma coisa. Nada é gravado no arquivo do TAF nesta etapa.
+# Secrets do app de estudos:  [taf]  token = "..."  (o GITHUB_TOKEN do app do TAF)
+#                                    repo  = "..."  (o DATA_REPO do app do TAF)
+# -----------------------------------------------------------------------------
+def _taf_cfg():
+    try:
+        sec = st.secrets.get("taf")
+        if sec and sec.get("token") and sec.get("repo"):
+            return str(sec["token"]).strip(), str(sec["repo"]).strip()
+    except Exception:
+        pass
+    return None
+
+@st.cache_data(ttl=300, show_spinner=False)
+def _taf_ler(repo, token, perfil):
+    """(dados, erro). Lê dados_<perfil>.json do repositório de dados do TAF."""
+    try:
+        r = _req.get(f"https://api.github.com/repos/{repo}/contents/dados_{perfil}.json", timeout=15,
+                     headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+    except Exception as e:
+        return None, f"falha de rede ao ler o TAF ({e})"
+    if r.status_code == 404:
+        return None, f"não achei o perfil “{perfil}” no app do TAF. Confira o nome (o mesmo que você digita para entrar lá)"
+    if r.status_code != 200:
+        return None, f"erro {r.status_code} ao ler o TAF. Confira o token e o repositório nos Secrets"
+    try:
+        return _json_esc.loads(_b64.b64decode(r.json()["content"]).decode("utf-8")), None
+    except Exception as e:
+        return None, f"o arquivo do TAF veio num formato inesperado ({e})"
+
+def taf_resumo_do_dia(dados, tipo_dia, hoje):
+    """Decide o que mostrar no quadro. Função pura (sem tela), para poder testar."""
+    plano = (dados or {}).get("plano_semanal") or {}
+    treinos = plano.get("treinos") or []
+    feitos = [t for t in treinos if t.get("concluido")]
+    feito_hoje = [t for t in feitos if t.get("data_conclusao") == hoje.isoformat()]
+    pend = next((t for t in treinos if not t.get("concluido")), None)
+    conselho = {
+        "servico": "🚓 Dia de serviço: **sem treino**. Se o posto permitir, só alongamento e mobilidade leve.",
+        "pos": "😴 Pós-serviço: descanse primeiro. Se dormiu bem, faça o treino abaixo em ritmo leve; se não, "
+               "deixe para amanhã — o plano é em sequência, nada se perde.",
+        "livre": "📚 Dia livre: **dia de treinar**. Encaixe o treino antes ou depois do bloco de estudo mais pesado.",
+        "folga": "🛌 Dia sem estudo: ótimo dia para treinar com calma.",
+    }.get(tipo_dia, "Faça o próximo treino do seu plano quando puder.")
+    return {"semana": plano.get("ciclo_id", 1), "total": len(treinos), "feitos": len(feitos),
+            "feito_hoje": feito_hoje, "pendente": pend, "conselho": conselho}
+
+def quadro_treino_hoje(cfg_esc):
+    cfg_taf = _taf_cfg()
+    if not cfg_taf:
+        return  # sem os Secrets do TAF, o quadro não aparece (ex.: contas que não treinam para TAF)
+    perfil = get_config("taf_perfil", "").strip()
+    with st.container(border=True):
+        st.markdown("**🏃 Treino de hoje (TAF)**")
+        if not perfil:
+            st.caption("Ligue seu plano de treino a esta tela: digite o nome do seu perfil no app do TAF.")
+            novo = st.text_input("Nome do perfil no app do TAF", key="taf_perfil_in")
+            if st.button("💾 Ligar o treino", key="taf_perfil_btn") and novo.strip():
+                set_config("taf_perfil", novo.strip().lower())
+                st.rerun()
+            return
+        dados, erro = _taf_ler(cfg_taf[1], cfg_taf[0], perfil)
+        if erro:
+            st.warning(f"Não consegui ler o treino: {erro}.")
+        else:
+            hoje = hoje_local()
+            tipo = tipo_do_dia(cfg_esc, hoje) if cfg_esc.get("ativa") else None
+            r = taf_resumo_do_dia(dados, tipo, hoje)
+            st.markdown(r["conselho"])
+            if r["total"]:
+                st.progress(r["feitos"] / r["total"],
+                            text=f"Semana {r['semana']} do treino: {r['feitos']} de {r['total']} treinos feitos")
+            for t in r["feito_hoje"]:
+                st.success(f"✅ Feito hoje: {t.get('dia_nome', 'treino')}")
+            p = r["pendente"]
+            if p and not r["feito_hoje"] and tipo != "servico":
+                st.markdown(f"📌 **Próximo: {p.get('dia_nome', 'treino')}**")
+                with st.expander(f"Ver os {len(p.get('exercicios', []))} exercícios"):
+                    for i, ex in enumerate(p.get("exercicios", []), 1):
+                        st.markdown(f"**{i}. {ex.get('nome', '')}** — `{ex.get('series', 1)}x {ex.get('reps', '')}`")
+                        if ex.get("detalhes"):
+                            st.caption(ex["detalhes"])
+            elif p and tipo == "servico":
+                st.caption(f"Próximo treino (para o próximo dia livre): {p.get('dia_nome', '')}")
+            elif not p and r["total"]:
+                st.info("🎉 Semana de treino concluída. Monte a próxima no app do TAF.")
+            st.caption("Por enquanto, registre o treino no app do TAF (a etapa 2 traz o registro para cá). "
+                       "Este quadro se atualiza a cada 5 minutos.")
+        with st.expander("⚙️ Trocar o perfil do TAF"):
+            st.caption(f"Perfil ligado: **{perfil}**")
+            if st.button("Desligar este perfil", key="taf_perfil_off"):
+                set_config("taf_perfil", "")
+                st.rerun()
+
+
 def painel_escala_hoje(conn, meta_id, cfg):
     """Cartão no topo da rotina: tipo de hoje, meta do dia, próximos dias e ajuste de imprevistos."""
     hoje = hoje_local()
@@ -4607,6 +4705,7 @@ def _pg_hoje():
                 cfg_esc_rot = ler_escala(meta_id_rotina)
                 if cfg_esc_rot["ativa"]:
                     painel_escala_hoje(conn, meta_id_rotina, cfg_esc_rot)
+                    quadro_treino_hoje(cfg_esc_rot)  # NOVO (25/12/2026): treino do TAF
                 elif hoje_iso in escalas:
                     st.warning("🚨 **Hoje está marcado como dia de escala.** Todo o cronograma foi adiado 1 dia útil: "
                                "o que era de hoje passou para amanhã, o de amanhã para depois, e assim por diante.")

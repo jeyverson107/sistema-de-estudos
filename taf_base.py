@@ -806,3 +806,36 @@ def avancar_ciclo(dados, usar_ia=True, ia=None, editais_globais=None):
         return f"⚠️ A IA não respondeu ({erro}). Repeti a semana anterior como semana {proximo_id}; tente gerar de novo depois."
     dados["plano_semanal"] = repetir_plano(plano_atual)
     return f"🔁 Semana {proximo_id} criada repetindo os mesmos treinos."
+
+# ---- acrescentado em 25/12/2026 (cronômetros): copiados do app do TAF sem alteração.
+def eh_tiros(ex):
+    """Treino intervalado (vários tiros com descanso): ex. '5x tiros de 400 m'."""
+    if (ex.get("tipo") or "") != "corrida":
+        return False
+    n = sem_acento(f"{ex.get('nome', '')} {ex.get('reps', '')}")
+    try:
+        series = int(ex.get("series") or 1)
+    except (TypeError, ValueError):
+        series = 1
+    return "tiro" in n or "intervalad" in n or "sprint" in n or series > 1
+
+def distancia_do_tiro(ex):
+    m = re.search(r"(\d{2,4})\s*m\b", f"{ex.get('nome', '')} {ex.get('reps', '')}")
+    v = int(m.group(1)) if m else 400
+    return v if 20 <= v <= 5000 else 400
+
+def alvo_corrida(ex):
+    """Sugere a meta de distância da corrida a partir do exercício (ex.: '2.400 m')."""
+    if ex.get("prova_id") == "corrida_2400m":
+        return 2400
+    m = re.search(r"(\d{1,2}\.\d{3}|\d{2,5})\s*m\b", f"{ex.get('nome', '')} {ex.get('reps', '')}")
+    if m:
+        v = int(m.group(1).replace(".", ""))
+        return v if 100 <= v <= 20000 else None
+    return None
+
+def eh_abdominal(ex):
+    """Abdominal do edital (séries comuns ou o teste de 1 minuto), registrado em repetições."""
+    n = sem_acento(ex.get("nome", ""))
+    return (ex.get("prova_id") == "flexao_abdominal"
+            or ("abdominal" in n and "remador" not in n and tipo_registro(ex) == "forca"))

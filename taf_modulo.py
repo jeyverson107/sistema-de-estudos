@@ -15,6 +15,7 @@ pelo app do TAF), nada é sobrescrito: o app pede para recarregar.
 import base64
 import datetime
 import json
+import os
 import re
 import unicodedata
 
@@ -22,8 +23,14 @@ import pandas as pd
 import plotly.express as px
 import requests
 import streamlit as st
+import streamlit.components.v1 as components
 
 import taf_base as B
+
+# Cronômetro (o mesmo componente do app do TAF, copiado para componentes/cronometro_taf/index.html).
+# Ele devolve o resultado para o app quando você toca em "Finalizar".
+_crono = components.declare_component(
+    "cronometro_taf", path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "componentes", "cronometro_taf"))
 
 # ----------------------------------------------------------------------------- leitura/gravação
 def _url(repo, perfil):
@@ -165,10 +172,11 @@ def parse_series(texto, em_segundos=False):
 def tem_dados(ex):
     return any(ex.get(k) not in (None, "", [], 0) for k in CAMPOS_DE_DADOS)
 
-def campos_registro(ex, kp, ini=None, provas=()):
+def campos_registro(ex, kp, ini=None, provas=(), r_crono=None):
     """Campos de UM exercício (mesma lógica do app do TAF). `ini` = registro já salvo (modo edição).
     Retorna (resposta, erro)."""
     ini = ini or {}
+    r_crono = r_crono or {}
     tipo = tipo_registro(ini or ex)
     prova_id = ini.get("prova_id", ex.get("prova_id"))
     resp = {"nome": ex["nome"], "tipo": tipo, "prova_id": prova_id}
@@ -227,9 +235,20 @@ def campos_registro(ex, kp, ini=None, provas=()):
                              step=1, key=f"tf_seg_{kp}")
         tempo = (mi or 0) * 60 + (se or 0)
         resp.update({"distancia_m": dist, "tempo_seg": tempo or None})
-        for k in ("tiros_seg", "dist_tiro_m", "descansos_seg", "voltas_seg", "pista_m"):
-            if ini.get(k):
-                resp[k] = ini[k]  # voltas e tiros gravados pelo cronômetro continuam no registro
+        tiros = r_crono.get("tiros_seg") or ini.get("tiros_seg")
+        if tiros:
+            resp["tiros_seg"] = tiros
+            resp["dist_tiro_m"] = r_crono.get("dist_tiro_m") or ini.get("dist_tiro_m")
+            desc = r_crono.get("descansos_seg") or ini.get("descansos_seg")
+            if desc:
+                resp["descansos_seg"] = desc
+            st.caption(f"⚡ {len(tiros)} tiros de {resp['dist_tiro_m']} m (só o tempo correndo): "
+                       + " · ".join(B.fmt_tempo(v) for v in tiros))
+        voltas = r_crono.get("voltas_seg") or ini.get("voltas_seg")
+        if voltas:
+            resp["voltas_seg"] = voltas
+            resp["pista_m"] = r_crono.get("pista_m") or ini.get("pista_m")
+            st.caption(f"🏁 {len(voltas)} voltas de {resp['pista_m']} m: " + " · ".join(B.fmt_tempo(v) for v in voltas))
         if dist and tempo:
             ritmo = tempo / (dist / 1000)
             st.caption(f"Ritmo médio: {int(ritmo // 60)}:{int(round(ritmo % 60)):02d} min/km")
@@ -243,8 +262,9 @@ def campos_registro(ex, kp, ini=None, provas=()):
         if txt.strip() and v is None:
             erro = f"{ex['nome']}: tempo inválido"
         resp["tempo_seg"] = v
-        if ini.get("tentativas_seg") and len(ini["tentativas_seg"]) > 1:
-            resp["tentativas_seg"] = ini["tentativas_seg"]
+        tent = r_crono.get("tentativas_seg") or ini.get("tentativas_seg")
+        if tent and len(tent) > 1:
+            resp["tentativas_seg"] = tent
     elif tipo == "distancia":
         resp["valor_m"] = st.number_input("Marca (m)", min_value=0.0, value=ini.get("valor_m"), step=0.01, format="%.2f",
                                           key=f"tf_distm_{kp}")
@@ -783,6 +803,151 @@ def aba_evolucao(dados, repo, token, perfil):
                         st.session_state[chave] = False
                         st.rerun()
 
+
+# ----------------------------------------------------------------------------- cronômetros (iguais aos do app do TAF)
+def rascunho(dados, ck):
+    r = (dados or {}).get("rascunho_treino")
+    if not isinstance(r, dict) or r.get("ck") != ck:
+        r = {"ck": ck, "resultados": {}, "ids": []}
+    return r
+
+def preencher_formulario(ck, i, tipo, res, forcar):
+    """Coloca o resultado do cronômetro nos campos do formulário de registro."""
+    def setar(k, v):
+        if forcar or k not in st.session_state:
+            st.session_state[k] = v
+    if tipo == "forca" and res.get("reps_tentativas"):
+        setar(f"tf_rs_{ck}_{i}", " ".join(str(x) for x in res["reps_tentativas"]))
+        return
+    t = res.get("tempo_seg")
+    if not t:
+        return
+    if tipo == "corrida":
+        setar(f"tf_dist_{ck}_{i}", int(res["distancia_m"]) if res.get("distancia_m") else None)
+        mi, se = divmod(int(round(t)), 60)
+        setar(f"tf_min_{ck}_{i}", mi)
+        setar(f"tf_seg_{ck}_{i}", se)
+    elif tipo == "cronometrado":
+        setar(f"tf_crono_{ck}_{i}", texto_tempo(t))
+    elif tipo == "tempo":
+        setar(f"tf_dur_{ck}_{i}", max(1, int(round(t / 60))))
+    elif tipo == "isometria":
+        setar(f"tf_rs_{ck}_{i}", " ".join(f"{round(x):d}" for x in (res.get("tentativas_seg") or [t])))
+
+def _guardar_no_rascunho(repo, token, perfil, ck, i, res, abdominal):
+    """Grava o resultado do cronômetro no rascunho do treino (o mesmo do app do TAF), sem repetir o mesmo resultado."""
+    final = {}
+
+    def mudar(d):
+        r = rascunho(d, ck)
+        if res["id"] in r["ids"]:
+            final.update((r["resultados"].get(str(i)) or {}))
+            return None
+        r["ids"] = (r["ids"] + [res["id"]])[-30:]
+        novo = dict(res)
+        anterior = r["resultados"].get(str(i)) or {}
+        if abdominal and res.get("reps") is not None:
+            novo["reps_tentativas"] = (anterior.get("reps_tentativas") or []) + [int(res["reps"])]
+            novo["tempos_tentativas"] = (anterior.get("tempos_tentativas") or []) + [res.get("tempo_seg")]
+            r["resultados"][str(i)] = novo
+        elif not abdominal and res.get("tempo_seg"):
+            novo["tentativas_seg"] = (anterior.get("tentativas_seg") or []) + [res["tempo_seg"]]
+            r["resultados"][str(i)] = novo
+        d["rascunho_treino"] = r
+        final.update(r["resultados"].get(str(i)) or {})
+        return None
+
+    ok, erro = atualizar(repo, token, perfil, mudar, f"Cronômetro do treino de {perfil} (app de estudos)")
+    return ok, erro, final
+
+def cronometro_do_exercicio(ck, i, ex, rasc, perfil, meta_abd, repo, token):
+    tipo = tipo_registro(ex)
+    abd = B.eh_abdominal(ex)
+    if abd:
+        res = _crono(chave=f"taf_crono_abd_{perfil}_{ck}_{i}", modo="abdominal", titulo="⏱️ Abdominal cronometrado",
+                     usuario=perfil, duracao=60, meta=meta_abd, confirmados=rasc["ids"][-30:],
+                     key=f"tf_cronoabd_{ck}_{i}", default=None)
+    else:
+        modo = ("tiros" if B.eh_tiros(ex) else "voltas") if tipo == "corrida" else "simples"
+        try:
+            qtd = int(ex.get("series") or 0)
+        except (TypeError, ValueError):
+            qtd = 0
+        res = _crono(chave=f"taf_crono_ex_{perfil}_{ck}_{i}", modo=modo,
+                     titulo={"voltas": "🏃 Cronômetro de voltas", "tiros": "⚡ Cronômetro de tiros"}.get(
+                         modo, "⏱️ Cronômetro deste exercício"),
+                     usuario=perfil, pista=400, alvo=B.alvo_corrida(ex) if modo == "voltas" else None,
+                     dist_tiro=B.distancia_do_tiro(ex) if modo == "tiros" else None,
+                     qtd=qtd if modo == "tiros" and qtd > 1 else None, confirmados=rasc["ids"][-30:],
+                     key=f"tf_cronoex_{ck}_{i}", default=None)
+    if isinstance(res, dict) and res.get("id") and res["id"] not in rasc["ids"]:
+        ok, erro, final = _guardar_no_rascunho(repo, token, perfil, ck, i, res, abd)
+        if ok:
+            preencher_formulario(ck, i, "forca" if abd else tipo, final, forcar=True)
+            st.session_state["tf_msg"] = ("Série do abdominal anotada no formulário abaixo." if abd
+                                          else "Resultado do cronômetro registrado no formulário abaixo.")
+            st.rerun()
+        st.error(f"O resultado do cronômetro NÃO foi guardado: {erro}.")
+    r = rasc["resultados"].get(str(i)) or {}
+    if abd and r.get("reps_tentativas"):
+        partes = [f"{rp} em {B.fmt_tempo(tp)}" if tp else str(rp)
+                  for rp, tp in zip(r["reps_tentativas"], r.get("tempos_tentativas") or [None] * len(r["reps_tentativas"]))]
+        st.caption("Séries de hoje: " + " · ".join(partes) + " — já estão no campo de repetições abaixo.")
+    elif not abd and tipo in ("cronometrado", "tempo") and len(r.get("tentativas_seg") or []) > 1:
+        st.caption("Tentativas de hoje: " + " · ".join(B.fmt_tempo(x) for x in r["tentativas_seg"])
+                   + " — o formulário ficou com a última; ajuste se quiser outra.")
+
+def cronometro_livre(usuario):
+    chave = json.dumps("taf_crono_" + (usuario or "anonimo"))
+    st.iframe("""
+<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#31333F">
+  <div style="font-weight:600;font-size:17px;margin-bottom:4px">⏱️ Cronômetro do treino</div>
+  <div id="t" style="font-size:46px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:1px">00:00</div>
+  <div id="st" style="font-size:13px;color:#666;margin:2px 0 8px"></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <button id="b1" class="b p">▶️ Iniciar</button>
+    <button id="b2" class="b">🏁 Volta</button>
+    <button id="b3" class="b">🔄 Zerar</button>
+  </div>
+  <div id="v" style="font-size:14px;margin-top:8px;max-height:110px;overflow:auto"></div>
+</div>
+<style>
+ .b{font-size:16px;padding:9px 14px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer}
+ .p{background:#ff4b4b;color:#fff;border-color:#ff4b4b}
+</style>
+<script>
+const K = %s;
+let s;
+function ler(){ try { s = JSON.parse(localStorage.getItem(K)) || null; } catch(e) { s = null; }
+                if (!s) s = {inicio: null, acum: 0, voltas: []}; }
+function gravar(){ try { localStorage.setItem(K, JSON.stringify(s)); } catch(e) {} }
+const total = () => s.acum + (s.inicio ? Date.now() - s.inicio : 0);
+const p = n => String(n).padStart(2, "0");
+function fmt(ms){ const t = Math.floor(ms/1000), h = Math.floor(t/3600), m = Math.floor(t%%3600/60), x = t%%60;
+                  return (h ? h + ":" + p(m) : p(m)) + ":" + p(x); }
+function desenha(){
+  const ms = total();
+  document.getElementById("t").textContent = fmt(ms);
+  const b1 = document.getElementById("b1");
+  b1.textContent = s.inicio ? "⏸️ Pausar" : (ms > 0 ? "▶️ Continuar" : "▶️ Iniciar");
+  document.getElementById("st").textContent = s.inicio
+    ? "Contando — pode apagar a tela ou guardar o celular: o tempo continua."
+    : (ms > 0 ? "Pausado. Anote o tempo no formulário abaixo (" + Math.floor(ms/60000) + " min " + Math.floor(ms/1000)%%60 + " s)." : "Toque em Iniciar quando começar.");
+  document.getElementById("v").innerHTML = s.voltas.map((v, i) =>
+    "🏁 Volta " + (i+1) + ": <b>" + fmt(v - (i ? s.voltas[i-1] : 0)) + "</b> <span style='color:#888'>(total " + fmt(v) + ")</span>"
+  ).reverse().join("<br>");
+}
+document.getElementById("b1").onclick = () => { ler();
+  if (s.inicio) { s.acum += Date.now() - s.inicio; s.inicio = null; } else { s.inicio = Date.now(); }
+  gravar(); desenha(); };
+document.getElementById("b2").onclick = () => { ler(); if (total() > 0) { s.voltas.push(total()); gravar(); desenha(); } };
+document.getElementById("b3").onclick = () => { ler();
+  if (total() === 0 || confirm("Zerar o cronômetro?")) { s = {inicio: null, acum: 0, voltas: []}; gravar(); desenha(); } };
+ler(); desenha();
+setInterval(() => { ler(); desenha(); }, 500);
+document.addEventListener("visibilitychange", () => { ler(); desenha(); });
+</script>""" % chave, height=270)  # st.iframe: substitui components.html (descontinuado)
+
 # ----------------------------------------------------------------------------- etapa 5: simulado e IA
 def _novo_simulado(hoje):
     return {"id": datetime.datetime.now().strftime("%Y%m%d%H%M%S"), "inicio": hoje.isoformat(), "resultados": {}, "ids": []}
@@ -849,6 +1014,44 @@ def secao_simulado(sim, provas, sexo, repo, token, perfil, hoje):
                 st.caption(f"📏 Como é na prova: {p['observacao']}")
             if n_tent == 2:
                 st.caption("Na prova são 2 tentativas, com no mínimo 5 min entre elas; vale a melhor.")
+            ids = sim.get("ids") or []
+            r_c = None
+            if p.get("tipo_medida") == "tempo":
+                modo = "voltas" if pid == "corrida_2400m" else "simples"
+                r_c = _crono(chave=f"taf_sim_{perfil}_{sid}_{pid}", modo=modo,
+                             titulo="🏃 Cronômetro de voltas" if modo == "voltas" else "⏱️ Cronômetro",
+                             usuario=perfil, pista=400, alvo=2400 if modo == "voltas" else None,
+                             confirmados=ids[-30:], key=f"tf_simcomp_{sid}_{pid}", default=None)
+            elif pid == "flexao_abdominal":
+                r_c = _crono(chave=f"taf_sim_{perfil}_{sid}_{pid}", modo="abdominal", titulo="⏱️ Abdominal – 1 minuto",
+                             usuario=perfil, duracao=60, meta=meta, confirmados=ids[-30:],
+                             key=f"tf_simcomp_{sid}_{pid}", default=None)
+            if isinstance(r_c, dict) and r_c.get("id") and r_c["id"] not in ids:
+                def mudar_crono(d, s_, p=p, pid=pid, r_c=r_c, n_tent=n_tent):
+                    s_.setdefault("resultados", {})
+                    s_["ids"] = s_.get("ids") or []
+                    if r_c["id"] in s_["ids"]:
+                        return None
+                    s_["ids"] = (s_["ids"] + [r_c["id"]])[-30:]
+                    if pid == "flexao_abdominal":
+                        if r_c.get("reps") is not None:
+                            s_["resultados"][pid] = {"tentativas": [int(r_c["reps"])], "valor": int(r_c["reps"])}
+                    elif r_c.get("tempo_seg"):
+                        t_ant = (s_["resultados"].get(pid) or {}).get("tentativas") or []
+                        novas = (t_ant + [r_c["tempo_seg"]])[-n_tent:] if n_tent == 2 else [r_c["tempo_seg"]]
+                        novo = {"tentativas": novas, "valor": B._melhor(p, novas)}
+                        if r_c.get("voltas_seg"):
+                            novo.update({"voltas_seg": r_c["voltas_seg"], "pista_m": r_c.get("pista_m"),
+                                         "distancia_m": r_c.get("distancia_m")})
+                        s_["resultados"][pid] = novo
+                    return None
+                ok, erro = _salvar_sim(repo, token, perfil, sid, mudar_crono, f"Simulado de {perfil}: cronômetro")
+                if ok:
+                    for k in range(n_tent):
+                        st.session_state.pop(f"tf_simtxt_{sid}_{pid}_{k}", None)  # o campo mostra o valor novo
+                    st.session_state["tf_msg"] = f"{p['nome']}: resultado anotado."
+                    st.rerun()
+                st.error(f"O resultado NÃO foi anotado: {erro}.")
             with st.form(f"tf_form_sim_{sid}_{pid}"):
                 dica = {"tempo": "tempo, ex.: 12:50 ou 11.80", "distancia": "metros, ex.: 1,65"}.get(p.get("tipo_medida"),
                                                                                                     "repetições")
@@ -879,7 +1082,6 @@ def secao_simulado(sim, provas, sexo, repo, token, perfil, hoje):
                         st.error(f"NÃO foi anotado: {erro}.")
     feitos = {pid: r for pid, r in sim["resultados"].items() if r.get("valor") is not None}
     st.markdown(f"**{len(feitos)} de {len(provas)} provas anotadas.**")
-    st.caption("O cronômetro do simulado entra na próxima etapa; por enquanto, cronometre à parte e anote aqui.")
     with st.form(f"tf_form_fim_sim_{sid}"):
         data_sim = st.date_input("Data do simulado", value=B._data(sim.get("inicio")) or hoje, max_value=hoje,
                                  format="DD/MM/YYYY")
@@ -1121,17 +1323,33 @@ def pagina_treino(repo, token, perfil, tipo_dia, hoje, ia=None):
             st.caption("Hoje é dia de serviço. Se mesmo assim treinou, pode registrar abaixo.")
         st.caption("Em cada exercício: marque a execução, como foi e anote o resultado. Força: repetições de cada "
                    "série separadas por espaço (ex.: 8 7 6 5). Não fez? Marque ❌ Não fiz.")
+        rasc = rascunho(dados, ck)
+        for i_r, r_r in rasc["resultados"].items():  # resultados de cronômetro já guardados voltam para o formulário
+            if i_r.isdigit() and int(i_r) < len(p.get("exercicios", [])):
+                preencher_formulario(ck, int(i_r), tipo_registro(p["exercicios"][int(i_r)]), r_r, forcar=False)
+        p_abd = next((x for x in list(provas) + B.PROVAS_CBMPE_2026 if x["id"] == "flexao_abdominal"), None)
+        meta_abd = B.meta_para(p_abd, sexo) if p_abd else None
         respostas, erros = [], []
         for i, ex in enumerate(p.get("exercicios", [])):
             with st.container(border=True):
                 st.markdown(f"**{i + 1}. {ex.get('nome', '')}** — alvo: `{ex.get('series', 1)}x {ex.get('reps', '')}`")
                 if ex.get("detalhes"):
                     st.caption(f"ℹ️ {ex['detalhes']}")
-                resp, err = campos_registro(ex, f"{ck}_{i}")
+                ja = " ✅" if str(i) in rasc["resultados"] else ""
+                if B.eh_abdominal(ex):
+                    with st.expander(f"⏱️ Cronômetro do abdominal – 1 minuto (cada Registrar = 1 série){ja}"):
+                        cronometro_do_exercicio(ck, i, ex, rasc, perfil, meta_abd, repo, token)
+                elif tipo_registro(ex) in ("corrida", "cronometrado", "tempo", "isometria"):
+                    dica = " (cada Finalizar = 1 série)" if tipo_registro(ex) == "isometria" else ""
+                    with st.expander(f"⏱️ Cronômetro deste exercício{dica}{ja}", expanded=ex.get("tipo") == "corrida"):
+                        cronometro_do_exercicio(ck, i, ex, rasc, perfil, meta_abd, repo, token)
+                resp, err = campos_registro(ex, f"{ck}_{i}", r_crono=rasc["resultados"].get(str(i)))
                 if err:
                     st.error(err)
                     erros.append(err)
                 respostas.append(resp)
+        with st.expander("⏱️ Cronômetro livre (descanso entre séries, etc.)"):
+            cronometro_livre(perfil)
         st.markdown("### 📝 Finalizar o treino")
         data_exec = st.date_input("Data em que realizou este treino:", value=hoje, max_value=hoje,
                                   format="DD/MM/YYYY", key=f"tf_data_{ck}")

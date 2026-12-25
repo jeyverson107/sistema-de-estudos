@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Cronômetro por exercício do TAF Pro (05/11/2026).
+  - Cada exercício tem o seu próprio cronômetro (chave própria no aparelho).
+  - O tempo é calculado pelo relógio do aparelho (horário de início), então
+    NÃO se perde se a tela apagar, o navegador fechar ou a internet cair.
+  - Modo "voltas" (corrida): informa o tamanho da pista e toca em "Volta".
+  - Modo "abdominal" (10/11/2026): contagem regressiva de 1 minuto (como na
+    prova), com 3-2-1 de preparação, bipes e contador opcional de repetições.
+  - Ao tocar em "Finalizar", o resultado é enviado ao app. Se a conexão
+    estiver fora, ele fica guardado no aparelho e é reenviado sozinho.
+-->
+<style>
+  :root { --txt:#31333F; --fundo:#ffffff; --prim:#ff4b4b; --borda:#d0d0d6; --sutil:#6b6b76; --caixa:#f4f4f7; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:transparent; color:var(--txt);
+               font-family:-apple-system,"Segoe UI",Roboto,"Source Sans Pro",sans-serif; }
+  .card { border:1px solid var(--borda); border-radius:12px; padding:12px; }
+  .titulo { font-weight:600; font-size:15px; margin-bottom:6px; }
+  .relogio { font-size:44px; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:1px; line-height:1.1; }
+  .sub { font-size:13px; color:var(--sutil); margin:2px 0 8px; min-height:16px; }
+  .linha { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:6px 0; }
+  .b { font-size:16px; padding:10px 14px; border-radius:10px; border:1px solid var(--borda);
+       background:var(--fundo); color:var(--txt); cursor:pointer; touch-action:manipulation; }
+  .b:disabled { opacity:.45; cursor:default; }
+  .p { background:var(--prim); color:#fff; border-color:var(--prim); }
+  .volta { width:100%; font-size:24px; font-weight:700; padding:22px 10px; border-radius:14px; }
+  .ok { background:#21a35a; color:#fff; border-color:#21a35a; }
+  input[type=number] { font-size:16px; padding:8px; width:90px; border-radius:8px; border:1px solid var(--borda);
+                       background:var(--fundo); color:var(--txt); }
+  .chip { font-size:14px; padding:6px 10px; border-radius:16px; }
+  .chip.sel { background:var(--prim); color:#fff; border-color:var(--prim); }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:8px 0; }
+  .stat { background:var(--caixa); border-radius:8px; padding:6px 8px; }
+  .stat .r { font-size:11px; color:var(--sutil); }
+  .stat .v { font-size:17px; font-weight:700; font-variant-numeric:tabular-nums; }
+  table { width:100%; border-collapse:collapse; font-size:14px; font-variant-numeric:tabular-nums; }
+  td, th { padding:4px 6px; border-bottom:1px solid var(--borda); text-align:left; }
+  th { font-size:12px; color:var(--sutil); font-weight:600; }
+  .lista { max-height:220px; overflow:auto; margin-top:6px; }
+  .rapida { color:#21a35a; font-weight:700; }
+  .lenta { color:#d9822b; font-weight:700; }
+  .aviso { font-size:13px; padding:8px; border-radius:8px; background:var(--caixa); margin-top:8px; }
+  label { font-size:14px; }
+</style>
+</head>
+<body>
+<div class="card" id="raiz">
+  <div class="titulo" id="titulo">⏱️ Cronômetro</div>
+  <div id="config"></div>
+  <div class="relogio" id="relogio">00:00</div>
+  <div class="sub" id="status"></div>
+  <div id="stats"></div>
+  <div id="botoes"></div>
+  <div class="lista" id="lista"></div>
+  <div id="aviso"></div>
+</div>
+<script>
+// ---------------------------------------------------------------------------
+// Comunicação com o Streamlit (protocolo oficial de componentes, sem bibliotecas)
+// ---------------------------------------------------------------------------
+function enviar(tipo, extra) {
+  window.parent.postMessage(Object.assign({ isStreamlitMessage: true, type: tipo }, extra || {}), "*");
+}
+let ultimaAltura = 0;
+function ajustarAltura() {
+  const h = Math.ceil(document.getElementById("raiz").getBoundingClientRect().height) + 4;
+  if (h !== ultimaAltura) { ultimaAltura = h; enviar("streamlit:setFrameHeight", { height: h }); }
+}
+
+let ARGS = null;   // argumentos vindos do Python
+let K = null;      // chave do estado deste exercício no aparelho
+let s = null;      // estado
+
+function estadoVazio() {
+  return { inicio: null, acum: 0, voltas: [], pista: null, alvo: null, pendente: null, ultimo: null,
+           tiros: [], tiroIni: null, fimUltimo: null, descansos: [], dist: null, qtd: null,
+           abdDur: null, abdFase: "config", abdPrep: null, abdIni: null, abdFim: null, abdToques: [], abdReps: null, abdBips: [] };
+}
+function ler() {
+  try { s = JSON.parse(localStorage.getItem(K)) || null; } catch (e) { s = null; }
+  if (!s) s = estadoVazio();
+  if (s.pista == null) {
+    let p = null;
+    try { p = parseFloat(localStorage.getItem("taf_pista_" + ARGS.usuario)); } catch (e) {}
+    s.pista = (p && p > 0) ? p : (ARGS.pista || 400);
+  }
+  if (s.alvo == null && ARGS.alvo) s.alvo = ARGS.alvo;
+  if (!s.tiros) { s.tiros = []; s.descansos = []; }
+  if (s.dist == null) s.dist = ARGS.dist_tiro || 400;
+  if (s.qtd == null) s.qtd = ARGS.qtd || 0;
+  if (s.abdDur == null) {
+    let d = null;
+    try { d = localStorage.getItem("taf_abd_dur_" + ARGS.usuario); } catch (e) {}
+    s.abdDur = (d !== null && !isNaN(parseInt(d))) ? parseInt(d) : (ARGS.duracao != null ? ARGS.duracao : 60);
+  }
+  if (!s.abdFase) s.abdFase = "config";
+  if (!s.abdToques) s.abdToques = [];
+  if (!s.abdBips) s.abdBips = [];
+}
+function gravar() { try { localStorage.setItem(K, JSON.stringify(s)); } catch (e) {} }
+
+// ---------------------------------------------------------------------------
+// Utilidades
+// ---------------------------------------------------------------------------
+const total = () => s.acum + (s.inicio ? Date.now() - s.inicio : 0);
+const dois = n => String(n).padStart(2, "0");
+function fmt(ms, decimos) {
+  const t = Math.max(0, ms) / 1000, h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), x = Math.floor(t % 60);
+  let txt = (h ? h + ":" + dois(m) : dois(m)) + ":" + dois(x);
+  if (decimos) txt += "," + Math.floor((t * 10) % 10);
+  return txt;
+}
+function ritmo(ms, metros) {   // min/km
+  if (!metros || ms <= 0) return "—";
+  const seg = (ms / 1000) / (metros / 1000), m = Math.floor(seg / 60), x = Math.round(seg % 60);
+  return (x === 60 ? (m + 1) + ":00" : m + ":" + dois(x)) + "/km";
+}
+const parciais = () => s.voltas.map((v, i) => v - (i ? s.voltas[i - 1] : 0));
+function vibrar() { try { navigator.vibrate && navigator.vibrate(80); } catch (e) {} }
+function metrosTxt(m) { return Math.round(m).toLocaleString("pt-BR") + " m"; }
+
+// Mantém a tela acesa durante a contagem (quando o aparelho permitir).
+let trava = null, travaOk = null;
+async function manterTelaAcesa(ligar) {
+  try {
+    if (ligar && !trava) {
+      const wl = (window.parent && window.parent.navigator && window.parent.navigator.wakeLock) || navigator.wakeLock;
+      if (!wl) { travaOk = false; return; }
+      trava = await wl.request("screen");
+      travaOk = true;
+      trava.addEventListener("release", () => { trava = null; });
+    } else if (!ligar && trava) { await trava.release(); trava = null; }
+  } catch (e) { travaOk = false; trava = null; }
+}
+
+// ---------------------------------------------------------------------------
+// Ações
+// ---------------------------------------------------------------------------
+function iniciarPausar() {
+  ler();
+  if (s.inicio) { s.acum += Date.now() - s.inicio; s.inicio = null; manterTelaAcesa(false); }
+  else { s.inicio = Date.now(); s.ultimo = null; manterTelaAcesa(true); }
+  gravar(); desenhar(true);
+}
+function marcarVolta() {
+  ler();
+  if (!s.inicio) return;
+  const t = total(), ult = s.voltas.length ? s.voltas[s.voltas.length - 1] : 0;
+  if (t - ult < 3000) return;            // evita toque duplo sem querer
+  s.voltas.push(t); gravar(); vibrar(); desenhar(true);
+}
+function desfazerVolta() { ler(); if (s.voltas.length) { s.voltas.pop(); gravar(); desenhar(true); } }
+function zerar() {
+  ler();
+  if (total() > 0 && !confirm("Descartar esta contagem? Nada será registrado.")) return;
+  const pista = s.pista, alvo = s.alvo, pendente = s.pendente, ultimo = s.ultimo;
+  s = estadoVazio(); s.pista = pista; s.alvo = alvo; s.pendente = pendente; s.ultimo = ultimo;
+  manterTelaAcesa(false); gravar(); desenhar(true);
+}
+function finalizar() {
+  ler();
+  let fim = total();
+  if (fim <= 0) return;
+  if (s.inicio) { s.acum = fim; s.inicio = null; }
+  const modoVoltas = ARGS.modo === "voltas";
+  if (modoVoltas) {
+    const ult = s.voltas.length ? s.voltas[s.voltas.length - 1] : 0;
+    const aberto = fim - ult;
+    if (aberto > 2000) {
+      const pergunta = s.voltas.length
+        ? "O trecho final (" + fmt(aberto) + ") foi uma volta COMPLETA?\n\nOK = contar como volta\nCancelar = descartar esse trecho (ex.: desaquecimento)"
+        : "Você não marcou nenhuma volta. Contar o tempo todo como 1 volta de " + metrosTxt(s.pista) + "?";
+      if (confirm(pergunta)) { s.voltas.push(fim); }
+      else if (s.voltas.length) { fim = ult; }
+    }
+  }
+  const voltasSeg = parciais().map(v => Math.round(v / 10) / 100);
+  const resultado = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+    modo: ARGS.modo,
+    tempo_seg: Math.round(fim / 10) / 100,
+    voltas_seg: modoVoltas ? voltasSeg : [],
+    pista_m: modoVoltas ? s.pista : null,
+    distancia_m: modoVoltas ? Math.round(s.voltas.length * s.pista) : null,
+    finalizado_em: new Date().toISOString(),
+  };
+  const pista = s.pista, alvo = s.alvo;
+  s = estadoVazio(); s.pista = pista; s.alvo = alvo;
+  s.pendente = resultado; s.ultimo = resultado;
+  gravar(); manterTelaAcesa(false);
+  enviar("streamlit:setComponentValue", { value: resultado, dataType: "json" });
+  desenhar(true);
+}
+function escolherPista(m) {
+  ler(); if (!(m > 0)) return;
+  s.pista = m; gravar();
+  try { localStorage.setItem("taf_pista_" + ARGS.usuario, String(m)); } catch (e) {}
+  desenhar(true);
+}
+// ---------------------------------------------------------------------------
+// MODO TIROS: cada tiro é cronometrado; o descanso entre eles NÃO entra no tempo.
+// ---------------------------------------------------------------------------
+function tiroBotao() {
+  ler();
+  const agora = Date.now();
+  if (s.tiroIni) {                      // terminou o tiro
+    if (agora - s.tiroIni < 2000) return; // toque duplo sem querer
+    s.tiros.push(agora - s.tiroIni); s.tiroIni = null; s.fimUltimo = agora; vibrar();
+  } else {                              // começou um tiro
+    s.descansos.push(s.fimUltimo ? agora - s.fimUltimo : 0);
+    s.tiroIni = agora; s.ultimo = null; vibrar(); manterTelaAcesa(true);
+  }
+  gravar(); desenhar(true);
+}
+function desfazerTiro() {
+  ler();
+  if (s.tiroIni) { s.tiroIni = null; s.descansos.pop(); }
+  else if (s.tiros.length) { s.tiros.pop(); s.descansos.pop(); }
+  gravar(); desenhar(true);
+}
+function finalizarTiros() {
+  ler();
+  if (s.tiroIni) { s.tiros.push(Date.now() - s.tiroIni); s.tiroIni = null; }
+  if (!s.tiros.length) return;
+  const tirosSeg = s.tiros.map(v => Math.round(v / 10) / 100);
+  const resultado = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+    modo: "tiros",
+    tempo_seg: Math.round(tirosSeg.reduce((a, b) => a + b, 0) * 100) / 100,
+    tiros_seg: tirosSeg, voltas_seg: [],
+    descansos_seg: s.descansos.slice(1, s.tiros.length).map(v => Math.round(v / 1000)),
+    dist_tiro_m: s.dist, distancia_m: Math.round(s.tiros.length * s.dist),
+    finalizado_em: new Date().toISOString(),
+  };
+  const dist = s.dist, qtd = s.qtd;
+  s = estadoVazio(); s.dist = dist; s.qtd = qtd; s.pista = 400;
+  s.pendente = resultado; s.ultimo = resultado;
+  gravar(); manterTelaAcesa(false);
+  enviar("streamlit:setComponentValue", { value: resultado, dataType: "json" });
+  desenhar(true);
+}
+function zerarTiros() {
+  ler();
+  if ((s.tiros.length || s.tiroIni) && !confirm("Descartar estes tiros? Nada será registrado.")) return;
+  const dist = s.dist, qtd = s.qtd, pendente = s.pendente, ultimo = s.ultimo;
+  s = estadoVazio(); s.dist = dist; s.qtd = qtd; s.pista = 400; s.pendente = pendente; s.ultimo = ultimo;
+  manterTelaAcesa(false); gravar(); desenhar(true);
+}
+let ultimaEstruturaTiros = "";
+function desenharTiros(forcar) {
+  const agora = Date.now(), correndo = !!s.tiroIni, n = s.tiros.length, comecou = correndo || n > 0;
+  let relogio = "00:00", st = "Defina a distância e a quantidade de tiros e toque em Começar.";
+  if (correndo) { relogio = fmt(agora - s.tiroIni, true); st = "Tiro " + (n + 1) + " em andamento — toque em TERMINEI ao cruzar a marca."; }
+  else if (n) { relogio = fmt(agora - s.fimUltimo); st = "Descansando após o tiro " + n + " (o descanso não entra no tempo)."; }
+  document.getElementById("relogio").textContent = relogio;
+  document.getElementById("status").textContent = st;
+  const estrutura = JSON.stringify([correndo, n, s.dist, s.qtd, !!s.pendente, s.ultimo && s.ultimo.id, travaOk]);
+  if (forcar || estrutura !== ultimaEstruturaTiros) {
+    ultimaEstruturaTiros = estrutura;
+    const cfg = document.getElementById("config");
+    if (comecou) cfg.innerHTML = "";
+    else {
+      const ds = [100, 200, 400, 800];
+      let h = '<div class="linha"><label>Cada tiro:</label>';
+      ds.forEach(m => { h += '<button class="b chip' + (s.dist === m ? " sel" : "") + '" data-dist="' + m + '">' + m + ' m</button>'; });
+      h += '<input type="number" id="distOutra" min="10" step="10" placeholder="outra" value="' + (ds.includes(s.dist) ? "" : s.dist) + '"> m</div>';
+      h += '<div class="linha"><label>Quantidade de tiros:</label><input type="number" id="qtd" min="0" step="1" value="' + (s.qtd || "") + '"></div>';
+      cfg.innerHTML = h;
+      cfg.querySelectorAll("[data-dist]").forEach(b => b.onclick = () => { ler(); s.dist = parseFloat(b.dataset.dist); gravar(); desenhar(true); });
+      document.getElementById("distOutra").onchange = e => { const v = parseFloat(e.target.value); if (v > 0) { ler(); s.dist = v; gravar(); desenhar(true); } };
+      document.getElementById("qtd").onchange = e => { ler(); s.qtd = parseInt(e.target.value) || 0; gravar(); desenhar(true); };
+    }
+    let b = '<button class="b p volta" id="bTiro">' + (correndo ? "⏹️ TERMINEI O TIRO" : "▶️ COMEÇAR TIRO " + (n + 1)) + '</button>';
+    b += '<div class="linha"><button class="b ok" id="bFimT"' + (comecou ? "" : " disabled") + '>✅ Finalizar</button>';
+    b += '<button class="b" id="bDesfT"' + (comecou ? "" : " disabled") + '>↩️ Desfazer tiro</button>';
+    b += '<button class="b" id="bZerT"' + (comecou ? "" : " disabled") + '>🗑️ Descartar</button></div>';
+    document.getElementById("botoes").innerHTML = b;
+    document.getElementById("bTiro").onclick = tiroBotao;
+    document.getElementById("bFimT").onclick = finalizarTiros;
+    document.getElementById("bDesfT").onclick = desfazerTiro;
+    document.getElementById("bZerT").onclick = zerarTiros;
+    let l = "";
+    if (n) {
+      const melhor = Math.min.apply(null, s.tiros), pior = Math.max.apply(null, s.tiros);
+      l = "<table><tr><th>Tiro</th><th>Tempo</th><th>Ritmo</th><th>Descanso antes</th></tr>";
+      for (let i = n - 1; i >= 0; i--) {
+        const cls = n > 1 ? (s.tiros[i] === melhor ? "rapida" : (s.tiros[i] === pior ? "lenta" : "")) : "";
+        l += "<tr><td>" + (i + 1) + "</td><td class='" + cls + "'>" + fmt(s.tiros[i], true) + "</td><td>" + ritmo(s.tiros[i], s.dist) +
+             "</td><td>" + (i ? fmt(s.descansos[i]) : "—") + "</td></tr>";
+      }
+      l += "</table>";
+    }
+    document.getElementById("lista").innerHTML = l;
+    desenharAviso();
+  }
+  if (comecou && n) {
+    const soma = s.tiros.reduce((a, c) => a + c, 0);
+    document.getElementById("stats").innerHTML = '<div class="stats">' +
+      '<div class="stat"><div class="r">Tiros</div><div class="v">' + n + (s.qtd ? " de " + s.qtd : "") + '</div></div>' +
+      '<div class="stat"><div class="r">Melhor</div><div class="v">' + fmt(Math.min.apply(null, s.tiros), true) + '</div></div>' +
+      '<div class="stat"><div class="r">Média</div><div class="v">' + fmt(soma / n, true) + '</div></div></div>';
+  } else document.getElementById("stats").innerHTML = "";
+  ajustarAltura();
+}
+
+
+// ---------------------------------------------------------------------------
+// MODO ABDOMINAL: 1 minuto regressivo (padrão da prova), 3-2-1 de preparação,
+// bipes nos 30 s e nos 5 s finais e contador opcional de repetições.
+// ---------------------------------------------------------------------------
+let audio = null;
+function prepararSom() {
+  try {
+    if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === "suspended") audio.resume();
+  } catch (e) { audio = null; }
+}
+function bip(freq, dur) {
+  try {
+    if (!audio) return;
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.frequency.value = freq; o.type = "sine";
+    g.gain.setValueAtTime(0.35, audio.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + dur);
+    o.connect(g); g.connect(audio.destination);
+    o.start(); o.stop(audio.currentTime + dur);
+  } catch (e) {}
+}
+function vibrarLongo() { try { navigator.vibrate && navigator.vibrate([300, 100, 300]); } catch (e) {} }
+const PREP_MS = 3000;
+function abdDecorrido() { return s.abdIni ? Math.max(0, Date.now() - s.abdIni) : 0; }
+function bipUmaVez(rotulo, freq, dur, longo) {
+  if (s.abdBips.includes(rotulo)) return;
+  s.abdBips.push(rotulo); gravar();
+  bip(freq, dur); if (longo) vibrarLongo(); else vibrar();
+}
+function abdComecar() {
+  ler(); prepararSom();
+  s.abdFase = "prep"; s.abdPrep = Date.now(); s.abdIni = s.abdPrep + PREP_MS;
+  s.abdFim = null; s.abdToques = []; s.abdReps = null; s.abdBips = []; s.ultimo = null;
+  gravar(); manterTelaAcesa(true); desenhar(true);
+}
+function abdEncerrar() {
+  ler();
+  if (s.abdFase !== "rodando" && s.abdFase !== "prep") return;
+  if (s.abdFase === "prep") { abdDescartar(true); return; }
+  let t = abdDecorrido();
+  if (s.abdDur > 0) t = Math.min(t, s.abdDur * 1000);
+  s.abdFim = t; s.abdFase = "fim";
+  if (s.abdReps == null) s.abdReps = s.abdToques.length;
+  gravar(); manterTelaAcesa(false); desenhar(true);
+}
+function abdTocar() {
+  ler();
+  if (s.abdFase !== "rodando") return;
+  const t = abdDecorrido(), ult = s.abdToques.length ? s.abdToques[s.abdToques.length - 1] : -9999;
+  if (t - ult < 350) return;               // toque duplo sem querer
+  s.abdToques.push(t); gravar(); vibrar(); desenhar(true);
+}
+function abdDesfazerToque() { ler(); if (s.abdToques.length) { s.abdToques.pop(); gravar(); desenhar(true); } }
+function abdDescartar(semPerguntar) {
+  ler();
+  if (!semPerguntar && (s.abdFase === "rodando" || s.abdFase === "fim") &&
+      !confirm("Descartar esta série? Nada será registrado.")) return;
+  const dur = s.abdDur, pendente = s.pendente, ultimo = s.ultimo;
+  s = estadoVazio(); s.abdDur = dur; s.pendente = pendente; s.ultimo = ultimo; s.pista = 400;
+  manterTelaAcesa(false); gravar(); desenhar(true);
+}
+function abdRegistrar() {
+  ler();
+  const campo = document.getElementById("abdReps");
+  const reps = parseInt(campo ? campo.value : s.abdReps);
+  if (isNaN(reps) || reps < 0 || reps > 300) { alert("Informe quantas repetições você fez (0 a 300)."); return; }
+  const resultado = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+    modo: "abdominal",
+    reps: reps,
+    tempo_seg: Math.round((s.abdFim || 0) / 10) / 100,
+    duracao_alvo_seg: s.abdDur,
+    toques_seg: s.abdToques.map(v => Math.round(v / 100) / 10),
+    finalizado_em: new Date().toISOString(),
+  };
+  const dur = s.abdDur;
+  s = estadoVazio(); s.abdDur = dur; s.pista = 400;
+  s.pendente = resultado; s.ultimo = resultado;
+  gravar(); manterTelaAcesa(false);
+  enviar("streamlit:setComponentValue", { value: resultado, dataType: "json" });
+  desenhar(true);
+}
+function abdEscolherDur(d) {
+  ler(); s.abdDur = d; gravar();
+  try { localStorage.setItem("taf_abd_dur_" + ARGS.usuario, String(d)); } catch (e) {}
+  desenhar(true);
+}
+function textoMeta(reps, tempoSeg, dur) {
+  const meta = ARGS.meta;
+  if (!meta) return "";
+  if (dur === 60 && tempoSeg >= 59) {
+    return reps >= meta ? '<span class="rapida">✅ Atingiu o índice do edital (' + meta + ')</span>'
+                        : '<span class="lenta">Faltaram ' + (meta - reps) + ' para o índice (' + meta + ')</span>';
+  }
+  if (tempoSeg > 0) {
+    const proj = Math.round(reps / tempoSeg * 60);
+    return "Ritmo: <b>" + proj + " por minuto</b> (índice do edital: " + meta + " em 1 min)";
+  }
+  return "";
+}
+let ultimaEstruturaAbd = "";
+function desenharAbd(forcar) {
+  const agora = Date.now();
+  // Transições automáticas (fim da preparação, bipes e fim do minuto)
+  if (s.abdFase === "prep") {
+    const falta = s.abdIni - agora;
+    if (falta <= 0) { s.abdFase = "rodando"; gravar(); bipUmaVez("go", 1046, 0.45, true); }
+    else { const n = Math.ceil(falta / 1000); bipUmaVez("p" + n, 660, 0.15, false); }
+  }
+  if (s.abdFase === "rodando" && s.abdDur > 0) {
+    const resta = s.abdDur * 1000 - abdDecorrido();
+    if (resta <= 0) {
+      bipUmaVez("fim", 880, 0.9, true);
+      s.abdFim = s.abdDur * 1000; s.abdFase = "fim";
+      if (s.abdReps == null) s.abdReps = s.abdToques.length;
+      gravar(); manterTelaAcesa(false); forcar = true;
+    } else {
+      const r = Math.ceil(resta / 1000);
+      if (s.abdDur > 30 && r === 30) bipUmaVez("m30", 740, 0.25, false);
+      if (r <= 5) bipUmaVez("f" + r, 740, 0.12, false);
+    }
+  }
+
+  const fase = s.abdFase, dur = s.abdDur;
+  let relogio, st;
+  if (fase === "prep") {
+    relogio = String(Math.max(1, Math.ceil((s.abdIni - agora) / 1000)));
+    st = "Prepare-se… a contagem começa no bipe.";
+  } else if (fase === "rodando") {
+    const t = abdDecorrido();
+    relogio = dur > 0 ? fmt(dur * 1000 - t + 999) : fmt(t);
+    st = dur > 0 ? "Valendo! Pausas são permitidas dentro do minuto (item 14.11)." : "Valendo! Toque em Parar quando terminar.";
+  } else if (fase === "fim") {
+    relogio = fmt(s.abdFim || 0);
+    st = "Tempo encerrado. Confira quantas repetições você fez e registre.";
+  } else {
+    relogio = dur > 0 ? fmt(dur * 1000) : "00:00";
+    st = dur > 0 ? "Toque em Começar: 3 segundos de preparação e o tempo corre sozinho." : "Cronômetro livre: conta para cima até você parar.";
+  }
+  document.getElementById("relogio").textContent = relogio;
+  document.getElementById("status").textContent = st;
+
+  const estrutura = JSON.stringify([fase, dur, s.abdToques.length, !!s.pendente, s.ultimo && s.ultimo.id, travaOk]);
+  if (forcar || estrutura !== ultimaEstruturaAbd) {
+    ultimaEstruturaAbd = estrutura;
+    const cfg = document.getElementById("config");
+    if (fase === "config") {
+      const ops = [[60, "1 min (prova)"], [30, "30 s"], [0, "Livre"]];
+      let h = '<div class="linha"><label>Tempo:</label>';
+      ops.forEach(o => { h += '<button class="b chip' + (dur === o[0] ? " sel" : "") + '" data-dur="' + o[0] + '">' + o[1] + '</button>'; });
+      h += '</div>';
+      if (ARGS.meta) h += '<div class="sub">Índice do edital: <b>' + ARGS.meta + ' repetições em 1 minuto</b>.</div>';
+      cfg.innerHTML = h;
+      cfg.querySelectorAll("[data-dur]").forEach(b => b.onclick = () => abdEscolherDur(parseInt(b.dataset.dur)));
+    } else cfg.innerHTML = "";
+
+    let b = "";
+    if (fase === "config") {
+      b = '<button class="b p volta" id="bAbdIni">▶️ COMEÇAR</button>';
+    } else if (fase === "prep" || fase === "rodando") {
+      b = '<button class="b p volta" id="bAbdMais"' + (fase === "rodando" ? "" : " disabled") + '>+1 REPETIÇÃO</button>' +
+          '<div class="sub">Opcional: toque a cada repetição (ou peça a quem segura seus pés). Se preferir, conte de cabeça e digite no final.</div>' +
+          '<div class="linha"><button class="b ok" id="bAbdPar">⏹️ ' + (dur > 0 ? "Encerrar antes" : "Parar") + '</button>' +
+          '<button class="b" id="bAbdDesf"' + (s.abdToques.length ? "" : " disabled") + '>↩️ −1</button>' +
+          '<button class="b" id="bAbdZer">🗑️ Descartar</button></div>';
+    } else if (fase === "fim") {
+      b = '<div class="linha"><label><b>Repetições corretas:</b></label>' +
+          '<button class="b" id="bAbdMenos">−</button>' +
+          '<input type="number" id="abdReps" min="0" max="300" step="1" value="' + (s.abdReps != null ? s.abdReps : "") + '">' +
+          '<button class="b" id="bAbdMaisF">+</button></div>' +
+          '<div class="sub" id="abdMeta"></div>' +
+          '<div class="linha"><button class="b ok" id="bAbdReg">✅ Registrar série</button>' +
+          '<button class="b" id="bAbdZer">🗑️ Descartar</button></div>';
+    }
+    document.getElementById("botoes").innerHTML = b;
+    const on = (id, f) => { const e = document.getElementById(id); if (e) e.onclick = f; };
+    on("bAbdIni", abdComecar); on("bAbdMais", abdTocar); on("bAbdPar", abdEncerrar);
+    on("bAbdDesf", abdDesfazerToque); on("bAbdZer", () => abdDescartar(false)); on("bAbdReg", abdRegistrar);
+    const campo = document.getElementById("abdReps");
+    const atualizarMeta = () => {
+      const v = parseInt(campo.value); ler(); s.abdReps = isNaN(v) ? null : v; gravar();
+      document.getElementById("abdMeta").innerHTML = isNaN(v) ? "" : textoMeta(v, (s.abdFim || 0) / 1000, s.abdDur);
+      ajustarAltura();
+    };
+    if (campo) {
+      campo.oninput = atualizarMeta;
+      on("bAbdMenos", () => { campo.value = Math.max(0, (parseInt(campo.value) || 0) - 1); atualizarMeta(); });
+      on("bAbdMaisF", () => { campo.value = (parseInt(campo.value) || 0) + 1; atualizarMeta(); });
+      atualizarMeta();
+    }
+    document.getElementById("lista").innerHTML = "";
+
+    let av = "";
+    if (s.pendente) {
+      av = '<div class="aviso">📤 Enviando o resultado para o app… Se a internet estiver fora, ele fica guardado ' +
+           'neste aparelho e é enviado sozinho quando a conexão voltar.</div>';
+    } else if (s.ultimo && s.ultimo.modo === "abdominal" && fase === "config") {
+      const u = s.ultimo;
+      av = '<div class="aviso">✅ Registrado: <b>' + u.reps + ' repetições em ' + fmt(u.tempo_seg * 1000) + '</b>. ' +
+           textoMeta(u.reps, u.tempo_seg, u.duracao_alvo_seg) + '<br>Para a próxima série, toque em Começar.</div>';
+    }
+    if ((fase === "prep" || fase === "rodando") && travaOk === false) {
+      av += '<div class="aviso">💡 O aparelho não deixou manter a tela acesa. O tempo continua certo mesmo se a tela ' +
+            'apagar, mas os bipes podem não tocar com a tela bloqueada.</div>';
+    }
+    document.getElementById("aviso").innerHTML = av;
+  }
+  if (fase === "rodando" || fase === "prep") {
+    document.getElementById("stats").innerHTML = '<div class="stats">' +
+      '<div class="stat"><div class="r">Repetições tocadas</div><div class="v">' + s.abdToques.length + '</div></div>' +
+      '<div class="stat"><div class="r">Índice</div><div class="v">' + (ARGS.meta || "—") + '</div></div>' +
+      '<div class="stat"><div class="r">Tempo</div><div class="v">' + fmt(abdDecorrido()) + '</div></div></div>';
+  } else document.getElementById("stats").innerHTML = "";
+  ajustarAltura();
+}
+
+function escolherAlvo(m) { ler(); s.alvo = (m > 0) ? m : 0; gravar(); desenhar(false); }
+
+// ---------------------------------------------------------------------------
+// Desenho da tela
+// ---------------------------------------------------------------------------
+let ultimaEstrutura = "";
+function desenhar(forcar) {
+  if (!s) return;
+  if (ARGS.modo === "tiros") return desenharTiros(forcar);
+  if (ARGS.modo === "abdominal") return desenharAbd(forcar);
+  const ms = total(), rodando = !!s.inicio, modoVoltas = ARGS.modo === "voltas";
+  const nVoltas = s.voltas.length, ultV = nVoltas ? s.voltas[nVoltas - 1] : 0;
+  const dist = nVoltas * (s.pista || 0);
+
+  document.getElementById("relogio").textContent = fmt(ms, !modoVoltas && ms < 600000);
+
+  let st;
+  if (rodando) {
+    st = modoVoltas ? "Volta " + (nVoltas + 1) + " em andamento: " + fmt(ms - ultV)
+                    : "Contando — pode apagar a tela: o tempo continua.";
+  } else if (ms > 0) {
+    st = "Pausado. Toque em Continuar ou Finalizar.";
+  } else {
+    st = modoVoltas ? "Escolha o tamanho da pista e toque em Iniciar." : "Toque em Iniciar quando começar.";
+  }
+  document.getElementById("status").textContent = st;
+
+  // Estrutura (só redesenha botões/configuração quando algo muda, para não "piscar")
+  const estrutura = JSON.stringify([rodando, ms > 0, nVoltas, s.pista, s.alvo, !!s.pendente, s.ultimo && s.ultimo.id, travaOk]);
+  if (forcar || estrutura !== ultimaEstrutura) {
+    ultimaEstrutura = estrutura;
+    desenharConfig(ms > 0);
+    desenharBotoes(rodando, ms > 0, nVoltas);
+    desenharLista();
+    desenharAviso();
+  }
+
+  if (modoVoltas) {
+    const p = parciais();
+    const melhor = p.length ? Math.min.apply(null, p) : 0;
+    let voltasTxt = String(nVoltas), rotulo = "Voltas";
+    if (s.alvo && s.pista) {
+      const meta = Math.ceil(s.alvo / s.pista - 1e-9);
+      voltasTxt = nVoltas + " de " + meta;
+      if (nVoltas >= meta) rotulo = "Voltas ✅ meta!";
+    }
+    if (ms === 0 && !nVoltas) { document.getElementById("stats").innerHTML = ""; ajustarAltura(); return; }
+    document.getElementById("stats").innerHTML =
+      '<div class="stats">' +
+      '<div class="stat"><div class="r">' + rotulo + '</div><div class="v">' + voltasTxt + '</div></div>' +
+      '<div class="stat"><div class="r">Distância</div><div class="v">' + metrosTxt(dist) + '</div></div>' +
+      '<div class="stat"><div class="r">Ritmo médio</div><div class="v">' + (nVoltas ? ritmo(ultV, dist) : "—") + '</div></div>' +
+      '</div>' +
+      (nVoltas ? '<div class="sub">Última volta: <b>' + fmt(p[p.length - 1]) + '</b> · Melhor: <b>' + fmt(melhor) + '</b></div>' : "");
+  } else {
+    document.getElementById("stats").innerHTML = "";
+  }
+  ajustarAltura();
+}
+
+function desenharConfig(emAndamento) {
+  const el = document.getElementById("config");
+  if (ARGS.modo !== "voltas" || emAndamento) { el.innerHTML = ""; return; }
+  const pistas = [200, 400, 600];
+  let html = '<div class="linha"><label>Pista:</label>';
+  pistas.forEach(m => { html += '<button class="b chip' + (s.pista === m ? " sel" : "") + '" data-pista="' + m + '">' + m + ' m</button>'; });
+  html += '<input type="number" id="pistaOutra" min="10" step="10" placeholder="outra" value="' + (pistas.includes(s.pista) ? "" : s.pista) + '"> m</div>';
+  html += '<div class="linha"><label>Meta (opcional):</label>' +
+          '<input type="number" id="alvo" min="0" step="100" value="' + (s.alvo || "") + '" placeholder="ex.: 2400"> m' +
+          (s.alvo && s.pista ? ' <span class="sub">= ' + Math.ceil(s.alvo / s.pista - 1e-9) + ' voltas</span>' : '') + '</div>';
+  el.innerHTML = html;
+  el.querySelectorAll("[data-pista]").forEach(b => b.onclick = () => escolherPista(parseFloat(b.dataset.pista)));
+  document.getElementById("pistaOutra").onchange = e => escolherPista(parseFloat(e.target.value));
+  document.getElementById("alvo").onchange = e => escolherAlvo(parseFloat(e.target.value));
+}
+
+function desenharBotoes(rodando, temTempo, nVoltas) {
+  const modoVoltas = ARGS.modo === "voltas";
+  let html = "";
+  if (modoVoltas && rodando) html += '<button class="b p volta" id="bVolta">🏁 VOLTA</button>';
+  html += '<div class="linha">';
+  html += '<button class="b' + (rodando ? "" : " p") + '" id="bIni">' + (rodando ? "⏸️ Pausar" : (temTempo ? "▶️ Continuar" : "▶️ Iniciar")) + '</button>';
+  html += '<button class="b ok" id="bFim"' + (temTempo ? "" : " disabled") + '>✅ Finalizar</button>';
+  if (modoVoltas) html += '<button class="b" id="bDesf"' + (nVoltas ? "" : " disabled") + '>↩️ Desfazer volta</button>';
+  html += '<button class="b" id="bZer"' + (temTempo ? "" : " disabled") + '>🗑️ Descartar</button>';
+  html += '</div>';
+  const el = document.getElementById("botoes");
+  el.innerHTML = html;
+  const v = document.getElementById("bVolta"); if (v) v.onclick = marcarVolta;
+  document.getElementById("bIni").onclick = iniciarPausar;
+  document.getElementById("bFim").onclick = finalizar;
+  const d = document.getElementById("bDesf"); if (d) d.onclick = desfazerVolta;
+  document.getElementById("bZer").onclick = zerar;
+}
+
+function desenharLista() {
+  const el = document.getElementById("lista");
+  if (ARGS.modo !== "voltas" || !s.voltas.length) { el.innerHTML = ""; return; }
+  const p = parciais(), melhor = Math.min.apply(null, p), pior = Math.max.apply(null, p);
+  let html = "<table><tr><th>Volta</th><th>Tempo</th><th>Ritmo</th><th>Total</th></tr>";
+  for (let i = p.length - 1; i >= 0; i--) {
+    const cls = p.length > 1 ? (p[i] === melhor ? "rapida" : (p[i] === pior ? "lenta" : "")) : "";
+    html += "<tr><td>" + (i + 1) + "</td><td class='" + cls + "'>" + fmt(p[i]) + "</td><td>" + ritmo(p[i], s.pista) +
+            "</td><td>" + fmt(s.voltas[i]) + "</td></tr>";
+  }
+  el.innerHTML = html + "</table>";
+}
+
+function desenharAviso() {
+  const el = document.getElementById("aviso");
+  let html = "";
+  if (s.pendente) {
+    html += '<div class="aviso">📤 Enviando o resultado para o app… Se a internet estiver fora, ele fica guardado ' +
+            'neste aparelho e é enviado sozinho quando a conexão voltar.</div>';
+  } else if (s.ultimo && !s.inicio && !s.tiroIni && !(s.tiros && s.tiros.length) && total() === 0) {
+    const u = s.ultimo;
+    const txt = u.modo === "voltas"
+      ? metrosTxt(u.distancia_m) + " em " + fmt(u.tempo_seg * 1000) + " (" + u.voltas_seg.length + " voltas)"
+      : u.modo === "tiros"
+      ? u.tiros_seg.length + " tiros de " + metrosTxt(u.dist_tiro_m) + " (média " + fmt(u.tempo_seg / u.tiros_seg.length * 1000, true) + ")"
+      : fmt(u.tempo_seg * 1000, u.tempo_seg < 600);
+    html += '<div class="aviso">✅ Registrado: <b>' + txt + '</b>. Para fazer de novo, toque em Iniciar.</div>';
+  }
+  if ((s.inicio || s.tiroIni) && travaOk === false && ARGS.modo !== "simples") {
+    html += '<div class="aviso">💡 Este aparelho não deixou o app manter a tela acesa. Se a tela apagar, o tempo ' +
+            'continua contando, mas para marcar as voltas sem desbloquear, aumente o tempo de bloqueio da tela nas configurações do celular.</div>';
+  }
+  el.innerHTML = html;
+}
+
+// ---------------------------------------------------------------------------
+// Recebe os dados do Python a cada atualização do app
+// ---------------------------------------------------------------------------
+window.addEventListener("message", ev => {
+  const d = ev.data;
+  if (!d || d.type !== "streamlit:render") return;
+  ARGS = d.args || {};
+  K = ARGS.chave || "taf_crono_exercicio";
+  const t = d.theme;
+  if (t) {
+    const r = document.documentElement.style;
+    if (t.textColor) r.setProperty("--txt", t.textColor);
+    if (t.backgroundColor) r.setProperty("--fundo", t.backgroundColor);
+    if (t.primaryColor) r.setProperty("--prim", t.primaryColor);
+    if (t.secondaryBackgroundColor) r.setProperty("--caixa", t.secondaryBackgroundColor);
+    if (t.base === "dark") { r.setProperty("--borda", "#4a4c57"); r.setProperty("--sutil", "#a3a8b4"); }
+  }
+  document.getElementById("titulo").textContent = ARGS.titulo || "⏱️ Cronômetro";
+  ler();
+  // O Python confirma o que já recebeu; o que estiver pendente é reenviado.
+  const confirmados = ARGS.confirmados || [];
+  if (s.pendente) {
+    if (confirmados.includes(s.pendente.id)) { s.pendente = null; gravar(); }
+    else { enviar("streamlit:setComponentValue", { value: s.pendente, dataType: "json" }); }
+  }
+  if (s.inicio || s.tiroIni || s.abdFase === "prep" || s.abdFase === "rodando") manterTelaAcesa(true);
+  desenhar(true);
+});
+
+enviar("streamlit:componentReady", { apiVersion: 1 });
+setInterval(() => { if (ARGS) { ler(); desenhar(false); } }, 250);
+document.addEventListener("visibilitychange", () => {
+  if (!ARGS) return;
+  ler();
+  if (document.visibilityState === "visible" && (s.inicio || s.abdFase === "rodando")) manterTelaAcesa(true);
+  desenhar(true);
+});
+</script>
+</body>
+</html>

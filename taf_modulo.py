@@ -962,55 +962,15 @@ def botoes_nova_semana(repo, token, perfil, ia, token_editais):
             st.error(f"NÃO foi criada: {erro}.")
 
 def aba_ia(dados, provas, sexo, cfg, repo, token, perfil, ia):
-    st.subheader("🎯 Gerar Treino Personalizado com IA")
+    # 25/12/2026 (pedido do usuário): caixa de escrever no TOPO, só a última conversa à vista e as antigas fechadas.
+    st.subheader("💬 Pergunte à IA")
+    st.caption("Dúvidas sobre o treino, técnica das provas ou o edital. O chat só orienta — ele **não altera** seu plano "
+               "(para mudar exercícios, use ✏️ Editar no 📅 Plano da semana).")
     perfil_f = dados.get("perfil_fisico") or {}
     ctx = B.contexto_ia_disponivel(dados, editais_globais(token))
-    if not B.perfil_fisico_completo(perfil_f):
-        st.warning("Preencha seu **Perfil Físico** (no app do TAF, por enquanto) antes de gerar um treino.")
-    elif not ctx:
-        st.info("Você ainda não tem um edital/cargo ativo. Defina no app do TAF, por enquanto.")
-    else:
-        edital, cargo, descricao, _ = ctx
-        st.caption(f"Baseado em: **{edital}**, cargo **{cargo}** · {cfg.get('dias_por_semana', 3)} dias/semana · "
-                   f"natação {'incluída' if cfg.get('incluir_natacao') else 'fora do plano'}")
-        st.caption(B.descrever_perfil_fisico(perfil_f))
-        with st.expander("Ver as exigências usadas como base"):
-            st.markdown(B.descrever_provas_para_ia(provas, sexo))
-        st.caption("⚠️ Treino gerado por IA — não substitui avaliação médica ou de educador físico.")
-        st.caption("Gerar aqui **substitui** a semana atual (a semana em andamento continua com o mesmo número).")
-        if st.button("⚡ Gerar Meu Treino Personalizado Agora", type="primary", key="tf_gerar_ia"):
-            if ia is None:
-                st.error("GEMINI_API_KEY não configurada nos Secrets — não é possível gerar o treino.")
-            else:
-                ciclo = (dados.get("plano_semanal") or {}).get("ciclo_id", 1)
-                with st.spinner("Montando um plano específico para o seu edital e seu perfil..."):
-                    plano_novo, erro = B.gerar_treino_personalizado(
-                        edital, cargo, descricao, provas, perfil_f, cfg, dados.get("historico_evolucoes", []), ciclo,
-                        ciclo_resumo=ciclo, medidas=dados.get("medidas"), ia=ia)
-                if erro:
-                    st.error(f"Não consegui gerar o treino: {erro}")
-                else:
-                    def mudar(d):
-                        if (d.get("plano_semanal") or {}).get("ciclo_id", 1) != ciclo:
-                            return "a semana mudou enquanto a IA trabalhava. Toque em 🔄 Recarregar e gere de novo"
-                        d["plano_semanal"] = plano_novo
-                        return None
-                    ok, erro = atualizar(repo, token, perfil, mudar, f"Treino de {perfil} gerado pela IA (app de estudos)")
-                    if ok:
-                        st.session_state["tf_msg"] = "Novo treino gerado e salvo!"
-                        st.rerun()
-                    st.error(f"NÃO foi salvo: {erro}.")
-    st.markdown("---")
-    st.markdown("Tire dúvidas sobre o treino, técnica das provas ou o edital:")
-    st.caption("O chat só orienta — ele **não altera** seu plano. Para mudar exercícios, use ✏️ Editar no 📅 Plano da semana.")
     chat = list(dados.get("chat_ia") or [])
-    for m in chat:
-        with st.chat_message(m["role"]):
-            st.write(m["content"])
     pergunta = st.chat_input("Ex: Como melhorar minha técnica na flexão abdominal?", key="tf_chat")
     if pergunta:
-        with st.chat_message("user"):
-            st.write(pergunta)
         partes = []
         if ctx:
             partes.append(f"Concurso: {ctx[0]}, cargo {ctx[1]}.")
@@ -1020,7 +980,7 @@ def aba_ia(dados, provas, sexo, cfg, repo, token, perfil, ia):
         partes.append("Plano atual: " + "; ".join(f"{t['dia_nome']}: " + ", ".join(e["nome"] for e in t["exercicios"])
                                                   for t in (dados.get("plano_semanal") or {}).get("treinos", [])))
         partes.append(f"Registros recentes:\n{B.resumo_ciclo_para_ia(dados.get('historico_evolucoes', []), None)}")
-        conversa = "\n".join(f"{m['role']}: {m['content']}" for m in (chat + [{"role": "user", "content": pergunta}])[-7:-1])
+        conversa = "\n".join(f"{m['role']}: {m['content']}" for m in chat[-6:])
         try:
             if ia is None:
                 raise RuntimeError("a chave GEMINI_API_KEY não está configurada nos Secrets")
@@ -1034,22 +994,71 @@ def aba_ia(dados, provas, sexo, cfg, repo, token, perfil, ia):
                     + f"\n\nConversa recente:\n{conversa}\n\nPergunta do aluno: {pergunta}")
         except Exception as e:
             resposta = f"⚠️ Não consegui consultar a IA agora ({e}). Nada foi alterado no seu treino."
-        with st.chat_message("assistant"):
-            st.write(resposta)
+        par = [{"role": "user", "content": pergunta}, {"role": "assistant", "content": resposta}]
+        chat = chat + par
 
         def mudar(d):
-            c = d.get("chat_ia") or []
-            d["chat_ia"] = (c + [{"role": "user", "content": pergunta}, {"role": "assistant", "content": resposta}])[-40:]
+            d["chat_ia"] = ((d.get("chat_ia") or []) + par)[-40:]
             return None
         ok, erro = atualizar(repo, token, perfil, mudar, f"Chat do TAF de {perfil} (app de estudos)")
         if not ok:
             st.warning(f"A resposta apareceu, mas a conversa não foi guardada: {erro}.")
-    if len(chat) > 1 and st.button("🧹 Limpar conversa", key="tf_chat_limpar"):
-        ok, erro = atualizar(repo, token, perfil, lambda d: d.update(chat_ia=(d.get("chat_ia") or [])[:1]),
-                             f"Chat do TAF de {perfil} limpo")
-        if ok:
-            st.rerun()
-        st.error(f"NÃO foi limpa: {erro}.")
+    # última pergunta e resposta à vista; o resto fica guardado, fechado
+    corte = max(0, len(chat) - 2) if len(chat) >= 2 and chat[-2]["role"] == "user" else max(0, len(chat) - 1)
+    for m in chat[corte:]:
+        with st.chat_message(m["role"]):
+            st.write(m["content"])
+    antigas = chat[:corte]
+    if antigas:
+        with st.expander(f"🗂️ Conversas anteriores ({sum(1 for m in antigas if m['role'] == 'user')} pergunta(s))"):
+            for m in reversed(antigas):
+                st.markdown(("**Você:** " if m["role"] == "user" else "**IA:** ") + m["content"])
+            if st.button("🧹 Apagar as conversas anteriores", key="tf_chat_limpar"):
+                manter = chat[corte:]
+                ok, erro = atualizar(repo, token, perfil, lambda d: d.update(chat_ia=manter),
+                                     f"Chat do TAF de {perfil} limpo")
+                if ok:
+                    st.rerun()
+                st.error(f"NÃO foram apagadas: {erro}.")
+    st.markdown("---")
+    with st.expander("🎯 Gerar treino personalizado com IA (substitui a semana atual)"):
+        perfil_f = dados.get("perfil_fisico") or {}
+        ctx = B.contexto_ia_disponivel(dados, editais_globais(token))
+        if not B.perfil_fisico_completo(perfil_f):
+            st.warning("Preencha seu **Perfil Físico** (no app do TAF, por enquanto) antes de gerar um treino.")
+        elif not ctx:
+            st.info("Você ainda não tem um edital/cargo ativo. Defina no app do TAF, por enquanto.")
+        else:
+            edital, cargo, descricao, _ = ctx
+            st.caption(f"Baseado em: **{edital}**, cargo **{cargo}** · {cfg.get('dias_por_semana', 3)} dias/semana · "
+                       f"natação {'incluída' if cfg.get('incluir_natacao') else 'fora do plano'}")
+            st.caption(B.descrever_perfil_fisico(perfil_f))
+            with st.expander("Ver as exigências usadas como base"):
+                st.markdown(B.descrever_provas_para_ia(provas, sexo))
+            st.caption("⚠️ Treino gerado por IA — não substitui avaliação médica ou de educador físico.")
+            st.caption("Gerar aqui **substitui** a semana atual (a semana em andamento continua com o mesmo número).")
+            if st.button("⚡ Gerar Meu Treino Personalizado Agora", type="primary", key="tf_gerar_ia"):
+                if ia is None:
+                    st.error("GEMINI_API_KEY não configurada nos Secrets — não é possível gerar o treino.")
+                else:
+                    ciclo = (dados.get("plano_semanal") or {}).get("ciclo_id", 1)
+                    with st.spinner("Montando um plano específico para o seu edital e seu perfil..."):
+                        plano_novo, erro = B.gerar_treino_personalizado(
+                            edital, cargo, descricao, provas, perfil_f, cfg, dados.get("historico_evolucoes", []), ciclo,
+                            ciclo_resumo=ciclo, medidas=dados.get("medidas"), ia=ia)
+                    if erro:
+                        st.error(f"Não consegui gerar o treino: {erro}")
+                    else:
+                        def mudar(d):
+                            if (d.get("plano_semanal") or {}).get("ciclo_id", 1) != ciclo:
+                                return "a semana mudou enquanto a IA trabalhava. Toque em 🔄 Recarregar e gere de novo"
+                            d["plano_semanal"] = plano_novo
+                            return None
+                        ok, erro = atualizar(repo, token, perfil, mudar, f"Treino de {perfil} gerado pela IA (app de estudos)")
+                        if ok:
+                            st.session_state["tf_msg"] = "Novo treino gerado e salvo!"
+                            st.rerun()
+                        st.error(f"NÃO foi salvo: {erro}.")
 
 # ----------------------------------------------------------------------------- página 🏃 Treino
 def pagina_treino(repo, token, perfil, tipo_dia, hoje, ia=None):

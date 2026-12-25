@@ -1,0 +1,495 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caderno – Biologia 6, citologia e metabolismo (quiz da apostila)</title><style>
+:root{--az:#1F3A5F;--azc:#e8eef6;--vd:#15803d;--vm:#b91c1c;--am:#fff7e6;--tx:#1f2a37}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:var(--tx);background:#f6f8fb;line-height:1.5;font-size:16px}
+header{background:var(--az);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05em;margin:0}header .linha{display:flex;justify-content:space-between;font-size:.85em;opacity:.95;margin-top:4px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}#nav a{color:#fff;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:14px;font-size:.8em;white-space:nowrap;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:12px}
+.intro{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #dde4ee}
+.mod{background:#fff;border-radius:12px;padding:14px;margin:0 0 18px;border:1px solid #dde4ee;scroll-margin-top:110px}
+h2{color:var(--az);font-size:1.15em;margin:4px 0}.tempo{font-size:.7em;background:var(--azc);padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.sub{color:#5b6b80;font-size:.88em;margin-bottom:8px}
+.caixa{border:1px solid #e3e9f1;border-radius:10px;padding:10px 12px;margin:10px 0}.caixa h3{margin:2px 0 8px;font-size:1em;color:var(--az)}
+.um{background:var(--azc);border-color:#c9d7ea}.um li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border-top:1px solid #e3e9f1;padding:6px;vertical-align:top;text-align:left}th{width:28%;color:var(--az)}
+.peg .pg{margin:6px 0;border-left:4px solid #f59e0b;background:var(--am);padding:6px 8px;border-radius:6px}.pb{color:var(--vm)}.pc{color:var(--vd)}
+.card{border:1px dashed #9fb3cc;border-radius:8px;padding:9px 10px;margin:8px 0;cursor:pointer;background:#fbfcfe}.card .fr{font-weight:600}.card .vs{display:none;margin-top:6px;color:var(--vd)}.card.aberto .vs{display:block}.card:not(.aberto) .fr:after{content:"  👆 tocar";font-weight:400;color:#8a99ad;font-size:.85em}
+.qt{color:var(--az);margin:16px 0 6px}
+.q{border:1px solid #dde4ee;border-radius:10px;padding:10px;margin:10px 0;background:#fcfdff}.qn{font-size:.8em;color:#6b7a8f;font-weight:700}.enun{margin:4px 0 8px}
+.chute{display:block;font-size:.82em;color:#6b7a8f;margin-bottom:6px}
+.alt{display:flex;gap:6px;margin:5px 0}.op{flex:1;text-align:left;border:1px solid #cfd9e6;background:#fff;border-radius:8px;padding:8px;font-size:.95em;color:var(--tx);cursor:pointer}
+.tes{border:1px solid #cfd9e6;background:#fff;border-radius:8px;width:42px;cursor:pointer}
+.op.riscada{text-decoration:line-through;opacity:.5}.op.certa{background:#dcfce7;border-color:var(--vd);text-decoration:none;opacity:1}.op.errada{background:#fee2e2;border-color:var(--vm)}
+.com{display:none;margin-top:8px;padding:8px;border-radius:8px;font-size:.92em}.com.ok{display:block;background:#ecfdf3}.com.no{display:block;background:#fef2f2}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:.95em;margin:4px 0;cursor:pointer}.btn.sec{background:#64748b}
+.bom{color:var(--vd);font-weight:700}.ruim{color:var(--vm);font-weight:700}
+.manual{width:100%;height:140px;margin-top:6px}
+footer{font-size:.78em;color:#6b7a8f;text-align:center;padding:10px 16px 30px}
+</style></head><body>
+<header><h1>📝 Questões – Biologia 6</h1>
+<div class="linha"><span id="relogio">⏱ 0 min</span><span id="placar"></span></div><nav id="nav"></nav></header>
+<main><div class="intro">18 questões: 9 de provas reais (Instituto AOCP, IFMT, CESMAC e SEDUC-CE) e 9 elaboradas. Médio e difícil.<br>Toque na alternativa para responder; ✂️ risca; 🎲 marque antes se for chute. No fim, 📋 Copiar resultado e cole no bloco do app.</div><div id="conteudo"></div></main>
+<footer>CFO CBMPE 2027 · quiz feito com o Claude · gabaritos conferidos no CPM vigente.</footer>
+<script>const MATERIA = "Biologia";
+const CONFIG = {"chave": "quiz_bio06_v1", "nome": "Caderno – Biologia 6, citologia e metabolismo (quiz da apostila)", "assuntos": ["citologia e metabolismo"], "nav": [["fim", "📝 Questões"], ["resultado", "📊 Resultado"]], "tituloFinal": "📝 Questões – Biologia 6", "subFinal": "18 questões: 9 de provas reais (Instituto AOCP, IFMT, CESMAC e SEDUC-CE) e 9 elaboradas. Médio e difícil.", "dicaErro": "Volte à seção da apostila indicada no comentário de cada uma."};
+const MODULOS = [];
+const QUESTOES = [
+{
+"m": "fim",
+"a": "citologia e metabolismo",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Durante um teste físico de barras, um candidato realiza esforço muscular intenso até a exaustão. Nesse momento, parte do ATP das fibras musculares passa a ser obtida por um processo que",
+"alt": [
+"é a fermentação lática, que ocorre no citosol sem uso de oxigênio e rende apenas 2 ATP por glicose.",
+"é a fermentação alcoólica, que produz etanol e CO₂ nas fibras musculares.",
+"é a respiração aeróbia, que dispensa oxigênio quando o esforço é muito intenso.",
+"ocorre nas cristas mitocondriais e rende mais ATP que a respiração aeróbia.",
+"é a fotossíntese realizada pelas mitocôndrias musculares."
+],
+"c": 0,
+"com": "Quando o O₂ não chega na velocidade do esforço, a fibra muscular faz fermentação lática no citosol: só a glicólise gera ATP (2 por glicose) e o piruvato vira lactato. A alcoólica é das leveduras. Seção 6 (exemplo do teste de barra)."
+},
+{
+"m": "fim",
+"a": "citologia e metabolismo",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "São evidências que sustentam a teoria endossimbiótica sobre a origem das mitocôndrias e dos cloroplastos:",
+"alt": [
+"presença de DNA circular próprio, ribossomos semelhantes aos das bactérias e membrana dupla.",
+"ausência de DNA e dependência total do núcleo para se multiplicar.",
+"presença de parede de celulose e de centríolos no seu interior.",
+"membrana simples e ribossomos idênticos aos do citosol eucarionte.",
+"capacidade de realizar fermentação alcoólica no núcleo."
+],
+"c": 0,
+"com": "Mitocôndrias e cloroplastos lembram bactérias: DNA circular, ribossomos do tipo bacteriano, membrana dupla e divisão própria. Por isso se supõe que descendem de procariontes englobados. Seção 7."
+},
+{
+"m": "fim",
+"a": "citologia e metabolismo",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2026 – INSTITUTO FEDERAL DO CEARÁ",
+"nivel": "médio",
+"enun": "No mesofilo, região da folha especializada para a fotossíntese, os espaços intercelulares mantêm contato com a atmosfera externa por meio",
+"alt": [
+"dos cloroplastos.",
+"dos estômatos.",
+"dos feixes vasculares.",
+"das lenticelas.",
+"das nervuras."
+],
+"c": 1,
+"com": "Os espaços intercelulares do mesofilo se comunicam com a atmosfera pelos <b>estômatos</b> da epiderme da folha (entrada de CO₂, saída de O₂ e vapor d'água). Lenticelas existem em caules com súber; cloroplastos, feixes e nervuras não fazem essa comunicação. Seção 6."
+},
+{
+"m": "fim",
+"a": "citologia e metabolismo",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2026 – INSTITUTO FEDERAL DO CEARÁ",
+"nivel": "médio",
+"enun": "Em uma aula prática de biologia, o professor distribui lâminas permanentes com cortes histológicos de tecido embrionário de peixe teleósteo com o objetivo de observar fases da mitose. Quais características o aluno deve procurar para identificar a fase da anáfase?",
+"alt": [
+"As cromátides-irmãs sofrem clivagem na região dos centrômeros, separam-se e migram para polos opostos da célula e a região equatorial torna-se livre de cromossomos e pode ocorrer alongamento celular decorrente da ação do fuso mitótico.",
+"A carioteca encontra-se fragmentada e os cromossomos altamente condensados ficam dispersos no citoplasma. Nota-se ausência de limite nuclear definido e início da movimentação cromossômica.",
+"Os cromossomos agrupam-se nos polos e iniciam descondensação. Observa-se reorganização da carioteca e reaparecimento do nucléolo, com início da citocinese indicado pelo sulco de clivagem.",
+"Observa-se cromatina condensando-se em cromossomos espessos e visíveis, com desaparecimento progressivo do nucléolo. A carioteca inicia sua desorganização e os cromossomos distribuem-se irregularmente no núcleo.",
+"Os cromossomos apresentam máximo grau de condensação e alinham-se no plano equatorial da célula, formando a placa metafásica. Não há carioteca visível e a célula assume formato mais arredondado."
+],
+"c": 0,
+"com": "Anáfase: os centrômeros se separam e as cromátides-irmãs migram para polos opostos, deixando livre a região equatorial. As outras descrevem a prometáfase (carioteca fragmentada), a telófase (descondensação, carioteca e nucléolo voltando), a prófase (condensação inicial) e a metáfase (placa metafásica). Seção 5."
+},
+{
+"m": "fim",
+"a": "citologia e metabolismo",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Assinale a alternativa que associa corretamente a organela à sua função.",
+"alt": [
+"Retículo endoplasmático liso – síntese de lipídios e desintoxicação celular.",
+"Lisossomo – síntese de proteínas de exportação.",
+"Complexo golgiense – produção de ATP pela respiração celular.",
+"Ribossomo – digestão intracelular de partículas englobadas.",
+"Mitocôndria – formação do acrossomo do espermatozoide."
+],
+"c": 0,
+"com": "O REL produz lipídios (inclusive esteroides) e desintoxica (fígado). Proteínas são feitas nos ribossomos; ATP nas mitocôndrias; digestão intracelular nos lisossomos; o acrossomo vem do complexo golgiense. Seção 4."
+},
+{
+"m": "fim",
+"a": "citologia e metabolismo",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2026 – INSTITUTO FEDERAL DO CEARÁ",
+"nivel": "difícil",
+"enun": "Acerca da estrutura celular bacteriana e de suas implicações funcionais, assinale a alternativa correta.",
+"alt": [
+"Bactérias gram-positivas possuem membrana externa rica em lipopolissacarídeos.",
+"A cápsula bacteriana corresponde à estrutura obrigatória para a sobrevivência celular.",
+"O nucleoide bacteriano é delimitado por membrana nuclear dupla semelhante à dos eucariotos.",
+"Flagelos bacterianos são estruturas formadas por microtúbulos organizados em arranjo 9+2.",
+"Bactérias gram-negativas apresentam fina camada de peptideoglicano e membrana externa associada a lipopolissacarídeos."
+],
+"c": 4,
+"com": "Gram-negativas: camada fina de peptideoglicano e membrana externa com lipopolissacarídeos. Erradas: a membrana externa é das gram-negativas, não das positivas; a cápsula não é obrigatória; o nucleoide não tem membrana; o arranjo 9+2 é do flagelo eucarionte. Seção 2."
+},
+{
+"m": "fim",
+"a": "citologia e metabolismo",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Sobre as etapas da respiração celular aeróbia, assinale a alternativa correta.",
+"alt": [
+"A glicólise ocorre no citosol, o ciclo de Krebs na matriz mitocondrial e a cadeia respiratória nas cristas mitocondriais, onde o oxigênio atua como aceptor final de elétrons.",
+"Todas as etapas ocorrem no interior da mitocôndria, inclusive a glicólise.",
+"O oxigênio é consumido na glicólise para quebrar a glicose em piruvato.",
+"A maior parte do ATP é produzida no ciclo de Krebs, e a cadeia respiratória apenas libera CO₂.",
+"O gás carbônico liberado na respiração vem da reação do oxigênio com a água."
+],
+"c": 0,
+"com": "Glicólise: citosol, sem O₂, saldo de 2 ATP. Krebs: matriz, libera CO₂ e captura elétrons. Cadeia respiratória: cristas, produz a maior parte do ATP, e o O₂ recebe os elétrons e forma água. Seção 6."
+},
+{
+"m": "fim",
+"a": "citologia e metabolismo",
+"t": "mc",
+"origem": "IFMT –  – IFMT",
+"nivel": "médio",
+"enun": "Os tecidos epiteliais, ou epitélios, são tecidos animais que cobrem o lado externo do corpo e revestem órgãos e cavidades no interior do corpo. Sobre os epitélios, assinale a opção INCORRETA.",
+"alt": [
+"A epiderme é um tecido epitelial que faz parte da pele, protege e reveste a superfície do corpo e certos órgãos internos.",
+"A chamada mucosa gástrica corresponde ao epitélio cilíndrico simples do estômago.",
+"Os tecidos epiteliais glandulares produzem e liberam substâncias como hormônios, enzimas, saliva, leite entre outras.",
+"Os tecidos epiteliais possuem grande quantidade de substâncias intercelulares.",
+"Uma característica importante dos tecidos epiteliais é a ausência de vasos sanguíneos."
+],
+"c": 3,
+"com": "A INCORRETA afirma que os epitélios têm grande quantidade de substância intercelular: as células epiteliais são justapostas, com <b>pouca</b> substância entre elas. As demais estão certas (epiderme, mucosa gástrica, epitélio glandular, ausência de vasos). Seção 7."
+},
+{
+"m": "fim",
+"a": "citologia e metabolismo",
+"t": "mc",
+"origem": "CESMAC –  – CESMAC",
+"nivel": "difícil",
+"enun": "Considerando a prática de exercício físico, não é correto afirmar que o aumento de massa muscular ocorre em tecidos cujas:",
+"alt": [
+"células são longas, cilíndricas e multinucleadas, dispostas em feixes com estrias transversais.",
+"miofibras são ricas em sarcômeros, estes compostos por filamentos de actina e miosina.",
+"contrações são rítmicas e involuntárias, sendo constituídos por células alongadas e ramificadas.",
+"fibras musculares dependem de um potencial de ação para despolarizar a membrana plasmática.",
+"células são mononucleadas, sem sarcômeros, mantidas juntas através de fibras reticulares."
+],
+"c": 4,
+"com": "O treino aumenta a massa do músculo estriado esquelético (fibras longas, multinucleadas, com sarcômeros) e também pode hipertrofiar o cardíaco (rítmico, involuntário, ramificado). A alternativa que descreve células mononucleadas, <b>sem sarcômeros</b>, unidas por fibras reticulares fala do músculo liso, que não é o tecido que cresce com o exercício físico. Seção 7."
+},
+{
+"m": "fim",
+"a": "citologia e metabolismo",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2026 – INSTITUTO FEDERAL DO CEARÁ",
+"nivel": "médio",
+"enun": "Preencha as lacunas e assinale a alternativa correta.<br>A meiose é um processo de divisão celular responsável pela formação de células ______________ a partir de uma célula diploide. Envolve duas divisões sucessivas (meiose I e meiose II) e promove redução do número de _________________. Durante a ______________, ocorre pareamento entre cromossomos ______________ e permuta genética, ampliando a variabilidade. Esse mecanismo é fundamental para a reprodução sexuada e para a diversidade genética das populações.",
+"alt": [
+"filhas / genes / anáfase / análogos",
+"somáticas / cromátides / anáfase I / sexuais",
+"gaméticas / centrômeros / prófase II / duplicados",
+"haploides / cromossomos / prófase I / homólogos",
+"poliploides / cromátides-irmãs / metáfase / heterólogos"
+],
+"c": 3,
+"com": "Meiose: forma células <b>haploides</b> a partir de uma diploide, reduz à metade o número de <b>cromossomos</b>, e na <b>prófase I</b> há pareamento dos cromossomos <b>homólogos</b> e permutação (crossing-over). As demais trocam a fase (anáfase, prófase II, metáfase) ou o tipo de cromossomo. Seção 5."
+},
+{
+"m": "fim",
+"a": "citologia e metabolismo",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Sobre as diferenças entre células procariontes e eucariontes, assinale a alternativa correta.",
+"alt": [
+"Ambas possuem ribossomos e membrana plasmática, mas apenas as eucariontes têm núcleo delimitado por carioteca.",
+"Procariontes não possuem ribossomos nem material genético.",
+"Eucariontes não possuem membrana plasmática quando têm parede celular.",
+"Todas as células eucariontes possuem cloroplastos e parede celular.",
+"Procariontes possuem mitocôndrias, mas não possuem citoplasma."
+],
+"c": 0,
+"com": "Toda célula tem membrana, citoplasma, ribossomos e material genético. A diferença: o procarionte não tem carioteca (DNA no nucleoide) nem organelas membranosas. Cloroplastos e parede de celulose só nas plantas. Seção 2."
+},
+{
+"m": "fim",
+"a": "citologia e metabolismo",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Hemácias humanas foram colocadas em três tubos: no tubo 1, com água destilada; no tubo 2, com solução de cloreto de sódio a 0,9%; no tubo 3, com solução de cloreto de sódio a 5%. Após alguns minutos, espera-se observar, respectivamente,",
+"alt": [
+"hemólise, nenhuma alteração e crenação.",
+"crenação, hemólise e nenhuma alteração.",
+"nenhuma alteração, crenação e hemólise.",
+"plasmólise, nenhuma alteração e turgência.",
+"hemólise, crenação e nenhuma alteração."
+],
+"c": 0,
+"com": "Água destilada é hipotônica: a água entra por osmose e a hemácia incha até romper (hemólise). NaCl 0,9% é isotônico (soro fisiológico): nada muda. NaCl 5% é hipertônico: a hemácia perde água e murcha (crenação). Plasmólise e turgência são termos de célula vegetal. Seção 3."
+},
+{
+"m": "fim",
+"a": "citologia e metabolismo",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "médio",
+"enun": "Um socorrista com febre muito alta e prolongada pode ter funções celulares comprometidas porque",
+"alt": [
+"temperaturas muito elevadas podem desnaturar enzimas, que perdem a forma e deixam de catalisar as reações.",
+"o calor aumenta indefinidamente a velocidade das reações enzimáticas.",
+"as enzimas são consumidas nas reações e precisam ser repostas pela alimentação.",
+"as enzimas são lipídios e derretem com o calor.",
+"a febre transforma enzimas em carboidratos de reserva."
+],
+"c": 0,
+"com": "Enzimas são proteínas com temperatura ótima; acima dela, a velocidade cai porque a proteína se desnatura (perde a forma do sítio ativo). Elas não são consumidas nas reações. Seção 1."
+},
+{
+"m": "fim",
+"a": "citologia e metabolismo",
+"t": "as",
+"origem": "SEDUC - CE - 2016 - SEDUC-CE - Professor - Biologia – 2016 – SEDUC - CE - 2016 - SEDUC-CE - Professor - Biologia",
+"nivel": "médio",
+"enun": "Considere os seguintes eventos biológicos: I. Formação dos espermatozóides; II. Origem de gêmeos univitelínicos (monozigótico); III. Recombinação do material genético; IV. Organogênese; V. Formação de blastômeros. Pode-se afirmar que",
+"alt": [
+"I e III relacionam-se à meiose, enquanto os eventos II, IV e V à mitose.",
+"III e V relacionam-se à meiose, enquanto os eventos I, II e IV à mitose.",
+"IV e V relacionam-se à meiose, enquanto os eventos I, II e III à mitose.",
+"I, II e III relacionam-se à meiose, enquanto os eventos IV e V à mitose.",
+"I, II, IV e V relacionam-se à meiose, enquanto o evento III à mitose."
+],
+"c": 0,
+"com": "Meiose: formação de espermatozoides (I) e recombinação genética (III). Mitose: gêmeos univitelinos (divisões do zigoto, II), organogênese (IV) e blastômeros (V). Seção 5."
+},
+{
+"m": "fim",
+"a": "citologia e metabolismo",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2026 – INSTITUTO FEDERAL DO CEARÁ",
+"nivel": "médio",
+"enun": "Em um laboratório de fisiologia vegetal, um professor pesquisador acompanha a germinação de sementes de uma angiosperma rica em amido. Durante a mobilização das reservas, ele registra, por meio de análises bioquímicas, um aumento inicial de oligossacarídeos derivados do amido, seguido pelo acúmulo de maltose e, posteriormente, pela elevação dos níveis de glicose disponível para a plântula. Ao interpretar a sequência metabólica observada e correlacioná-la às etapas enzimáticas envolvidas na conversão de carboidratos durante a germinação, o professor pesquisador conclui que, na etapa final do processo, a glicose se origina pela ação da",
+"alt": [
+"catalase.",
+"protease.",
+"lipase.",
+"maltase.",
+"glucose."
+],
+"c": 3,
+"com": "Amido → oligossacarídeos e maltose (amilases) → glicose: a etapa final, que quebra a maltose em glicose, é feita pela <b>maltase</b>. Catalase decompõe H₂O₂, protease quebra proteínas, lipase quebra lipídios e glicose não é enzima. Seção 1."
+},
+{
+"m": "fim",
+"a": "citologia e metabolismo",
+"t": "as",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "Analise as assertivas sobre os tecidos musculares e assinale a alternativa que aponta as corretas.<br>I. O músculo estriado esquelético tem fibras longas, multinucleadas e de contração voluntária.<br>II. O músculo estriado cardíaco tem contração involuntária e células unidas por discos intercalares.<br>III. O músculo liso tem células fusiformes, mononucleadas e sem estrias transversais.<br>IV. O músculo liso é o principal responsável pela movimentação do esqueleto.",
+"alt": [
+"Apenas II, III e IV.",
+"I, II, III e IV.",
+"Apenas I, II e III.",
+"Apenas I e IV.",
+"Apenas II e III."
+],
+"c": 2,
+"com": "I, II e III estão corretas. IV está errada: quem move o esqueleto é o estriado esquelético; o liso está nas vísceras e nos vasos. Seção 7."
+},
+{
+"m": "fim",
+"a": "citologia e metabolismo",
+"t": "mc",
+"origem": "INSTITUTO AOCP – 2026 – INSTITUTO FEDERAL DO CEARÁ",
+"nivel": "difícil",
+"enun": "Um professor solicita aos estudantes que analisem cortes transversais de caules jovens de angiospermas e elaborem conclusões sobre a organização do sistema vascular. Um dos grupos apresenta interpretações sobre a estrutura e o funcionamento do xilema, do floema e do complexo elementos crivados/células companheiras (EC/CC). Após proceder à análise técnica das afirmações apresentadas, o professor conclui que está cientificamente INCORRETA a afirmação de que",
+"alt": [
+"as células companheiras, assim como observado nas células crivadas, são ricas em organelas, cujas estruturas e funções fisiológicas são similares.",
+"as células dos elementos crivados têm como principal característica a presença de poros nas suas paredes transversais constituindo a placa crivada.",
+"o sistema plasmodesmata localizado nas paredes celulares das células companheiras e dos elementos crivados permite uma intensa comunicação e troca de substâncias entre elas.",
+"as células dos elementos crivados sofrem um processo de autólise incompleta durante a fase de diferenciação.",
+"cada uma das células dos elementos crivados está conectada a uma ou mais células companheiras."
+],
+"c": 0,
+"com": "A INCORRETA é a que iguala células companheiras e elementos crivados quanto às organelas: os elementos crivados perdem boa parte das organelas na diferenciação (autólise incompleta) e dependem das células companheiras, que são ricas em organelas. As demais estão corretas (placas crivadas, plasmodesmos, ligação a células companheiras). Seção 7."
+},
+{
+"m": "fim",
+"a": "citologia e metabolismo",
+"t": "mc",
+"origem": "Elaborada – estilo AOCP",
+"nivel": "difícil",
+"enun": "Em um experimento clássico, plantas receberam água marcada com o isótopo pesado do oxigênio (¹⁸O) e gás carbônico com oxigênio comum. O oxigênio pesado foi encontrado",
+"alt": [
+"no gás oxigênio liberado, pois na fase clara a água é quebrada (fotólise) e seu oxigênio é liberado como O₂.",
+"na glicose produzida, pois o oxigênio da água é incorporado no ciclo de Calvin.",
+"somente no gás carbônico liberado pela respiração.",
+"no gás oxigênio liberado, pois ele provém da quebra do CO₂ na fase química.",
+"em nenhum produto, pois a água não participa da fotossíntese."
+],
+"c": 0,
+"com": "O O₂ liberado na fotossíntese vem da <b>água</b>, quebrada na fase clara (fotólise) nos tilacoides. O CO₂ é fixado na fase química (estroma) e seu carbono e oxigênio vão para a glicose. Seção 6."
+}
+];
+</script>
+<script>(function(){
+const LS = CONFIG.chave;
+let st = {resp:{}, risc:{}, chute:{}, ini: Date.now(), ordem:{}, vistos:{}};
+try { const s = JSON.parse(localStorage.getItem(LS)||"null"); if (s && s.resp) st = Object.assign(st, s); } catch(e){}
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(st)); } catch(e){} }
+const L = "ABCDE";
+QUESTOES.forEach((q,i)=>{ q.id = i+1; });
+// ordem das alternativas: embaralha só as de múltipla escolha simples
+QUESTOES.forEach(q=>{
+  if (!st.ordem[q.id]) {
+    const idx = q.alt.map((_,k)=>k);
+    if (q.t === "mc") for (let k=idx.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [idx[k],idx[j]]=[idx[j],idx[k]]; }
+    st.ordem[q.id] = idx;
+  }
+});
+salvar();
+
+const $ = s => document.querySelector(s);
+const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html!==undefined) e.innerHTML = html; return e; };
+
+function blocoQuestao(q, num){
+  const box = el("div","q"); box.id = "q"+q.id;
+  box.appendChild(el("div","qn", `Questão ${num} · ${q.origem ? q.origem : "Elaborada"}${q.nivel ? " · " + q.nivel : ""}`));
+  box.appendChild(el("div","enun", q.enun));
+  const ch = el("label","chute", `<input type="checkbox"> 🎲 Vou chutar (marque antes de responder)`);
+  const cb = ch.querySelector("input"); cb.checked = !!st.chute[q.id];
+  cb.onchange = ()=>{ st.chute[q.id] = cb.checked; salvar(); };
+  const lista = el("div","alts");
+  const ordem = st.ordem[q.id];
+  ordem.forEach((orig,pos)=>{
+    const linha = el("div","alt");
+    const b = el("button","op", `<b>${L[pos]})</b> ${q.alt[orig]}`);
+    const tes = el("button","tes","✂️"); tes.title = "Riscar alternativa";
+    const chave = q.id+"_"+orig;
+    if (st.risc[chave]) b.classList.add("riscada");
+    tes.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.risc[chave] = !st.risc[chave]; b.classList.toggle("riscada"); salvar(); };
+    b.onclick = ()=>{ if (st.resp[q.id]!==undefined) return; st.resp[q.id] = orig; salvar(); pintar(q, box); atualizarPlacar(); };
+    b.dataset.orig = orig;
+    linha.appendChild(b); linha.appendChild(tes); lista.appendChild(linha);
+  });
+  box.appendChild(ch); box.appendChild(lista);
+  box.appendChild(el("div","com"));
+  if (st.resp[q.id]!==undefined) pintar(q, box);
+  return box;
+}
+function pintar(q, box){
+  const r = st.resp[q.id];
+  box.querySelectorAll(".op").forEach(b=>{
+    const o = +b.dataset.orig; b.disabled = true;
+    if (o === q.c) b.classList.add("certa");
+    else if (o === r) b.classList.add("errada");
+  });
+  box.querySelector(".chute input").disabled = true;
+  const ok = r === q.c;
+  const letra = L[st.ordem[q.id].indexOf(q.c)];
+  const c = box.querySelector(".com");
+  c.className = "com " + (ok ? "ok" : "no");
+  c.innerHTML = `<b>${ok ? "✅ Acertou" : "❌ Errou"}${st.chute[q.id] ? " (no chute)" : ""}.</b> Gabarito: <b>${letra}</b>.<br>${q.com}`;
+}
+
+function montar(){
+  const conteudo = $("#conteudo");
+  let num = 0;
+  MODULOS.forEach(m=>{
+    const sec = el("section","mod"); sec.id = m.id;
+    sec.appendChild(el("h2","", `${m.titulo} <span class="tempo">⏱ ~${m.min} min</span>`));
+    sec.appendChild(el("div","sub", m.sub));
+    sec.appendChild(el("div","caixa um", `<h3>⚡ Em 1 minuto</h3><ul>${m.minuto.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+    sec.appendChild(el("div","caixa", `<h3>📋 Quadro-resumo</h3><table>${m.quadro.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`));
+    sec.appendChild(el("div","caixa peg", `<h3>⚠️ A banca escreve × O certo é</h3>${m.pegadinhas.map(p=>`<div class="pg"><div class="pb">✗ ${p[0]}</div><div class="pc">✓ ${p[1]}</div></div>`).join("")}`));
+    const cart = el("div","caixa", `<h3>🧠 Puxe da memória <small>(tente responder antes de tocar)</small></h3>`);
+    m.cartoes.forEach((c,k)=>{
+      const card = el("div","card", `<div class="fr">${c[0]}</div><div class="vs">${c[1]}</div>`);
+      const chave = m.id+"_"+k;
+      if (st.vistos[chave]) card.classList.add("aberto");
+      card.onclick = ()=>{ card.classList.toggle("aberto"); st.vistos[chave] = true; salvar(); };
+      cart.appendChild(card);
+    });
+    sec.appendChild(cart);
+    sec.appendChild(el("h3","qt","✍️ Questões do módulo"));
+    QUESTOES.filter(q=>q.m===m.id).forEach(q=>{ num++; sec.appendChild(blocoQuestao(q, num)); });
+    conteudo.appendChild(sec);
+  });
+  const fim = el("section","mod"); fim.id = "fim";
+  fim.appendChild(el("h2","", CONFIG.tituloFinal));
+  if (CONFIG.subFinal) fim.appendChild(el("div","sub", CONFIG.subFinal));
+  QUESTOES.filter(q=>q.m==="fim").forEach(q=>{ num++; fim.appendChild(blocoQuestao(q, num)); });
+  const res = el("div","caixa resultado"); res.id = "resultado";
+  fim.appendChild(res);
+  conteudo.appendChild(fim);
+  // índice
+  const nav = $("#nav");
+  CONFIG.nav.forEach(([id,t])=>{
+    const a = el("a","", t); a.href = "#"+id; nav.appendChild(a);
+  });
+  atualizarPlacar();
+}
+
+function contagem(){
+  const por = {};
+  QUESTOES.forEach(q=>{
+    const k = q.a; por[k] = por[k] || {m:MATERIA, a:k, ac:0, resp:0, cac:0, cresp:0, hac:0, hresp:0};
+    if (st.resp[q.id]===undefined) return;
+    const ok = st.resp[q.id]===q.c; const p = por[k];
+    p.resp++; if (ok) p.ac++;
+    if (st.chute[q.id]) { p.hresp++; if (ok) p.hac++; } else { p.cresp++; if (ok) p.cac++; }
+  });
+  return CONFIG.assuntos.map(a=>por[a]).filter(Boolean);
+}
+function atualizarPlacar(){
+  const it = contagem();
+  const resp = it.reduce((s,i)=>s+i.resp,0), ac = it.reduce((s,i)=>s+i.ac,0);
+  $("#placar").textContent = `${resp}/${QUESTOES.length} respondidas · ${ac} acertos`;
+  const r = $("#resultado"); if (!r) return;
+  const min = Math.max(1, Math.round((Date.now()-st.ini)/60000));
+  const errs = QUESTOES.filter(q=>st.resp[q.id]!==undefined && st.resp[q.id]!==q.c).map(q=>q.id);
+  let h = `<h3>📊 Seu resultado</h3><p><b>${ac}/${resp}</b> ${resp?`(${Math.round(100*ac/resp)}%)`:""} · ⏱ ${min} min</p><table>`;
+  it.forEach(i=>{ const p = i.resp?Math.round(100*i.ac/i.resp):0; h += `<tr><th>${i.a}</th><td>${i.ac}/${i.resp} ${i.resp?`<span class="${p>=70?'bom':'ruim'}">${p}%</span>`:""}</td></tr>`; });
+  h += `</table>`;
+  if (errs.length) h += `<p>❌ Erradas: ${errs.join(", ")}. ${CONFIG.dicaErro}</p>`;
+  h += `<button id="copiar" class="btn">📋 Copiar resultado</button> <button id="zerar" class="btn sec">🔄 Recomeçar</button><div id="aviso" class="sub"></div>`;
+  r.innerHTML = h;
+  $("#copiar").onclick = ()=>copiar(it, min, errs);
+  $("#zerar").onclick = ()=>{ if (confirmar()) { try{localStorage.removeItem(LS);}catch(e){} location.reload(); } };
+}
+let pedido = 0;
+function confirmar(){ pedido++; if (pedido>=2) return true; $("#aviso").textContent = "Toque de novo em Recomeçar para apagar as respostas."; setTimeout(()=>pedido=0, 4000); return false; }
+function copiar(it, min, errs){
+  const hoje = new Date(); const d = hoje.toLocaleDateString("pt-BR");
+  const nome = CONFIG.nome;
+  const usados = it.filter(i=>i.resp>0);
+  let t = `RESULTADO – ${nome} (feito em ${d}, ${min} min)\n\nPOR ASSUNTO\n`;
+  usados.forEach(i=>{ t += `• ${i.m} – ${i.a}: ${i.ac}/${i.resp}\n`; });
+  t += `\nQuestões erradas: ${errs.length?errs.join(", "):"nenhuma"}\n`;
+  const cr = usados.reduce((s,i)=>s+i.cresp,0), ca = usados.reduce((s,i)=>s+i.cac,0), hr = usados.reduce((s,i)=>s+i.hresp,0), ha = usados.reduce((s,i)=>s+i.hac,0);
+  t += `CERTEZA: ${ca}/${cr} · CHUTES CERTOS: ${ha}/${hr}\n`;
+  const dados = {nome, data: hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0"), minutos: min, total: QUESTOES.length, itens: usados};
+  t += `\n#DADOS-APP# ${JSON.stringify(dados)}`;
+  const ok = ()=>{ $("#aviso").textContent = "✅ Copiado! No app, abra o bloco e cole em “📥 Colar o resultado do caderno”."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>manual(t));
+  else manual(t);
+}
+function manual(t){ const ta = el("textarea","manual"); ta.value = t; $("#aviso").innerHTML = "Não consegui copiar sozinho. Selecione o texto abaixo e copie:"; $("#aviso").appendChild(ta); ta.select(); }
+
+// cronômetro simples
+function relogio(){ const m = Math.floor((Date.now()-st.ini)/60000); $("#relogio").textContent = `⏱ ${m} min`; }
+document.addEventListener("DOMContentLoaded", ()=>{ montar(); relogio(); setInterval(relogio, 30000); });
+})();
+</script>
+</body></html>

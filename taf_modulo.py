@@ -18,8 +18,12 @@ import json
 import re
 import unicodedata
 
+import pandas as pd
+import plotly.express as px
 import requests
 import streamlit as st
+
+import taf_base as B
 
 # ----------------------------------------------------------------------------- leitura/gravação
 def _url(repo, perfil):
@@ -161,21 +165,41 @@ def parse_series(texto, em_segundos=False):
 def tem_dados(ex):
     return any(ex.get(k) not in (None, "", [], 0) for k in CAMPOS_DE_DADOS)
 
-def campos_registro(ex, kp):
-    """Campos de UM exercício. Retorna (resposta, erro) no mesmo formato do app do TAF."""
-    tipo = tipo_registro(ex)
-    resp = {"nome": ex["nome"], "tipo": tipo, "prova_id": ex.get("prova_id")}
+def campos_registro(ex, kp, ini=None, provas=()):
+    """Campos de UM exercício (mesma lógica do app do TAF). `ini` = registro já salvo (modo edição).
+    Retorna (resposta, erro)."""
+    ini = ini or {}
+    tipo = tipo_registro(ini or ex)
+    prova_id = ini.get("prova_id", ex.get("prova_id"))
+    resp = {"nome": ex["nome"], "tipo": tipo, "prova_id": prova_id}
     erro = None
+    if ini.get("tipo") == "simulado":  # só aparece ao editar um simulado salvo
+        p = (next((x for x in list(provas) + B.PROVAS_CBMPE_2026 if x["id"] == prova_id), None)
+             or {"tipo_medida": "repeticoes"})
+        v0 = ini.get("valor")
+        txt0 = "" if v0 is None else (texto_tempo(v0) if p.get("tipo_medida") == "tempo" else
+                                      (f"{v0:g}" if isinstance(v0, (int, float)) else str(v0)))
+        txt = st.text_input("Resultado", value=txt0, key=f"tf_sv_{kp}")
+        v = B.parse_valor(p, txt)
+        if txt.strip() and v is None:
+            erro = f"{ex['nome']}: valor inválido"
+        resp.update({"tipo": "simulado", "valor": v})
+        return resp, erro
     c1, c2 = st.columns(2)
-    status = c1.segmented_control("Execução", list(STATUS_OPCOES), format_func=STATUS_OPCOES.get, key=f"tf_st_{kp}")
+    status = c1.segmented_control("Execução", list(STATUS_OPCOES), format_func=STATUS_OPCOES.get,
+                                  default=ini.get("status"), key=f"tf_st_{kp}")
     sensacao = c2.segmented_control("Como foi", list(SENSACAO_OPCOES), format_func=SENSACAO_OPCOES.get,
-                                    key=f"tf_se_{kp}")
+                                    default=ini.get("sensacao"), key=f"tf_se_{kp}")
     if tipo in ("forca", "isometria"):
         em_seg = tipo == "isometria"
+        lista0 = ini.get("seg_series" if em_seg else "reps_series") or []
+        txt0 = " ".join((f"{x:g}" if em_seg else str(x)) for x in lista0)
         alvo = f" (alvo {ex.get('series')}x {ex.get('reps')})" if ex.get("reps") else ""
-        txt = st.text_input(("Segundos de cada série" if em_seg else "Repetições de cada série") + alvo,
+        txt = st.text_input(("Segundos de cada série" if em_seg else "Repetições de cada série") + alvo, value=txt0,
                             key=f"tf_rs_{kp}", placeholder="ex.: 45 40 35" if em_seg else "ex.: 8 7 6 5",
                             help="Separe as séries por espaço.")
+        if ini and not lista0 and (ini.get("series_realizadas") or ini.get("reps_realizadas")):
+            st.caption(f"Registro antigo: {B.resumo_series(ini)}. Deixe o campo vazio para manter assim.")
         lista, err = parse_series(txt, em_segundos=em_seg)
         if err:
             erro = f"{ex['nome']}: {err}"
@@ -185,34 +209,48 @@ def campos_registro(ex, kp):
                 resp.update({"seg_series": lista, "series_realizadas": len(feitas), "tempo_seg": max(lista)})
             else:
                 resp.update({"reps_series": lista, "series_realizadas": len(feitas), "reps_realizadas": max(lista)})
-        var = st.text_input("Variação/ajuste (opcional)", key=f"tf_va_{kp}",
+        elif ini:  # registro antigo sem detalhe por série: mantém o que já tinha
+            for k in ("series_realizadas", "reps_realizadas", "tempo_seg"):
+                if ini.get(k) is not None:
+                    resp[k] = ini[k]
+        var = st.text_input("Variação/ajuste (opcional)", value=ini.get("variacao", ""), key=f"tf_va_{kp}",
                             placeholder="ex.: joelhos no chão, com elástico, pés no banco")
         if var.strip():
             resp["variacao"] = var.strip()
     elif tipo == "corrida":
         c1, c2, c3 = st.columns(3)
-        dist = c1.number_input("Distância (m)", min_value=0, value=None, step=50, key=f"tf_dist_{kp}")
-        mi = c2.number_input("Minutos", min_value=0, value=None, step=1, key=f"tf_min_{kp}")
-        se = c3.number_input("Segundos", min_value=0, max_value=59, value=None, step=1, key=f"tf_seg_{kp}")
+        t0 = ini.get("tempo_seg")
+        dist = c1.number_input("Distância (m)", min_value=0, value=ini.get("distancia_m"), step=50, key=f"tf_dist_{kp}")
+        mi = c2.number_input("Minutos", min_value=0, value=None if t0 is None else int(round(t0)) // 60, step=1,
+                             key=f"tf_min_{kp}")
+        se = c3.number_input("Segundos", min_value=0, max_value=59, value=None if t0 is None else int(round(t0)) % 60,
+                             step=1, key=f"tf_seg_{kp}")
         tempo = (mi or 0) * 60 + (se or 0)
         resp.update({"distancia_m": dist, "tempo_seg": tempo or None})
+        for k in ("tiros_seg", "dist_tiro_m", "descansos_seg", "voltas_seg", "pista_m"):
+            if ini.get(k):
+                resp[k] = ini[k]  # voltas e tiros gravados pelo cronômetro continuam no registro
         if dist and tempo:
             ritmo = tempo / (dist / 1000)
             st.caption(f"Ritmo médio: {int(ritmo // 60)}:{int(round(ritmo % 60)):02d} min/km")
     elif tipo == "tempo":
-        resp["duracao_min"] = st.number_input("Duração realizada (min)", min_value=0, value=None, step=1,
-                                              key=f"tf_dur_{kp}")
+        resp["duracao_min"] = st.number_input("Duração realizada (min)", min_value=0, value=ini.get("duracao_min"),
+                                              step=1, key=f"tf_dur_{kp}")
     elif tipo == "cronometrado":
-        txt = st.text_input("Tempo (ex.: 12.35 ou 1:05)", key=f"tf_crono_{kp}")
+        t0 = ini.get("tempo_seg")
+        txt = st.text_input("Tempo (ex.: 12.35 ou 1:05)", value="" if t0 is None else texto_tempo(t0), key=f"tf_crono_{kp}")
         v = parse_tempo(txt)
         if txt.strip() and v is None:
             erro = f"{ex['nome']}: tempo inválido"
         resp["tempo_seg"] = v
+        if ini.get("tentativas_seg") and len(ini["tentativas_seg"]) > 1:
+            resp["tentativas_seg"] = ini["tentativas_seg"]
     elif tipo == "distancia":
-        resp["valor_m"] = st.number_input("Marca (m)", min_value=0.0, value=None, step=0.01, format="%.2f",
+        resp["valor_m"] = st.number_input("Marca (m)", min_value=0.0, value=ini.get("valor_m"), step=0.01, format="%.2f",
                                           key=f"tf_distm_{kp}")
     if status == "nao_fez":
-        for k in CAMPOS_DE_DADOS + ("series_realizadas",):
+        for k in CAMPOS_DE_DADOS + ("series_realizadas", "voltas_seg", "pista_m", "tentativas_seg", "tiros_seg",
+                                    "dist_tiro_m", "descansos_seg"):
             resp.pop(k, None)
     elif status is None and tem_dados(resp):
         status = "feito"
@@ -324,7 +362,7 @@ def aba_medidas(dados, repo, token, perfil, hoje):
                        "Peso (kg)": m.get("peso_kg"), "Cintura (cm)": m.get("cintura_cm"),
                        "FC repouso": m.get("fc_repouso"), "Obs.": m.get("obs", "")} for m in reversed(ms[-12:])],
                      hide_index=True, width="stretch")
-        st.caption("Os gráficos de evolução entram na próxima etapa.")
+        graficos_medidas(dados, repo, token, perfil)
     else:
         st.caption("Nenhuma medida registrada ainda.")
 
@@ -399,6 +437,348 @@ def aba_plano(dados, repo, token, perfil):
                 datas = ", ".join(x.get("data_conclusao") or "—" for x in c.get("treinos", []))
                 st.markdown(f"- **Semana {c.get('ciclo_id')}** ({'IA' if c.get('gerado_por_ia') else 'padrão'}) — treinos em: {datas}")
 
+# ----------------------------------------------------------------------------- etapa 4: evolução
+CODE_REPO = "jeyverson107/taf-cbmpe"  # onde o app do TAF guarda o banco compartilhado de editais
+
+@st.cache_data(ttl=600, show_spinner=False)
+def editais_globais(token):
+    """Banco de editais do app do TAF (editais_globais.json). Se não der para ler, usa o edital CBMPE 2026 embutido."""
+    url = f"https://api.github.com/repos/{CODE_REPO}/contents/editais_globais.json"
+    dados = {}
+    for cab in (_cab(token), {"Accept": "application/vnd.github+json"}):
+        try:
+            r = requests.get(url, headers=cab, timeout=15)
+            if r.status_code == 200:
+                dados = json.loads(base64.b64decode(r.json()["content"]).decode("utf-8"))
+                break
+        except Exception:
+            pass
+    dados = dict(dados or {})
+    if B.NOME_EDITAL_2026 not in dados:
+        dados[B.NOME_EDITAL_2026] = json.loads(json.dumps(B.EDITAL_CBMPE_2026))
+    return dados
+
+def contexto(dados, token):
+    """(provas_ativas, sexo, config) — igual ao app do TAF."""
+    sexo = (dados.get("perfil_fisico") or {}).get("sexo")
+    cfg = dados.get("config_treino") or {}
+    edital, cargo = dados.get("edital_ativo"), dados.get("cargo_ativo")
+    provas = []
+    if edital and cargo:
+        entrada = B.normalizar_edital(editais_globais(token).get(edital, {}))
+        if entrada.get("cargos", {}).get(cargo):
+            provas = B.provas_do_usuario(entrada, sexo, cfg.get("incluir_natacao", False))
+    return provas, sexo, cfg
+
+def graficos_medidas(dados, repo, token, perfil):
+    medidas = medidas_ordenadas(dados.get("medidas"))
+    if not medidas:
+        return
+    df_m = pd.DataFrame(medidas).reindex(columns=["data", "peso_kg", "cintura_cm", "fc_repouso", "obs"])
+    df_m["data"] = pd.to_datetime(df_m["data"])
+    indicadores = [("peso_kg", "Peso", "kg", "off"), ("cintura_cm", "Cintura", "cm", "inverse"),
+                   ("fc_repouso", "FC de repouso", "bpm", "inverse")]
+    cols_m = st.columns(len(indicadores) + 1)
+    for col, (campo, rotulo, un, cor) in zip(cols_m, indicadores):
+        serie = df_m[["data", campo]].dropna()
+        if serie.empty:
+            col.metric(rotulo, "—")
+            continue
+        atual, primeiro = float(serie[campo].iloc[-1]), float(serie[campo].iloc[0])
+        fmt_n = (lambda v: f"{v:.0f}") if campo == "fc_repouso" else (lambda v: f"{v:.1f}".replace(".", ","))
+        delta = None if len(serie) < 2 else f"{fmt_n(atual - primeiro)} {un} desde o início"
+        col.metric(rotulo, f"{fmt_n(atual)} {un}", delta, delta_color=cor)
+    altura = (dados.get("perfil_fisico") or {}).get("altura_cm")
+    pesos = df_m["peso_kg"].dropna()
+    if altura and not pesos.empty:
+        imc = float(pesos.iloc[-1]) / (float(altura) / 100) ** 2
+        cols_m[-1].metric("IMC", f"{imc:.1f}".replace(".", ","),
+                          help="Peso ÷ altura². É só uma referência geral: não diferencia músculo de gordura.")
+    st.caption("Cintura e FC de repouso diminuindo costumam indicar melhora do condicionamento. FC de repouso bem "
+               "acima do seu normal pode ser sinal de cansaço acumulado ou de que algo não vai bem.")
+    for aba, (campo, rotulo, un, _) in zip(st.tabs([r for _, r, _, _ in indicadores]), indicadores):
+        with aba:
+            serie = df_m[["data", campo]].dropna()
+            if serie.empty:
+                st.info(f"Nenhum registro de {rotulo.lower()} ainda.")
+            else:
+                st.plotly_chart(B.eixo_datas(px.line(serie, x="data", y=campo, markers=True,
+                                                     labels={campo: un, "data": "Data"}), serie["data"]),
+                                width="stretch", key=f"tf_graf_{campo}")
+    datas_m = [m["data"] for m in reversed(medidas)]
+    c_d1, c_d2 = st.columns([3, 1])
+    data_apagar = c_d1.selectbox("Apagar a medida do dia:", datas_m, key="tf_apagar_med_sel",
+                                 format_func=lambda d: datetime.date.fromisoformat(d).strftime("%d/%m/%Y"))
+    if c_d2.button("🗑️ Apagar", key="tf_apagar_med"):
+        ok, erro = atualizar(repo, token, perfil, lambda d: d.update(
+            medidas=[m for m in (d.get("medidas") or []) if m.get("data") != data_apagar]),
+            f"Medida de {perfil} apagada (app de estudos)")
+        if ok:
+            st.session_state["tf_msg"] = "Medida apagada."
+            st.rerun()
+        st.error(f"NÃO foi apagada: {erro}.")
+
+def _resultado_txt(ex, provas):
+    if ex.get("status") == "nao_fez":
+        return "não feito"
+    if ex.get("valor") is not None and ex.get("prova_id"):
+        p = next((x for x in list(provas) + B.PROVAS_CBMPE_2026 if x["id"] == ex["prova_id"]), {"tipo_medida": "repeticoes"})
+        return B.fmt_valor(p, ex["valor"])
+    if ex.get("tipo") == "corrida":
+        return f"{ex.get('distancia_m') or '—'} m em {B.fmt_tempo(ex.get('tempo_seg'))}"
+    if ex.get("tipo") == "tempo":
+        return f"{ex.get('duracao_min') or '—'} min"
+    if ex.get("tipo") == "cronometrado":
+        return B.fmt_tempo(ex.get("tempo_seg"))
+    if ex.get("tipo") == "distancia":
+        return f"{ex.get('valor_m') or '—'} m"
+    return B.resumo_series(ex)
+
+def _mudar_registro(original, novo=None):
+    """Função para atualizar(): acha o registro igual ao `original` no arquivo e troca (ou apaga, se novo=None)."""
+    def mudar(d):
+        hist = d.get("historico_evolucoes") or []
+        k = next((i for i, h in enumerate(hist) if h == original), None)
+        if k is None:
+            return "esse registro mudou desde que a tela abriu (talvez pelo app do TAF). Toque em 🔄 Recarregar"
+        if novo is None:
+            del hist[k]
+        else:
+            hist[k] = novo
+        return None
+    return mudar
+
+def aba_evolucao(dados, repo, token, perfil):
+    provas, sexo, cfg = contexto(dados, token)
+    nomes = {p["id"]: p["nome"] for p in provas}
+    hist = dados.get("historico_evolucoes") or []
+    ab_prov, ab_cor, ab_forca, ab_hist = st.tabs(["🎯 Provas", "🏃 Corrida", "💪 Força", "🔍 Histórico"])
+    if not hist:
+        ab_prov.info("Nenhum treino registrado ainda. Registre seus treinos para ver os gráficos!")
+        return
+    with ab_prov:
+        if not provas:
+            st.info("Ative um edital/cargo com índices cadastrados (no app do TAF, por enquanto) para comparar com as metas.")
+        else:
+            st.subheader("🎯 Você x Índices do Edital")
+            df_prov = B.linhas_por_prova(hist, provas)
+            if sexo not in ("Masculino", "Feminino"):
+                st.caption("Informe seu sexo no Perfil Físico para comparar com o índice certo.")
+            colunas = st.columns(min(3, len(provas)))
+            for i, p in enumerate(provas):
+                meta = B.meta_para(p, sexo)
+                dados_p = df_prov[df_prov["prova_id"] == p["id"]] if not df_prov.empty else df_prov
+                with colunas[i % len(colunas)]:
+                    if dados_p.empty:
+                        st.metric(p["nome"], "sem registro", help=f"Meta: {B.meta_texto(p, meta)}")
+                    else:
+                        melhor = dados_p["valor"].max() if p["melhor"] == "maior" else dados_p["valor"].min()
+                        ok = B.atingiu(p, melhor, meta)
+                        status = "✅ meta atingida" if ok else (f"meta {B.meta_texto(p, meta)}" if meta is not None else "")
+                        st.metric(p["nome"], B.fmt_valor(p, melhor), status, delta_color="off")
+            st.subheader("🧭 Prioridades e projeção")
+            for k_a, a in enumerate(B.analise_provas(hist, provas, sexo, cfg.get("data_taf")), start=1):
+                p = a["prova"]
+                atual_txt = B.fmt_valor(p, a["atual"]) if a["atual"] is not None else "sem registro"
+                dist_txt = ("✅ atingido" if a["gap"] is not None and a["gap"] <= 0 else
+                            (f"faltam {a['gap'] * 100:.0f}%" if a["gap"] is not None else ""))
+                st.markdown(f"**{k_a}. {p['nome']}** — {atual_txt} · índice {B.meta_texto(p, a['meta'])}"
+                            + (f" · **{dist_txt}**" if dist_txt else "")
+                            + (f"  \n{a['projecao']}" if a["atual"] is not None else ""))
+            st.caption("A primeira da lista é a que está mais longe do índice — a IA dá mais atenção a ela na próxima "
+                       "semana. A projeção é uma estimativa simples pela tendência dos seus registros, não uma garantia.")
+            if not df_prov.empty:
+                prova_sel = st.selectbox("Ver evolução da prova:",
+                                         [p["id"] for p in provas if p["id"] in set(df_prov["prova_id"])],
+                                         format_func=lambda x: nomes.get(x, x), key="tf_prova_sel")
+                p = next(x for x in provas if x["id"] == prova_sel)
+                d = df_prov[df_prov["prova_id"] == prova_sel].copy()
+                d["data"] = pd.to_datetime(d["data"])
+                d = d.sort_values("data")
+                em_min = p["tipo_medida"] == "tempo" and d["valor"].max() >= 60
+                y = d["valor"] / 60 if em_min else d["valor"]
+                unidade = "min" if em_min else ("s" if p["tipo_medida"] == "tempo" else
+                                                ("m" if p["tipo_medida"] == "distancia" else "reps"))
+                fig = px.line(d.assign(y=y), x="data", y="y", markers=True, color="origem",
+                              labels={"y": unidade, "data": "Data"}, title=p["nome"])
+                meta = B.meta_para(p, sexo)
+                if meta is not None:
+                    fig.add_hline(y=meta / 60 if unidade == "min" else meta, line_dash="dash", line_color="green",
+                                  annotation_text=f"Índice do edital ({B.meta_texto(p, meta)})")
+                if p["melhor"] == "menor":
+                    st.caption("Nesta prova, quanto **menor** o tempo, melhor.")
+                st.plotly_chart(B.eixo_datas(fig, d["data"]), width="stretch", key="tf_graf_prova")
+    alvo_2400 = next((B.meta_para(p, sexo) for p in provas if p["id"] == "corrida_2400m"), None)
+    with ab_cor:
+        corridas = [{"data": h["data"], "distancia_m": ex["distancia_m"], "tempo_seg": ex["tempo_seg"]}
+                    for h in hist for ex in (h.get("exercicios_realizados") or [])
+                    if ex.get("tipo") == "corrida" and ex.get("distancia_m") and ex.get("tempo_seg")]
+        if not corridas:
+            st.info("Nenhuma corrida com distância e tempo registrada ainda.")
+        else:
+            df_c = pd.DataFrame(corridas)
+            df_c["data"] = pd.to_datetime(df_c["data"])
+            df_c["ritmo"] = (df_c["tempo_seg"] / 60) / (df_c["distancia_m"] / 1000)
+            st.subheader("⏱️ Ritmo das corridas (min/km) — quanto menor, melhor")
+            fig_r = px.line(df_c.sort_values("data"), x="data", y="ritmo", markers=True, hover_data=["distancia_m"],
+                            labels={"ritmo": "min/km", "data": "Data"})
+            if alvo_2400:
+                ritmo_alvo = (alvo_2400 / 60) / 2.4
+                fig_r.add_hline(y=ritmo_alvo, line_dash="dash", line_color="green",
+                                annotation_text=f"Ritmo da meta dos 2.400 m ({ritmo_alvo:.2f} min/km)")
+            st.plotly_chart(B.eixo_datas(fig_r, df_c["data"]), width="stretch", key="tf_graf_ritmo")
+        com_voltas = sorted([(h.get("data"), ex) for h in hist for ex in (h.get("exercicios_realizados") or [])
+                             if ex.get("tipo") in ("corrida", "simulado") and (ex.get("voltas_seg") or ex.get("tiros_seg"))],
+                            key=lambda x: str(x[0]), reverse=True)
+        if com_voltas:
+            st.subheader("🏁 Volta a volta e tiro a tiro")
+            esc = st.selectbox("Corrida:", range(len(com_voltas)), key="tf_volta_sel",
+                               format_func=lambda k: (f"{datetime.date.fromisoformat(com_voltas[k][0]):%d/%m/%Y} — "
+                                                      f"{com_voltas[k][1].get('nome')} ({com_voltas[k][1].get('distancia_m') or '—'} m "
+                                                      f"em {B.fmt_tempo(com_voltas[k][1].get('tempo_seg'))})"))
+            ex_v = com_voltas[esc][1]
+            e_tiro = bool(ex_v.get("tiros_seg"))
+            pista_v = (ex_v.get("dist_tiro_m") if e_tiro else ex_v.get("pista_m")) or 400
+            trechos = ex_v.get("tiros_seg") or ex_v.get("voltas_seg")
+            df_v = pd.DataFrame({"volta": range(1, len(trechos) + 1), "seg": trechos})
+            df_v["tempo"] = df_v["seg"].apply(B.fmt_tempo)
+            fig_v = px.bar(df_v, x="volta", y="seg", text="tempo",
+                           labels={"volta": f"{'Tiro' if e_tiro else 'Volta'} ({pista_v:.0f} m)", "seg": "segundos"})
+            if alvo_2400:
+                volta_meta = alvo_2400 / 2400 * pista_v
+                fig_v.add_hline(y=volta_meta, line_dash="dash", line_color="green",
+                                annotation_text=f"Volta no ritmo da meta ({B.fmt_tempo(volta_meta)})")
+            st.plotly_chart(fig_v, width="stretch", key="tf_graf_voltas")
+            st.caption("Tiros: compare semana a semana se estão ficando mais rápidos (o descanso não entra na conta)."
+                       if e_tiro else "Voltas parecidas entre si = ritmo bem distribuído. Se as últimas ficam muito mais "
+                                      "lentas, a saída provavelmente foi rápida demais.")
+    with ab_forca:
+        linhas_f = []
+        for h in hist:
+            for ex in h.get("exercicios_realizados") or []:
+                if ex.get("tipo") not in ("forca", "isometria") or ex.get("status") == "nao_fez":
+                    continue
+                if ex.get("seg_series"):
+                    melhor, total, un = max(ex["seg_series"]), sum(ex["seg_series"]), "segundos"
+                elif ex.get("reps_series"):
+                    melhor, total, un = max(ex["reps_series"]), sum(ex["reps_series"]), "repetições"
+                elif ex.get("reps_realizadas"):
+                    melhor, total, un = ex["reps_realizadas"], None, "repetições"
+                else:
+                    continue
+                nome_base = re.sub(r"\s*\(.*?\)", "", ex.get("nome", "")).strip() or ex.get("nome", "")
+                linhas_f.append({"data": h.get("data"), "exercicio": nome_base, "Melhor série": melhor, "Total": total,
+                                 "un": un, "detalhe": B.resumo_series(ex), "execução": B.etiquetas_execucao(ex) or "—"})
+        if not linhas_f:
+            st.info("Nenhum exercício de força registrado com repetições ainda.")
+        else:
+            st.subheader("💪 Evolução nos exercícios de força")
+            df_f = pd.DataFrame(linhas_f)
+            df_f["data"] = pd.to_datetime(df_f["data"])
+            ex_sel = st.selectbox("Exercício:", df_f["exercicio"].value_counts().index.tolist(), key="tf_forca_sel",
+                                  format_func=lambda n: f"{n} ({int((df_f['exercicio'] == n).sum())} registro(s))")
+            d_f = df_f[df_f["exercicio"] == ex_sel].sort_values("data")
+            colunas_y = ["Melhor série"] + (["Total"] if d_f["Total"].notna().any() else [])
+            longo = d_f.melt(id_vars=["data", "detalhe", "execução"], value_vars=colunas_y,
+                             var_name="medida", value_name="valor").dropna(subset=["valor"])
+            fig_f = px.line(longo, x="data", y="valor", color="medida", markers=True,
+                            hover_data={"detalhe": True, "execução": True},
+                            labels={"valor": d_f["un"].iloc[-1], "data": "Data", "medida": ""})
+            st.plotly_chart(B.eixo_datas(fig_f, longo["data"]), width="stretch", key="tf_graf_forca")
+            st.caption("**Melhor série** mostra sua força máxima; **Total** (soma das séries) mostra a resistência.")
+    with ab_hist:
+        df_rpe = pd.DataFrame([{"data": h["data"], "rpe": h.get("rpe")} for h in hist if h.get("rpe")])
+        if not df_rpe.empty:
+            df_rpe["data"] = pd.to_datetime(df_rpe["data"])
+            st.subheader("😮‍💨 Esforço percebido por treino")
+            st.caption("Esforço sempre em 9–10 é sinal de que a carga está alta demais para esta fase.")
+            fig_rpe = px.bar(df_rpe.sort_values("data"), x="data", y="rpe", labels={"rpe": "Esforço (1-10)", "data": "Data"})
+            st.plotly_chart(B.eixo_datas(fig_rpe, df_rpe["data"]), width="stretch", key="tf_graf_rpe")
+        st.subheader("🔍 Histórico detalhado")
+        for i in sorted(range(len(hist)), key=lambda i: str(hist[i].get("data")), reverse=True):
+            item = hist[i]
+            editando = st.session_state.get("tf_edit_hist") == i
+            try:
+                data_rot = datetime.date.fromisoformat(str(item.get("data"))).strftime("%d/%m/%Y")
+            except ValueError:
+                data_rot = str(item.get("data"))
+            with st.expander(f"{data_rot} — {item.get('treino', '')}", expanded=editando):
+                if editando:
+                    with st.form(f"tf_form_ed_{i}"):
+                        st.markdown("**✏️ Editando registro**")
+                        try:
+                            data0 = datetime.date.fromisoformat(str(item.get("data")))
+                        except ValueError:
+                            data0 = datetime.date.today()
+                        nova_data = st.date_input("Data", value=data0, format="DD/MM/YYYY", key=f"tf_ed_data_{i}")
+                        novo_rpe = item.get("rpe")
+                        if item.get("tipo_registro") != "simulado":
+                            novo_rpe = st.slider("Esforço percebido geral", 1, 10, int(item.get("rpe") or 6), key=f"tf_ed_rpe_{i}")
+                        novos, erros_ed = [], []
+                        geridos = set(CAMPOS_DE_DADOS) | {"series_realizadas", "status", "sensacao", "variacao", "voltas_seg",
+                                                          "pista_m", "tentativas_seg", "tiros_seg", "dist_tiro_m", "descansos_seg"}
+                        for j, ex in enumerate(item.get("exercicios_realizados") or []):
+                            st.markdown(f"**{ex.get('nome', 'Exercício')}**")
+                            resp, err = campos_registro({"nome": ex.get("nome", "Exercício")}, f"ed{i}_{j}", ini=ex, provas=provas)
+                            novos.append({**{k: v for k, v in ex.items() if k not in geridos}, **resp})
+                            if err:
+                                erros_ed.append(err)
+                        nova_obs = st.text_area("Observações", value=item.get("obs") or "", key=f"tf_ed_obs_{i}")
+                        c_s, c_c = st.columns(2)
+                        salvar_ed = c_s.form_submit_button("💾 Salvar alterações", type="primary")
+                        cancelar_ed = c_c.form_submit_button("↩️ Cancelar")
+                    if cancelar_ed:
+                        st.session_state.pop("tf_edit_hist", None)
+                        st.rerun()
+                    if salvar_ed:
+                        if erros_ed:
+                            st.error("Corrija antes de salvar:\n\n- " + "\n- ".join(erros_ed))
+                        else:
+                            novo = {**item, "data": nova_data.isoformat(), "rpe": novo_rpe, "exercicios_realizados": novos,
+                                    "obs": nova_obs, "editado_em": datetime.datetime.now().isoformat(timespec="seconds")}
+                            ok, erro = atualizar(repo, token, perfil, _mudar_registro(item, novo),
+                                                 f"Registro de {perfil} editado (app de estudos)")
+                            if ok:
+                                st.session_state.pop("tf_edit_hist", None)
+                                st.session_state["tf_msg"] = "Registro atualizado."
+                                st.rerun()
+                            st.error(f"NÃO foi salvo: {erro}.")
+                    continue
+                if item.get("rpe"):
+                    st.caption(f"Esforço: {item['rpe']}/10")
+                linhas_ex = [{"Exercício": ex.get("nome"), "Resultado": _resultado_txt(ex, provas),
+                              "Execução": B.etiquetas_execucao(ex) or "—"} for ex in (item.get("exercicios_realizados") or [])]
+                if linhas_ex:
+                    df_ex_h = pd.DataFrame(linhas_ex)
+                    if (df_ex_h["Execução"] == "—").all():
+                        df_ex_h = df_ex_h.drop(columns=["Execução"])
+                    st.dataframe(df_ex_h, hide_index=True, width="stretch")
+                if item.get("obs"):
+                    st.caption(f"📝 {item['obs']}")
+                chave = f"tf_conf_del_{i}"
+                if not st.session_state.get(chave):
+                    c_e, c_d = st.columns(2)
+                    if c_e.button("✏️ Editar", key=f"tf_edit_btn_{i}"):
+                        st.session_state["tf_edit_hist"] = i
+                        st.rerun()
+                    if c_d.button("🗑️ Apagar este registro", key=f"tf_del_{i}"):
+                        st.session_state[chave] = True
+                        st.rerun()
+                else:
+                    st.warning("Apagar este registro? Não dá para desfazer.")
+                    c_s, c_n = st.columns(2)
+                    if c_s.button("✅ Sim, apagar", key=f"tf_sim_del_{i}"):
+                        st.session_state[chave] = False
+                        ok, erro = atualizar(repo, token, perfil, _mudar_registro(item),
+                                             f"Registro de {perfil} apagado (app de estudos)")
+                        if ok:
+                            st.session_state["tf_msg"] = "Registro apagado."
+                            st.rerun()
+                        st.error(f"NÃO foi apagado: {erro}.")
+                    if c_n.button("↩️ Cancelar", key=f"tf_nao_del_{i}"):
+                        st.session_state[chave] = False
+                        st.rerun()
+
 # ----------------------------------------------------------------------------- página 🏃 Treino
 def pagina_treino(repo, token, perfil, tipo_dia, hoje):
     st.header("🏃 Treino")
@@ -414,7 +794,10 @@ def pagina_treino(repo, token, perfil, tipo_dia, hoje):
     if erro:
         st.warning(f"Não consegui ler o treino: {erro}.")
         return
-    aba_hoje, aba_plano_, aba_med = st.tabs(["🎯 Treino de hoje", "📅 Plano da semana", "⚖️ Medidas"])
+    aba_hoje, aba_plano_, aba_evo, aba_med = st.tabs(["🎯 Treino de hoje", "📅 Plano da semana", "📊 Evolução",
+                                                      "⚖️ Medidas"])
+    with aba_evo:
+        aba_evolucao(dados, repo, token, perfil)
     with aba_plano_:
         aba_plano(dados, repo, token, perfil)
     with aba_med:

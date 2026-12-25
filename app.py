@@ -12,6 +12,8 @@ import importlib
 # NOVO (24/11/2026): o servidor guarda o módulo antigo na memória quando o app é atualizado;
 # recarregar garante que o edital_cfo.py novo seja usado junto com o app.py novo.
 edital_cfo = importlib.reload(edital_cfo)
+import taf_base
+importlib.reload(taf_base)  # cálculos do TAF (recarrega antes do módulo do treino)
 taf_modulo = importlib.reload(taf_modulo)  # NOVO (25/12/2026): idem para o módulo do treino
 
 st.set_page_config(page_title="Sistema de Estudos & Carreira", layout="wide", page_icon=os.path.join(os.path.dirname(os.path.abspath(__file__)), "icone.png"))

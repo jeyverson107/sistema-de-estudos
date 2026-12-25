@@ -66,6 +66,25 @@ def _gravar(repo, token, perfil, dados, sha, mensagem):
                        "Nada foi sobrescrito. Toque em 🔄 Recarregar e confira")
     return False, f"erro {r.status_code} ao salvar: {r.text[:150]}"
 
+
+def atualizar(repo, token, perfil, mudar, mensagem):
+    """Relê o arquivo, aplica `mudar(dados)` (que devolve None ou um texto de erro) e grava.
+    Se outro app salvou no meio do caminho, relê e aplica de novo (1 vez), sem apagar o que o outro salvou."""
+    for _ in range(2):
+        dados, sha, erro = ler_agora(repo, token, perfil)
+        if erro:
+            return False, erro
+        erro = mudar(dados)
+        if erro:
+            return False, erro
+        ok, erro = _gravar(repo, token, perfil, dados, sha, mensagem)
+        if ok:
+            ler.clear()
+            return True, None
+        if "mudou enquanto" not in (erro or ""):
+            return False, erro
+    return False, erro
+
 # ----------------------------------------------------------------------------- resumo do dia
 def resumo_do_dia(dados, tipo_dia, hoje):
     """O que mostrar hoje, conforme a escala. Função pura (sem tela)."""
@@ -228,6 +247,158 @@ def concluir_treino(repo, token, perfil, ciclo_id, treino_id, data_str, rpe, res
     ler.clear()
     return True, None, all(x.get("concluido") for x in treinos)
 
+
+# ----------------------------------------------------------------------------- etapa 3: medidas e plano da semana
+TIPOS_EXERCICIO = ["forca", "isometria", "corrida", "tempo", "cronometrado", "distancia"]
+TIPOS_EXERCICIO_DESC = {
+    "forca": "séries x repetições", "isometria": "sustentação em segundos por série (prancha, barra isométrica)",
+    "corrida": "distância + tempo", "tempo": "duração livre (aquecimento, caminhada, mobilidade)",
+    "cronometrado": "tempo cronometrado (ex.: shuttle run)", "distancia": "distância/marca em metros (ex.: salto)",
+}
+
+def medidas_ordenadas(medidas):
+    return sorted([m for m in (medidas or []) if m.get("data")], key=lambda m: m["data"])
+
+def medida_pendente(dados, hoje):
+    ms = medidas_ordenadas((dados or {}).get("medidas"))
+    if not ms:
+        return True
+    try:
+        return (hoje - datetime.date.fromisoformat(ms[-1]["data"])).days >= 7
+    except ValueError:
+        return True
+
+def form_medidas(repo, token, perfil, hoje, sufixo):
+    with st.form(f"tf_form_med_{sufixo}", clear_on_submit=True):
+        st.caption("Meça sempre no mesmo dia da semana, de manhã, antes de comer e depois de ir ao banheiro. "
+                   "Preencha só o que você mediu.")
+        data_m = st.date_input("Data da medição", value=hoje, max_value=hoje, format="DD/MM/YYYY", key=f"tf_md_{sufixo}")
+        c1, c2, c3 = st.columns(3)
+        peso = c1.number_input("Peso (kg)", min_value=30.0, max_value=250.0, value=None, step=0.1, format="%.1f",
+                               key=f"tf_mp_{sufixo}")
+        cintura = c2.number_input("Cintura (cm)", min_value=40.0, max_value=200.0, value=None, step=0.5, format="%.1f",
+                                  key=f"tf_mc_{sufixo}",
+                                  help="Fita métrica na altura do umbigo, sem apertar, ao final de uma expiração normal.")
+        fc = c3.number_input("FC de repouso (bpm)", min_value=30, max_value=150, value=None, step=1, key=f"tf_mf_{sufixo}",
+                             help="Ao acordar, ainda deitado: conte os batimentos no pulso por 60 segundos.")
+        obs = st.text_input("Como foi a semana? (sono, dores, cansaço) — opcional", key=f"tf_mo_{sufixo}")
+        if st.form_submit_button("💾 Salvar medidas", type="primary"):
+            if peso is None and cintura is None and fc is None:
+                st.warning("Preencha pelo menos uma medida.")
+                return
+            data_str = data_m.isoformat()
+
+            def mudar(dados):
+                lista = dados.get("medidas") or []
+                nova = dict(next((m for m in lista if m.get("data") == data_str), {}))
+                nova["data"] = data_str
+                if peso is not None:
+                    nova["peso_kg"] = round(float(peso), 1)
+                if cintura is not None:
+                    nova["cintura_cm"] = round(float(cintura), 1)
+                if fc is not None:
+                    nova["fc_repouso"] = int(fc)
+                if obs.strip():
+                    nova["obs"] = obs.strip()
+                nova["registrado_em"] = datetime.datetime.now().isoformat(timespec="seconds")
+                dados["medidas"] = medidas_ordenadas([m for m in lista if m.get("data") != data_str] + [nova])
+                com_peso = [m for m in dados["medidas"] if m.get("peso_kg")]
+                if com_peso:  # o peso mais recente passa a valer no perfil físico (a IA usa esse peso)
+                    dados.setdefault("perfil_fisico", {})["peso_kg"] = com_peso[-1]["peso_kg"]
+                return None
+
+            ok, erro = atualizar(repo, token, perfil, mudar, f"Medidas de {perfil} (app de estudos)")
+            if ok:
+                st.session_state["tf_msg"] = "Medidas salvas!"
+                st.rerun()
+            else:
+                st.error(f"NÃO foi salvo: {erro}.")
+
+def aba_medidas(dados, repo, token, perfil, hoje):
+    st.markdown("**Registrar as medidas da semana**")
+    form_medidas(repo, token, perfil, hoje, "aba")
+    ms = medidas_ordenadas(dados.get("medidas"))
+    if ms:
+        st.markdown("**Últimas medidas**")
+        st.dataframe([{"Data": datetime.date.fromisoformat(m["data"]).strftime("%d/%m/%Y"),
+                       "Peso (kg)": m.get("peso_kg"), "Cintura (cm)": m.get("cintura_cm"),
+                       "FC repouso": m.get("fc_repouso"), "Obs.": m.get("obs", "")} for m in reversed(ms[-12:])],
+                     hide_index=True, width="stretch")
+        st.caption("Os gráficos de evolução entram na próxima etapa.")
+    else:
+        st.caption("Nenhuma medida registrada ainda.")
+
+def aba_plano(dados, repo, token, perfil):
+    plano = dados.get("plano_semanal") or {}
+    treinos = plano.get("treinos") or []
+    if not treinos:
+        st.info("Ainda não há plano de treino. Monte o primeiro no app do TAF.")
+        return
+    st.info(f"Semana nº {plano.get('ciclo_id', 1)} | Criada em: {plano.get('criado_em') or '—'}")
+    if plano.get("gerado_por_ia"):
+        st.success(f"🤖 Treino gerado por IA para **{plano.get('cargo_base')}** ({plano.get('edital_base')})")
+    else:
+        st.caption("Este é o treino de adaptação padrão.")
+    editar = st.toggle("✏️ Editar exercícios manualmente", key="tf_editar")
+    provas = sorted({ex.get("prova_id") for t in treinos for ex in t.get("exercicios", []) if ex.get("prova_id")})
+    for ti, t in enumerate(treinos):
+        status = "✅ Concluído" if t.get("concluido") else "⏳ Pendente"
+        with st.expander(f"{t.get('dia_nome', 'Treino')} — {status}", expanded=editar and not t.get("concluido")):
+            if t.get("data_conclusao"):
+                st.caption(f"Realizado em: {datetime.date.fromisoformat(t['data_conclusao']):%d/%m/%Y}")
+            exs = t.get("exercicios", [])
+            if not editar:
+                st.dataframe([{"Exercício": e.get("nome", ""), "Séries": e.get("series", 1), "Reps/Tempo": str(e.get("reps", "")),
+                               "Detalhes": e.get("detalhes", "")} for e in exs], hide_index=True, width="stretch")
+                continue
+            linhas = [{"nome": e.get("nome", ""), "series": int(e.get("series") or 1) if str(e.get("series") or 1).isdigit() else 1,
+                       "reps": str(e.get("reps", "")), "detalhes": e.get("detalhes", "") or "",
+                       "tipo": e.get("tipo") if e.get("tipo") in TIPOS_EXERCICIO else "forca",
+                       "prova_id": e.get("prova_id") or ""} for e in exs]
+            editado = st.data_editor(linhas, key=f"tf_ed_{plano.get('ciclo_id', 1)}_{ti}", num_rows="dynamic",
+                                     hide_index=True, width="stretch", column_config={
+                "nome": st.column_config.TextColumn("Exercício", required=True),
+                "series": st.column_config.NumberColumn("Séries", min_value=1, step=1),
+                "reps": st.column_config.TextColumn("Reps/Tempo"),
+                "detalhes": st.column_config.TextColumn("Detalhes"),
+                "tipo": st.column_config.SelectboxColumn("Tipo", options=TIPOS_EXERCICIO, required=True,
+                                                         help="; ".join(f"{k}: {v}" for k, v in TIPOS_EXERCICIO_DESC.items())),
+                "prova_id": st.column_config.SelectboxColumn("É prova do TAF?", options=[""] + provas),
+            })
+            if st.button("💾 Salvar este dia", key=f"tf_salvar_dia_{ti}"):
+                novos = [{"nome": str(r["nome"]).strip(), "series": int(r["series"] or 1),
+                          "reps": str(r["reps"] or ""), "detalhes": str(r["detalhes"] or ""),
+                          "tipo": r["tipo"] if r["tipo"] in TIPOS_EXERCICIO else "forca",
+                          "prova_id": r["prova_id"] or None}
+                         for r in editado if str(r.get("nome") or "").strip()]
+                if not novos:
+                    st.error("O dia precisa ter pelo menos um exercício.")
+                else:
+                    ciclo, tid = plano.get("ciclo_id", 1), t.get("id", ti + 1)
+
+                    def mudar(d):
+                        p = d.get("plano_semanal") or {}
+                        alvo = next((x for i, x in enumerate(p.get("treinos") or []) if x.get("id", i + 1) == tid), None)
+                        if p.get("ciclo_id", 1) != ciclo or alvo is None:
+                            return "o plano de treino mudou desde que a tela abriu. Toque em 🔄 Recarregar"
+                        # mantém os campos que esta tela não mostra (ex.: detalhes extras vindos da IA)
+                        antigos = {e.get("nome"): e for e in alvo.get("exercicios", [])}
+                        alvo["exercicios"] = [{**antigos.get(n["nome"], {}), **n} for n in novos]
+                        return None
+
+                    ok, erro = atualizar(repo, token, perfil, mudar, f"Plano de {perfil} editado (app de estudos)")
+                    if ok:
+                        st.session_state["tf_msg"] = "Treino atualizado!"
+                        st.rerun()
+                    else:
+                        st.error(f"NÃO foi salvo: {erro}.")
+    anteriores = dados.get("ciclos_anteriores") or []
+    if anteriores:
+        with st.expander(f"🗂️ Semanas anteriores ({len(anteriores)})"):
+            for c in reversed(anteriores):
+                datas = ", ".join(x.get("data_conclusao") or "—" for x in c.get("treinos", []))
+                st.markdown(f"- **Semana {c.get('ciclo_id')}** ({'IA' if c.get('gerado_por_ia') else 'padrão'}) — treinos em: {datas}")
+
 # ----------------------------------------------------------------------------- página 🏃 Treino
 def pagina_treino(repo, token, perfil, tipo_dia, hoje):
     st.header("🏃 Treino")
@@ -243,8 +414,15 @@ def pagina_treino(repo, token, perfil, tipo_dia, hoje):
     if erro:
         st.warning(f"Não consegui ler o treino: {erro}.")
         return
-    (aba_hoje,) = st.tabs(["🎯 Treino de hoje"])  # as próximas etapas acrescentam abas aqui
+    aba_hoje, aba_plano_, aba_med = st.tabs(["🎯 Treino de hoje", "📅 Plano da semana", "⚖️ Medidas"])
+    with aba_plano_:
+        aba_plano(dados, repo, token, perfil)
+    with aba_med:
+        aba_medidas(dados, repo, token, perfil, hoje)
     with aba_hoje:
+        if medida_pendente(dados, hoje):
+            with st.expander("⚖️ Hora de registrar suas medidas da semana (peso, cintura, FC de repouso)"):
+                form_medidas(repo, token, perfil, hoje, "hoje")
         r = resumo_do_dia(dados, tipo_dia, hoje)
         st.markdown(r["conselho"])
         if r["total"]:

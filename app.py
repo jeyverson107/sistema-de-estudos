@@ -4235,19 +4235,43 @@ def taf_resumo_do_dia(dados, tipo_dia, hoje):
 def _ir_para_treino():
     st.session_state["menu_nav"] = "🏃 Treino"
 
+def _taf_perfil_ligado():
+    """Perfil do TAF ligado a ESTA conta, só se o PIN do perfil já foi conferido (25/12/2026: proteção pedida na avaliação)."""
+    perfil = get_config("taf_perfil", "").strip()
+    return perfil if perfil and get_config("taf_perfil_ok", "") == perfil else ""
+
+def tela_ligar_taf(cfg_taf, chave):
+    """Ligar o perfil do TAF a esta conta: nome do perfil + PIN do app do TAF (só o dono sabe)."""
+    atual = get_config("taf_perfil", "").strip()
+    st.caption("Ligue seu plano de treino a esta conta: digite o nome do seu perfil no app do TAF e o seu PIN de lá. "
+               "O PIN é pedido uma vez só, para ninguém com outra conta ver ou mexer no seu treino.")
+    with st.form(f"taf_ligar_{chave}"):
+        nome = st.text_input("Nome do perfil no app do TAF", value=atual)
+        pin = st.text_input("PIN do app do TAF", type="password")
+        if st.form_submit_button("🔐 Ligar o treino"):
+            nome_n = nome.strip().lower()
+            dados, _, erro = taf_modulo.ler_agora(cfg_taf[1], cfg_taf[0], nome_n)
+            if erro:
+                st.error(f"Não consegui ligar: {erro}.")
+            elif not taf_base.tem_pin(dados):
+                st.error("Esse perfil ainda não tem PIN. Crie um PIN no app do TAF (barra lateral) e tente de novo.")
+            elif not taf_base.conferir_pin(pin, dados):
+                st.error("PIN incorreto.")
+            else:
+                set_config("taf_perfil", nome_n)
+                set_config("taf_perfil_ok", nome_n)
+                st.rerun()
+
 def quadro_treino_hoje(cfg_esc):
     cfg_taf = _taf_cfg()
     if not cfg_taf:
         return  # sem os Secrets do TAF, o quadro não aparece (ex.: contas que não treinam para TAF)
-    perfil = get_config("taf_perfil", "").strip()
+    perfil = _taf_perfil_ligado()
     with st.container(border=True):
         st.markdown("**🏃 Treino de hoje (TAF)**")
         if not perfil:
-            st.caption("Ligue seu plano de treino a esta tela: digite o nome do seu perfil no app do TAF.")
-            novo = st.text_input("Nome do perfil no app do TAF", key="taf_perfil_in")
-            if st.button("💾 Ligar o treino", key="taf_perfil_btn") and novo.strip():
-                set_config("taf_perfil", novo.strip().lower())
-                st.rerun()
+            with st.expander("🔐 Ligar meu treino do TAF", expanded=bool(get_config("taf_perfil", "").strip())):
+                tela_ligar_taf(cfg_taf, "hoje")
             return
         dados, erro = _taf_ler(cfg_taf[1], cfg_taf[0], perfil)
         if erro:
@@ -4273,14 +4297,83 @@ def quadro_treino_hoje(cfg_esc):
             elif p and tipo == "servico":
                 st.caption(f"Próximo treino (para o próximo dia livre): {p.get('dia_nome', '')}")
             elif not p and r["total"]:
-                st.info("🎉 Semana de treino concluída. Monte a próxima no app do TAF.")
+                st.info("🎉 Semana de treino concluída. Na página 🏃 Treino, a próxima semana é montada pela IA.")
+                st.button("📅 Ir para o Treino", key="taf_ir2", on_click=_ir_para_treino)
             if p and not r["feito_hoje"]:
                 st.button("📝 Registrar o treino", key="taf_ir", on_click=_ir_para_treino, type="primary")
         with st.expander("⚙️ Trocar o perfil do TAF"):
             st.caption(f"Perfil ligado: **{perfil}**")
             if st.button("Desligar este perfil", key="taf_perfil_off"):
                 set_config("taf_perfil", "")
+                set_config("taf_perfil_ok", "")
                 st.rerun()
+
+
+def quadro_revisar_hoje(conn, meta_id, cfg_esc):
+    """NOVO (25/12/2026): 📌 Revisar hoje na tela Hoje — a fila de revisão (pontos fracos + rodízio) vira tarefa do dia.
+    A lista do dia é montada uma vez e guardada, para não mudar enquanto você marca o que revisou."""
+    hoje = hoje_local()
+    tipo = tipo_do_dia(cfg_esc, hoje) if cfg_esc.get("ativa") else "livre"
+    n = {"livre": 3, "pos": 2, "servico": 1, "folga": 0}.get(tipo, 3)
+    if n == 0:
+        return
+    try:
+        df = prioridades_revisao(conn, meta_id, hoje)
+    except Exception:
+        return
+    if df is None or df.empty:
+        return
+    chave = f"revisar_hoje_{meta_id}"
+    try:
+        salvo = _json_esc.loads(get_config(chave, "{}"))
+    except Exception:
+        salvo = {}
+    if salvo.get("data") != hoje.isoformat() or salvo.get("n") != n:
+        recentes = df["dias_rev"].notna() & (df["dias_rev"] < 3)
+        fracos = df[(df["n"] > 0) & (df["dominio"] < 0.8) & ~recentes]
+        esquecidos = df[(df["dias_rev"].isna() | (df["dias_rev"] >= REV_RODIZIO_DIAS)) & ~recentes]
+        itens = [(r["materia"], r["assunto"]) for _, r in fracos.head(max(1, n - 1)).iterrows()]
+        for _, r in esquecidos.sort_values("prioridade", ascending=False).iterrows():
+            if len(itens) >= n:
+                break
+            if (r["materia"], r["assunto"]) not in itens:
+                itens.append((r["materia"], r["assunto"]))
+        for _, r in df[~recentes].iterrows():  # completa, se faltar
+            if len(itens) >= n:
+                break
+            if (r["materia"], r["assunto"]) not in itens:
+                itens.append((r["materia"], r["assunto"]))
+        salvo = {"data": hoje.isoformat(), "n": n, "itens": itens}
+        set_config(chave, _json_esc.dumps(salvo, ensure_ascii=False))
+    itens = [tuple(x) for x in salvo.get("itens", [])]
+    if not itens:
+        return
+    feitos = {(m, a) for m, a in conn.execute("SELECT materia, assunto FROM revisao_assuntos WHERE meta_id = ? AND data = ?",
+                                               (int(meta_id), hoje.isoformat())).fetchall()}
+    linhas = {(r["materia"], r["assunto"]): r for _, r in df.iterrows()}
+    catalogo = apostilas_revisao()
+    n_ok = sum(1 for it in itens if it in feitos)
+    with st.container(border=True):
+        st.markdown(f"**📌 Revisar hoje** ({n_ok} de {len(itens)}) — uns 15 min por assunto"
+                    + (" · dia de serviço: só se der" if tipo == "servico" else ""))
+        for k, (m, a) in enumerate(itens):
+            r = linhas.get((m, a))
+            ok = (m, a) in feitos
+            c1, c2 = st.columns([5, 2])
+            with c1:
+                st.markdown(("✅ ~~" if ok else "• ") + f"**{m}** – {a}" + ("~~" if ok else ""))
+                if r is not None and not ok:
+                    lk = _links_material(conn, meta_id, r, catalogo)
+                    st.caption(_motivo_assunto(r) + (f"  \n{lk}" if lk else ""))
+            with c2:
+                if not ok and st.button("✅ Revisei", key=f"revhoje_{meta_id}_{k}"):
+                    conn.execute("INSERT INTO revisao_assuntos (meta_id, materia, assunto, data, topico_id, tipo) "
+                                 "VALUES (?,?,?,?,?,?)", (int(meta_id), m, a, hoje.isoformat(), None, "hoje"))
+                    conn.commit()
+                    st.rerun()
+        st.caption("Como revisar: leia a 📄 apostila de revisão (ou a 📘 do bloco) e refaça as questões que errou nesse "
+                   "assunto. A lista junta seus pontos fracos (simulados e questões; erro com certeza pesa mais) e os "
+                   f"assuntos há mais de {REV_RODIZIO_DIAS} dias sem revisão.")
 
 
 def painel_escala_hoje(conn, meta_id, cfg):
@@ -4686,6 +4779,7 @@ def _pg_hoje():
                 if cfg_esc_rot["ativa"]:
                     painel_escala_hoje(conn, meta_id_rotina, cfg_esc_rot)
                     quadro_treino_hoje(cfg_esc_rot)  # NOVO (25/12/2026): treino do TAF
+                    quadro_revisar_hoje(conn, meta_id_rotina, cfg_esc_rot)  # NOVO (25/12/2026): fila de revisão do dia
                 elif hoje_iso in escalas:
                     st.warning("🚨 **Hoje está marcado como dia de escala.** Todo o cronograma foi adiado 1 dia útil: "
                                "o que era de hoje passou para amanhã, o de amanhã para depois, e assim por diante.")
@@ -6795,10 +6889,10 @@ elif menu == "📚 Já estudados":
     _pg_estudados()
 elif menu == "🏃 Treino":
     _cfg_t = _taf_cfg()
-    _perfil_t = get_config("taf_perfil", "").strip()
+    _perfil_t = _taf_perfil_ligado()
     if not _perfil_t:
         st.header("🏃 Treino")
-        st.info("Ligue seu perfil do TAF no quadro 🏃 Treino de hoje, na tela 📅 Hoje.")
+        tela_ligar_taf(_cfg_t, "pagina")
     else:
         _tipo_t = None
         try:
@@ -6809,7 +6903,8 @@ elif menu == "🏃 Treino":
         except Exception:
             _tipo_t = None
         taf_modulo.pagina_treino(_cfg_t[1], _cfg_t[0], _perfil_t, _tipo_t, hoje_local(),
-                                 ia=gemini_texto if _gemini_cfg()[0] else None)
+                                 ia=gemini_texto if _gemini_cfg()[0] else None,
+                                 admin=bool(_usuario() and _usuario().get("admin")))
 elif menu == "⚙️ Gerenciador":
     st.header("⚙️ Gerenciador")
     _sec = st.radio("Seção", ["🛠️ Ferramentas e dados", "🧭 Planejar concurso novo"], horizontal=True,

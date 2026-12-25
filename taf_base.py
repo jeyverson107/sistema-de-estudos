@@ -844,3 +844,22 @@ def eh_abdominal(ex):
 def slug(txt: str) -> str:
     s = re.sub(r"[^a-z0-9]+", "_", sem_acento(txt)).strip("_")
     return s or "prova"
+
+# ---- acrescentado em 25/12/2026 (proteção do perfil): PIN do app do TAF, copiado sem alteração.
+import hashlib
+import hmac
+PIN_ITER = 200_000
+
+def conferir_pin(pin: str, dados: dict) -> bool:
+    reg = dados.get("pin")
+    if isinstance(reg, dict) and reg.get("sal") and reg.get("hash"):
+        h = hashlib.pbkdf2_hmac(
+            "sha256", pin.encode("utf-8"), bytes.fromhex(reg["sal"]), int(reg.get("iter", PIN_ITER))
+        ).hex()
+        return hmac.compare_digest(h, reg["hash"])
+    if dados.get("pin_hash"):  # formato antigo (SHA-256 sem sal)
+        return hmac.compare_digest(hashlib.sha256(pin.encode("utf-8")).hexdigest(), dados["pin_hash"])
+    return False
+
+def tem_pin(dados: dict) -> bool:
+    return bool(dados.get("pin") or dados.get("pin_hash"))

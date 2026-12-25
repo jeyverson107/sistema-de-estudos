@@ -115,62 +115,16 @@ def resumo_do_dia(dados, tipo_dia, hoje):
             "feito_hoje": feito_hoje, "pendente": pend, "conselho": conselho}
 
 # ----------------------------------------------------------------------------- registro (igual ao app do TAF)
-STATUS_OPCOES = {"feito": "✅ Fiz", "parcial": "🟡 Parcial", "nao_fez": "❌ Não fiz"}
-SENSACAO_OPCOES = {"facil": "😌 Fácil", "ok": "🙂 Ok", "dificil": "😣 Difícil"}
-CAMPOS_DE_DADOS = ("reps_series", "seg_series", "reps_realizadas", "distancia_m", "tempo_seg", "duracao_min",
-                   "valor_m", "valor")
-
-def sem_acento(txt):
-    txt = unicodedata.normalize("NFKD", txt or "")
-    return "".join(c for c in txt if not unicodedata.combining(c)).lower()
-
-def parse_tempo(texto):
-    """'12:36', "12'36", '11.40', '11,40', '22' → segundos (float) ou None."""
-    if texto is None:
-        return None
-    t = str(texto).strip().replace(",", ".").replace("”", "").replace('"', "").replace("''", "")
-    if not t:
-        return None
-    m = re.match(r"^(\d+)\s*[:'m´`]\s*(\d{1,2}(?:\.\d+)?)\s*s?$", t)
-    if m:
-        return int(m.group(1)) * 60 + float(m.group(2))
-    m = re.match(r"^(\d+(?:\.\d+)?)\s*s?$", t)
-    return float(m.group(1)) if m else None
-
-def texto_tempo(seg):
-    seg = float(seg)
-    return f"{seg:.2f}" if seg < 60 else f"{int(seg // 60)}:{seg % 60:05.2f}"
-
-def tipo_registro(ex):
-    """Força medida em segundos (prancha, isometria) vira 'isometria'."""
-    t = ex.get("tipo") or "forca"
-    if t == "forca" and not ex.get("reps_series"):
-        n = sem_acento(ex.get("nome", ""))
-        r = sem_acento(str(ex.get("reps", "")))
-        if any(k in n for k in ("prancha", "isometr", "sustenta")) or re.search(r"\d+\s*(s|seg|segundos?)\b", r):
-            return "isometria"
-    return t
-
-def parse_series(texto, em_segundos=False):
-    """'8 7 6 5' → [8, 7, 6, 5]; em segundos aceita '45 40 1:05'. Retorna (lista, erro)."""
-    t = (texto or "").strip()
-    if not t:
-        return [], None
-    valores = []
-    for x in [p for p in re.split(r"[\s;/,+\-]+", t) if p][:20]:
-        if em_segundos:
-            v = parse_tempo(x)
-            if v is None or v < 0 or v > 3600:
-                return None, f"'{x}' não é um tempo válido"
-            valores.append(round(v, 1))
-        else:
-            if not x.isdigit() or int(x) > 500:
-                return None, f"'{x}' não é um número de repetições válido"
-            valores.append(int(x))
-    return valores, None
-
-def tem_dados(ex):
-    return any(ex.get(k) not in (None, "", [], 0) for k in CAMPOS_DE_DADOS)
+# 25/12/2026: estas regras vêm de taf_base (cópia fiel do app do TAF) — uma fonte só, para nunca calcularem diferente.
+STATUS_OPCOES = B.STATUS_OPCOES
+SENSACAO_OPCOES = B.SENSACAO_OPCOES
+CAMPOS_DE_DADOS = B.CAMPOS_DE_DADOS
+sem_acento = B.sem_acento
+parse_tempo = B.parse_tempo
+texto_tempo = B.texto_tempo
+tipo_registro = B.tipo_registro
+parse_series = B.parse_series
+tem_dados = B.tem_dados
 
 def campos_registro(ex, kp, ini=None, provas=(), r_crono=None):
     """Campos de UM exercício (mesma lógica do app do TAF). `ini` = registro já salvo (modo edição).
@@ -311,15 +265,9 @@ def concluir_treino(repo, token, perfil, ciclo_id, treino_id, data_str, rpe, res
 
 
 # ----------------------------------------------------------------------------- etapa 3: medidas e plano da semana
-TIPOS_EXERCICIO = ["forca", "isometria", "corrida", "tempo", "cronometrado", "distancia"]
-TIPOS_EXERCICIO_DESC = {
-    "forca": "séries x repetições", "isometria": "sustentação em segundos por série (prancha, barra isométrica)",
-    "corrida": "distância + tempo", "tempo": "duração livre (aquecimento, caminhada, mobilidade)",
-    "cronometrado": "tempo cronometrado (ex.: shuttle run)", "distancia": "distância/marca em metros (ex.: salto)",
-}
-
-def medidas_ordenadas(medidas):
-    return sorted([m for m in (medidas or []) if m.get("data")], key=lambda m: m["data"])
+TIPOS_EXERCICIO = B.TIPOS_EXERCICIO
+TIPOS_EXERCICIO_DESC = B.TIPOS_EXERCICIO_DESC
+medidas_ordenadas = B.medidas_ordenadas
 
 def medida_pendente(dados, hoje):
     ms = medidas_ordenadas((dados or {}).get("medidas"))
@@ -1174,7 +1122,8 @@ def aba_ia(dados, provas, sexo, cfg, repo, token, perfil, ia):
     perfil_f = dados.get("perfil_fisico") or {}
     ctx = B.contexto_ia_disponivel(dados, editais_globais(token))
     chat = list(dados.get("chat_ia") or [])
-    pergunta = st.chat_input("Ex: Como melhorar minha técnica na flexão abdominal?", key="tf_chat")
+    with st.container():  # dentro de um container a caixa fica aqui no topo, e não presa no rodapé
+        pergunta = st.chat_input("Ex: Como melhorar minha técnica na flexão abdominal?", key="tf_chat")
     if pergunta:
         partes = []
         if ctx:
@@ -1306,7 +1255,7 @@ def _gravar_editais(token, mudar, mensagem):
         erro = "os editais mudaram enquanto você editava. Toque em 🔄 Recarregar"
     return False, erro
 
-def aba_perfil(dados, repo, token, perfil, ia):
+def aba_perfil(dados, repo, token, perfil, ia, admin=False):
     st.caption("Estas informações alimentam a IA e os índices do edital. Ficam no mesmo arquivo do app do TAF.")
     # ---- perfil físico ----
     pa = dados.get("perfil_fisico") or {}
@@ -1420,7 +1369,7 @@ def aba_perfil(dados, repo, token, perfil, ia):
     linhas = [{"nome": p.get("nome"), "sexo": p.get("sexo", "ambos"), "tipo_medida": p.get("tipo_medida", "repeticoes"),
                "melhor": p.get("melhor", "maior"), "meta_masc": _txt(p, p.get("meta_masc")), "meta_fem": _txt(p, p.get("meta_fem")),
                "natacao": bool(p.get("natacao")), "observacao": p.get("observacao", ""), "id": p.get("id")} for p in provas_ed]
-    if not st.toggle("✏️ Editar provas/índices deste edital", key="tf_editar_provas"):
+    if not admin or not st.toggle("✏️ Editar provas/índices deste edital", key="tf_editar_provas"):
         if not linhas:
             st.info("Nenhuma prova cadastrada para este edital. Ative a edição para cadastrar.")
         else:
@@ -1474,6 +1423,10 @@ def aba_perfil(dados, repo, token, perfil, ia):
                     st.session_state["tf_msg"] = "Provas salvas!"
                     st.rerun()
                 st.error(f"NÃO foi salvo: {erro}.")
+    if not admin:
+        st.caption("🔒 O banco de editais é compartilhado por todos: só a conta do dono do app edita índices, "
+                   "exclui ou cadastra editais.")
+        return
     # excluir edital
     chave = f"tf_conf_exc_{edital_sel}"
     if not st.session_state.get(chave):
@@ -1535,28 +1488,47 @@ def aba_perfil(dados, repo, token, perfil, ia):
                                  for p in (est.get("provas") or []) if p.get("nome")]
                     if not cargos_m:
                         st.error("A IA não encontrou cargos neste edital. Verifique se o PDF tem texto selecionável.")
-                    else:
-                        agora = datetime.datetime.now().isoformat(timespec="seconds")
-
-                        def mudar(eds):
-                            ex = eds.get(nome_ed)
-                            meta_n = B.normalizar_edital(ex)["_meta"] if ex else {"criado_por": perfil, "criado_em": agora}
-                            meta_n.update({"atualizado_por": perfil, "atualizado_em": agora, "arquivo_origem": pdf.name})
-                            eds[nome_ed] = {"_meta": meta_n, "cargos": cargos_m, "provas": provas_ia}
-                            return None
-                        ok, erro = _gravar_editais(token, mudar, "Atualiza repositório global de editais")
-                        if ok:
-                            st.session_state["tf_msg"] = (f"Edital '{nome_ed}' salvo! Confira os índices extraídos pela IA "
-                                                          "na tabela de provas.")
-                            st.rerun()
-                        st.error(f"NÃO foi salvo: {erro}.")
+                    else:  # 25/12/2026: nada é gravado antes de você conferir
+                        st.session_state["tf_pdf_previa"] = {"nome": nome_ed, "arquivo": pdf.name,
+                                                             "cargos": cargos_m, "provas": provas_ia}
                 except json.JSONDecodeError:
                     st.error("A IA não retornou um JSON válido. Tente novamente ou verifique se o PDF tem texto selecionável.")
                 except Exception as e:
                     st.error(f"Erro ao processar o edital: {e}")
+        prev = st.session_state.get("tf_pdf_previa")
+        if prev:
+            st.markdown(f"**🔎 Confira o que a IA leu de '{prev['nome']}' antes de gravar**")
+            for c_nome, c_txt in prev["cargos"].items():
+                st.markdown(f"- **{c_nome}:** {c_txt}")
+            def _t(p, v):
+                return "" if v is None else (B.fmt_tempo(v) if p["tipo_medida"] == "tempo" else str(v))
+            st.dataframe([{"Prova": p["nome"], "Vale para": p["sexo"], "Índice masc.": _t(p, p["meta_masc"]),
+                           "Índice fem.": _t(p, p["meta_fem"]), "Regras": p["observacao"]} for p in prev["provas"]],
+                         hide_index=True, width="stretch")
+            st.caption("Compare com a tabela do edital oficial. Se algum índice estiver errado, grave e corrija em "
+                       "✏️ Editar provas/índices, ou descarte.")
+            c_g, c_x = st.columns(2)
+            if c_g.button("✅ Está certo: gravar", type="primary", key="tf_pdf_gravar"):
+                agora = datetime.datetime.now().isoformat(timespec="seconds")
+
+                def mudar(eds):
+                    ex = eds.get(prev["nome"])
+                    meta_n = B.normalizar_edital(ex)["_meta"] if ex else {"criado_por": perfil, "criado_em": agora}
+                    meta_n.update({"atualizado_por": perfil, "atualizado_em": agora, "arquivo_origem": prev["arquivo"]})
+                    eds[prev["nome"]] = {"_meta": meta_n, "cargos": prev["cargos"], "provas": prev["provas"]}
+                    return None
+                ok, erro = _gravar_editais(token, mudar, "Atualiza repositório global de editais")
+                if ok:
+                    st.session_state.pop("tf_pdf_previa", None)
+                    st.session_state["tf_msg"] = f"Edital '{prev['nome']}' salvo!"
+                    st.rerun()
+                st.error(f"NÃO foi salvo: {erro}.")
+            if c_x.button("🗑️ Descartar", key="tf_pdf_descartar"):
+                st.session_state.pop("tf_pdf_previa", None)
+                st.rerun()
 
 # ----------------------------------------------------------------------------- página 🏃 Treino
-def pagina_treino(repo, token, perfil, tipo_dia, hoje, ia=None):
+def pagina_treino(repo, token, perfil, tipo_dia, hoje, ia=None, admin=False):
     st.header("🏃 Treino")
     c_a, c_b = st.columns([3, 1])
     c_a.caption(f"Perfil do TAF: **{perfil}**. Os dados ficam no mesmo arquivo do app do TAF: "
@@ -1571,19 +1543,27 @@ def pagina_treino(repo, token, perfil, tipo_dia, hoje, ia=None):
         st.warning(f"Não consegui ler o treino: {erro}.")
         return
     provas, sexo, cfg = contexto(dados, token)
-    aba_hoje, aba_plano_, aba_ia_, aba_evo, aba_med, aba_perf = st.tabs(
-        ["🎯 Treino de hoje", "📅 Plano da semana", "🤖 IA", "📊 Evolução", "⚖️ Medidas", "👤 Perfil e edital"])
-    with aba_perf:
-        aba_perfil(dados, repo, token, perfil, ia)
-    with aba_ia_:
+    # 25/12/2026: só a parte escolhida é montada (com abas, o Streamlit montava todas a cada toque — lento no celular)
+    opcoes = ["🎯 Treino de hoje", "📅 Plano da semana", "🤖 IA", "📊 Evolução", "⚖️ Medidas", "👤 Perfil e edital"]
+    if st.session_state.get("tf_aba") not in opcoes:
+        st.session_state["tf_aba"] = opcoes[0]
+    aba = st.segmented_control("Parte do treino", opcoes, key="tf_aba", label_visibility="collapsed") or opcoes[0]
+    if aba == "👤 Perfil e edital":
+        aba_perfil(dados, repo, token, perfil, ia, admin)
+        return
+    if aba == "🤖 IA":
         aba_ia(dados, provas, sexo, cfg, repo, token, perfil, ia)
-    with aba_evo:
-        aba_evolucao(dados, repo, token, perfil)
-    with aba_plano_:
+        return
+    if aba == "📅 Plano da semana":
         aba_plano(dados, repo, token, perfil)
-    with aba_med:
+        return
+    if aba == "📊 Evolução":
+        aba_evolucao(dados, repo, token, perfil)
+        return
+    if aba == "⚖️ Medidas":
         aba_medidas(dados, repo, token, perfil, hoje)
-    with aba_hoje:
+        return
+    if True:  # 🎯 Treino de hoje
         if st.session_state.get("tf_resultado_sim"):
             st.success("🏁 Simulado salvo! Veja como você está em relação aos índices:")
             st.dataframe(st.session_state.pop("tf_resultado_sim"), hide_index=True, width="stretch")

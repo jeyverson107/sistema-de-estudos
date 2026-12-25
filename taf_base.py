@@ -457,3 +457,352 @@ def texto_prioridades(analise):
 def medidas_ordenadas(medidas):
     return sorted([m for m in (medidas or []) if m.get("data")], key=lambda m: m["data"])
 
+
+# ---- acrescentado em 25/12/2026 (etapa 5): textos para a IA, plano e simulado — copiados do app do TAF.
+# Única mudança: a IA chega como função `ia(prompt) -> texto` (no app de estudos, o Gemini por REST).
+import json
+
+def descrever_provas_para_ia(provas, sexo):
+    if not provas:
+        return "Índices oficiais do TAF: não cadastrados (NÃO invente índices)."
+    linhas = []
+    for p in provas:
+        meta = meta_para(p, sexo)
+        sentido = "mínimo" if p.get("melhor") == "maior" else "máximo"
+        linhas.append(f"- [{p['id']}] {p['nome']}: {sentido} {meta_texto(p, meta)}. {p.get('observacao', '')}")
+    return "Provas e índices oficiais do TAF que se aplicam a este aluno:\n" + "\n".join(linhas)
+
+def descrever_perfil_fisico(perfil: dict) -> str:
+    if not perfil:
+        return ""
+    partes = []
+    if perfil.get("idade"):
+        partes.append(f"{perfil['idade']} anos")
+    if perfil.get("sexo") and perfil["sexo"] != "Prefiro não informar":
+        partes.append(f"sexo {perfil['sexo']}")
+    if perfil.get("altura_cm") and perfil.get("peso_kg"):
+        partes.append(f"{perfil['altura_cm']:.0f}cm e {perfil['peso_kg']:.1f}kg")
+    if perfil.get("nivel_atividade"):
+        partes.append(f"nível de atividade atual: {perfil['nivel_atividade']}")
+    if perfil.get("pratica_corrida"):
+        dist = perfil.get("corrida_atual_distancia_m")
+        tempo_seg = perfil.get("corrida_atual_tempo_seg")
+        if dist and tempo_seg:
+            partes.append(f"hoje consegue correr aproximadamente {dist}m em {tempo_seg // 60} min")
+        else:
+            partes.append("já consegue correr continuamente")
+    else:
+        partes.append("ainda NÃO consegue correr continuamente sem parar (iniciante em corrida)")
+    if perfil.get("restricoes_saude"):
+        partes.append(f"restrições/lesões relatadas: {perfil['restricoes_saude']}")
+    return "Perfil físico do aluno: " + "; ".join(partes) + "."
+
+def descrever_medidas(medidas) -> str:
+    """Resumo das medidas semanais (peso, cintura, FC de repouso) para a IA."""
+    ms = medidas_ordenadas(medidas)[-8:]
+    if not ms:
+        return "Medidas semanais: ainda não registradas."
+    linhas = []
+    for m in ms:
+        partes = []
+        if m.get("peso_kg"):
+            partes.append(f"peso {m['peso_kg']:.1f} kg")
+        if m.get("cintura_cm"):
+            partes.append(f"cintura {m['cintura_cm']:.1f} cm")
+        if m.get("fc_repouso"):
+            partes.append(f"FC de repouso {int(m['fc_repouso'])} bpm")
+        if m.get("obs"):
+            partes.append(f"obs: {m['obs']}")
+        linhas.append(f"- {m['data']}: " + ", ".join(partes))
+    return ("Medidas semanais do aluno (da mais antiga para a mais recente). Use como sinal de adaptação "
+            "(ex.: FC de repouso subindo + cansaço relatado = sinal para aliviar a carga):\n" + "\n".join(linhas))
+
+def resumo_ciclo_para_ia(historico, ciclo_id):
+    itens = [h for h in historico if ciclo_id is not None and h.get("ciclo_id") == ciclo_id] or historico[-6:]
+    linhas = []
+    for h in itens[-8:]:
+        partes = []
+        for ex in h.get("exercicios_realizados") or []:
+            tags = etiquetas_execucao(ex)
+            tags = f" [{tags}]" if tags else ""
+            if ex.get("status") == "nao_fez":
+                partes.append(f"{ex['nome']}: NÃO FEITO{tags}")
+            elif ex.get("tipo") in ("forca", "isometria") and (ex.get("reps_series") or ex.get("seg_series")
+                                                                or ex.get("reps_realizadas")):
+                partes.append(f"{ex['nome']}: {resumo_series(ex)}{tags}")
+            elif ex.get("tipo") == "corrida" and ex.get("distancia_m"):
+                txt = f"{ex['nome']}: {ex['distancia_m']}m em {fmt_tempo(ex.get('tempo_seg'))}"
+                if ex.get("tiros_seg"):
+                    txt = (f"{ex['nome']}: {len(ex['tiros_seg'])} tiros de {ex.get('dist_tiro_m') or '?'} m "
+                           f"(só tempo correndo): " + ", ".join(fmt_tempo(v) for v in ex["tiros_seg"]))
+                elif ex.get("voltas_seg"):
+                    txt += (f" (voltas de {ex.get('pista_m') or '?'} m: "
+                            + ", ".join(fmt_tempo(v) for v in ex["voltas_seg"]) + ")")
+                partes.append(txt + tags)
+            elif ex.get("tipo") in ("cronometrado",) and ex.get("tempo_seg"):
+                partes.append(f"{ex['nome']}: {fmt_tempo(ex['tempo_seg'])}")
+            elif ex.get("tipo") == "distancia" and ex.get("valor_m"):
+                partes.append(f"{ex['nome']}: {ex['valor_m']} m")
+            elif ex.get("valor") is not None:
+                partes.append(f"{ex['nome']}: {ex['valor']}")
+        obs = f" | obs: {h['obs']}" if h.get("obs") else ""
+        esforco = f", esforço {h['rpe']}/10" if h.get("rpe") is not None else ""
+        linhas.append(f"- {h.get('data')} ({h.get('treino')}){esforco}: " + "; ".join(partes) + obs)
+    return "\n".join(linhas) if linhas else "Sem registros ainda."
+
+def _extrair_json(txt):
+    txt = (txt or "").strip()
+    if "```json" in txt:
+        txt = txt.split("```json")[1].split("```")[0].strip()
+    elif "```" in txt:
+        txt = txt.split("```")[1].split("```")[0].strip()
+    return json.loads(txt)
+
+def perfil_fisico_completo(perfil: dict) -> bool:
+    if not perfil:
+        return False
+    obrigatorios = ["idade", "altura_cm", "peso_kg", "nivel_atividade"]
+    return all(perfil.get(c) not in (None, "", 0) for c in obrigatorios)
+
+def plano_padrao():
+    """Plano de adaptação usado apenas quando o usuário ainda não gerou um
+    treino personalizado. Pensado para quem está saindo do sedentarismo."""
+    return {
+        "ciclo_id": 1,
+        "criado_em": str(datetime.date.today()),
+        "gerado_por_ia": False,
+        "treinos": [
+            {
+                "id": 1, "dia_nome": "Dia 1 - Adaptação: força geral + caminhada/trote", "concluido": False, "data_conclusao": None,
+                "exercicios": [
+                    {"nome": "Aquecimento e mobilidade", "series": 1, "reps": "8 min", "detalhes": "Caminhada leve e mobilidade de ombros, quadril e tornozelos", "tipo": "tempo"},
+                    {"nome": "Remada australiana (barra baixa)", "series": 3, "reps": "6 a 10", "detalhes": "Corpo alinhado; pare 2 reps antes da falha", "tipo": "forca"},
+                    {"nome": "Abdominal (padrão do edital)", "series": 3, "reps": "10 a 15", "detalhes": "Cotovelos tocam a coxa, escápulas voltam ao solo", "tipo": "forca"},
+                    {"nome": "Caminhada com trotes", "series": 1, "reps": "20 min", "detalhes": "1 min trote / 2 min caminhada", "tipo": "tempo"},
+                ],
+            },
+            {
+                "id": 2, "dia_nome": "Dia 2 - Adaptação: pernas, core e explosão leve", "concluido": False, "data_conclusao": None,
+                "exercicios": [
+                    {"nome": "Aquecimento e mobilidade", "series": 1, "reps": "8 min", "detalhes": "Inclua 2x10 polichinelos", "tipo": "tempo"},
+                    {"nome": "Agachamento livre", "series": 3, "reps": "10 a 15", "detalhes": "Cadência controlada", "tipo": "forca"},
+                    {"nome": "Prancha ventral", "series": 3, "reps": "20 a 30 s", "detalhes": "Coluna neutra", "tipo": "forca"},
+                    {"nome": "Saltos verticais leves (educativo)", "series": 3, "reps": "5", "detalhes": "Aterrissagem suave, sem dor nos joelhos", "tipo": "forca"},
+                ],
+            },
+            {
+                "id": 3, "dia_nome": "Dia 3 - Adaptação: barra + corrida contínua leve", "concluido": False, "data_conclusao": None,
+                "exercicios": [
+                    {"nome": "Aquecimento e mobilidade", "series": 1, "reps": "8 min", "detalhes": "Trote leve", "tipo": "tempo"},
+                    {"nome": "Barra negativa (com banco)", "series": 3, "reps": "3 a 5", "detalhes": "Descida de 3 a 5 segundos", "tipo": "forca"},
+                    {"nome": "Corrida/caminhada contínua", "series": 1, "reps": "20 min", "detalhes": "Ritmo em que dá para conversar. Anote distância e tempo", "tipo": "corrida"},
+                ],
+            },
+        ],
+    }
+
+def repetir_plano(plano):
+    """Cópia do plano atual com tudo desmarcado (usado quando a IA não está disponível)."""
+    novo = json.loads(json.dumps(plano))
+    novo["ciclo_id"] = plano.get("ciclo_id", 1) + 1
+    novo["criado_em"] = str(datetime.date.today())
+    for t in novo.get("treinos", []):
+        t["concluido"] = False
+        t["data_conclusao"] = None
+    return novo
+
+def _texto_valor(p, v):
+    if v is None:
+        return ""
+    if p.get("tipo_medida") == "tempo":
+        return texto_tempo(v)
+    if p.get("tipo_medida") == "distancia":
+        return f"{v:.2f}".replace(".", ",")
+    return str(int(round(v)))
+
+def _distancia_meta(p, v, meta):
+    if v is None or meta is None:
+        return ""
+    if atingiu(p, v, meta):
+        return "✅ índice atingido"
+    falta = abs(meta - v)
+    if p.get("tipo_medida") == "tempo":
+        return f"faltam {fmt_tempo(falta)} para o índice"
+    if p.get("tipo_medida") == "distancia":
+        return f"faltam {falta:.2f} m para o índice".replace(".", ",")
+    return f"faltam {int(round(falta))} reps para o índice"
+
+def _melhor(p, valores):
+    valores = [v for v in valores if v is not None]
+    if not valores:
+        return None
+    return max(valores) if p.get("melhor") == "maior" else min(valores)
+
+def texto_tempo(seg):
+    seg = float(seg)
+    if seg < 60:
+        return f"{seg:.2f}"
+    return f"{int(seg // 60)}:{seg % 60:05.2f}"
+
+def contexto_ia_disponivel(dados, editais_globais):
+    """Retorna (edital, cargo, descricao_taf, entrada) se o usuário tiver cargo ativo válido."""
+    edital, cargo = dados.get("edital_ativo"), dados.get("cargo_ativo")
+    if not (edital and cargo):
+        return None
+    entrada = normalizar_edital(editais_globais.get(edital, {}))
+    descricao = entrada.get("cargos", {}).get(cargo)
+    if not descricao:
+        return None
+    return edital, cargo, descricao, entrada
+
+def gerar_treino_personalizado(edital, cargo, descricao_taf, provas, perfil_fisico, config, historico, ciclo_id,
+                               ciclo_resumo=None, medidas=None, ia=None):
+    """Chama a IA para montar o plano do ciclo (semana) `ciclo_id`. Retorna (plano, erro).
+    `ciclo_resumo` = semana cujos registros/comentários a IA avalia (padrão: a semana anterior)."""
+    if ciclo_resumo is None:
+        ciclo_resumo = ciclo_id - 1
+    if ia is None:
+        return None, "GEMINI_API_KEY não configurada nos Secrets do Streamlit."
+
+    sexo = (perfil_fisico or {}).get("sexo")
+    dias = int(config.get("dias_por_semana", 3))
+    semanas_restantes = ""
+    if config.get("data_taf"):
+        try:
+            d = datetime.date.fromisoformat(config["data_taf"])
+            semanas_restantes = f"Faltam cerca de {max(0, (d - datetime.date.today()).days // 7)} semanas para o TAF."
+        except ValueError:
+            pass
+    natacao = (
+        "Pode incluir natação." if config.get("incluir_natacao")
+        else "NÃO inclua natação nem treino em piscina nesta fase (decisão do aluno)."
+    )
+    ids_validos = [p["id"] for p in provas]
+
+    prompt = f"""
+    Você é um preparador físico especialista em TAF de concursos militares brasileiros.
+    Monte o plano da SEMANA {ciclo_id} de treino, com exatamente {dias} dias de treino.
+
+    Concurso: {edital} — cargo: {cargo}
+    {descricao_taf}
+    {descrever_provas_para_ia(provas, sexo)}
+    {semanas_restantes}
+
+    {descrever_perfil_fisico(perfil_fisico)}
+    {descrever_medidas(medidas)}
+    {texto_prioridades(analise_provas(historico, provas, sexo, config.get("data_taf")))}
+    Dê mais volume e atenção às 1 ou 2 provas mais distantes do índice, sem abandonar as demais;
+    nas provas com índice já atingido, faça só manutenção.
+    Simulado do TAF (o aluno faz à parte, todas as provas num dia só): {status_simulado(historico, config)["msg"]}
+    Se o simulado estiver pendente ou previsto para esta semana, deixe a semana um pouco mais leve e NÃO programe
+    treino pesado de pernas ou corrida intensa no dia anterior; o simulado substitui um treino forte da semana.
+    Observações do aluno: {config.get('observacoes') or 'nenhuma'}
+    {natacao}
+
+    Resultados registrados recentemente (use para calibrar a progressão):
+    {resumo_ciclo_para_ia(historico, ciclo_resumo)}
+
+    REGRAS OBRIGATÓRIAS:
+    1. Segurança em primeiro lugar: progressão gradual (no máximo ~10% de aumento de volume por semana).
+       Se o esforço percebido recente foi alto (8 a 10) ou houve dor relatada, mantenha ou reduza a carga.
+       A cada 4ª semana, faça uma semana mais leve (recuperação).
+    2. Se o aluno for sedentário/iniciante, priorize adaptação (caminhada/trote intercalado, variações assistidas).
+    3. Treine especificamente para as provas acima e use a técnica de execução descrita pelo edital.
+    4. NÃO invente índices oficiais. Use apenas os informados acima.
+    5. Quando um exercício for a execução da própria prova (teste ou simulado), preencha "prova_id"
+       com um destes valores: {ids_validos}. Caso contrário, use null.
+    6. Se houver restrições de saúde, adapte os exercícios e indique cautela no campo "detalhes".
+    7. ABDOMINAL: a prova do CBMPE NÃO é o abdominal remador. NUNCA prescreva "abdominal remador".
+       Treine o movimento da prova (item 14.11): braços cruzados no peito, mãos nos ombros, pés presos
+       (parceiro ou apoio firme), cotovelos tocando a coxa e escápulas voltando ao solo. Nas séries comuns,
+       chame o exercício de "Abdominal padrão do edital" (prova_id null); só use prova_id "flexao_abdominal"
+       no teste de 1 minuto valendo como simulado. Como complemento, pode usar prancha e outros exercícios de core.
+    8. Nos registros, cada exercício pode trazer execução (Fiz/Parcial/Não fiz), sensação (Fácil/Ok/Difícil),
+       repetições ou segundos de CADA série e a variação usada. Exercício "Fácil" e completo → progrida;
+       "Difícil", "Parcial" ou queda grande entre a 1ª e a última série → mantenha ou reduza; "Não fiz" → reavalie.
+       Use "isometria" (segundos por série) para prancha e barra isométrica.
+
+    Retorne ESTRITAMENTE um JSON válido (nada fora do JSON), no formato:
+    {{"treinos": [{{"dia_nome": "Dia 1 - ...", "exercicios": [
+        {{"nome": "...", "series": 3, "reps": "...", "detalhes": "...", "tipo": "forca", "prova_id": null}}
+    ]}}]}}
+    "tipo" deve ser um de: "forca" (séries/repetições), "isometria" (sustentação em segundos por série:
+    prancha, barra isométrica), "corrida" (distância + tempo),
+    "tempo" (duração livre: aquecimento, caminhada, mobilidade), "cronometrado" (tempo de uma
+    execução: shuttle run, isometria na barra) ou "distancia" (marca em metros: salto horizontal).
+    """
+    try:
+        estrutura = _extrair_json(ia(prompt))
+        treinos_ia = estrutura.get("treinos")
+        if not isinstance(treinos_ia, list) or not treinos_ia:
+            return None, "A IA não retornou treinos em um formato reconhecível."
+
+        treinos_formatados = []
+        for t in treinos_ia:
+            exercicios = t.get("exercicios") or []
+            if not exercicios:
+                continue
+            treinos_formatados.append({
+                "id": len(treinos_formatados) + 1,
+                "dia_nome": t.get("dia_nome", f"Dia {len(treinos_formatados) + 1}"),
+                "concluido": False,
+                "data_conclusao": None,
+                "exercicios": [
+                    {
+                        "nome": ex.get("nome", "Exercício"),
+                        "series": ex.get("series", 1),
+                        "reps": str(ex.get("reps", "")),
+                        "detalhes": ex.get("detalhes", ""),
+                        "tipo": ex.get("tipo") if ex.get("tipo") in TIPOS_EXERCICIO else "forca",
+                        "prova_id": ex.get("prova_id") if ex.get("prova_id") in ids_validos else None,
+                    }
+                    for ex in exercicios
+                ],
+            })
+        if not treinos_formatados:
+            return None, "A IA retornou uma estrutura sem exercícios válidos."
+        return {
+            "ciclo_id": ciclo_id,
+            "criado_em": str(datetime.date.today()),
+            "gerado_por_ia": True,
+            "edital_base": edital,
+            "cargo_base": cargo,
+            "treinos": treinos_formatados,
+        }, None
+    except json.JSONDecodeError:
+        return None, "A IA não retornou um JSON válido. Tente novamente."
+    except Exception as e:
+        return None, str(e)
+
+def avancar_ciclo(dados, usar_ia=True, ia=None, editais_globais=None):
+    """AUTOMAÇÃO: arquiva o ciclo concluído e monta o próximo, com progressão.
+    Retorna uma mensagem para o usuário."""
+    plano_atual = dados.get("plano_semanal") or plano_padrao()
+    arquivo = dados.setdefault("ciclos_anteriores", [])
+    arquivo.append({
+        "ciclo_id": plano_atual.get("ciclo_id", 1),
+        "criado_em": plano_atual.get("criado_em"),
+        "encerrado_em": str(datetime.date.today()),
+        "gerado_por_ia": plano_atual.get("gerado_por_ia", False),
+        "treinos": [{"dia_nome": t.get("dia_nome"), "data_conclusao": t.get("data_conclusao")} for t in plano_atual.get("treinos", [])],
+    })
+    dados["ciclos_anteriores"] = arquivo[-26:]
+    proximo_id = plano_atual.get("ciclo_id", 1) + 1
+
+    ctx = contexto_ia_disponivel(dados, editais_globais or {})
+    perfil = dados.get("perfil_fisico", {})
+    if usar_ia and ia is not None and ctx and perfil_fisico_completo(perfil):
+        edital, cargo, descricao, entrada = ctx
+        cfg = dados.get("config_treino", {})
+        provas = provas_do_usuario(entrada, perfil.get("sexo"), cfg.get("incluir_natacao", False))
+        novo, erro = gerar_treino_personalizado(
+            edital, cargo, descricao, provas, perfil, cfg, dados.get("historico_evolucoes", []), proximo_id,
+            medidas=dados.get("medidas"), ia=ia,
+        )
+        if novo:
+            dados["plano_semanal"] = novo
+            return f"🤖 Semana {proximo_id} montada automaticamente pela IA, com progressão baseada nos seus registros."
+        dados["plano_semanal"] = repetir_plano(plano_atual)
+        return f"⚠️ A IA não respondeu ({erro}). Repeti a semana anterior como semana {proximo_id}; tente gerar de novo depois."
+    dados["plano_semanal"] = repetir_plano(plano_atual)
+    return f"🔁 Semana {proximo_id} criada repetindo os mesmos treinos."

@@ -260,7 +260,7 @@ def campos_registro(ex, kp, ini=None, provas=()):
         resp["sensacao"] = sensacao
     return resp, erro
 
-def concluir_treino(repo, token, perfil, ciclo_id, treino_id, data_str, rpe, respostas, obs):
+def concluir_treino(repo, token, perfil, ciclo_id, treino_id, data_str, rpe, respostas, obs, ia=None, editais=None):
     """Relê o arquivo, confere que o treino ainda é o próximo pendente e grava. Retorna (ok, msg, semana_fechou)."""
     dados, sha, erro = ler_agora(repo, token, perfil)
     if erro:
@@ -279,11 +279,15 @@ def concluir_treino(repo, token, perfil, ciclo_id, treino_id, data_str, rpe, res
         "ciclo_id": plano.get("ciclo_id", 1), "treino": t.get("dia_nome"), "rpe": rpe,
         "exercicios_realizados": respostas, "obs": obs, "registrado_por": "app de estudos"})
     dados.pop("rascunho_treino", None)
+    fechou = all(x.get("concluido") for x in treinos)
+    msg_ciclo = None
+    if fechou:  # AUTOMAÇÃO (igual ao app do TAF): última sessão da semana → monta a próxima sozinho
+        msg_ciclo = B.avancar_ciclo(dados, usar_ia=True, ia=ia, editais_globais=editais or {})
     ok, erro = _gravar(repo, token, perfil, dados, sha, f"Treino de {perfil} registrado pelo app de estudos")
     if not ok:
         return False, erro, False
     ler.clear()
-    return True, None, all(x.get("concluido") for x in treinos)
+    return True, msg_ciclo, fechou
 
 
 # ----------------------------------------------------------------------------- etapa 3: medidas e plano da semana
@@ -779,8 +783,276 @@ def aba_evolucao(dados, repo, token, perfil):
                         st.session_state[chave] = False
                         st.rerun()
 
+# ----------------------------------------------------------------------------- etapa 5: simulado e IA
+def _novo_simulado(hoje):
+    return {"id": datetime.datetime.now().strftime("%Y%m%d%H%M%S"), "inicio": hoje.isoformat(), "resultados": {}, "ids": []}
+
+def _salvar_sim(repo, token, perfil, sim_id, mudar_sim, msg):
+    """Aplica mudar_sim(sim) no simulado em andamento do arquivo (o mesmo id) e grava."""
+    def mudar(d):
+        s = d.get("simulado_andamento")
+        if not isinstance(s, dict) or s.get("id") != sim_id:
+            return "o simulado mudou desde que a tela abriu (talvez pelo app do TAF). Toque em 🔄 Recarregar"
+        return mudar_sim(d, s)
+    return atualizar(repo, token, perfil, mudar, msg)
+
+def bloco_simulado_status(dados, provas, cfg, repo, token, perfil, hoje):
+    """Aviso de quando fazer o simulado e botões para começar (topo do Treino de hoje)."""
+    if not provas or isinstance(dados.get("simulado_andamento"), dict):
+        return
+    st_sim = B.status_simulado(dados.get("historico_evolucoes"), cfg, hoje)
+
+    def comecar():
+        def mudar(d):
+            if isinstance(d.get("simulado_andamento"), dict):
+                return None  # já tem um em andamento (aberto pelo outro app): só mostra
+            d["simulado_andamento"] = _novo_simulado(hoje)
+            return None
+        ok, erro = atualizar(repo, token, perfil, mudar, f"Simulado de {perfil} iniciado (app de estudos)")
+        if ok:
+            st.rerun()
+        st.error(f"NÃO foi iniciado: {erro}.")
+
+    if st_sim["situacao"] == "hoje":
+        st.success(st_sim["msg"])
+        if st.button("🏁 Começar o simulado agora", type="primary", key="tf_sim_comecar"):
+            comecar()
+    elif st_sim["situacao"] in ("pendente", "perto_prova"):
+        st.info(f"🏁 {st_sim['msg']}")
+    with st.expander("🏁 Simulado do TAF"):
+        st.caption(st_sim["msg"])
+        st.caption("O app avisa sozinho quando for um bom dia. Você também pode começar agora ou usar este modo para "
+                   "anotar um simulado que já fez (a data é escolhida no final).")
+        if st.button("🏁 Começar simulado", key="tf_sim_manual"):
+            comecar()
+
+def secao_simulado(sim, provas, sexo, repo, token, perfil, hoje):
+    """Simulado guiado: todas as provas num dia só, na ordem do edital (mesmo formato do app do TAF)."""
+    sim.setdefault("resultados", {})
+    sid = sim.get("id")
+    st.subheader("🏁 Simulado do TAF em andamento")
+    st.caption("Tudo num dia só, na ordem do edital, com a corrida de 2.400 m por último. Sugestão (não é regra do "
+               "edital): aqueça por 10 min antes e descanse uns 5 min entre as provas. Faça como no dia da prova.")
+    for n, p in enumerate(B.provas_na_ordem_do_simulado(provas), start=1):
+        pid = p["id"]
+        meta = B.meta_para(p, sexo)
+        res = sim["resultados"].get(pid) or {}
+        tent = res.get("tentativas") or []
+        melhor = res.get("valor")
+        n_tent = 2 if int(p.get("tentativas") or 1) >= 2 else 1
+        with st.container(border=True):
+            feito = f" — **{B.fmt_valor(p, melhor)}**" if melhor is not None else ""
+            st.markdown(f"**{n}. {p['nome']}** · índice: `{B.meta_texto(p, meta)}`{feito}")
+            if melhor is not None:
+                st.caption(B._distancia_meta(p, melhor, meta))
+            if p.get("observacao"):
+                st.caption(f"📏 Como é na prova: {p['observacao']}")
+            if n_tent == 2:
+                st.caption("Na prova são 2 tentativas, com no mínimo 5 min entre elas; vale a melhor.")
+            with st.form(f"tf_form_sim_{sid}_{pid}"):
+                dica = {"tempo": "tempo, ex.: 12:50 ou 11.80", "distancia": "metros, ex.: 1,65"}.get(p.get("tipo_medida"),
+                                                                                                    "repetições")
+                cols = st.columns(n_tent)
+                txts = [cols[k].text_input(f"{k + 1}ª tentativa ({dica})" if n_tent == 2 else f"Resultado ({dica})",
+                                           value=B._texto_valor(p, tent[k]) if k < len(tent) else "",
+                                           key=f"tf_simtxt_{sid}_{pid}_{k}") for k in range(n_tent)]
+                if st.form_submit_button("💾 Anotar resultado"):
+                    vals = [B.parse_valor(p, t) for t in txts]
+                    invalidos = [t for t, v in zip(txts, vals) if t.strip() and v is None]
+                    if invalidos:
+                        st.error(f"Valor inválido: {', '.join(invalidos)}")
+                    else:
+                        validos = [v for v in vals if v is not None]
+
+                        def mudar_sim(d, s, pid=pid, p=p, validos=validos):
+                            s.setdefault("resultados", {})
+                            if validos:
+                                s["resultados"][pid] = {**(s["resultados"].get(pid) or {}), "tentativas": validos,
+                                                        "valor": B._melhor(p, validos)}
+                            else:
+                                s["resultados"].pop(pid, None)
+                            return None
+
+                        ok, erro = _salvar_sim(repo, token, perfil, sid, mudar_sim, f"Simulado de {perfil}: resultado anotado")
+                        if ok:
+                            st.rerun()
+                        st.error(f"NÃO foi anotado: {erro}.")
+    feitos = {pid: r for pid, r in sim["resultados"].items() if r.get("valor") is not None}
+    st.markdown(f"**{len(feitos)} de {len(provas)} provas anotadas.**")
+    st.caption("O cronômetro do simulado entra na próxima etapa; por enquanto, cronometre à parte e anote aqui.")
+    with st.form(f"tf_form_fim_sim_{sid}"):
+        data_sim = st.date_input("Data do simulado", value=B._data(sim.get("inicio")) or hoje, max_value=hoje,
+                                 format="DD/MM/YYYY")
+        obs_sim = st.text_area("Observações (como se sentiu, clima, piso da pista...)")
+        c_f, c_d = st.columns(2)
+        finalizar = c_f.form_submit_button("✅ Finalizar simulado", type="primary")
+        descartar = c_d.form_submit_button("🗑️ Descartar simulado")
+    if descartar:
+        st.session_state["tf_conf_descartar"] = True
+    if st.session_state.get("tf_conf_descartar"):
+        st.warning("Descartar este simulado? Os resultados anotados serão perdidos.")
+        c_s, c_n = st.columns(2)
+        if c_s.button("✅ Sim, descartar", key="tf_sim_desc_sim"):
+            st.session_state.pop("tf_conf_descartar", None)
+            ok, erro = _salvar_sim(repo, token, perfil, sid, lambda d, s: d.pop("simulado_andamento", None) and None,
+                                   f"Simulado de {perfil} descartado")
+            if ok:
+                st.rerun()
+            st.error(f"NÃO foi descartado: {erro}.")
+        if c_n.button("↩️ Continuar o simulado", key="tf_sim_desc_nao"):
+            st.session_state.pop("tf_conf_descartar", None)
+            st.rerun()
+    if finalizar:
+        if not feitos:
+            st.warning("Anote o resultado de pelo menos uma prova antes de finalizar.")
+            return
+        resumo = []
+
+        def mudar_fim(d, s):
+            resumo.clear()
+            fe = {pid: r for pid, r in (s.get("resultados") or {}).items() if r.get("valor") is not None}
+            exs = []
+            for p in B.provas_na_ordem_do_simulado(provas):
+                r = fe.get(p["id"])
+                if not r:
+                    continue
+                ex = {"nome": p["nome"], "tipo": "simulado", "prova_id": p["id"], "valor": r["valor"]}
+                for k in ("tentativas", "voltas_seg", "pista_m", "distancia_m"):
+                    if r.get(k):
+                        ex[k] = r[k]
+                exs.append(ex)
+                meta = B.meta_para(p, sexo)
+                resumo.append({"Prova": p["nome"], "Resultado": B.fmt_valor(p, r["valor"]), "Índice": B.meta_texto(p, meta),
+                               "Situação": B._distancia_meta(p, r["valor"], meta) or "—"})
+            d.setdefault("historico_evolucoes", []).append({
+                "data": data_sim.isoformat(), "edital": d.get("edital_ativo"), "cargo": d.get("cargo_ativo"),
+                "treino": "Simulado TAF", "ciclo_id": (d.get("plano_semanal") or {}).get("ciclo_id", 1),
+                "tipo_registro": "simulado", "rpe": None, "exercicios_realizados": exs, "obs": obs_sim,
+                "registrado_por": "app de estudos"})
+            d.pop("simulado_andamento", None)
+            return None
+
+        ok, erro = _salvar_sim(repo, token, perfil, sid, mudar_fim, f"Simulado de {perfil} finalizado (app de estudos)")
+        if ok:
+            st.session_state["tf_resultado_sim"] = resumo
+            st.rerun()
+        st.error(f"NÃO foi salvo: {erro}.")
+
+def botoes_nova_semana(repo, token, perfil, ia, token_editais):
+    """Semana concluída: montar a próxima (IA, com progressão) ou repetir — igual ao app do TAF."""
+    st.success("🎉 Você concluiu todos os treinos desta semana!")
+    c_a, c_b = st.columns(2)
+    for col, usar_ia, rot, k in ((c_a, True, "⚡ Montar próxima semana com progressão", "tf_prox_ia"),
+                                 (c_b, False, "🔁 Repetir esta semana", "tf_prox_rep")):
+        if col.button(rot, type="primary" if usar_ia else "secondary", key=k):
+            msg = {}
+
+            def mudar(d, usar_ia=usar_ia):
+                ts = (d.get("plano_semanal") or {}).get("treinos") or []
+                if not ts or not all(t.get("concluido") for t in ts):
+                    return "a semana já foi trocada (talvez pelo app do TAF). Toque em 🔄 Recarregar"
+                msg["t"] = B.avancar_ciclo(d, usar_ia=usar_ia, ia=ia, editais_globais=editais_globais(token_editais))
+                return None
+
+            with st.spinner("Montando a próxima semana..." if usar_ia else "Criando a próxima semana..."):
+                ok, erro = atualizar(repo, token, perfil, mudar, f"Nova semana de treino de {perfil} (app de estudos)")
+            if ok:
+                st.session_state["tf_msg"] = msg.get("t", "Nova semana criada.")
+                st.rerun()
+            st.error(f"NÃO foi criada: {erro}.")
+
+def aba_ia(dados, provas, sexo, cfg, repo, token, perfil, ia):
+    st.subheader("🎯 Gerar Treino Personalizado com IA")
+    perfil_f = dados.get("perfil_fisico") or {}
+    ctx = B.contexto_ia_disponivel(dados, editais_globais(token))
+    if not B.perfil_fisico_completo(perfil_f):
+        st.warning("Preencha seu **Perfil Físico** (no app do TAF, por enquanto) antes de gerar um treino.")
+    elif not ctx:
+        st.info("Você ainda não tem um edital/cargo ativo. Defina no app do TAF, por enquanto.")
+    else:
+        edital, cargo, descricao, _ = ctx
+        st.caption(f"Baseado em: **{edital}**, cargo **{cargo}** · {cfg.get('dias_por_semana', 3)} dias/semana · "
+                   f"natação {'incluída' if cfg.get('incluir_natacao') else 'fora do plano'}")
+        st.caption(B.descrever_perfil_fisico(perfil_f))
+        with st.expander("Ver as exigências usadas como base"):
+            st.markdown(B.descrever_provas_para_ia(provas, sexo))
+        st.caption("⚠️ Treino gerado por IA — não substitui avaliação médica ou de educador físico.")
+        st.caption("Gerar aqui **substitui** a semana atual (a semana em andamento continua com o mesmo número).")
+        if st.button("⚡ Gerar Meu Treino Personalizado Agora", type="primary", key="tf_gerar_ia"):
+            if ia is None:
+                st.error("GEMINI_API_KEY não configurada nos Secrets — não é possível gerar o treino.")
+            else:
+                ciclo = (dados.get("plano_semanal") or {}).get("ciclo_id", 1)
+                with st.spinner("Montando um plano específico para o seu edital e seu perfil..."):
+                    plano_novo, erro = B.gerar_treino_personalizado(
+                        edital, cargo, descricao, provas, perfil_f, cfg, dados.get("historico_evolucoes", []), ciclo,
+                        ciclo_resumo=ciclo, medidas=dados.get("medidas"), ia=ia)
+                if erro:
+                    st.error(f"Não consegui gerar o treino: {erro}")
+                else:
+                    def mudar(d):
+                        if (d.get("plano_semanal") or {}).get("ciclo_id", 1) != ciclo:
+                            return "a semana mudou enquanto a IA trabalhava. Toque em 🔄 Recarregar e gere de novo"
+                        d["plano_semanal"] = plano_novo
+                        return None
+                    ok, erro = atualizar(repo, token, perfil, mudar, f"Treino de {perfil} gerado pela IA (app de estudos)")
+                    if ok:
+                        st.session_state["tf_msg"] = "Novo treino gerado e salvo!"
+                        st.rerun()
+                    st.error(f"NÃO foi salvo: {erro}.")
+    st.markdown("---")
+    st.markdown("Tire dúvidas sobre o treino, técnica das provas ou o edital:")
+    st.caption("O chat só orienta — ele **não altera** seu plano. Para mudar exercícios, use ✏️ Editar no 📅 Plano da semana.")
+    chat = list(dados.get("chat_ia") or [])
+    for m in chat:
+        with st.chat_message(m["role"]):
+            st.write(m["content"])
+    pergunta = st.chat_input("Ex: Como melhorar minha técnica na flexão abdominal?", key="tf_chat")
+    if pergunta:
+        with st.chat_message("user"):
+            st.write(pergunta)
+        partes = []
+        if ctx:
+            partes.append(f"Concurso: {ctx[0]}, cargo {ctx[1]}.")
+            partes.append(B.descrever_provas_para_ia(provas, sexo))
+        partes.append(B.descrever_perfil_fisico(perfil_f))
+        partes.append(B.descrever_medidas(dados.get("medidas")))
+        partes.append("Plano atual: " + "; ".join(f"{t['dia_nome']}: " + ", ".join(e["nome"] for e in t["exercicios"])
+                                                  for t in (dados.get("plano_semanal") or {}).get("treinos", [])))
+        partes.append(f"Registros recentes:\n{B.resumo_ciclo_para_ia(dados.get('historico_evolucoes', []), None)}")
+        conversa = "\n".join(f"{m['role']}: {m['content']}" for m in (chat + [{"role": "user", "content": pergunta}])[-7:-1])
+        try:
+            if ia is None:
+                raise RuntimeError("a chave GEMINI_API_KEY não está configurada nos Secrets")
+            with st.spinner("A IA está respondendo..."):
+                resposta = ia(
+                    "Você é um preparador físico especialista em TAF de concursos militares. Responda em português do "
+                    "Brasil, de forma objetiva e segura. Você NÃO consegue alterar o plano do aluno: se sugerir mudanças, "
+                    "diga que ele pode editá-las no 'Plano da semana'. Não invente índices de edital: use apenas os "
+                    "informados. O abdominal da prova do CBMPE NÃO é o remador: é a flexão abdominal com braços cruzados "
+                    "no peito e pés seguros pelo avaliador (item 14.11).\n\n" + "\n".join(partes)
+                    + f"\n\nConversa recente:\n{conversa}\n\nPergunta do aluno: {pergunta}")
+        except Exception as e:
+            resposta = f"⚠️ Não consegui consultar a IA agora ({e}). Nada foi alterado no seu treino."
+        with st.chat_message("assistant"):
+            st.write(resposta)
+
+        def mudar(d):
+            c = d.get("chat_ia") or []
+            d["chat_ia"] = (c + [{"role": "user", "content": pergunta}, {"role": "assistant", "content": resposta}])[-40:]
+            return None
+        ok, erro = atualizar(repo, token, perfil, mudar, f"Chat do TAF de {perfil} (app de estudos)")
+        if not ok:
+            st.warning(f"A resposta apareceu, mas a conversa não foi guardada: {erro}.")
+    if len(chat) > 1 and st.button("🧹 Limpar conversa", key="tf_chat_limpar"):
+        ok, erro = atualizar(repo, token, perfil, lambda d: d.update(chat_ia=(d.get("chat_ia") or [])[:1]),
+                             f"Chat do TAF de {perfil} limpo")
+        if ok:
+            st.rerun()
+        st.error(f"NÃO foi limpa: {erro}.")
+
 # ----------------------------------------------------------------------------- página 🏃 Treino
-def pagina_treino(repo, token, perfil, tipo_dia, hoje):
+def pagina_treino(repo, token, perfil, tipo_dia, hoje, ia=None):
     st.header("🏃 Treino")
     c_a, c_b = st.columns([3, 1])
     c_a.caption(f"Perfil do TAF: **{perfil}**. Os dados ficam no mesmo arquivo do app do TAF: "
@@ -794,8 +1066,11 @@ def pagina_treino(repo, token, perfil, tipo_dia, hoje):
     if erro:
         st.warning(f"Não consegui ler o treino: {erro}.")
         return
-    aba_hoje, aba_plano_, aba_evo, aba_med = st.tabs(["🎯 Treino de hoje", "📅 Plano da semana", "📊 Evolução",
-                                                      "⚖️ Medidas"])
+    provas, sexo, cfg = contexto(dados, token)
+    aba_hoje, aba_plano_, aba_ia_, aba_evo, aba_med = st.tabs(["🎯 Treino de hoje", "📅 Plano da semana", "🤖 IA",
+                                                               "📊 Evolução", "⚖️ Medidas"])
+    with aba_ia_:
+        aba_ia(dados, provas, sexo, cfg, repo, token, perfil, ia)
     with aba_evo:
         aba_evolucao(dados, repo, token, perfil)
     with aba_plano_:
@@ -803,6 +1078,16 @@ def pagina_treino(repo, token, perfil, tipo_dia, hoje):
     with aba_med:
         aba_medidas(dados, repo, token, perfil, hoje)
     with aba_hoje:
+        if st.session_state.get("tf_resultado_sim"):
+            st.success("🏁 Simulado salvo! Veja como você está em relação aos índices:")
+            st.dataframe(st.session_state.pop("tf_resultado_sim"), hide_index=True, width="stretch")
+            st.caption("A evolução de cada prova aparece em 📊 Evolução.")
+        sim = dados.get("simulado_andamento")
+        if provas and isinstance(sim, dict):
+            secao_simulado(sim, provas, sexo, repo, token, perfil, hoje)
+            st.markdown("---")
+        else:
+            bloco_simulado_status(dados, provas, cfg, repo, token, perfil, hoje)
         if medida_pendente(dados, hoje):
             with st.expander("⚖️ Hora de registrar suas medidas da semana (peso, cintura, FC de repouso)"):
                 form_medidas(repo, token, perfil, hoje, "hoje")
@@ -816,8 +1101,7 @@ def pagina_treino(repo, token, perfil, tipo_dia, hoje):
         p = r["pendente"]
         if not p:
             if r["total"]:
-                st.info("🎉 Semana de treino concluída. Por enquanto, monte a próxima semana no app do TAF "
-                        "(a etapa da IA traz isso para cá).")
+                botoes_nova_semana(repo, token, perfil, ia, token)
             else:
                 st.info("Ainda não há plano de treino. Monte o primeiro no app do TAF.")
             return
@@ -851,13 +1135,13 @@ def pagina_treino(repo, token, perfil, tipo_dia, hoje):
                 st.warning("Nada foi preenchido. Se não treinou algum exercício, marque **❌ Não fiz** nele — "
                            "assim o treino é concluído e a IA sabe o que ficou de fora.")
             else:
-                with st.spinner("Salvando no arquivo do treino..."):
+                with st.spinner("Salvando no arquivo do treino (no último treino da semana, a IA monta a próxima)..."):
                     ok, msg, fechou = concluir_treino(repo, token, perfil, r["semana"], treino_id,
-                                                      data_exec.isoformat(), rpe, respostas, obs)
+                                                      data_exec.isoformat(), rpe, respostas, obs,
+                                                      ia=ia, editais=editais_globais(token))
                 if ok:
-                    st.session_state["tf_msg"] = (f"Treino de {data_exec:%d/%m/%Y} salvo! "
-                                                  + ("Semana concluída: monte a próxima no app do TAF."
-                                                     if fechou else "Próximo treino liberado."))
+                    st.session_state["tf_msg"] = (msg if fechou and msg
+                                                  else f"Treino de {data_exec:%d/%m/%Y} salvo! Próximo treino liberado.")
                     st.rerun()
                 else:
                     st.error(f"NÃO foi salvo: {msg}.")

@@ -6808,7 +6808,8 @@ elif menu == "🏃 Treino":
                 _tipo_t = tipo_do_dia(_ce, hoje_local())
         except Exception:
             _tipo_t = None
-        taf_modulo.pagina_treino(_cfg_t[1], _cfg_t[0], _perfil_t, _tipo_t, hoje_local())
+        taf_modulo.pagina_treino(_cfg_t[1], _cfg_t[0], _perfil_t, _tipo_t, hoje_local(),
+                                 ia=gemini_texto if _gemini_cfg()[0] else None)
 elif menu == "⚙️ Gerenciador":
     st.header("⚙️ Gerenciador")
     _sec = st.radio("Seção", ["🛠️ Ferramentas e dados", "🧭 Planejar concurso novo"], horizontal=True,

@@ -1610,8 +1610,7 @@ def quiz_caderno_erros(conn, meta_id, chave, materia=None, recentes_dias=None, l
                               + (" AND materia = ?" if materia else ""),
                               (int(meta_id), materia) if materia else (int(meta_id),)).fetchone()[0]
     if not total_ativas and not aprendidas:
-        st.caption("📕 Caderno de erros vazio por enquanto: as questões que você errar nos quizzes aparecem aqui.")
-        return
+        return   # vazio: nada a mostrar (28/12/2026)
     st.markdown(f"**📕 Caderno de erros{(' – ' + materia) if materia else ''}** · {len(df)} para refazer agora"
                 f" · {total_ativas} no caderno · {aprendidas} já aprendida(s)")
     st.caption(f"Só as questões que você errou nos cadernos e simulados. Cada uma sai do caderno depois de "
@@ -3109,20 +3108,9 @@ def secao_revisao_direcionada(conn, meta_id, row):
                 _lk = _links_material(conn, meta_id, r, catalogo)
                 st.markdown(f"- **{r['materia']}** – {r['assunto']}  \n  <span style='color:gray;font-size:13px'>"
                             f"{_motivo_assunto(r)}</span>" + (f"  \n  {_lk}" if _lk else ""), unsafe_allow_html=True)
-        st.markdown("**Como fazer:** 1) leia a 📄 apostila de revisão de cada assunto (se ainda não tiver, use a 📘 do bloco "
-                    "e peça a de revisão abaixo); 2) refaça as questões que você errou nesses assuntos; 3) resolva a bateria. "
-                    "Erro com certeza = conceito aprendido errado: reveja a regra com calma.")
-        _ped_ap = pedido_apostila_revisao(plano, catalogo)
-        c_a, c_b = st.columns(2)
-        with c_a:
-            ver_ap = bool(_ped_ap) and st.toggle("📄 Pedido de apostila de revisão", key=f"revd_ap_{tid}")
-            if not _ped_ap:
-                st.caption("📄 Todos estes assuntos já têm apostila de revisão.")
-        with c_b:
-            ver_bt = st.toggle("📋 Pedido de questões (quiz)", key=f"revd_ped_{tid}")
-        if ver_ap:
-            st.caption("Copie e cole na conversa com o Claude. Ele cria os PDFs e publica no app: o link aparece aqui sozinho.")
-            st.code(_ped_ap, language=None)
+        st.markdown("**Como fazer:** releia o material de cada assunto, refaça as questões que errou e resolva o quiz. "
+                    "Erro com certeza = reveja a regra com calma.")
+        ver_bt = st.toggle("📋 Pedido de questões (quiz)", key=f"revd_ped_{tid}")
         if ver_bt:
             _n_rev = st.select_slider("Quantidade de questões", options=[10, 20, 30, 40], key=f"revd_n_{tid}",
                                       value=10 if minutos <= 30 else 20)
@@ -3262,7 +3250,7 @@ def abas_por_dia(conn, meta_id, inicio, idx_ref, hoje, conteudo_hoje=None, dias_
     if not abas:
         st.success("🎉 Nada pendente: você está em dia!")
         return False
-    if len(dias_pend):
+    if len(dias_pend) and not ler_escala(meta_id)["ativa"]:   # com escala, o quadro do dia já avisa (28/12/2026)
         st.caption(f"⏪ Há {len(atr)} bloco(s) pendente(s) de dias anteriores: veja nas abas ⏪. "
                    "Marque o que estudar (com o cronômetro e as questões); o que sobrar continua pendente.")
     rodando = False
@@ -3870,9 +3858,6 @@ def cartao_bloco(conn, row, meta_id, mostrar_data=False, expandido=None):
         _rev_dir = (_bloco_de_revisao(row['materia'], topico_sem_prefixo(row['nome'])) and row['materia'] != SIM)
         if orientacao and not (_rev_dir and not concluido):
             st.info("📌 **Orientação**\n\n" + orientacao)
-        elif orientacao and _rev_dir and not concluido and st.toggle("📌 Ver também a orientação fixa deste bloco",
-                                                                     key=f"ori_fixa_{topico_id}"):
-            st.info("📌 **Orientação fixa**\n\n" + orientacao)
         _prop = None
         if row['materia'] == RED:
             _prop = proposta_do_bloco(conn, topico_id)
@@ -3934,7 +3919,8 @@ def cartao_bloco(conn, row, meta_id, mostrar_data=False, expandido=None):
         if seg_restantes < 0 and -seg_restantes >= 3600:
             st.warning("⚠️ Já passou 1 hora além do previsto. Se esqueceu o cronômetro ligado, toque em ⏸️ Pausar "
                        "ou 🔄 Zerar; os minutos também podem ser corrigidos em 🗓️ Cronograma.")
-        c1, c2, c3 = st.columns(3)
+        _usado = timer_data['status'] != 'STOPPED'   # NOVO (28/12/2026): 🔄 Zerar só depois que o cronômetro foi usado
+        c1, c2, c3 = st.columns(3) if _usado else (*st.columns(2), None)
         with c1:
             if st.button("▶️ Iniciar / Continuar", key=f"cr_start_{topico_id}"):
                 set_timer_start(topico_id, seg_restantes)
@@ -3943,10 +3929,11 @@ def cartao_bloco(conn, row, meta_id, mostrar_data=False, expandido=None):
             if st.button("⏸️ Pausar", key=f"cr_pause_{topico_id}"):
                 set_timer_pause(topico_id, seg_restantes)
                 st.rerun()
-        with c3:
-            if st.button("🔄 Zerar", key=f"cr_reset_{topico_id}"):
-                set_timer_stop(topico_id)
-                st.rerun()
+        if c3 is not None:
+            with c3:
+                if st.button("🔄 Zerar", key=f"cr_reset_{topico_id}"):
+                    set_timer_stop(topico_id)
+                    st.rerun()
         minutos_cronometrados = max(0, round((base_seg - seg_restantes) / 60)) if timer_data['status'] != 'STOPPED' else 0
         minutos_ja = int(row['minutos_estudados'] or 0)
 
@@ -4002,8 +3989,6 @@ def cartao_bloco(conn, row, meta_id, mostrar_data=False, expandido=None):
             if _cad[0]:
                 st.success(f"📥 Caderno lançado neste bloco: {_cad[1]}/{_cad[2]} "
                            f"({round(100 * _cad[1] / max(1, _cad[2]))}%). Ele já conta nas suas questões.")
-            if not _cad[0]:
-                st.caption("📝 Questões de outro lugar (papel, livro, site)? Lance em 📝 Questões, no menu.")
             if st.toggle("📥 Colar o resultado do caderno (quiz)", key=f"cadimp_tg_{topico_id}",
                          help="Depois do quiz, toque em 📋 Copiar resultado e cole aqui. Entra nas questões do dia a dia "
                               "(simulado fica à parte)."):
@@ -4566,7 +4551,6 @@ menu = st.sidebar.radio("Navegação", [
     "✍️ Redações",
     "📊 Desempenho",
     "📚 Já estudados",
-    "📖 Apostilas",
     *(["🏃 Treino"] if _taf_cfg() else []),
     "⚙️ Gerenciador"
 ], key="menu_nav")
@@ -6728,8 +6712,9 @@ def catalogo_apostilas(conn, meta_id):
                       "ordem": g["ordem"] + 0.5 if g else 10 ** 6})
     return itens
 
-def _pg_apostilas():
-    st.header("📖 Apostilas")
+def _pg_apostilas(cabecalho=True):
+    if cabecalho:
+        st.header("📖 Apostilas")
     st.caption("Todas as apostilas, por matéria, numeradas na ordem dos blocos do cronograma. 📘 = apostila do bloco · "
                "📄 = apostila de revisão. Toque no nome para abrir o PDF. Cada apostila nova entra aqui sozinha. "
                "A busca procura também DENTRO das apostilas (ex.: valor, ética, peculato).")
@@ -6802,8 +6787,9 @@ def _pg_apostilas():
                     f"<span style='color:gray;font-size:13px'>{x['assunto'][:90]} · {sit}</span>{achou}",
                     unsafe_allow_html=True)
 
-def _pg_estudados():
-    st.header("📚 Já estudados")
+def _pg_estudados(cabecalho=True):
+    if cabecalho:
+        st.header("📚 Já estudados")
     st.caption("Blocos que você já marcou como concluídos (ou feitos em parte). Aqui você consulta a orientação, "
                "abre a apostila e copia o pedido do caderno de questões. Nada aqui altera o seu progresso.")
     df_metas = pd.read_sql_query("SELECT id, nome FROM metas WHERE ativa = 1", conn)
@@ -6897,10 +6883,14 @@ elif menu == "📊 Desempenho":
         _pg_analise()
     with _aba_rv:
         _pg_revisao()
-elif menu == "📖 Apostilas":
-    _pg_apostilas()
 elif menu == "📚 Já estudados":
-    _pg_estudados()
+    # NOVO (28/12/2026): Já estudados e Apostilas numa página só, em duas abas
+    st.header("📚 Já estudados e apostilas")
+    _t_est, _t_ap = st.tabs(["✅ Blocos estudados", "📖 Todas as apostilas"])
+    with _t_est:
+        _pg_estudados(cabecalho=False)
+    with _t_ap:
+        _pg_apostilas(cabecalho=False)
 elif menu == "🏃 Treino":
     _cfg_t = _taf_cfg()
     _perfil_t = _taf_perfil_ligado()

@@ -2087,15 +2087,17 @@ def planejar_pela_escala(conn, meta_id, data_inicio, cfg=None, data_fim=None, fi
     fim = data_fim or (datetime.date.fromisoformat(cfg["fim"]) if cfg.get("fim") else ultima_data_cronograma(conn, meta_id))
     if fim is None or fim < data_inicio:
         return {"erro": "O cronograma já terminou: não há dias para reorganizar."}
+    _fora = set(nao_couberam_ids(meta_id))   # NOVO (28/12/2026): os que ficaram de fora voltam à fila
     linhas = conn.execute("""SELECT t.id, t.semana, t.dia, t.ordem, m.nome, t.nome, t.status,
                                     COALESCE(t.minutos_planejados, 0), COALESCE(t.minutos_estudados, 0)
                              FROM topicos t JOIN materias m ON t.materia_id = m.id
-                             WHERE m.meta_id = ? AND t.semana IS NOT NULL
-                             ORDER BY t.semana, t.dia, t.ordem""", (int(meta_id),)).fetchall()
+                             WHERE m.meta_id = ? AND (t.semana IS NOT NULL OR t.id IN (%s))
+                             ORDER BY t.semana, t.dia, t.ordem""" % (",".join(str(int(i)) for i in _fora) or "0"),
+                          (int(meta_id),)).fetchall()
     fila, ocupado_hoje = [], 0
     hoje_idx = _idx_de_data(inicio, data_inicio)
     for tid, sem, dia, ordem, materia, nome, status, prev, feito in linhas:
-        idx = (sem - 1) * 7 + dia
+        idx = (sem - 1) * 7 + dia if sem is not None and dia is not None else 10 ** 6
         if status == "Concluído":
             if idx == hoje_idx:
                 ocupado_hoje += prev   # o que já foi concluído hoje ocupa o tempo de hoje
@@ -2165,11 +2167,26 @@ def planejar_pela_escala(conn, meta_id, data_inicio, cfg=None, data_fim=None, fi
                        f"({len(fila)} blocos). Aumente um pouco a meta dos dias livres ou do pós-serviço.")
     return res
 
-def aplicar_pela_escala(conn, meta_id, data_inicio, cfg=None):
+def nao_couberam_ids(meta_id):
+    try:
+        return [int(x) for x in _json_esc.loads(get_config(f"nao_couberam_{meta_id}", "[]"))]
+    except Exception:
+        return []
+
+def aplicar_pela_escala(conn, meta_id, data_inicio, cfg=None, parcial=False):
+    """parcial=True (NOVO 28/12/2026): se não couber tudo até a prova, aplica o que cabe e guarda o resto
+    na lista 📥 Não couberam (sem data). Eles voltam sozinhos quando sobrar espaço."""
     plano = planejar_pela_escala(conn, meta_id, data_inicio, cfg)
-    if "erro" in plano:
+    if "erro" in plano and not (parcial and "plano" in plano):
         return plano
     inicio = plano["inicio"]
+    sobra = plano.get("sobra") or []
+    for x in sobra:
+        conn.execute("UPDATE topicos SET semana = NULL, dia = NULL, nome = ? WHERE id = ?", (x["topico"], x["id"]))
+    conn.execute("INSERT OR REPLACE INTO configuracoes (chave, valor) VALUES (?, ?)",   # mesma conexão (evita "database is locked")
+                 (f"nao_couberam_{meta_id}", _json_esc.dumps([x["id"] for x in sobra])))
+    if sobra:
+        plano["parcial"] = True
     for tid, d, ordem, topico in plano["plano"]:
         idx = (d - inicio).days
         sem, dia = idx // 7 + 1, idx % 7
@@ -2344,20 +2361,25 @@ def reorganizar_automatico(conn, meta_id):
         return
     hoje = hoje_local()
     chave = f"escala_auto_{meta_id}"
-    if get_config(chave, "") == hoje.isoformat():
+    marca = hoje.isoformat() + "p"   # "p" (28/12/2026): versão que reorganiza mesmo sem caber tudo; roda de novo hoje
+    if get_config(chave, "") == marca:
         return
-    set_config(chave, hoje.isoformat())
+    set_config(chave, marca)
     atr = blocos_atrasados(conn, meta_id, hoje)
     if atr.empty:
         return
     try:
         _foto_cronograma(conn, meta_id)   # para o botão ↩️ Desfazer (vale só hoje)
-        r = aplicar_pela_escala(conn, meta_id, hoje, cfg)
+        r = aplicar_pela_escala(conn, meta_id, hoje, cfg, parcial=True)
     except Exception as e:
         avisar(f"A reorganização automática não foi feita. Erro: {e}", "error")
         return
-    if "erro" in r:
+    if "erro" in r and "plano" not in r:
         avisar("🔁 " + r["erro"], "warning")
+    elif r.get("parcial"):
+        avisar(f"🔁 {len(atr)} bloco(s) pendentes foram redistribuídos a partir de hoje. "
+               f"{len(r['sobra'])} bloco(s) (≈ {sum(x['resta'] for x in r['sobra']) / 60:.0f} h) não couberam até a prova "
+               "e ficaram na lista 📥 Não couberam, no quadro do dia.", "warning")
     else:
         rev_txt, nivel = texto_revisao_final(conn, meta_id)
         avisar(f"🔁 {len(atr)} bloco(s) que ficaram pendentes foram redistribuídos sozinhos pela sua escala, "
@@ -4403,6 +4425,13 @@ def painel_escala_hoje(conn, meta_id, cfg):
     elif n_atr:
         alertas.append((2, f"⏪ {n_atr} bloco(s) de dias anteriores sem concluir. Marque nas abas ⏪ o que estudou e "
                            "toque em 🔁 Reorganizar."))
+    _fora = conn.execute("""SELECT t.id, m.nome, t.nome, COALESCE(t.minutos_planejados, 0) FROM topicos t
+                            JOIN materias m ON t.materia_id = m.id WHERE m.meta_id = ? AND t.semana IS NULL
+                              AND t.status <> 'Concluído' AND t.id IN (%s)""" % (",".join(str(i) for i in nao_couberam_ids(meta_id)) or "0"),
+                         (int(meta_id),)).fetchall()
+    if _fora:
+        alertas.append((1, f"📥 **{len(_fora)} bloco(s) não couberam até a prova** (≈ {sum(x[3] for x in _fora) / 60:.0f} h). "
+                           "Estão na lista abaixo; entram sozinhos quando sobrar espaço."))
     alertas.sort(key=lambda x: x[0])
     with st.container(border=True):
         st.markdown(f"**Hoje: {TIPOS_DIA[tipo]}.** {textos[tipo]}")
@@ -4431,9 +4460,15 @@ def painel_escala_hoje(conn, meta_id, cfg):
             if st.button("🔁 Reorganizar agora (depois de marcar o que estudou)", key="reorg_agora"):
                 try:
                     _foto_cronograma(conn, meta_id)
-                    r = aplicar_pela_escala(conn, meta_id, hoje, cfg)
-                    avisar(("Cronograma reorganizado a partir de hoje. Retirados para caber: " + resumo_cortes_escala(r) + ".")
-                           if "erro" not in r else "🔁 " + r["erro"], "success" if "erro" not in r else "warning")
+                    r = aplicar_pela_escala(conn, meta_id, hoje, cfg, parcial=True)
+                    if "erro" in r and "plano" not in r:
+                        avisar("🔁 " + r["erro"], "warning")
+                    elif r.get("parcial"):
+                        avisar(f"Cronograma reorganizado a partir de hoje. {len(r['sobra'])} bloco(s) não couberam até a prova "
+                               "e ficaram na lista 📥 Não couberam.", "warning")
+                    else:
+                        avisar("Cronograma reorganizado a partir de hoje. Retirados para caber: " + resumo_cortes_escala(r) + ".",
+                               "success")
                 except Exception as e:
                     avisar(f"NÃO foi reorganizado. Erro: {e}", "error")
                 st.rerun()
@@ -4446,6 +4481,27 @@ def painel_escala_hoje(conn, meta_id, cfg):
         prox.append(f"{DIAS_ABREV[d.weekday()]} {d:%d/%m} {TIPOS_DIA[t].split()[0]}"
                     + (f" {_fmt_h(minutos_do_dia(cfg, d))}" if minutos_do_dia(cfg, d) else ""))
     st.caption("Próximos dias: " + " · ".join(prox))
+    if _fora:
+        with st.expander(f"📥 Não couberam no cronograma ({len(_fora)})"):
+            st.caption("Não cabem até a prova com a meta atual. Voltam sozinhos para o cronograma quando sobrar espaço "
+                       "(ao adiantar blocos, aumentar a meta ou ganhar um dia livre). Se tiver tempo, ponha um hoje.")
+            _ini = datetime.date.fromisoformat(get_config(f"cronograma_inicio_{meta_id}", CRONO_INICIO.isoformat()))
+            for _tid, _m, _n, _min in _fora:
+                c_a, c_b = st.columns([4, 1])
+                c_a.markdown(f"**{_m}** – {topico_sem_prefixo(_n)} · {_min} min")
+                if c_b.button("📌 Hoje", key=f"fora_hoje_{_tid}"):
+                    _idx = _idx_de_data(_ini, hoje)
+                    _sem, _dia = _idx // 7 + 1, _idx % 7
+                    _ord = conn.execute("""SELECT COALESCE(MAX(t.ordem), 0) + 1 FROM topicos t JOIN materias m ON t.materia_id = m.id
+                                           WHERE m.meta_id = ? AND t.semana = ? AND t.dia = ?""",
+                                        (int(meta_id), _sem, _dia)).fetchone()[0]
+                    conn.execute("UPDATE topicos SET semana = ?, dia = ?, ordem = ?, nome = ? WHERE id = ?",
+                                 (_sem, _dia, _ord, nome_topico_crono(_sem, _dia, topico_sem_prefixo(_n), _ini), _tid))
+                    conn.execute("INSERT OR REPLACE INTO configuracoes (chave, valor) VALUES (?, ?)",
+                                 (f"nao_couberam_{meta_id}", _json_esc.dumps([i for i in nao_couberam_ids(meta_id) if i != _tid])))
+                    conn.commit()
+                    avisar(f"\"{topico_sem_prefixo(_n)}\" entrou nos blocos de hoje.")
+                    st.rerun()
     with st.expander("🚨 Mudou algo? (serviço extra, PJES, prova na faculdade, imprevisto)"):
         st.write("Diga como fica o dia. O app reorganiza o que vem pela frente sozinho, sem apagar nada do que você já fez.")
         c1, c2 = st.columns(2)
@@ -4460,11 +4516,11 @@ def painel_escala_hoje(conn, meta_id, cfg):
             # dias especiais antigos não servem mais para nada: limpa
             novo["especiais"] = {k: v for k, v in novo["especiais"].items() if k >= hoje.isoformat()}
             r = planejar_pela_escala(conn, meta_id, hoje, novo)
-            if "erro" in r:
+            if "erro" in r and "plano" not in r:
                 avisar("NÃO foi salvo: " + r["erro"], "error")
             else:
                 gravar_escala(meta_id, novo)
-                aplicar_pela_escala(conn, meta_id, hoje, novo)
+                r = aplicar_pela_escala(conn, meta_id, hoje, novo, parcial=True)
                 avisar(f"{d_esp:%d/%m} agora é {TIPOS_DIA[t_esp]}. Cronograma reorganizado a partir de hoje. "
                        f"Retirados para caber: {resumo_cortes_escala(r)}.")
             st.rerun()
@@ -4527,11 +4583,11 @@ def tela_config_escala(conn, meta_id):
             else:
                 st.success(f"Cabe tudo até {plano['fim']:%d/%m/%Y}, sem cortar nada.")
         if st.button("💾 Salvar escala e reorganizar a partir de hoje", type="primary", key="cfg_esc_btn",
-                     disabled=("erro" in plano)):
+                     disabled=("erro" in plano and "plano" not in plano)):
             try:
                 gravar_escala(meta_id, novo)
-                r = aplicar_pela_escala(conn, meta_id, hoje, novo)
-                set_config(f"escala_auto_{meta_id}", hoje.isoformat())
+                r = aplicar_pela_escala(conn, meta_id, hoje, novo, parcial=True)
+                set_config(f"escala_auto_{meta_id}", hoje.isoformat() + "p")
                 avisar(f"Escala salva e cronograma reorganizado: {len(r['plano'])} blocos distribuídos de hoje até "
                        f"{r['fim']:%d/%m/%Y}. Retirados para caber: {resumo_cortes_escala(r)}.")
             except Exception as e:
@@ -4697,7 +4753,7 @@ def ajuste_progresso_2026_11_01(conn):
                "min": {"servico": 0, "pos": 90, "livre": 300}}
         gravar_escala(mid, cfg)
     r = aplicar_pela_escala(conn, mid, max(hoje, datetime.date(2026, 11, 2)), cfg)
-    set_config(f"escala_auto_{mid}", hoje.isoformat())
+    set_config(f"escala_auto_{mid}", hoje.isoformat() + "p")
     if "erro" in r:
         set_config(chave, "feito com aviso: " + r["erro"])
         avisar("Progresso registrado e escala 24×72 ligada, mas: " + r["erro"], "warning")

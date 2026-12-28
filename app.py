@@ -2987,7 +2987,12 @@ def plano_revisao_direcionada(conn, meta_id, minutos, materia=None, hoje=None):
     com_dado = df[df["n"] > 0]
     n_foco = 1 if minutos <= 30 else (2 if minutos <= 60 else (3 if minutos <= 120 else 4))
     n_rod = 1 if minutos <= 60 else 2
-    foco = com_dado[com_dado["dominio"] < 0.8].head(n_foco)
+    # NOVO (28/12/2026): assunto revisado há menos de 3 dias (no bloco ou no 📌 Revisar hoje) cede a vez, se houver outro
+    _rec = com_dado["dias_rev"].notna() & (com_dado["dias_rev"] < 3)
+    fracos = com_dado[com_dado["dominio"] < 0.8]
+    foco = fracos[~_rec.reindex(fracos.index, fill_value=False)].head(n_foco)
+    if foco.empty:
+        foco = fracos.head(n_foco)
     resto = df[~df.index.isin(foco.index)].copy()
     resto["_esq"] = resto["dias_rev"].fillna(9999)
     rodizio = resto.sort_values(["_esq", "prioridade"], ascending=[False, False]).head(n_rod)
@@ -4317,6 +4322,14 @@ def quadro_revisar_hoje(conn, meta_id, cfg_esc):
     n = {"livre": 3, "pos": 2, "servico": 1, "folga": 0}.get(tipo, 3)
     if n == 0:
         return
+    # NOVO (28/12/2026): um quadro só por dia — se hoje já tem bloco de revisão, vale o 🎯 quadro do bloco
+    try:
+        _ini = datetime.date.fromisoformat(get_config(f"cronograma_inicio_{meta_id}", CRONO_INICIO.isoformat()))
+        _bl = blocos_do_dia(conn, meta_id, _idx_de_data(_ini, hoje))
+        if any(_bloco_de_revisao(r["materia"], topico_sem_prefixo(r["nome"])) for _, r in _bl.iterrows()):
+            return
+    except Exception:
+        pass
     try:
         df = prioridades_revisao(conn, meta_id, hoje)
     except Exception:
@@ -4371,7 +4384,8 @@ def quadro_revisar_hoje(conn, meta_id, cfg_esc):
                                  "VALUES (?,?,?,?,?,?)", (int(meta_id), m, a, hoje.isoformat(), None, "hoje"))
                     conn.commit()
                     st.rerun()
-        st.caption("Como revisar: leia a 📄 apostila de revisão (ou a 📘 do bloco) e refaça as questões que errou nesse "
+        st.caption("Aparece só nos dias sem bloco de revisão. O que você marcar aqui também conta para o quadro dos blocos de revisão. "
+                   "Como revisar: leia a 📄 apostila de revisão (ou a 📘 do bloco) e refaça as questões que errou nesse "
                    "assunto. A lista junta seus pontos fracos (simulados e questões; erro com certeza pesa mais) e os "
                    f"assuntos há mais de {REV_RODIZIO_DIAS} dias sem revisão.")
 

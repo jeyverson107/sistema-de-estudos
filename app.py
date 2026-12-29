@@ -1281,15 +1281,48 @@ def importar_simulado_ui(conn, meta_id):
         st.rerun()
 
 
-def dados_simulados(conn, meta_id):
-    """(simulados, itens) do objetivo, em ordem cronológica."""
+SIM_TOTAL = "Total (sem divisão por matéria)"   # NOVO (29/12/2026): simulado de outro lugar lançado só pelo total
+
+def dados_simulados(conn, meta_id, com_total=False):
+    """(simulados, itens) do objetivo, em ordem cronológica. com_total=False tira as linhas de simulados
+    lançados só pelo total (não têm matéria nem assunto)."""
     sims = pd.read_sql_query("SELECT * FROM simulados WHERE meta_id = ? ORDER BY data, id", conn, params=(int(meta_id),))
     if sims.empty:
         return sims, pd.DataFrame()
     marca = ",".join("?" * len(sims))
     itens = pd.read_sql_query(f"SELECT * FROM simulado_itens WHERE simulado_id IN ({marca})", conn,
                               params=[int(x) for x in sims["id"]])
+    if not com_total and not itens.empty:
+        itens = itens[itens["materia"] != SIM_TOTAL].reset_index(drop=True)
     return sims, itens
+
+def lancar_simulado_total_ui(conn, meta_id):
+    """Simulado feito fora do app (Estratégia, QConcursos, papel...): só total de acertos e erros."""
+    v = st.session_state.get("simtot_ver", 0)
+    st.caption("Para simulados feitos fora do app: basta o total. Ele entra na evolução e no acerto geral dos simulados; "
+               "como não tem divisão por matéria, não entra nas tabelas por matéria nem por assunto.")
+    c1, c2 = st.columns([2, 1])
+    nome = c1.text_input("Nome do simulado", value=f"Simulado Estratégia {hoje_local():%d/%m}", key=f"simtot_nome_{v}")
+    data = c2.date_input("Data", value=hoje_local(), format="DD/MM/YYYY", key=f"simtot_data_{v}")
+    c3, c4, c5 = st.columns(3)
+    ac = c3.number_input("✅ Acertos", min_value=0, max_value=500, step=1, key=f"simtot_ac_{v}")
+    er = c4.number_input("❌ Erros", min_value=0, max_value=500, step=1, key=f"simtot_er_{v}")
+    mi = c5.number_input("⏱️ Tempo (min, opcional)", min_value=0, max_value=600, step=5, key=f"simtot_min_{v}")
+    if ac + er > 0:
+        st.caption(f"Total: {ac + er} questões · acerto de {ac / (ac + er):.0%}")
+    if st.button("💾 Salvar simulado", key=f"simtot_btn_{v}", disabled=(ac + er == 0)):
+        try:
+            c = conn.execute("INSERT INTO simulados (meta_id, nome, data, total_questoes, minutos, criado_em) VALUES (?,?,?,?,?,?)",
+                             (int(meta_id), nome.strip() or "Simulado", data.isoformat(), int(ac + er), int(mi) or None,
+                              datetime.datetime.now().isoformat(timespec="seconds")))
+            conn.execute("INSERT INTO simulado_itens (simulado_id, materia, assunto, acertos, respondidas) VALUES (?,?,?,?,?)",
+                         (c.lastrowid, SIM_TOTAL, "", int(ac), int(ac + er)))
+            conn.commit()
+            avisar(f"Simulado salvo: {ac} acertos em {ac + er} questões ({ac / (ac + er):.0%}).")
+            st.session_state["simtot_ver"] = v + 1
+        except Exception as e:
+            avisar(f"NÃO foi salvo. Erro: {e}", "error")
+        st.rerun()
 
 
 def registrar_bateria_mista(conn, df_top, materia_nome, meta_id=None, min_cron=0):
@@ -5246,11 +5279,14 @@ def _pg_sim_resultados():
     else:
         meta_s = escolher_objetivo(df_metas["nome"].tolist(), "Objetivo:", "obj_simres")
         meta_s_id = int(df_metas[df_metas["nome"] == meta_s]["id"].values[0])
-        sims, itens = dados_simulados(conn, meta_s_id)
+        sims, itens_t = dados_simulados(conn, meta_s_id, com_total=True)
+        itens = itens_t[itens_t["materia"] != SIM_TOTAL].reset_index(drop=True) if not itens_t.empty else itens_t
         with st.expander("📥 Lançar um simulado (colar o texto do “Copiar resultado”)", expanded=sims.empty):
             importar_simulado_ui(conn, meta_s_id)
+        with st.expander("✍️ Lançar simulado de outro lugar (só o total de acertos e erros)"):
+            lancar_simulado_total_ui(conn, meta_s_id)
 
-        if sims.empty or itens.empty:
+        if sims.empty or itens_t.empty:
             st.info("Nenhum simulado lançado ainda. Faça o simulado com o Claude, toque em “📋 Copiar resultado” "
                     "e cole no quadro acima.")
         else:
@@ -5260,7 +5296,7 @@ def _pg_sim_resultados():
                     return "–"
                 return ("🔴 " if p < 0.5 else "🟡 " if p < 0.75 else "🟢 ") + f"{p:.0%}"
 
-            g = itens.groupby("simulado_id")[["acertos", "respondidas"]].sum()
+            g = itens_t.groupby("simulado_id")[["acertos", "respondidas"]].sum()   # totais incluem os lançados só pelo total
             sims = sims.merge(g, left_on="id", right_index=True, how="left").fillna({"acertos": 0, "respondidas": 0})
             sims["pct"] = sims["acertos"] / sims["respondidas"].where(sims["respondidas"] > 0)
             sims["n"] = range(1, len(sims) + 1)
